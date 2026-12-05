@@ -1,0 +1,31 @@
+{
+  "name": "openvault",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "OpenVault — an open-source discovery engine for developers, AI builders and security learners.",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "collect": "node scripts/collect.mjs",
+    "linkcheck": "node scripts/linkcheck.mjs",
+    "validate": "node scripts/validate.mjs"
+  },
+  "dependencies": {
+    "framer-motion": "^15.0.1",
+    "fuse.js": "^7.5.0",
+    "lucide-react": "^0.544.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^5.2.0",
+    "typescript": "^5.9.3",
+    "vite": "^7.3.8"
+  }
+}

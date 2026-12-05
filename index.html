@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>OpenVault — discover open-source tools, AI models and prompts</title>
+    <meta
+      name="description"
+      content="OpenVault is a fast, open-source discovery engine for GitHub repositories, Hugging Face models and datasets, prompts, agent skills, developer tools and ethical security projects."
+    />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0b0b0c" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="apple-touch-icon" href="./icon.svg" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="OpenVault" />
+    <link rel="canonical" href="https://openvault.dev/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="OpenVault" />
+    <meta property="og:title" content="OpenVault — discover open-source tools, AI models and prompts" />
+    <meta
+      property="og:description"
+      content="A single search box for GitHub repositories, Hugging Face models, prompts, agent skills, dev tools and ethical security projects."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script>
+      // Paint the stored theme before first render to avoid a flash of the wrong theme.
+      try {
+        var t = localStorage.getItem("openvault:theme");
+        if (!t || t === "system") t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
