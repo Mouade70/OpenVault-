@@ -167,6 +167,24 @@ export function DetailPage({ source, id }: { source: string; id: string }) {
         </span>
       </nav>
 
+      {resource.kind === "game" && (resource.screenshots?.[0] ?? resource.icon) && (
+        <figure className="detail-media">
+          <img
+            className="detail-cover"
+            src={resource.screenshots?.[0] ?? resource.icon}
+            alt=""
+            decoding="async"
+          />
+          {resource.screenshots && resource.screenshots.length > 1 && (
+            <div className="detail-thumbs" aria-hidden="true">
+              {resource.screenshots.slice(1, 5).map((shot) => (
+                <img key={shot} src={shot} alt="" loading="lazy" decoding="async" />
+              ))}
+            </div>
+          )}
+        </figure>
+      )}
+
       <div className="detail-grid">
         <div>
           <div className="row" style={{ marginBottom: 12 }}>
@@ -191,7 +209,9 @@ export function DetailPage({ source, id }: { source: string; id: string }) {
           </div>
 
           <div className="row" style={{ alignItems: "flex-start", gap: 14 }}>
-            {resource.kind === "app" && <AppIcon resource={resource} size={58} />}
+            {(resource.kind === "app" || resource.icon) && resource.kind !== "game" && (
+              <AppIcon resource={resource} size={62} />
+            )}
             <div style={{ minWidth: 0 }}>
               <h1 className="detail-title">{resource.title}</h1>
               {resource.owner && (
