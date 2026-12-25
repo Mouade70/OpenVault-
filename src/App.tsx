@@ -9,6 +9,7 @@ import { ComparePage } from "./pages/Compare";
 import { DetailPage } from "./pages/Detail";
 import { DownloadsPage } from "./pages/Downloads";
 import { ExplorePage } from "./pages/Explore";
+import { GamesPage } from "./pages/Games";
 import { GitHubPage } from "./pages/GitHubPage";
 import { HealthPage } from "./pages/Health";
 import { HomePage } from "./pages/Home";
@@ -34,6 +35,7 @@ const PAGES: Record<string, () => ReactNode> = {
   "/trending": TrendingPage,
   "/ai": AIHubPage,
   "/store": StorePage,
+  "/games": GamesPage,
   "/prompts": PromptsPage,
   "/toolkit": ToolkitPage,
   "/downloads": DownloadsPage,
