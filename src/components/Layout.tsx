@@ -1,0 +1,572 @@
+import {
+  ArrowUpRight,
+  Bookmark,
+  Bot,
+  ChevronRight,
+  CloudOff,
+  Command,
+  Compass,
+  Download,
+  FileCheck2,
+  FileText,
+  GitCompare,
+  Github,
+  HeartPulse,
+  Home,
+  Languages,
+  Layers,
+  Menu,
+  Moon,
+  PanelLeftClose,
+  Repeat,
+  Search,
+  Store,
+  Sun,
+  TrendingUp,
+  Wrench,
+  X,
+  type LucideIcon,
+} from "lucide-react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import { categories } from "../data/categories";
+import { useData } from "../data/DataContext";
+import { useI18n, LANGS, formatDate, type Lang, type TranslationKey } from "../i18n";
+import { href, useRoute } from "../lib/router";
+import { toast } from "./Toaster";
+import { CommandPalette } from "./CommandPalette";
+
+type Theme = "light" | "dark";
+
+interface NavItem {
+  to: string;
+  key: TranslationKey;
+  icon: LucideIcon;
+}
+
+const PRIMARY: NavItem[] = [
+  { to: "/", key: "nav.home", icon: Home },
+  { to: "/explore", key: "nav.explore", icon: Compass },
+  { to: "/ai", key: "nav.ai", icon: Bot },
+  { to: "/store", key: "nav.store", icon: Store },
+  { to: "/prompts", key: "nav.prompts", icon: FileText },
+];
+
+const SIDEBAR: { title: string; items: NavItem[] }[] = [
+  {
+    title: "Discover",
+    items: [
+      { to: "/", key: "nav.home", icon: Home },
+      { to: "/explore", key: "nav.explore", icon: Compass },
+      { to: "/search", key: "nav.search", icon: Search },
+      { to: "/trending", key: "nav.trending", icon: TrendingUp },
+      { to: "/ai", key: "nav.ai", icon: Bot },
+    ],
+  },
+  {
+    title: "Ecosystem",
+    items: [
+      { to: "/store", key: "nav.store", icon: Store },
+      { to: "/prompts", key: "nav.prompts", icon: FileText },
+      { to: "/skills", key: "nav.categories", icon: Layers },
+      { to: "/alternatives", key: "nav.alternatives", icon: Repeat },
+    ],
+  },
+  {
+    title: "Build",
+    items: [
+      { to: "/toolkit", key: "nav.toolkit", icon: Wrench },
+      { to: "/downloads", key: "nav.downloads", icon: Download },
+      { to: "/compare", key: "nav.compare", icon: GitCompare },
+      { to: "/health", key: "nav.health", icon: HeartPulse },
+    ],
+  },
+  {
+    title: "Personal",
+    items: [
+      { to: "/vault", key: "nav.vault", icon: Bookmark },
+      { to: "/submit", key: "nav.submit", icon: FileCheck2 },
+    ],
+  },
+];
+
+const BOTTOM = [PRIMARY[0], PRIMARY[1], SIDEBAR[0].items[2], SIDEBAR[3].items[0]];
+
+const FOOTER: { title: string; links: { to: string; label: string }[] }[] = [
+  {
+    title: "Discover",
+    links: [
+      { to: "/explore", label: "All categories" },
+      { to: "/trending", label: "Trending" },
+      { to: "/ai", label: "AI discovery" },
+      { to: "/store", label: "App Store" },
+    ],
+  },
+  {
+    title: "Build",
+    links: [
+      { to: "/toolkit", label: "Developer toolkit" },
+      { to: "/downloads", label: "Download center" },
+      { to: "/prompts", label: "Prompt workspace" },
+      { to: "/compare", label: "Compare center" },
+    ],
+  },
+  {
+    title: "Learn",
+    links: [
+      { to: "/about", label: "About" },
+      { to: "/health", label: "Resource health" },
+      { to: "/alternatives", label: "Open alternatives" },
+      { to: "/submit", label: "Submit a resource" },
+    ],
+  },
+  {
+    title: "Legal",
+    links: [
+      { to: "/privacy", label: "Privacy" },
+      { to: "/terms", label: "Terms" },
+      { to: "/github", label: "GitHub search" },
+      { to: "/huggingface", label: "Hugging Face" },
+    ],
+  },
+];
+
+function BrandMark() {
+  return (
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <circle cx="12" cy="12" r="8.5" stroke="currentColor" strokeWidth="2" />
+      <circle cx="12" cy="12" r="2.6" fill="currentColor" />
+      <path d="M12 14.6V18" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+interface InstallPromptEvent extends Event {
+  prompt: () => Promise<void>;
+  userChoice: Promise<{ outcome: "accepted" | "dismissed" }>;
+}
+
+export function Layout({ children }: { children: ReactNode }) {
+  const route = useRoute();
+  const { generatedAt, demo } = useData();
+  const { t, lang, setLang } = useI18n();
+  const reduce = useReducedMotion();
+
+  const [theme, setTheme] = useState<Theme>(
+    () => (document.documentElement.dataset.theme as Theme) || "light",
+  );
+  const [paletteOpen, setPaletteOpen] = useState(false);
+  const [sheetOpen, setSheetOpen] = useState(false);
+  const [rail, setRail] = useState(() => {
+    try {
+      return localStorage.getItem("openvault:rail") === "true";
+    } catch {
+      return false;
+    }
+  });
+  const [install, setInstall] = useState<InstallPromptEvent | null>(null);
+  const [online, setOnline] = useState(() => navigator.onLine);
+  const [updateReady, setUpdateReady] = useState(false);
+  const langRef = useRef<HTMLDetailsElement>(null);
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    try {
+      localStorage.setItem("openvault:theme", theme);
+    } catch {
+      /* ignore */
+    }
+  }, [theme]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem("openvault:rail", String(rail));
+    } catch {
+      /* ignore */
+    }
+  }, [rail]);
+
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      const target = event.target as HTMLElement | null;
+      const typing = target && /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName);
+      if ((event.key === "k" || event.key === "K") && (event.metaKey || event.ctrlKey)) {
+        event.preventDefault();
+        setPaletteOpen((open) => !open);
+      } else if (event.key === "/" && !typing) {
+        event.preventDefault();
+        setPaletteOpen(true);
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
+
+  useEffect(() => {
+    const onToggle = () => setTheme((value) => (value === "dark" ? "light" : "dark"));
+    window.addEventListener("openvault:theme", onToggle);
+    return () => window.removeEventListener("openvault:theme", onToggle);
+  }, []);
+
+  useEffect(() => {
+    setSheetOpen(false);
+    langRef.current?.removeAttribute("open");
+  }, [route.path]);
+
+  useEffect(() => {
+    const onSet = (event: Event) => {
+      setInstall(event as InstallPromptEvent);
+    };
+    const onInstalled = () => setInstall(null);
+    const onOnline = () => {
+      setOnline(true);
+      toast(t("state.online"), "success");
+    };
+    const onOffline = () => {
+      setOnline(false);
+      toast(t("state.offline"), "warning");
+    };
+    const onUpdate = () => setUpdateReady(true);
+    window.addEventListener("beforeinstallprompt", onSet);
+    window.addEventListener("appinstalled", onInstalled);
+    window.addEventListener("online", onOnline);
+    window.addEventListener("offline", onOffline);
+    window.addEventListener("openvault:update", onUpdate);
+    return () => {
+      window.removeEventListener("beforeinstallprompt", onSet);
+      window.removeEventListener("appinstalled", onInstalled);
+      window.removeEventListener("online", onOnline);
+      window.removeEventListener("offline", onOffline);
+      window.removeEventListener("openvault:update", onUpdate);
+    };
+  }, [t]);
+
+  const isActive = (to: string) => (to === "/" ? route.path === "/" : route.path === to || route.path.startsWith(to + "/"));
+
+  const promptInstall = async () => {
+    if (!install) return;
+    await install.prompt();
+    const choice = await install.userChoice;
+    if (choice.outcome === "dismissed") setInstall(null);
+  };
+
+  const changeLang = (next: Lang) => {
+    setLang(next);
+    langRef.current?.removeAttribute("open");
+  };
+
+  const renderLink = (item: NavItem, className: string) => {
+    const Icon = item.icon;
+    return (
+      <a
+        key={item.to}
+        className={className}
+        href={href(item.to)}
+        aria-current={isActive(item.to) ? "page" : undefined}
+        title={t(item.key)}
+      >
+        <Icon size={16} />
+        <span className="sidebar-label">{t(item.key)}</span>
+      </a>
+    );
+  };
+
+  return (
+    <div className="app-shell" data-rail={rail}>
+      <a className="skip-link" href="#main">
+        {t("shell.skip")}
+      </a>
+
+      <header className="site-header">
+        <div className="header-inner">
+          <a className="brand" href={href("/")} aria-label="OpenVault home">
+            <span className="brand-mark">
+              <BrandMark />
+            </span>
+            OpenVault
+            <span className="brand-tag">V3</span>
+          </a>
+
+          <nav className="main-nav" aria-label="Main">
+            {PRIMARY.map((item) => (
+              <a
+                key={item.to}
+                className="nav-link"
+                href={href(item.to)}
+                aria-current={isActive(item.to) ? "page" : undefined}
+              >
+                {t(item.key)}
+              </a>
+            ))}
+          </nav>
+
+          <div className="header-actions">
+            <button className="search-trigger" onClick={() => setPaletteOpen(true)} aria-label={t("shell.search")}>
+              <Command size={13} />
+              <span>{t("action.search")}</span>
+              <span className="spacer" />
+              <kbd>⌘K</kbd>
+            </button>
+
+            {!online && (
+              <span className="badge badge-warn" title={t("state.offline")}>
+                <CloudOff size={12} /> {t("shell.offline")}
+              </span>
+            )}
+
+            {updateReady && (
+              <button className="btn btn-sm" onClick={() => window.location.reload()} title={t("state.update")}>
+                {t("action.reload")}
+              </button>
+            )}
+
+            <details className="menu lang-menu" ref={langRef}>
+              <summary className="icon-btn" aria-label={t("action.language")} title={t("action.language")}>
+                <Languages size={16} />
+              </summary>
+              <div className="menu-panel lang-panel">
+                {LANGS.map((entry) => (
+                  <button
+                    key={entry.id}
+                    className="menu-item"
+                    onClick={() => changeLang(entry.id)}
+                    aria-pressed={lang === entry.id}
+                  >
+                    <span className="menu-item-title">{entry.native}</span>
+                    <span className="menu-item-desc">{entry.label}</span>
+                  </button>
+                ))}
+              </div>
+            </details>
+
+            <button
+              className="icon-btn"
+              onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+              aria-label={t("action.theme")}
+              title={t("action.theme")}
+            >
+              {theme === "dark" ? <Sun size={16} /> : <Moon size={16} />}
+            </button>
+
+            <a
+              className="icon-btn"
+              href={href("/vault")}
+              aria-label={t("nav.vault")}
+              aria-current={isActive("/vault") ? "page" : undefined}
+              title={t("nav.vault")}
+            >
+              <Bookmark size={16} />
+            </a>
+
+            {install && (
+              <button className="btn btn-sm" onClick={promptInstall} title={t("action.install")}>
+                <Download size={13} /> <span className="install-label">{t("action.install")}</span>
+              </button>
+            )}
+
+            <button className="icon-btn mobile-search" onClick={() => setPaletteOpen(true)} aria-label={t("action.search")}>
+              <Search size={17} />
+            </button>
+            <button
+              className="icon-btn mobile-toggle"
+              onClick={() => setSheetOpen(true)}
+              aria-label={t("action.menu")}
+              aria-expanded={sheetOpen}
+            >
+              <Menu size={18} />
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <aside className="sidebar" aria-label="Sections">
+        {SIDEBAR.map((group) => (
+          <div key={group.title}>
+            <div className="sidebar-section">{group.title}</div>
+            {group.items.map((item) => renderLink(item, "sidebar-link"))}
+          </div>
+        ))}
+        <div className="sidebar-foot">
+          <a className="sidebar-link" href={href("/about")} title={t("nav.about")}>
+            <ArrowUpRight size={16} />
+            <span className="sidebar-label">{t("nav.about")}</span>
+          </a>
+          <button className="sidebar-toggle" onClick={() => setRail((value) => !value)} aria-label="Collapse sidebar">
+            {rail ? <ChevronRight size={15} /> : <PanelLeftClose size={15} />}
+            <span className="sidebar-label">{rail ? "" : "Collapse"}</span>
+          </button>
+          <p className="tiny faint" style={{ padding: "6px 10px 0" }}>
+            {demo
+              ? "Demo data"
+              : generatedAt
+                ? `${t("shell.snapshot")}: ${formatDate(generatedAt, lang)}`
+                : t("shell.noSnapshot")}
+          </p>
+        </div>
+      </aside>
+
+      <main id="main" className="app-main">
+        <AnimatePresence mode="wait" initial={false}>
+          <motion.div
+            key={route.path}
+            initial={reduce ? false : { opacity: 0, y: 6 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={reduce ? undefined : { opacity: 0 }}
+            transition={{ duration: 0.18, ease: [0.22, 0.61, 0.36, 1] }}
+          >
+            {children}
+          </motion.div>
+        </AnimatePresence>
+      </main>
+
+      <footer className="site-footer">
+        <div className="container">
+          <div className="footer-grid">
+            <div>
+              <a className="brand" href={href("/")}>
+                <span className="brand-mark">
+                  <BrandMark />
+                </span>
+                OpenVault
+              </a>
+              <p className="small muted" style={{ marginTop: 10, maxWidth: "36ch" }}>
+                Discover. Explore. Build. A static, honest index of open-source projects, AI models, apps,
+                prompts and developer resources.
+              </p>
+              <div className="row" style={{ marginTop: 14 }}>
+                <a className="small row muted" href={href("/about")}>
+                  <Github size={14} /> How it works
+                </a>
+                <a className="small row muted" href={href("/health")}>
+                  <HeartPulse size={14} /> Resource health
+                </a>
+              </div>
+            </div>
+            {FOOTER.map((group) => (
+              <div className="footer-col" key={group.title}>
+                <h3>{group.title}</h3>
+                {group.links.map((link) => (
+                  <a className="footer-link" key={link.to + link.label} href={href(link.to)}>
+                    {link.label}
+                  </a>
+                ))}
+              </div>
+            ))}
+          </div>
+          <div className="footer-bottom">
+            <span>{t("shell.footerNote")}</span>
+            <span>
+              {demo
+                ? "Demo data — run npm run collect for live snapshots."
+                : generatedAt
+                  ? `${t("shell.snapshot")}: ${formatDate(generatedAt, lang)}`
+                  : t("shell.noSnapshot")}
+            </span>
+          </div>
+        </div>
+      </footer>
+
+      <nav className="bottom-tabs" aria-label="Mobile navigation">
+        {BOTTOM.map((item) => {
+          const Icon = item.icon;
+          return (
+            <a
+              key={item.to}
+              className="bottom-tab"
+              href={href(item.to)}
+              aria-current={isActive(item.to) ? "page" : undefined}
+            >
+              <Icon size={18} />
+              {t(item.key)}
+            </a>
+          );
+        })}
+        <button className="bottom-tab" onClick={() => setSheetOpen(true)} aria-label={t("action.menu")}>
+          <Menu size={18} />
+          {t("nav.more")}
+        </button>
+      </nav>
+
+      {sheetOpen && (
+        <div
+          className="sheet-backdrop"
+          onMouseDown={(event) => event.target === event.currentTarget && setSheetOpen(false)}
+        >
+          <div className="sheet" role="dialog" aria-modal="true" aria-label={t("action.menu")}>
+            <div className="row" style={{ justifyContent: "space-between", marginBottom: 12 }}>
+              <span className="strong">OpenVault</span>
+              <button className="icon-btn" onClick={() => setSheetOpen(false)} aria-label={t("action.close")}>
+                <X size={17} />
+              </button>
+            </div>
+
+            <div className="sheet-grid">
+              {SIDEBAR.flatMap((group) => group.items)
+                .filter((item, index, list) => list.findIndex((entry) => entry.to === item.to) === index)
+                .map((item) => {
+                  const Icon = item.icon;
+                  return (
+                    <a
+                      key={item.to}
+                      className="sidebar-link"
+                      href={href(item.to)}
+                      aria-current={isActive(item.to) ? "page" : undefined}
+                    >
+                      <Icon size={16} />
+                      {t(item.key)}
+                    </a>
+                  );
+                })}
+            </div>
+
+            <div className="sidebar-section" style={{ paddingInline: 0 }}>
+              {t("action.language")}
+            </div>
+            <div className="row">
+              {LANGS.map((entry) => (
+                <button
+                  key={entry.id}
+                  className="chip"
+                  aria-pressed={lang === entry.id}
+                  onClick={() => changeLang(entry.id)}
+                >
+                  {entry.native}
+                </button>
+              ))}
+            </div>
+
+            <div className="row" style={{ marginTop: 14 }}>
+              <button className="btn btn-sm" onClick={() => setTheme(theme === "dark" ? "light" : "dark")}>
+                {theme === "dark" ? <Sun size={13} /> : <Moon size={13} />} {t("action.theme")}
+              </button>
+              {install && (
+                <button
+                  className="btn btn-sm"
+                  onClick={() => {
+                    void promptInstall();
+                    setSheetOpen(false);
+                  }}
+                >
+                  <Download size={13} /> {t("action.install")}
+                </button>
+              )}
+            </div>
+
+            <div className="sidebar-section" style={{ paddingInline: 0 }}>
+              {t("nav.categories")}
+            </div>
+            <div className="row">
+              {categories.map((category) => (
+                <a key={category.id} className="chip" href={href(category.path)}>
+                  {category.title}
+                </a>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
+
+      <CommandPalette open={paletteOpen} onClose={() => setPaletteOpen(false)} />
+    </div>
+  );
+}
