@@ -7,6 +7,7 @@ import {
   Download,
   FileCode2,
   GitFork,
+  Gamepad2,
   Github,
   GraduationCap,
   Heart,
@@ -28,6 +29,8 @@ const SOURCE_META: Record<Resource["source"], { label: string; icon: LucideIcon;
   github: { label: "GitHub", icon: Github, className: "badge-github" },
   huggingface: { label: "Hugging Face", icon: Boxes, className: "badge-huggingface" },
   curated: { label: "Curated", icon: Sparkles, className: "badge-curated" },
+  flathub: { label: "Flathub", icon: Gamepad2, className: "badge-curated" },
+  fdroid: { label: "F-Droid", icon: Gamepad2, className: "badge-curated" },
 };
 
 export const KIND_META: Record<string, { label: string; icon: LucideIcon }> = {
@@ -39,6 +42,7 @@ export const KIND_META: Record<string, { label: string; icon: LucideIcon }> = {
   skill: { label: "Skill", icon: Sparkles },
   tool: { label: "Tool", icon: Wrench },
   app: { label: "App", icon: AppWindow },
+  game: { label: "Game", icon: Gamepad2 },
   script: { label: "Script", icon: Terminal },
   resource: { label: "Resource", icon: GraduationCap },
 };
