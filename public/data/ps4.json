@@ -1,0 +1,730 @@
+{
+  "generatedAt": "2026-12-25T21:28:00.000Z",
+  "items": [
+    {
+      "category": "tools",
+      "curated": true,
+      "description": "The main PS4 homebrew enabler: debug settings, FTP server (port 2121), BinLoader payload server (port 9090), cheat menu, plugins and rest-mode support. Load it once per boot after an exploit. Source is private; only download builds from the official repository releases.",
+      "firmware": "5.05-11.00",
+      "id": "ps4-goldhen",
+      "kind": "tool",
+      "owner": "SiSTR0 (GoldHEN team)",
+      "ps4Category": "exploits-hosts",
+      "source": "curated",
+      "tags": [
+        "ps4",
+        "homebrew",
+        "hen",
+        "goldhen",
+        "9.00",
+        "payload"
+      ],
+      "title": "GoldHEN",
+      "url": "https://github.com/GoldHEN/GoldHEN"
+    },
+    {
+      "category": "tools",
+      "curated": true,
+      "description": "The classic 9.00 kernel exploit using a specially formatted exFAT USB drive (exfathax.img) plus a WebKit entry point. Applies kernel patches and starts a payload launcher on port 9020, which is how GoldHEN is usually loaded on 9.00.",
+      "firmware": "9.00",
+      "id": "ps4-poobs4",
+      "kind": "tool",
+      "owner": "ChendoChap",
+      "ps4Category": "exploits-hosts",
+      "source": "curated",
+      "tags": [
+        "ps4",
+        "exploit",
+        "kernel",
+        "9.00",
+        "usb",
+        "exfathax"
+      ],
+      "title": "pOOBs4 (9.00 kernel exploit)",
+      "url": "https://github.com/ChendoChap/pOOBs4"
+    },
+    {
+      "category": "tools",
+      "curated": true,
+      "description": "Browser-based PSFree WebKit + Lapse kernel exploit chain; the official host page targets 9.00 and needs no USB drive. Stability varies by build — after it succeeds you still send/load GoldHEN yourself.",
+      "firmware": "9.00",
+      "homepage": "https://github.com/kmeps4/PSFree",
+      "id": "ps4-psfree",
+      "kind": "tool",
+      "owner": "kmeps4 / KameleonRe",
+      "ps4Category": "exploits-hosts",
+      "source": "curated",
+      "tags": [
+        "ps4",
+        "exploit",
+        "webkit",
+        "lapse",
+        "9.00",
+        "browser",
+        "host"
+      ],
+      "title": "PSFree + Lapse (browser exploit host)",
+      "url": "https://kmeps4.github.io/PSFree/"
+    },
+    {
+      "category": "tools",
+      "curated": true,
+      "description": "Kernel remote-code-execution exploit over PPPoE/Ethernet, responsibly disclosed to PlayStation. The upstream repo is a proof of concept (stage2 must be adapted to launch a HEN); it lists 9.00 among supported firmwares up to 11.00 and needs a computer with an Ethernet port.",
+      "firmware": "7.00-11.00",
+      "id": "ps4-pppwn",
+      "kind": "tool",
+      "license": "MIT",
+      "owner": "TheOfficialFloW (Andy Nguyen)",
+      "ps4Category": "exploits-hosts",
+      "source": "curated",
+      "tags": [
+        "ps4",
+        "exploit",
+        "kernel",
+        "pppoe",
+        "ethernet",
+        "9.00"
+      ],
+      "title": "PPPwn",
+      "url": "https://github.com/TheOfficialFloW/PPPwn"
+    },
+    {
+      "category": "tools",
+      "curated": true,
+      "description": "Self-hostable exploit host built on sleirsgoevy's jailbreak for 7.02, 7.5x and 9.00, with extra payloads and documented payload sources. Self-hosting locally is the safer way to use any host; check payload versions before loading.",
+      "firmware": "7.02-9.00",
+      "id": "ps4-hippie68-host",
+      "kind": "tool",
+      "owner": "hippie68",
+      "ps4Category": "exploits-hosts",
+      "source": "curated",
+      "tags": [
+        "ps4",
+        "exploit",
+        "host",
+        "9.00",
+        "self-host",
+        "payloads"
+      ],
+      "title": "hippie68 exploit host (7.02 / 7.5x / 9.00)",
+      "url": "https://github.com/hippie68/hippie68.github.io"
+    },
+    {
+      "category": "tools",
+      "curated": true,
+      "description": "Long-running tool to host PS4 exploits on your own LAN and send a chosen payload after a successful exploit. Releases bundle the payloads for the firmwares they target; the git clone alone does not include exploits.",
+      "firmware": "varies",
+      "id": "ps4-alazif-exploit-host",
+      "kind": "tool",
+      "owner": "Al-Azif",
+      "ps4Category": "exploits-hosts",
+      "source": "curated",
+      "tags": [
+        "ps4",
+        "exploit",
+        "host",
+        "lan",
+        "payloads",
+        "self-host"
+      ],
+      "title": "PS4 Exploit Host",
+      "url": "https://github.com/Al-Azif/ps4-exploit-host/releases"
+    },
+    {
+      "category": "tools",
+      "curated": true,
+      "description": "Open-source homebrew framework/HEN from the OpenOrbis team: kernel debugger, remote GDB, file transfer, plugin system and more. Historically aimed at 5.05-6.72, so on 9.00 GoldHEN is the practical choice; Mira is listed for study and older firmwares.",
+      "firmware": "5.05-6.72",
+      "id": "ps4-mira",
+      "kind": "tool",
+      "license": "GPL-3.0",
+      "owner": "OpenOrbis team",
+      "ps4Category": "exploits-hosts",
+      "source": "curated",
+      "tags": [
+        "ps4",
+        "homebrew",
+        "hen",
+        "mira",
+        "openorbis",
+        "debugger"
+      ],
+      "title": "Mira Project",
+      "url": "https://github.com/OpenOrbis/mira-project"
+    },
+    {
+      "category": "tools",
+      "curated": true,
+      "description": "Auto-built collection of the classic open-source PS4 payloads (App2USB, backup, disable-updates, dumper, FTP, fan threshold and more) compiled with the Scene Collective payload SDK. Pick the build matching your firmware.",
+      "firmware": "varies",
+      "id": "ps4-scene-payload-repo",
+      "kind": "tool",
+      "owner": "Scene-Collective",
+      "ps4Category": "payloads",
+      "source": "curated",
+      "tags": [
+        "ps4",
+        "payloads",
+        "scene-collective",
+        "binloader"
+      ],
+      "title": "Scene Collective payload repository",
+      "url": "https://github.com/Scene-Collective/ps4-payload-repo"
+    },
+    {
+      "category": "tools",
+      "curated": true,
+      "description": "Official .prx plugins for GoldHEN 2.3+: game patch, application file redirector, button swap, FPS/frame-time tools, no-share-watermark and more. Plugins are copied to /data/GoldHEN/plugins/ and enabled in plugins.ini.",
+      "firmware": "varies",
+      "id": "ps4-goldhen-plugins",
+      "kind": "tool",
+      "license": "GPL-3.0",
+      "owner": "GoldHEN team",
+      "ps4Category": "payloads",
+      "source": "curated",
+      "tags": [
+        "ps4",
+        "goldhen",
+        "plugins",
+        "prx",
+        "patches"
+      ],
+      "title": "GoldHEN Plugins Repository",
+      "url": "https://github.com/GoldHEN/GoldHEN_Plugins_Repository"
+    },
+    {
+      "category": "tools",
+      "curated": true,
+      "description": "Payload for unofficial external-drive support: moves installed apps to a USB drive and links them back, configured through app2usb.ini on the drive. Supports whatever firmwares the payload SDK build targets.",
+      "firmware": "varies",
+      "id": "ps4-app2usb",
+      "kind": "tool",
+      "owner": "Scene-Collective (originally Stooged)",
+      "ps4Category": "payloads",
+      "source": "curated",
+      "tags": [
+        "ps4",
+        "payload",
+        "usb",
+        "external-drive",
+        "storage"
+      ],
+      "title": "App2USB",
+      "url": "https://github.com/Scene-Collective/ps4-app2usb"
+    },
+    {
+      "category": "tools",
+      "curated": true,
+      "description": "Improved FTPS4-based FTP server payload with many bug fixes (large files, resume, multiple SELF downloads) and extra FTP commands. Note GoldHEN already includes an FTP server; this is the standalone payload alternative.",
+      "firmware": "varies",
+      "id": "ps4-ftp-payload",
+      "kind": "tool",
+      "owner": "hippie68",
+      "ps4Category": "payloads",
+      "source": "curated",
+      "tags": [
+        "ps4",
+        "payload",
+        "ftp",
+        "file-transfer"
+      ],
+      "title": "PS4 FTP payload (hippie68)",
+      "url": "https://github.com/hippie68/ps4-ftp"
+    },
+    {
+      "category": "tools",
+      "curated": true,
+      "description": "Payload that dumps/decrypts applications you have installed to a USB device, configured with dumper.cfg. For backing up your own discs/apps; OpenVault does not link dumped commercial games.",
+      "firmware": "varies",
+      "id": "ps4-app-dumper",
+      "kind": "tool",
+      "owner": "Scene-Collective (originally xvortex)",
+      "ps4Category": "payloads",
+      "source": "curated",
+      "tags": [
+        "ps4",
+        "payload",
+        "dumper",
+        "backup",
+        "usb"
+      ],
+      "title": "PS4 App Dumper",
+      "url": "https://github.com/Scene-Collective/ps4-app-dumper"
+    },
+    {
+      "category": "tools",
+      "curated": true,
+      "description": "Payload that adds a toolbox to PS4 Settings for launching/developing homebrew, with a payload-loader daemon and CPU readout. Archived pre-release with per-firmware builds including a confirmed 9.00 build; expect bugs.",
+      "firmware": "5.05-9.00",
+      "id": "ps4-orbis-toolbox",
+      "kind": "tool",
+      "owner": "OSM-Made",
+      "ps4Category": "payloads",
+      "source": "curated",
+      "tags": [
+        "ps4",
+        "payload",
+        "toolbox",
+        "settings",
+        "daemon",
+        "9.00"
+      ],
+      "title": "Orbis Toolbox",
+      "url": "https://github.com/OSM-Made/Orbis-Toolbox/releases"
+    },
+    {
+      "category": "tools",
+      "curated": true,
+      "description": "Debugger payload for PS4 (userland process attach, console scanner, rest-mode support) used by tools like PS4 Cheater. The current build lists support from 5.05 through 12.02, including 9.00.",
+      "firmware": "5.05-12.02",
+      "id": "ps4-ps4debug",
+      "kind": "tool",
+      "owner": "golden, updated by ctn123 and SiSTRo",
+      "ps4Category": "payloads",
+      "source": "curated",
+      "tags": [
+        "ps4",
+        "payload",
+        "debugger",
+        "ps4debug",
+        "9.00"
+      ],
+      "title": "ps4debug",
+      "url": "https://github.com/GoldHEN/ps4debug"
+    },
+    {
+      "category": "tools",
+      "curated": true,
+      "description": "Payload that blocks firmware updates by creating dummy directories where updates would download — useful to stay on 9.00. Note the project's warning: after a kernel panic the system may delete the blocker and re-enable updates, so re-check it.",
+      "firmware": "varies",
+      "id": "ps4-disable-updates",
+      "kind": "tool",
+      "owner": "Scene-Collective",
+      "ps4Category": "payloads",
+      "source": "curated",
+      "tags": [
+        "ps4",
+        "payload",
+        "update-blocker",
+        "9.00"
+      ],
+      "title": "Disable Updates payload",
+      "url": "https://github.com/Scene-Collective/ps4-disable-updates"
+    },
+    {
+      "category": "tools",
+      "curated": true,
+      "description": "sleirsgoevy's full-chain jailbreak repo, which includes the Linux loader payloads (1GB/3GB VRAM variants) for 6.72 and 7.02. Running Linux also needs a compatible kernel/distro for your model; on 9.00 use a 9.00-specific Linux payload build instead.",
+      "firmware": "6.72-7.02",
+      "id": "ps4-linux-loader-ps4jb",
+      "kind": "tool",
+      "owner": "sleirsgoevy",
+      "ps4Category": "payloads",
+      "source": "curated",
+      "tags": [
+        "ps4",
+        "payload",
+        "linux",
+        "loader",
+        "jailbreak"
+      ],
+      "title": "PS4 Linux loader payloads (ps4jb)",
+      "url": "https://github.com/sleirsgoevy/ps4jb"
+    },
+    {
+      "category": "tools",
+      "curated": true,
+      "description": "On-console homebrew store app for browsing and installing homebrew packages. The project says to only download the package from PKG-Zone; the store updates itself over the internet, so keep update-blocking/DNS in mind.",
+      "firmware": "varies",
+      "id": "ps4-homebrew-store",
+      "kind": "app",
+      "license": "GPL-3.0",
+      "owner": "LightningMods",
+      "ps4Category": "homebrew-apps",
+      "source": "curated",
+      "tags": [
+        "ps4",
+        "homebrew",
+        "store",
+        "apps",
+        "pkg-zone"
+      ],
+      "title": "PS4 Homebrew Store",
+      "url": "https://github.com/LightningMods/PS4-Store"
+    },
+    {
+      "category": "tools",
+      "curated": true,
+      "description": "Open-source game/app manager and home-menu alternative: library management, PKG installer, game dumper for your own discs, cover download, themes and save backup in Apollo format. Check the release notes for your firmware before installing.",
+      "firmware": "varies",
+      "id": "ps4-itemzflow",
+      "kind": "app",
+      "license": "GPL-3.0",
+      "owner": "LightningMods, Masterzorag",
+      "ps4Category": "homebrew-apps",
+      "source": "curated",
+      "tags": [
+        "ps4",
+        "homebrew",
+        "manager",
+        "launcher",
+        "dumper"
+      ],
+      "title": "ItemzFlow",
+      "url": "https://github.com/LightningMods/Itemzflow"
+    },
+    {
+      "category": "tools",
+      "curated": true,
+      "description": "Save-game manager that runs on the PS4: back up, restore, unlock, patch and resign your saves, export them to USB, and manage trophies. Back up saves before experimenting with anything else.",
+      "firmware": "varies",
+      "id": "ps4-apollo-save-tool",
+      "kind": "app",
+      "license": "GPL-3.0",
+      "owner": "bucanero",
+      "ps4Category": "homebrew-apps",
+      "source": "curated",
+      "tags": [
+        "ps4",
+        "homebrew",
+        "saves",
+        "backup",
+        "apollo"
+      ],
+      "title": "Apollo Save Tool",
+      "url": "https://github.com/bucanero/apollo-ps4"
+    },
+    {
+      "category": "tools",
+      "curated": true,
+      "description": "File manager for jailbroken PS4: browse internal/USB storage, copy/move/delete files and install packages. This repo holds the Unity source; installable builds are distributed through the homebrew store/PKG-Zone.",
+      "firmware": "varies",
+      "id": "ps4-xplorer",
+      "kind": "app",
+      "owner": "Lapy055 (Lapy)",
+      "ps4Category": "homebrew-apps",
+      "source": "curated",
+      "tags": [
+        "ps4",
+        "homebrew",
+        "file-manager",
+        "xplorer"
+      ],
+      "title": "PS4-Xplorer",
+      "url": "https://github.com/Lapy055/PS4-Xplorer"
+    },
+    {
+      "category": "tools",
+      "curated": true,
+      "description": "Homebrew app that lists and loads payload .bin files from /data/payloads/ or a USB /payloads/ folder, so you do not need a PC or exploit host for every payload. You still need GoldHEN/a HEN loaded first.",
+      "firmware": "varies",
+      "id": "ps4-payload-guest",
+      "kind": "app",
+      "owner": "Al-Azif",
+      "ps4Category": "homebrew-apps",
+      "source": "curated",
+      "tags": [
+        "ps4",
+        "homebrew",
+        "payloads",
+        "loader",
+        "usb"
+      ],
+      "title": "Payload Guest",
+      "url": "https://github.com/Al-Azif/ps4-payload-guest/releases"
+    },
+    {
+      "category": "tools",
+      "curated": true,
+      "description": "On-console manager for GoldHEN cheat and game-patch files (JSON, SHN, XML, MC4), with access to the official GoldHEN cheat/patch databases. Cheats are experimental; use them offline and at your own risk.",
+      "firmware": "varies",
+      "id": "ps4-cheats-manager",
+      "kind": "app",
+      "license": "GPL-3.0",
+      "owner": "bucanero",
+      "ps4Category": "homebrew-apps",
+      "source": "curated",
+      "tags": [
+        "ps4",
+        "homebrew",
+        "cheats",
+        "goldhen",
+        "patches"
+      ],
+      "title": "PS4 Cheats Manager",
+      "url": "https://github.com/bucanero/PS4CheatsManager"
+    },
+    {
+      "category": "tools",
+      "curated": true,
+      "description": "Mainline RetroArch source, which includes the PS4 (Orbis) port merged from the OrbisDev work. PS4 builds/cores availability varies by release and community build — use your own legally obtained game data with the cores.",
+      "firmware": "varies",
+      "id": "ps4-retroarch",
+      "kind": "app",
+      "license": "GPL-3.0",
+      "owner": "Libretro team and PS4 port contributors",
+      "ps4Category": "homebrew-apps",
+      "source": "curated",
+      "tags": [
+        "ps4",
+        "homebrew",
+        "emulator",
+        "retroarch",
+        "libretro"
+      ],
+      "title": "RetroArch (PS4/Orbis port)",
+      "url": "https://github.com/libretro/RetroArch"
+    },
+    {
+      "category": "tools",
+      "curated": true,
+      "description": "ScummVM adventure-game engine as a libretro core, usable through RetroArch PS4 builds that include it. It replaces the original executables, so you must supply data files from games you own.",
+      "firmware": "varies",
+      "id": "ps4-scummvm-core",
+      "kind": "app",
+      "license": "GPL-3.0",
+      "owner": "ScummVM team / Libretro",
+      "ps4Category": "homebrew-apps",
+      "source": "curated",
+      "tags": [
+        "ps4",
+        "homebrew",
+        "scummvm",
+        "adventure",
+        "retroarch",
+        "core"
+      ],
+      "title": "ScummVM (libretro core)",
+      "url": "https://github.com/libretro/scummvm"
+    },
+    {
+      "category": "tools",
+      "curated": true,
+      "description": "Open-source toolchain/SDK to build PS4 homebrew without Sony's official SDK: headers, library stubs, samples and packaging tools for Windows, Linux and macOS. The starting point if you want to write your own homebrew.",
+      "firmware": "varies",
+      "id": "ps4-openorbis-toolchain",
+      "kind": "tool",
+      "license": "GPL-3.0",
+      "owner": "OpenOrbis team",
+      "ps4Category": "tools",
+      "source": "curated",
+      "tags": [
+        "ps4",
+        "sdk",
+        "toolchain",
+        "development",
+        "openorbis"
+      ],
+      "title": "OpenOrbis PS4 Toolchain",
+      "url": "https://github.com/OpenOrbis/OpenOrbis-PS4-Toolchain"
+    },
+    {
+      "category": "tools",
+      "curated": true,
+      "description": "Cross-platform desktop GUI that serves package files from your PC and queues installs to a PS4 running flatz's Remote Package Installer under GoldHEN. For homebrew/your own packages on your local network.",
+      "firmware": "varies",
+      "id": "ps4-remote-pkg-sender",
+      "kind": "tool",
+      "owner": "Gkiokan (based on iref-use)",
+      "ps4Category": "tools",
+      "source": "curated",
+      "tags": [
+        "ps4",
+        "pc-tool",
+        "pkg",
+        "remote-install",
+        "sender"
+      ],
+      "title": "PS4 Remote PKG Sender v2",
+      "url": "https://github.com/Gkiokan/ps4-remote-pkg-sender"
+    },
+    {
+      "category": "tools",
+      "curated": true,
+      "description": "The original PS4-side remote installer: a small HTTP API on port 12800 that installs packages served from your PC, so no USB copying is needed. Requires a HEN/GoldHEN with the needed patches; keep the app in focus while sending.",
+      "firmware": "varies",
+      "id": "ps4-remote-package-installer",
+      "kind": "app",
+      "owner": "flatz",
+      "ps4Category": "tools",
+      "source": "curated",
+      "tags": [
+        "ps4",
+        "homebrew",
+        "pkg",
+        "remote-install",
+        "api"
+      ],
+      "title": "Remote Package Installer",
+      "url": "https://github.com/flatz/ps4_remote_pkg_installer"
+    },
+    {
+      "category": "tools",
+      "curated": true,
+      "description": "Windows memory-scanner/hex-editor for finding and editing cheat values on a PS4 running ps4debug (send the payload matching your firmware, e.g. through GoldHEN's BinLoader on port 9090). For offline, single-player tinkering.",
+      "firmware": "varies",
+      "id": "ps4-ps4cheaterneo",
+      "kind": "tool",
+      "owner": "avan06",
+      "ps4Category": "tools",
+      "source": "curated",
+      "tags": [
+        "ps4",
+        "pc-tool",
+        "cheats",
+        "memory",
+        "ps4debug",
+        "windows"
+      ],
+      "title": "PS4CheaterNeo",
+      "url": "https://github.com/avan06/PS4CheaterNeo"
+    },
+    {
+      "category": "tools",
+      "curated": true,
+      "description": "Official cheat database for GoldHEN's in-game cheat menu (JSON, SHN and MC4 formats), installable via FTP to /user/data/GoldHEN/cheats/ or through Cheats Manager. The cheat menu is experimental.",
+      "firmware": "varies",
+      "id": "ps4-goldhen-cheat-repository",
+      "kind": "resource",
+      "license": "GPL-3.0",
+      "owner": "GoldHEN team and cheat authors",
+      "ps4Category": "tools",
+      "source": "curated",
+      "tags": [
+        "ps4",
+        "cheats",
+        "goldhen",
+        "database"
+      ],
+      "title": "GoldHEN Cheat Repository",
+      "url": "https://github.com/GoldHEN/GoldHEN_Cheat_Repository"
+    },
+    {
+      "category": "tools",
+      "curated": true,
+      "description": "Open-source library, GUI (PkgEditor) and CLI (PkgTool) for creating, inspecting and modifying PS4 PKG, SFO and PFS files — the packaging backbone of OpenOrbis homebrew, replacing proprietary SDK tools.",
+      "firmware": "varies",
+      "id": "ps4-liborbispkg",
+      "kind": "tool",
+      "license": "LGPL-3.0",
+      "owner": "maxton (maintained via OpenOrbis)",
+      "ps4Category": "tools",
+      "source": "curated",
+      "tags": [
+        "ps4",
+        "pc-tool",
+        "pkg",
+        "sfo",
+        "development",
+        "openorbis"
+      ],
+      "title": "LibOrbisPkg",
+      "url": "https://github.com/maxton/LibOrbisPkg"
+    },
+    {
+      "category": "tools",
+      "curated": true,
+      "description": "Windows tool to browse and manage a library of PS4 package files you already have and send them to the console via Remote Package Installer. As its README states, it is not a way to get free PS4 games.",
+      "firmware": "varies",
+      "id": "ps4-pkg-tool",
+      "kind": "tool",
+      "owner": "pearlxcore",
+      "ps4Category": "tools",
+      "source": "curated",
+      "tags": [
+        "ps4",
+        "pc-tool",
+        "pkg",
+        "library",
+        "remote-install",
+        "windows"
+      ],
+      "title": "PS4 PKG Tool",
+      "url": "https://github.com/pearlxcore/PS4-PKG-Tool"
+    },
+    {
+      "category": "tools",
+      "curated": true,
+      "description": "Free, open-source PlayStation Remote Play client for PS4/PS5 on Linux, macOS, Windows and Android. Works with a stock console too — no jailbreak needed — and only download it from the official releases/Flathub/winget/Homebrew.",
+      "firmware": "any",
+      "id": "ps4-chiaki-ng",
+      "kind": "tool",
+      "license": "AGPL-3.0",
+      "owner": "chiaki-ng contributors",
+      "ps4Category": "tools",
+      "source": "curated",
+      "tags": [
+        "ps4",
+        "remote-play",
+        "streaming",
+        "pc-tool",
+        "stock"
+      ],
+      "title": "chiaki-ng (Remote Play client)",
+      "url": "https://github.com/chiaki-ng/chiaki-ng"
+    },
+    {
+      "category": "games",
+      "curated": true,
+      "description": "PS4 port of Relic Hunters Zero, the free/open-source top-down shooter by Rogue Snail, based on the original source code. A real homebrew game, not a commercial title.",
+      "firmware": "varies",
+      "id": "ps4-relic-hunters-zero",
+      "kind": "game",
+      "owner": "MDashK (original game by Rogue Snail)",
+      "ps4Category": "homebrew-games",
+      "source": "curated",
+      "tags": [
+        "ps4",
+        "homebrew-game",
+        "shooter",
+        "open-source"
+      ],
+      "title": "Relic Hunters Zero (PS4 port)",
+      "url": "https://github.com/MDashK/Relic-Hunters-Zero-PS4"
+    },
+    {
+      "category": "games",
+      "curated": true,
+      "description": "PS4/PS5 port of dhewm3, the open-source Doom 3 engine. The engine is free, but no original Doom 3 game data is included — you must supply files from your own copy.",
+      "firmware": "varies",
+      "id": "ps4-dhewm3",
+      "kind": "game",
+      "license": "GPL-3.0",
+      "owner": "ps4-homebrew-dev",
+      "ps4Category": "homebrew-games",
+      "source": "curated",
+      "tags": [
+        "ps4",
+        "homebrew-game",
+        "engine-port",
+        "doom3",
+        "fps"
+      ],
+      "title": "dhewm3 (Doom 3 engine port)",
+      "url": "https://github.com/ps4-homebrew-dev/dhewm3"
+    },
+    {
+      "category": "games",
+      "curated": true,
+      "description": "Small CHIP-8 interpreter in C, ported to PS4 with the OpenOrbis toolchain — a good first homebrew to study or build. Bring your own CHIP-8 programs/ROMs.",
+      "firmware": "varies",
+      "id": "ps4-chip8",
+      "kind": "game",
+      "license": "GPL-3.0",
+      "owner": "Klairm",
+      "ps4Category": "homebrew-games",
+      "source": "curated",
+      "tags": [
+        "ps4",
+        "homebrew-game",
+        "chip8",
+        "emulator",
+        "openorbis"
+      ],
+      "title": "CHIP-8 emulator (PS4 port)",
+      "url": "https://github.com/Klairm/chip8"
+    }
+  ],
+  "note": "Legitimate PS4 homebrew only: exploits, payloads, homebrew apps, PC tools and homebrew games/engine ports. No pirated games, no commercial fake-package downloads, nothing redistributed here — every entry links to the project's official page. Firmware support is as documented by each project; 'varies' means it depends on the release/build, so check the official page for your firmware (curated with 9.00 + GoldHEN in mind). Use at your own risk.",
+  "source": "Hand-curated by OpenVault from each project's official repository or host (verified 2026-12-25)"
+}
