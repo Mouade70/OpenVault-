@@ -15,6 +15,7 @@ import { GitHubPage } from "./pages/GitHubPage";
 import { HealthPage } from "./pages/Health";
 import { HomePage } from "./pages/Home";
 import { HuggingFacePage } from "./pages/HuggingFacePage";
+import { PS4Page } from "./pages/PS4";
 import { PromptsPage } from "./pages/Prompts";
 import { SearchPage } from "./pages/Search";
 import { SourcesPage } from "./pages/Sources";
@@ -38,6 +39,7 @@ const PAGES: Record<string, () => ReactNode> = {
   "/ai": AIHubPage,
   "/store": StorePage,
   "/games": GamesPage,
+  "/ps4": PS4Page,
   "/collections": CollectionsPage,
   "/sources": SourcesPage,
   "/prompts": PromptsPage,
