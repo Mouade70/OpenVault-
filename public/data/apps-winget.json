@@ -1,0 +1,1191 @@
+{
+  "__label": "Windows apps (winget)",
+  "generatedAt": "2026-12-25T21:13:52.854Z",
+  "source": "https://github.com/microsoft/winget-pkgs",
+  "note": "Curated popular Windows apps from the winget community repository (microsoft/winget-pkgs), latest manifest version at collection time. Names, publishers, descriptions and licences come from each package's own manifest; links go to the manifest folder. Install with: winget install <package id>.",
+  "items": [
+    {
+      "id": "Microsoft.VisualStudioCode",
+      "source": "winget",
+      "kind": "app",
+      "category": "apps",
+      "title": "Microsoft Visual Studio Code",
+      "owner": "Microsoft Corporation",
+      "description": "Microsoft Visual Studio Code is a code editor redefined and optimized for building and debugging modern web and cloud applications. Microsoft Visual Studio Code is free and available on your favorite platform - Linux, macOS, and Windows.",
+      "url": "https://github.com/microsoft/winget-pkgs/tree/master/manifests/m/Microsoft/VisualStudioCode/1.151.1",
+      "homepage": "https://code.visualstudio.com/",
+      "tags": [
+        "developer-tools",
+        "editor"
+      ],
+      "license": "Microsoft Software License",
+      "platforms": [
+        "windows"
+      ]
+    },
+    {
+      "id": "Microsoft.WindowsTerminal",
+      "source": "winget",
+      "kind": "app",
+      "category": "apps",
+      "title": "Windows Terminal",
+      "owner": "Microsoft Corporation",
+      "description": "The new Windows Terminal, a tabbed command line experience for Windows.",
+      "url": "https://github.com/microsoft/winget-pkgs/tree/master/manifests/m/Microsoft/WindowsTerminal/1.25.3551.0",
+      "homepage": "https://docs.microsoft.com/windows/terminal",
+      "tags": [
+        "cli",
+        "cmd",
+        "command-line",
+        "command-prompt",
+        "console",
+        "developer-tools",
+        "powershell",
+        "ps"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "windows"
+      ]
+    },
+    {
+      "id": "Microsoft.PowerShell",
+      "source": "winget",
+      "kind": "app",
+      "category": "apps",
+      "title": "PowerShell",
+      "owner": "Microsoft Corporation",
+      "description": "PowerShell is a cross-platform task automation solution made up of a command-line shell, a scripting language, and a configuration management framework.",
+      "url": "https://github.com/microsoft/winget-pkgs/tree/master/manifests/m/Microsoft/PowerShell/7.7.1.0",
+      "homepage": "https://microsoft.com/PowerShell",
+      "tags": [
+        "command-line",
+        "cross-platform",
+        "open-source",
+        "powershell",
+        "pwsh",
+        "shell"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "windows"
+      ]
+    },
+    {
+      "id": "Google.Chrome",
+      "source": "winget",
+      "kind": "app",
+      "category": "apps",
+      "title": "Google Chrome",
+      "owner": "Google LLC",
+      "description": "The Fast & Secure Web Browser Built to be Yours",
+      "url": "https://github.com/microsoft/winget-pkgs/tree/master/manifests/g/Google/Chrome/159.0.8154.113",
+      "homepage": "https://www.google.com/chrome/",
+      "tags": [
+        "browser",
+        "chromium",
+        "internet",
+        "manifestv3",
+        "mv3",
+        "safe",
+        "search",
+        "web"
+      ],
+      "license": "Freeware",
+      "platforms": [
+        "windows"
+      ]
+    },
+    {
+      "id": "Mozilla.Firefox",
+      "source": "winget",
+      "kind": "app",
+      "category": "apps",
+      "title": "Mozilla Firefox (en-US)",
+      "owner": "Mozilla",
+      "description": "Mozilla Firefox is free and open source software, built by a community of thousands from all over the world.",
+      "url": "https://github.com/microsoft/winget-pkgs/tree/master/manifests/m/Mozilla/Firefox/162.0.2",
+      "homepage": "https://www.mozilla.org/firefox/",
+      "tags": [
+        "browser",
+        "gecko",
+        "internet",
+        "quantum",
+        "spidermonkey",
+        "web",
+        "web-browser",
+        "webpage"
+      ],
+      "license": "MPL-2.0",
+      "platforms": [
+        "windows"
+      ]
+    },
+    {
+      "id": "Brave.Brave",
+      "source": "winget",
+      "kind": "app",
+      "category": "apps",
+      "title": "Brave",
+      "owner": "Brave Software Inc",
+      "description": "Secure, Fast & Private Web Browser with Adblocker",
+      "url": "https://github.com/microsoft/winget-pkgs/tree/master/manifests/b/Brave/Brave/159.1.101.68",
+      "homepage": "https://brave.com/download",
+      "tags": [
+        "browser",
+        "chromium",
+        "internet",
+        "privacy",
+        "web",
+        "webpage"
+      ],
+      "license": "MPL-2.0",
+      "platforms": [
+        "windows"
+      ]
+    },
+    {
+      "id": "Opera.Opera",
+      "source": "winget",
+      "kind": "app",
+      "category": "apps",
+      "title": "Opera Stable",
+      "owner": "Opera Software",
+      "description": "The Opera browser includes everything you need for private, safe, and efficient browsing, along with a variety of unique features to enhance your capabilities online.",
+      "url": "https://github.com/microsoft/winget-pkgs/tree/master/manifests/o/Opera/Opera/142.0.6098.63",
+      "homepage": "https://www.opera.com/browsers/opera",
+      "tags": [
+        "chromium",
+        "internet",
+        "manifestv2",
+        "mv2",
+        "opera-browser",
+        "opera-stable",
+        "operabrowser",
+        "operastable"
+      ],
+      "license": "Freeware",
+      "platforms": [
+        "windows"
+      ]
+    },
+    {
+      "id": "Microsoft.Edge",
+      "source": "winget",
+      "kind": "app",
+      "category": "apps",
+      "title": "Microsoft Edge",
+      "owner": "Microsoft Corporation",
+      "description": "Microsoft Edge is a cross-platform web browser built for modern life.",
+      "url": "https://github.com/microsoft/winget-pkgs/tree/master/manifests/m/Microsoft/Edge/159.0.4402.70",
+      "homepage": "https://www.microsoft.com/en-us/edge",
+      "tags": [
+        "browser",
+        "chromium",
+        "edge"
+      ],
+      "license": "Proprietary",
+      "platforms": [
+        "windows"
+      ]
+    },
+    {
+      "id": "VideoLAN.VLC",
+      "source": "winget",
+      "kind": "app",
+      "category": "apps",
+      "title": "VLC media player",
+      "owner": "VideoLAN",
+      "description": "VLC is a free and open source cross-platform multimedia player and framework that plays most multimedia files, and various streaming protocols.",
+      "url": "https://github.com/microsoft/winget-pkgs/tree/master/manifests/v/VideoLAN/VLC/3.0.24",
+      "homepage": "https://www.videolan.org/vlc/",
+      "tags": [
+        "audio-player",
+        "audioplayer",
+        "cross-platform",
+        "dvd",
+        "foss",
+        "media-player",
+        "multimedia",
+        "video-player"
+      ],
+      "license": "GPL-2.0",
+      "platforms": [
+        "windows"
+      ]
+    },
+    {
+      "id": "Spotify.Spotify",
+      "source": "winget",
+      "kind": "app",
+      "category": "apps",
+      "title": "Spotify",
+      "owner": "Spotify AB",
+      "description": "All the music you’ll ever need.",
+      "url": "https://github.com/microsoft/winget-pkgs/tree/master/manifests/s/Spotify/Spotify/1.3.14.3042.gfdd7fef95d9f",
+      "homepage": "https://www.spotify.com/download/windows/",
+      "tags": [
+        "9ncbcszsjrsb",
+        "albums",
+        "artists",
+        "audio",
+        "episode",
+        "music-streaming",
+        "musicstreaming",
+        "playlists"
+      ],
+      "license": "Proprietary",
+      "platforms": [
+        "windows"
+      ]
+    },
+    {
+      "id": "Discord.Discord",
+      "source": "winget",
+      "kind": "app",
+      "category": "apps",
+      "title": "Discord",
+      "owner": "Discord Inc.",
+      "description": "Your Place to Talk and Hang Out",
+      "url": "https://github.com/microsoft/winget-pkgs/tree/master/manifests/d/Discord/Discord/1.0.9275",
+      "homepage": "https://discord.com/download",
+      "tags": [
+        "chat",
+        "community",
+        "gaming",
+        "hang-out",
+        "talk",
+        "video",
+        "voice",
+        "voice-chat"
+      ],
+      "license": "Proprietary",
+      "platforms": [
+        "windows"
+      ]
+    },
+    {
+      "id": "SlackTechnologies.Slack",
+      "source": "winget",
+      "kind": "app",
+      "category": "apps",
+      "title": "Slack",
+      "owner": "Slack Technologies Inc.",
+      "description": "Slack brings the team together, wherever you are.",
+      "url": "https://github.com/microsoft/winget-pkgs/tree/master/manifests/s/SlackTechnologies/Slack/4.53.304",
+      "homepage": "https://slack.com/",
+      "tags": [
+        "9wzdncrdk3wp",
+        "business",
+        "chat",
+        "collaborate",
+        "collaboration",
+        "communicate",
+        "comunication",
+        "enterprise"
+      ],
+      "license": "Proprietary",
+      "platforms": [
+        "windows"
+      ]
+    },
+    {
+      "id": "Zoom.Zoom",
+      "source": "winget",
+      "kind": "app",
+      "category": "apps",
+      "title": "Zoom Workplace",
+      "owner": "Zoom",
+      "description": "Team Chat, Phone, Video & More",
+      "url": "https://github.com/microsoft/winget-pkgs/tree/master/manifests/z/Zoom/Zoom/7.3.55624",
+      "homepage": "https://zoom.us/",
+      "tags": [
+        "chat",
+        "collaborate",
+        "collaborations",
+        "conferences",
+        "conferencing",
+        "meetings",
+        "video-conferencing",
+        "voice-conferencing"
+      ],
+      "license": "Proprietary",
+      "platforms": [
+        "windows"
+      ]
+    },
+    {
+      "id": "Telegram.TelegramDesktop",
+      "source": "winget",
+      "kind": "app",
+      "category": "apps",
+      "title": "Telegram Desktop",
+      "owner": "Telegram FZ-LLC",
+      "description": "A cloud-based mobile and desktop messaging app with a focus on security and speed.",
+      "url": "https://github.com/microsoft/winget-pkgs/tree/master/manifests/t/Telegram/TelegramDesktop/7.5.4",
+      "homepage": "https://desktop.telegram.org/",
+      "tags": [
+        "chat",
+        "messaging",
+        "messenger",
+        "9nztwsqntd0s"
+      ],
+      "license": "GPL-3.0-only",
+      "platforms": [
+        "windows"
+      ]
+    },
+    {
+      "id": "Anki.Anki",
+      "source": "winget",
+      "kind": "app",
+      "category": "apps",
+      "title": "Anki",
+      "owner": "Anki",
+      "description": "Powerful and intelligent flash cards.",
+      "url": "https://github.com/microsoft/winget-pkgs/tree/master/manifests/a/Anki/Anki/26.11",
+      "homepage": "https://apps.ankiweb.net/",
+      "tags": [
+        "education",
+        "flashcard",
+        "learn"
+      ],
+      "license": "AGPL-3.0-or-later",
+      "platforms": [
+        "windows"
+      ]
+    },
+    {
+      "id": "Tailscale.Tailscale",
+      "source": "winget",
+      "kind": "app",
+      "category": "apps",
+      "title": "Tailscale",
+      "owner": "Tailscale Inc.",
+      "description": "Tailscale is a WireGuard based mesh VPN, used to connect your computers and other devices together securely without proxies.",
+      "url": "https://github.com/microsoft/winget-pkgs/tree/master/manifests/t/Tailscale/Tailscale/1.106.6",
+      "homepage": "https://tailscale.com/download",
+      "tags": [
+        "mesh",
+        "network",
+        "vpn",
+        "wireguard"
+      ],
+      "license": "BSD-3-Clause",
+      "platforms": [
+        "windows"
+      ]
+    },
+    {
+      "id": "OBSProject.OBSStudio",
+      "source": "winget",
+      "kind": "app",
+      "category": "apps",
+      "title": "OBS Studio",
+      "owner": "OBS Project",
+      "description": "Free and open source software for video recording and live streaming.",
+      "url": "https://github.com/microsoft/winget-pkgs/tree/master/manifests/o/OBSProject/OBSStudio/33.0.3",
+      "homepage": "https://obsproject.com/",
+      "tags": [
+        "foss",
+        "live",
+        "live-streaming",
+        "recording",
+        "screen-capture",
+        "screen-recording",
+        "streaming",
+        "video-recording"
+      ],
+      "license": "GPL-2.0",
+      "platforms": [
+        "windows"
+      ]
+    },
+    {
+      "id": "BlenderFoundation.Blender",
+      "source": "winget",
+      "kind": "app",
+      "category": "apps",
+      "title": "blender",
+      "owner": "Blender Foundation",
+      "description": "Free and Open 3D Creation Software",
+      "url": "https://github.com/microsoft/winget-pkgs/tree/master/manifests/b/BlenderFoundation/Blender/5.3.1",
+      "tags": [
+        "3d",
+        "animation",
+        "model",
+        "modeling",
+        "render",
+        "vfx"
+      ],
+      "license": "GPL-3.0-or-later",
+      "platforms": [
+        "windows"
+      ]
+    },
+    {
+      "id": "GIMP.GIMP",
+      "source": "winget",
+      "kind": "app",
+      "category": "apps",
+      "title": "GIMP",
+      "owner": "The GIMP Team",
+      "description": "GIMP is an acronym for GNU Image Manipulation Program. It is a freely distributed program for such tasks as photo retouching, image composition and image authoring.",
+      "url": "https://github.com/microsoft/winget-pkgs/tree/master/manifests/g/GIMP/GIMP/3.2.6",
+      "homepage": "https://www.gimp.org/downloads/",
+      "tags": [
+        "9pnsjclxdz0v",
+        "gnu-image-manipulation-program",
+        "gnuimagemanipulationprogram",
+        "image-editing",
+        "image-editor",
+        "imageediting",
+        "paint",
+        "painting"
+      ],
+      "license": "GPLv3",
+      "platforms": [
+        "windows"
+      ]
+    },
+    {
+      "id": "Inkscape.Inkscape",
+      "source": "winget",
+      "kind": "app",
+      "category": "apps",
+      "title": "Inkscape",
+      "owner": "Inkscape",
+      "description": "A professional vector graphics software which runs on Linux, macOS and Windows desktop computers.",
+      "url": "https://github.com/microsoft/winget-pkgs/tree/master/manifests/i/Inkscape/Inkscape/1.4.4",
+      "homepage": "https://inkscape.org/release/",
+      "tags": [
+        "9pd9bhglfc7h",
+        "art",
+        "draw",
+        "drawing",
+        "editor",
+        "graphics",
+        "svg",
+        "vector-graphics"
+      ],
+      "license": "GPL-2.0",
+      "platforms": [
+        "windows"
+      ]
+    },
+    {
+      "id": "WireGuard.WireGuard",
+      "source": "winget",
+      "kind": "app",
+      "category": "apps",
+      "title": "WireGuard",
+      "owner": "WireGuard LLC",
+      "description": "Fast, Modern, Secure VPN Tunnel",
+      "url": "https://github.com/microsoft/winget-pkgs/tree/master/manifests/w/WireGuard/WireGuard/1.1.1",
+      "homepage": "https://www.wireguard.com/install/",
+      "tags": [
+        "network",
+        "secure",
+        "security",
+        "tunnel",
+        "vpn"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "windows"
+      ]
+    },
+    {
+      "id": "TheDocumentFoundation.LibreOffice",
+      "source": "winget",
+      "kind": "app",
+      "category": "apps",
+      "title": "LibreOffice",
+      "owner": "The Document Foundation",
+      "description": "LibreOffice is a free and powerful office suite, and a successor to OpenOffice.org (commonly known as OpenOffice). Its clean interface and feature-rich tools help you unleash your creativity and enhance your productivity.",
+      "url": "https://github.com/microsoft/winget-pkgs/tree/master/manifests/t/TheDocumentFoundation/LibreOffice/26.8.4.1",
+      "homepage": "https://www.libreoffice.org/",
+      "tags": [
+        "docs",
+        "document",
+        "editor",
+        "excel",
+        "odf",
+        "office",
+        "openoffice",
+        "powerpoint"
+      ],
+      "license": "MPL-2.0",
+      "platforms": [
+        "windows"
+      ]
+    },
+    {
+      "id": "Mozilla.Thunderbird",
+      "source": "winget",
+      "kind": "app",
+      "category": "apps",
+      "title": "Mozilla Thunderbird (en-US)",
+      "owner": "Mozilla",
+      "description": "Thunderbird is a free email application that is easy to set up and customize - and it's loaded with great features!",
+      "url": "https://github.com/microsoft/winget-pkgs/tree/master/manifests/m/Mozilla/Thunderbird/162.0",
+      "homepage": "https://www.thunderbird.net/",
+      "tags": [
+        "email",
+        "mail"
+      ],
+      "license": "MPL-2.0",
+      "platforms": [
+        "windows"
+      ]
+    },
+    {
+      "id": "Bitwarden.Bitwarden",
+      "source": "winget",
+      "kind": "app",
+      "category": "apps",
+      "title": "Bitwarden",
+      "owner": "Bitwarden Inc.",
+      "description": "A secure and free password manager for all of your devices.",
+      "url": "https://github.com/microsoft/winget-pkgs/tree/master/manifests/b/Bitwarden/Bitwarden/2026.11.2",
+      "homepage": "https://bitwarden.com/",
+      "tags": [
+        "card-storage",
+        "credentials",
+        "passphrases",
+        "password-manager",
+        "protect",
+        "protection",
+        "security",
+        "ssh-keys"
+      ],
+      "license": "GPL-3.0 or Bitwarden-1.0",
+      "platforms": [
+        "windows"
+      ]
+    },
+    {
+      "id": "AgileBits.1Password",
+      "source": "winget",
+      "kind": "app",
+      "category": "apps",
+      "title": "1Password",
+      "owner": "AgileBits Inc.",
+      "description": "Top-Rated Password Manager for Personal & Business Use",
+      "url": "https://github.com/microsoft/winget-pkgs/tree/master/manifests/a/AgileBits/1Password/8.12.50.20",
+      "homepage": "https://1password.com/downloads/windows",
+      "tags": [
+        "credential",
+        "password",
+        "protect",
+        "protection",
+        "security",
+        "vault"
+      ],
+      "license": "Proprietary",
+      "platforms": [
+        "windows"
+      ]
+    },
+    {
+      "id": "KeePassXCTeam.KeePassXC",
+      "source": "winget",
+      "kind": "app",
+      "category": "apps",
+      "title": "KeePassXC",
+      "owner": "KeePassXC Team",
+      "description": "KeePassXC is a cross-platform community-driven port of the Windows application “Keepass Password Safe”.",
+      "url": "https://github.com/microsoft/winget-pkgs/tree/master/manifests/k/KeePassXCTeam/KeePassXC/2.8.0",
+      "homepage": "https://keepassxc.org/",
+      "tags": [
+        "credential",
+        "password",
+        "protect",
+        "protection",
+        "security",
+        "vault"
+      ],
+      "license": "GPL-2.0-or-later",
+      "platforms": [
+        "windows"
+      ]
+    },
+    {
+      "id": "Git.Git",
+      "source": "winget",
+      "kind": "app",
+      "category": "apps",
+      "title": "Git",
+      "owner": "The Git Development Community",
+      "description": "A free and open source distributed version control system",
+      "url": "https://github.com/microsoft/winget-pkgs/tree/master/manifests/g/Git/Git/2.56.1.2",
+      "homepage": "https://gitforwindows.org/",
+      "tags": [
+        "git",
+        "vcs"
+      ],
+      "license": "GPL-2.0",
+      "platforms": [
+        "windows"
+      ]
+    },
+    {
+      "id": "GitHub.cli",
+      "source": "winget",
+      "kind": "app",
+      "category": "apps",
+      "title": "GitHub CLI",
+      "owner": "GitHub, Inc.",
+      "description": "Take GitHub to the command line",
+      "url": "https://github.com/microsoft/winget-pkgs/tree/master/manifests/g/GitHub/cli/2.108.0",
+      "homepage": "https://cli.github.com/",
+      "tags": [
+        "cli",
+        "command-line",
+        "enterprise",
+        "foss",
+        "git",
+        "github",
+        "open-source",
+        "terminal"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "windows"
+      ]
+    },
+    {
+      "id": "GitHub.GitHubDesktop",
+      "source": "winget",
+      "kind": "app",
+      "category": "apps",
+      "title": "GitHub Desktop",
+      "owner": "GitHub, Inc.",
+      "description": "Focus on what matters instead of fighting with Git.",
+      "url": "https://github.com/microsoft/winget-pkgs/tree/master/manifests/g/GitHub/GitHubDesktop/4.0.1",
+      "homepage": "https://github.com/apps/desktop",
+      "tags": [
+        "git",
+        "github"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "windows"
+      ]
+    },
+    {
+      "id": "Docker.DockerDesktop",
+      "source": "winget",
+      "kind": "app",
+      "category": "apps",
+      "title": "Docker Desktop",
+      "owner": "Docker Inc.",
+      "description": "An application for the building and sharing of containerized applications.",
+      "url": "https://github.com/microsoft/winget-pkgs/tree/master/manifests/d/Docker/DockerDesktop/4.103.0",
+      "homepage": "https://www.docker.com/products/docker-desktop",
+      "tags": [
+        "container",
+        "containerization",
+        "develop",
+        "docker-desktop",
+        "virtualization",
+        "xp8cbj40xlbwkx"
+      ],
+      "license": "Proprietary",
+      "platforms": [
+        "windows"
+      ]
+    },
+    {
+      "id": "Postman.Postman",
+      "source": "winget",
+      "kind": "app",
+      "category": "apps",
+      "title": "Postman",
+      "owner": "Postman",
+      "description": "The Collaboration Platform for API Development",
+      "url": "https://github.com/microsoft/winget-pkgs/tree/master/manifests/p/Postman/Postman/12.42.3",
+      "homepage": "https://www.postman.com/downloads/",
+      "tags": [
+        "api",
+        "automation",
+        "debug",
+        "develop",
+        "development",
+        "interface",
+        "internet",
+        "network"
+      ],
+      "license": "Proprietary",
+      "platforms": [
+        "windows"
+      ]
+    },
+    {
+      "id": "Insomnia.Insomnia",
+      "source": "winget",
+      "kind": "app",
+      "category": "apps",
+      "title": "Insomnia",
+      "owner": "Kong",
+      "description": "The Desktop API client for REST and GraphQL. Make requests, inspect responses.",
+      "url": "https://github.com/microsoft/winget-pkgs/tree/master/manifests/i/Insomnia/Insomnia/13.5.0",
+      "homepage": "https://insomnia.rest/",
+      "tags": [
+        "insomnia",
+        "insomnia-core"
+      ],
+      "license": "Apache-2.0",
+      "platforms": [
+        "windows"
+      ]
+    },
+    {
+      "id": "Notepad++.Notepad++",
+      "source": "winget",
+      "kind": "app",
+      "category": "apps",
+      "title": "Notepad++",
+      "owner": "Notepad++ Team",
+      "description": "Notepad++ is a free source code editor that supports several languages.",
+      "url": "https://github.com/microsoft/winget-pkgs/tree/master/manifests/n/Notepad++/Notepad++/8.9.9.1",
+      "homepage": "https://notepad-plus-plus.org/",
+      "tags": [
+        "development",
+        "editor",
+        "foss",
+        "notepad",
+        "open-source",
+        "text",
+        "text-editor"
+      ],
+      "license": "GPL-3.0-or-later",
+      "platforms": [
+        "windows"
+      ]
+    },
+    {
+      "id": "Python.Python.3.13",
+      "source": "winget",
+      "kind": "app",
+      "category": "apps",
+      "title": "Python 3.13",
+      "owner": "Python Software Foundation",
+      "description": "Python is a programming language that lets you work more quickly and integrate your systems more effectively.",
+      "url": "https://github.com/microsoft/winget-pkgs/tree/master/manifests/p/Python/Python/3/13/3.13.17",
+      "homepage": "https://www.python.org/",
+      "tags": [
+        "9pnrbtzxmb4z",
+        "idna",
+        "language",
+        "pip3",
+        "programming",
+        "programming-language",
+        "python",
+        "python3"
+      ],
+      "license": "PSF-2.0",
+      "platforms": [
+        "windows"
+      ]
+    },
+    {
+      "id": "OpenJS.NodeJS.LTS",
+      "source": "winget",
+      "kind": "app",
+      "category": "apps",
+      "title": "Node.js (LTS)",
+      "owner": "Node.js Foundation",
+      "description": "Run JavaScript Everywhere",
+      "url": "https://github.com/microsoft/winget-pkgs/tree/master/manifests/o/OpenJS/NodeJS/LTS/26.15.1",
+      "homepage": "https://nodejs.org/",
+      "tags": [
+        "coding",
+        "cross-platform",
+        "develop",
+        "development",
+        "environment",
+        "javascript",
+        "js",
+        "lts"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "windows"
+      ]
+    },
+    {
+      "id": "JetBrains.IntelliJIDEA.Community",
+      "source": "winget",
+      "kind": "app",
+      "category": "apps",
+      "title": "IntelliJ IDEA Community Edition",
+      "owner": "JetBrains s.r.o.",
+      "description": "The Leading Java and Kotlin IDE",
+      "url": "https://github.com/microsoft/winget-pkgs/tree/master/manifests/j/JetBrains/IntelliJIDEA/Community/2025.3",
+      "homepage": "https://www.jetbrains.com/idea",
+      "tags": [
+        "code",
+        "coding",
+        "develop",
+        "development",
+        "java",
+        "kotlin",
+        "programming"
+      ],
+      "license": "Apache-2.0",
+      "platforms": [
+        "windows"
+      ]
+    },
+    {
+      "id": "Valve.Steam",
+      "source": "winget",
+      "kind": "app",
+      "category": "apps",
+      "title": "Steam",
+      "owner": "Valve Corporation",
+      "description": "Steam is the ultimate destination for playing, discussing, and creating games.",
+      "url": "https://github.com/microsoft/winget-pkgs/tree/master/manifests/v/Valve/Steam/2.10.91.91",
+      "homepage": "https://store.steampowered.com/about/",
+      "tags": [
+        "community",
+        "content-delivery",
+        "distribution",
+        "game",
+        "games",
+        "games-store",
+        "gaming",
+        "marketplace"
+      ],
+      "license": "Proprietary",
+      "platforms": [
+        "windows"
+      ]
+    },
+    {
+      "id": "EpicGames.EpicGamesLauncher",
+      "source": "winget",
+      "kind": "app",
+      "category": "apps",
+      "title": "Epic Games Launcher (Legacy)",
+      "owner": "Epic Games, Inc.",
+      "description": "Epic Games Launcher for the Epic Games Store and Unreal Engine.",
+      "url": "https://github.com/microsoft/winget-pkgs/tree/master/manifests/e/EpicGames/EpicGamesLauncher/1.3.210.0",
+      "homepage": "https://epicgames.com/help/epic-games-store-c-32735058/tutorials-c-31292734/how-do-i-download-the-legacy-epic-games-launcher-a18308251",
+      "tags": [
+        "distribute",
+        "epic",
+        "epic-games-launcher",
+        "epic-games-store",
+        "epic-online-services",
+        "fortnite",
+        "game",
+        "game-store"
+      ],
+      "license": "Proprietary",
+      "platforms": [
+        "windows"
+      ]
+    },
+    {
+      "id": "GOG.Galaxy",
+      "source": "winget",
+      "kind": "app",
+      "category": "apps",
+      "title": "GOG GALAXY",
+      "owner": "GOG.com",
+      "description": "All your games and friends in one place.",
+      "url": "https://github.com/microsoft/winget-pkgs/tree/master/manifests/g/GOG/Galaxy/2.1.10.56",
+      "homepage": "https://www.gog.com/galaxy",
+      "tags": [
+        "game-client",
+        "game-launcher",
+        "game-storefront",
+        "gaming",
+        "gog-galaxy",
+        "goggalaxy",
+        "purchase-games",
+        "xpffxw40w60kcf"
+      ],
+      "license": "Proprietary",
+      "platforms": [
+        "windows"
+      ]
+    },
+    {
+      "id": "qBittorrent.qBittorrent",
+      "source": "winget",
+      "kind": "app",
+      "category": "apps",
+      "title": "qBittorrent",
+      "owner": "The qBittorrent project",
+      "description": "Free and reliable P2P Bittorent client.",
+      "url": "https://github.com/microsoft/winget-pkgs/tree/master/manifests/q/qBittorrent/qBittorrent/5.3.2",
+      "homepage": "https://www.qbittorrent.org/",
+      "tags": [
+        "bittorrent",
+        "bt",
+        "download",
+        "magnet",
+        "p2p",
+        "share",
+        "sharing",
+        "torrent"
+      ],
+      "license": "GPL-3.0",
+      "platforms": [
+        "windows"
+      ]
+    },
+    {
+      "id": "7zip.7zip",
+      "source": "winget",
+      "kind": "app",
+      "category": "apps",
+      "title": "7-Zip",
+      "owner": "Igor Pavlov",
+      "description": "A file archiver with a high compression ratio.",
+      "url": "https://github.com/microsoft/winget-pkgs/tree/master/manifests/7/7zip/7zip/26.06",
+      "homepage": "https://7-zip.org/download.html",
+      "tags": [
+        "7zfiles",
+        "archive",
+        "archiver",
+        "compress",
+        "compression",
+        "decompress",
+        "decompression",
+        "extract"
+      ],
+      "license": "LGPL-2.1",
+      "platforms": [
+        "windows"
+      ]
+    },
+    {
+      "id": "RARLab.WinRAR",
+      "source": "winget",
+      "kind": "app",
+      "category": "apps",
+      "title": "WinRAR",
+      "owner": "win.rar GmbH",
+      "description": "Compress, Encrypt, Package and Backup with only one utility.",
+      "url": "https://github.com/microsoft/winget-pkgs/tree/master/manifests/r/RARLab/WinRAR/7.30.0",
+      "homepage": "https://www.win-rar.com/",
+      "tags": [
+        "archive",
+        "archiver",
+        "compress",
+        "compression",
+        "decompress",
+        "decompression",
+        "extract",
+        "extractor"
+      ],
+      "license": "Proprietary",
+      "platforms": [
+        "windows"
+      ]
+    },
+    {
+      "id": "SumatraPDF.SumatraPDF",
+      "source": "winget",
+      "kind": "app",
+      "category": "apps",
+      "title": "SumatraPDF",
+      "owner": "Krzysztof Kowalczyk",
+      "description": "SumatraPDF is a multi-format (PDF, EPUB, MOBI, CBZ, CBR, FB2, CHM, XPS, DjVu) reader for Windows.",
+      "url": "https://github.com/microsoft/winget-pkgs/tree/master/manifests/s/SumatraPDF/SumatraPDF/3.6.1",
+      "homepage": "https://github.com/sumatrapdfreader/sumatrapdf",
+      "tags": [
+        "cbr",
+        "cbz",
+        "chm",
+        "djvu",
+        "ebook",
+        "epub",
+        "fb2",
+        "mobi"
+      ],
+      "license": "GPL-3.0",
+      "platforms": [
+        "windows"
+      ]
+    },
+    {
+      "id": "Adobe.Acrobat.Reader.64-bit",
+      "source": "winget",
+      "kind": "app",
+      "category": "apps",
+      "title": "Adobe Acrobat Reader (64-bit)",
+      "owner": "Adobe",
+      "description": "The free global standard for reliably viewing, printing, signing, and commenting on PDF documents.",
+      "url": "https://github.com/microsoft/winget-pkgs/tree/master/manifests/a/Adobe/Acrobat/Reader/64-bit/26.003.22210",
+      "tags": [
+        "adobe-acrobat-reader-dc",
+        "adobe-reader",
+        "adobeacrobatreaderdc",
+        "adobereader",
+        "annotate",
+        "annotation",
+        "comment",
+        "e-books"
+      ],
+      "license": "Proprietary",
+      "platforms": [
+        "windows"
+      ]
+    },
+    {
+      "id": "Audacity.Audacity",
+      "source": "winget",
+      "kind": "app",
+      "category": "apps",
+      "title": "Audacity",
+      "owner": "Audacity",
+      "description": "The world’s most popular free software for recording and editing audio.",
+      "url": "https://github.com/microsoft/winget-pkgs/tree/master/manifests/a/Audacity/Audacity/4.0.2.263060742",
+      "homepage": "https://www.audacityteam.org/",
+      "tags": [
+        "audio",
+        "audio-editor",
+        "audio-recording",
+        "audioeditor",
+        "audiorecording",
+        "musegroup",
+        "music-studio",
+        "musicstudio"
+      ],
+      "license": "GPL-3.0-or-later",
+      "platforms": [
+        "windows"
+      ]
+    },
+    {
+      "id": "HandBrake.HandBrake",
+      "source": "winget",
+      "kind": "app",
+      "category": "apps",
+      "title": "HandBrake",
+      "owner": "The HandBrake Team",
+      "description": "HandBrake is a open-source tool, built by volunteers, for converting video from nearly any format to a selection of modern, widely supported codecs.",
+      "url": "https://github.com/microsoft/winget-pkgs/tree/master/manifests/h/HandBrake/HandBrake/1.12.0",
+      "homepage": "https://handbrake.fr/",
+      "tags": [
+        "audio",
+        "convert",
+        "decode",
+        "encode",
+        "filter",
+        "media",
+        "multimedia",
+        "rip"
+      ],
+      "license": "GPL-2.0",
+      "platforms": [
+        "windows"
+      ]
+    },
+    {
+      "id": "ShareX.ShareX",
+      "source": "winget",
+      "kind": "app",
+      "category": "apps",
+      "title": "ShareX",
+      "owner": "ShareX Team",
+      "description": "Screen capture, file sharing and productivity tool",
+      "url": "https://github.com/microsoft/winget-pkgs/tree/master/manifests/s/ShareX/ShareX/22.5.0",
+      "homepage": "https://getsharex.com/",
+      "tags": [
+        "annotate",
+        "annotation",
+        "capture",
+        "color-picker",
+        "gif",
+        "ocr",
+        "record",
+        "recorder"
+      ],
+      "license": "GPL-3.0",
+      "platforms": [
+        "windows"
+      ]
+    },
+    {
+      "id": "Figma.Figma",
+      "source": "winget",
+      "kind": "app",
+      "category": "apps",
+      "title": "Figma",
+      "owner": "Figma, Inc.",
+      "description": "The Collaborative Interface Design Tool",
+      "url": "https://github.com/microsoft/winget-pkgs/tree/master/manifests/f/Figma/Figma/126.13.7",
+      "homepage": "https://www.figma.com/downloads/",
+      "tags": [
+        "build",
+        "design",
+        "diagram",
+        "flow",
+        "flowchart",
+        "interface",
+        "mockup",
+        "present"
+      ],
+      "license": "Proprietary",
+      "platforms": [
+        "windows"
+      ]
+    },
+    {
+      "id": "Notion.Notion",
+      "source": "winget",
+      "kind": "app",
+      "category": "apps",
+      "title": "Notion",
+      "owner": "Notion Labs, Inc",
+      "description": "A new tool that blends your everyday work apps into one. It's the all-in-one workspace for you and your team.",
+      "url": "https://github.com/microsoft/winget-pkgs/tree/master/manifests/n/Notion/Notion/7.48.0",
+      "homepage": "https://www.notion.com/",
+      "tags": [
+        "backlink",
+        "bi-directional-link",
+        "block",
+        "collaborate",
+        "collaboration",
+        "docs",
+        "document",
+        "editor"
+      ],
+      "license": "Proprietary",
+      "platforms": [
+        "windows"
+      ]
+    },
+    {
+      "id": "Obsidian.Obsidian",
+      "source": "winget",
+      "kind": "app",
+      "category": "apps",
+      "title": "Obsidian",
+      "owner": "Obsidian",
+      "description": "Obsidian is the private and flexible writing app that adapts to the way you think.",
+      "url": "https://github.com/microsoft/winget-pkgs/tree/master/manifests/o/Obsidian/Obsidian/1.15.1",
+      "homepage": "https://obsidian.md/",
+      "tags": [
+        "backlink",
+        "bi-directional-link",
+        "block",
+        "docs",
+        "document",
+        "editor",
+        "graph",
+        "knowledge"
+      ],
+      "license": "Proprietary",
+      "platforms": [
+        "windows"
+      ]
+    }
+  ]
+}
