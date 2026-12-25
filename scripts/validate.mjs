@@ -12,7 +12,18 @@ import { fileURLToPath } from "node:url";
 
 const DATA_DIR = join(dirname(fileURLToPath(import.meta.url)), "..", "public", "data");
 const REQUIRED = ["id", "title", "url", "source", "category", "kind"];
-const SOURCES = new Set(["github", "huggingface", "curated", "flathub", "fdroid"]);
+const SOURCES = new Set([
+  "github",
+  "huggingface",
+  "curated",
+  "flathub",
+  "fdroid",
+  "itch",
+  "freetogame",
+  "cheapshark",
+  "winget",
+  "homebrew",
+]);
 const CATEGORIES = new Set([
   "prompts",
   "skills",
@@ -57,6 +68,33 @@ function checkResource(item, where, seen) {
   if (item.kind && !KINDS.has(item.kind)) problems.push(`${where}: unknown kind "${item.kind}"`);
   for (const platform of item.platforms ?? []) {
     if (!PLATFORMS.has(platform)) problems.push(`${where}: unknown platform "${platform}"`);
+  }
+  // Optional numeric fields from the games/deals sources: when present they
+  // must be real numbers in range, never strings or estimates.
+  for (const key of ["price", "normalPrice"]) {
+    if (item[key] !== undefined && !(typeof item[key] === "number" && Number.isFinite(item[key]) && item[key] >= 0)) {
+      problems.push(`${where}: ${key} must be a non-negative number`);
+    }
+  }
+  if (item.savings !== undefined && !(typeof item.savings === "number" && item.savings >= 0 && item.savings <= 100)) {
+    problems.push(`${where}: savings must be a number between 0 and 100`);
+  }
+  if (item.dealRating !== undefined && !(typeof item.dealRating === "number" && item.dealRating >= 0 && item.dealRating <= 10)) {
+    problems.push(`${where}: dealRating must be a number between 0 and 10`);
+  }
+  for (const key of ["storeName", "genre"]) {
+    if (item[key] !== undefined && !(typeof item[key] === "string" && item[key].length > 0)) {
+      problems.push(`${where}: ${key} must be a non-empty string`);
+    }
+  }
+  // New games/apps sources only publish https links; older snapshots contain
+  // some http homepages, so this check is scoped to the new sources.
+  if (["itch", "freetogame", "cheapshark", "winget", "homebrew"].includes(item.source)) {
+    for (const key of ["homepage", "icon", "download"]) {
+      if (item[key] !== undefined && !/^https:\/\//.test(item[key])) {
+        problems.push(`${where}: ${key} must be https`);
+      }
+    }
   }
   if (seen) {
     if (seen.has(item.id)) problems.push(`${where}: duplicate id "${item.id}"`);
@@ -129,7 +167,12 @@ for (const file of entries) {
 
   const seen = new Set();
   data.items.forEach((item, index) => checkResource(item, `${file}[${index}]`, seen));
-  if (data.items.length === 0) problems.push(`${file}: no records`);
+  // games-deals.json may legitimately be empty: CheapShark bot-blocks some
+  // networks, and the collector then writes an empty snapshot whose note
+  // says so instead of inventing deals. Every other file must have records.
+  if (data.items.length === 0 && !(file === "games-deals.json" && typeof data.note === "string" && data.note.length > 0)) {
+    problems.push(`${file}: no records`);
+  }
   console.log(`${file.padEnd(28)} ${String(data.items.length).padStart(4)} records`);
 }
 
