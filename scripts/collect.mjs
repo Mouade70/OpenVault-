@@ -4,14 +4,16 @@
  *
  * Pulls public metadata from the GitHub REST API, the Hugging Face Hub API,
  * itch.io RSS feeds, the FreeToGame catalog, CheapShark deals, the Steam
- * storefront, winget-pkgs manifests and the Homebrew Cask API; validates +
+ * storefront, the PlayStation Store (PS4), the F-Droid index (Android),
+ * Apple's iTunes charts/lookup (iOS), the GOG catalog, winget-pkgs
+ * manifests and the Homebrew Cask API; validates +
  * normalizes every record,
  * and writes the JSON snapshots the static site reads at runtime. The
  * games/apps sources are keyless; no API key ever reaches the browser.
  *
  * Usage:
  *   GITHUB_TOKEN=... node scripts/collect.mjs
- *   node scripts/collect.mjs --only=itch,freetogame,cheapshark,steam,winget,homebrew
+ *   node scripts/collect.mjs --only=itch,freetogame,cheapshark,steam,playstation,android,ios,gog,winget,homebrew
  *
  * A source that fails (or returns far fewer records than the committed
  * snapshot) never overwrites good data: the previous snapshot is kept and
@@ -445,6 +447,7 @@ function parseItchFeed(xml, feedTag) {
 async function collectItch() {
   const feeds = [
     { url: "https://itch.io/games/top-rated.xml", tag: "top-rated" },
+    { url: "https://itch.io/games/top-rated.xml?page=2", tag: "top-rated" },
     { url: "https://itch.io/games/newest.xml", tag: "newest" },
   ];
   const items = [];
@@ -460,10 +463,10 @@ async function collectItch() {
   }
   if (items.length === 0) throw new Error("itch.io feeds returned no usable games");
   return {
-    items: items.slice(0, 60),
+    items: items.slice(0, 90),
     label: "itch.io games",
-    source: "https://itch.io/games/top-rated.xml + https://itch.io/games/newest.xml",
-    note: "Games from itch.io's public top-rated and newest RSS feeds (top-rated first, deduped, capped at 60). Titles, prices, genres and platforms are as published by each developer on itch.io; links go to the game's itch.io page.",
+    source: "https://itch.io/games/top-rated.xml (+ page 2) + https://itch.io/games/newest.xml",
+    note: "Games from itch.io's public top-rated (two pages) and newest RSS feeds (top-rated first, deduped, capped at 90). Titles, prices, genres and platforms are as published by each developer on itch.io; links go to the game's itch.io page.",
   };
 }
 
@@ -476,7 +479,7 @@ async function collectFreeToGame() {
   if (!Array.isArray(data)) throw new Error("FreeToGame catalog was not a list");
 
   const items = [];
-  for (const game of data.slice(0, 80)) {
+  for (const game of data.slice(0, 120)) {
     const title = cleanText(game.title, 120);
     const profile = httpsOrUndefined(game.freetogame_profile_url);
     if (!title || !profile || game.id === undefined) continue;
@@ -543,7 +546,7 @@ async function collectFreeToGame() {
     items,
     label: "free-to-play games",
     source: "https://www.freetogame.com/api/games?sort-by=popularity",
-    note: "Top free-to-play games by popularity from the FreeToGame catalog (https://www.freetogame.com). Metadata is FreeToGame's; links go to each game's FreeToGame profile. Price 0 means free to play, not free of in-game purchases. The top games also carry FreeToGame's long description as story, extra screenshots and minimum system requirements; FreeToGame publishes no rating, so none is shown.",
+    note: "Top 120 free-to-play games by popularity from the FreeToGame catalog (https://www.freetogame.com). Metadata is FreeToGame's; links go to each game's FreeToGame profile. Price 0 means free to play, not free of in-game purchases. The top games also carry FreeToGame's long description as story, extra screenshots and minimum system requirements; FreeToGame publishes no rating, so none is shown.",
   };
 }
 
@@ -647,7 +650,7 @@ async function collectSteam() {
   const items = [];
   let attempts = 0;
   for (const appId of candidates) {
-    if (items.length >= 24 || attempts >= 40) break;
+    if (items.length >= 36 || attempts >= 60) break;
     attempts++;
     try {
       const payload = await fetchExternalJson(
@@ -727,6 +730,586 @@ async function collectSteam() {
     label: "Steam featured games",
     source: "https://store.steampowered.com/api/featuredcategories + https://store.steampowered.com/api/appdetails",
     note: "Featured Steam games (specials, top sellers and new releases, US store, English; hardware, DLC and adult-only titles curated out) from Steam's public storefront endpoints. Prices are USD at collection time and change fast. story is Steam's short description; rating is the Metacritic score Steam lists (absent when there is none) and ratingCount is Steam's recommendations total. Links go to each game's Steam store page.",
+  };
+}
+
+/* PlayStation Store (PS4) — Sony's public chihiro storefront API, no key.
+ * The ALLGAMES container sorted by name/price is mostly obscure titles,
+ * demos and PS Plus catalogue entries priced "Free", so this collector
+ * instead searches a curated list of well-known PS4 games (tumbler search,
+ * US store, English) and keeps only exact-name Full Game/Bundle products
+ * that are playable on PS4 — either listed for PS4 or carrying a PS4
+ * (CUSA) entitlement, which is how cross-gen "PS4 & PS5" products appear.
+ * A detail pass per game reads the real "Game" SKU price (the default SKU
+ * is sometimes a free demo), the store star rating and the long
+ * description. Prices are USD at collection time and may be sale prices;
+ * chihiro does not publish the pre-sale price, so none is shown. */
+
+// Entries are search terms, or [search term, exact store name] when the
+// store sells the game under an edition name (Director's Cut, Complete
+// Edition, …) or its search chokes on punctuation in the title.
+const PS4_TITLES = [
+  // Free-to-play / free on the US store.
+  "Fortnite Battle Royale", "Apex Legends", "Rocket League", "Yu-Gi-Oh! Master Duel",
+  "Fall Guys", "Destiny 2", "Warframe", "Path of Exile", "Brawlhalla",
+  "Paladins", "Dauntless", "The Sims 4", ["Overwatch", "Overwatch"], "eFootball",
+  "Crossout Remastered", "Enlisted", "Vigor", "Roller Champions",
+  "Capcom Arcade 2nd Stadium", "Fantasy Strike",
+  // Paid PS4 staples.
+  "God of War", "God of War Ragnarök", "Bloodborne",
+  ["Miles Morales", "Marvel's Spider-Man: Miles Morales"], "The Last of Us Part II",
+  ["Ghost of Tsushima", "Ghost of Tsushima DIRECTOR'S CUT"],
+  ["Horizon Zero Dawn", "Horizon Zero Dawn: Complete Edition"],
+  "Horizon Forbidden West",
+  ["Uncharted 4", "UNCHARTED 4: A Thief's End"],
+  "Red Dead Redemption 2",
+  ["Grand Theft Auto V", "Grand Theft Auto V (PS4 & PS5)"],
+  ["The Witcher 3: Wild Hunt", "The Witcher 3: Wild Hunt — Remastered"],
+  "ELDEN RING",
+  ["Persona 5 Royal", "Persona5 Royal Ultimate Edition"],
+  ["Crisis Core", "CRISIS CORE -FINAL FANTASY VII- REUNION"], "Resident Evil 2",
+  ["Sekiro", "Sekiro: Shadows Die Twice - Game of the Year Edition"],
+  "Death Stranding", "Days Gone",
+  ["Detroit Become Human", "Detroit: Become Human"],
+  ["NieR Automata", "NieR: Automata Game of the YoRHa Edition"],
+  "INSIDE", "Celeste",
+  "Hades", "Stardew Valley", "Dreams",
+  ["Terraria", "Terraria – PlayStation4 Edition"], "Cuphead",
+  ["DOOM Eternal", "DOOM Eternal Standard Edition"], "Cyberpunk 2077",
+  "FARCRY 6",
+  "Far Cry 5", "Dark Souls III", ["Yakuza Like a Dragon", "Yakuza: Like a Dragon"],
+  ["Control", "Control: Ultimate Edition"],
+  "It Takes Two", ["Ratchet and Clank", "Ratchet & Clank"],
+  "inFAMOUS Second Son",
+  "Mortal Kombat 11",
+  "Monster Hunter Rise",
+  ["Devil May Cry 5", "Devil May Cry 5 + Vergil"], "Nioh",
+  "Dead Cells", "Slay the Spire",
+];
+
+function normalizePsName(value) {
+  return cleanText(value, 160)
+    .replace(/[™®©]/g, "")
+    .replace(/[’‘]/g, "'")
+    .replace(/[–—]/g, "-")
+    .replace(/\s*\(?-?\s*PS4\s*&\s*PS5\)?$/i, "")
+    .replace(/\s+PS[45]$/i, "")
+    .replace(/\s+/g, " ")
+    .trim()
+    .toLowerCase();
+}
+
+function psGenreLabel(raw) {
+  const value = cleanText(raw, 60);
+  if (!value) return undefined;
+  if (/^role_playing_games$/i.test(value)) return "Role-playing";
+  return value
+    .toLowerCase()
+    .replace(/_/g, " ")
+    .replace(/\b\w/g, (char) => char.toUpperCase());
+}
+
+/** Store description minus the PS5 backwards-compatibility boilerplate. */
+function psDescription(longDesc, maxLength) {
+  const text = cleanText(longDesc, 4000)
+    .replace(/This product entitles you to download both[^.]*\.\s*/i, "")
+    .split(/(?<=[.!?])\s+/)
+    .filter(
+      (sentence) =>
+        !/to play this game on ps5|system software|playstation\.com\/bc|features available on ps4 may be absent/i.test(sentence),
+    )
+    .join(" ")
+    .trim();
+  return text ? cleanText(text, maxLength) : "";
+}
+
+async function collectPlayStation() {
+  const items = [];
+  const seen = new Set();
+  let skipped = 0;
+  for (const entry of PS4_TITLES) {
+    const [title, expectedName] = Array.isArray(entry) ? entry : [entry, entry];
+    try {
+      const searchUrl =
+        `https://store.playstation.com/store/api/chihiro/00_09_000/tumbler/US/en/999/${encodeURIComponent(title)}` +
+        `?size=50&bucket=games`;
+      const search = await fetchExternalJson(searchUrl);
+      const wanted = normalizePsName(expectedName);
+      const candidates = (Array.isArray(search.links) ? search.links : []).filter((link) => {
+        if (normalizePsName(link.name) !== wanted) return false;
+        if (!["Full Game", "Bundle"].includes(link.game_contentType)) return false;
+        const platforms = (link.playable_platform ?? []).map((platform) => cleanText(platform, 20));
+        const onPs4 = platforms.some((platform) => /^ps4/i.test(platform));
+        const ps4Entitlement = (link.default_sku?.entitlements ?? []).some((entitlement) =>
+          /-CUSA\d+_/.test(entitlement?.id ?? ""),
+        );
+        return (onPs4 || ps4Entitlement) && Number.isFinite(link.default_sku?.price);
+      });
+      // Prefer a product anyone can buy over an entitlement-only one
+      // (e.g. Cyberpunk 2077's PS4 listing is free only with the PS5
+      // bundle entitlement; the cross-gen product carries the real
+      // price), then a plain PS4 Full Game over a cross-gen bundle.
+      candidates.sort((a, b) => {
+        const score = (link) =>
+          ((link.default_sku?.eligibilities ?? []).length > 0 ? 4 : 0) +
+          (link.game_contentType === "Full Game" ? 0 : 2) +
+          ((link.playable_platform ?? []).some((platform) => /^ps4/i.test(cleanText(platform, 20))) ? 0 : 1);
+        return score(a) - score(b);
+      });
+      const pick = candidates[0];
+      if (!pick || seen.has(pick.id)) {
+        skipped++;
+        console.warn(`    playstation "${title}" skipped: no exact PS4 Full Game/Bundle product`);
+        continue;
+      }
+
+      const detail = await fetchExternalJson(
+        `https://store.playstation.com/store/api/chihiro/00_09_000/container/US/en/999/${encodeURIComponent(pick.id)}`,
+      );
+      const skus = Array.isArray(detail.skus) ? detail.skus : [];
+      // Some products list a free upgrade/entitlement "Game" SKU next to
+      // the purchasable one (Horizon Zero Dawn: Complete Edition); the
+      // highest-priced Game SKU is the purchase price. True free-to-play
+      // games only have free Game SKUs, so they stay 0.
+      const gameSkus = skus
+        .filter((entry) => /^game$/i.test(cleanText(entry.name, 40)) && Number.isFinite(entry.price))
+        .sort((a, b) => b.price - a.price);
+      const sku =
+        gameSkus[0] ??
+        (detail.default_sku && !/demo|trial/i.test(cleanText(detail.default_sku.name, 40))
+          ? detail.default_sku
+          : undefined);
+      if (!sku || !Number.isFinite(sku.price)) {
+        skipped++;
+        console.warn(`    playstation "${title}" skipped: no purchasable Game SKU (demo/trial only)`);
+        continue;
+      }
+      seen.add(pick.id);
+
+      const price = sku.price / 100;
+      const displayTitle = cleanText(detail.name ?? pick.name, 140)
+        .replace(/[™®©]/g, "")
+        .replace(/\s*\(?-?\s*PS4\s*&\s*PS5\)?$/i, "")
+        .replace(/\s+PS[45]$/i, "")
+        .trim();
+      const crossGen = /PS4\s*&\s*PS5/i.test(detail.name ?? pick.name ?? "");
+      const genres = (detail.metadata?.genre?.values ?? pick.metadata?.genre?.values ?? [])
+        .map(psGenreLabel)
+        .filter(Boolean);
+      const story = psDescription(detail.long_desc, 1200) || undefined;
+      const description =
+        psDescription(detail.long_desc, 300) ||
+        `${genres[0] ?? "PS4"} game on the PlayStation Store${cleanText(detail.provider_name, 80) ? ` by ${cleanText(detail.provider_name, 80)}` : ""}.`;
+      const images = Array.isArray(detail.images) ? detail.images : pick.images ?? [];
+      const cover =
+        httpsOrUndefined(images.find((image) => image.type === 10)?.url) ??
+        httpsOrUndefined(images[0]?.url);
+      const screenshots = (Array.isArray(detail.mediaList?.screenshots) ? detail.mediaList.screenshots : [])
+        .map((shot) => httpsOrUndefined(shot?.url))
+        .filter(Boolean)
+        .slice(0, 6);
+      const rating = Number.parseFloat(detail.star_rating?.score);
+      const ratingCount = Number.parseInt(detail.star_rating?.total, 10);
+
+      items.push({
+        id: pick.id,
+        source: "playstation",
+        kind: "game",
+        category: "ps4",
+        title: displayTitle || title,
+        ...(cleanText(detail.provider_name ?? pick.provider_name, 80)
+          ? { owner: cleanText(detail.provider_name ?? pick.provider_name, 80) }
+          : {}),
+        description,
+        ...(story && story !== description ? { story } : {}),
+        url: `https://store.playstation.com/en-us/product/${pick.id}`,
+        tags: [
+          ...new Set(
+            [
+              "ps4",
+              price === 0 ? "free-to-play" : null,
+              crossGen ? "ps4-ps5" : null,
+              ...genres.map((genre) => slugify(genre)),
+            ].filter(Boolean),
+          ),
+        ],
+        ...(genres[0] ? { genre: genres[0], store: genres.map((genre) => slugify(genre)).filter(Boolean) } : {}),
+        price,
+        ...(Number.isFinite(rating) && rating > 0
+          ? { rating, ratingText: `${rating}/5 on PlayStation Store` }
+          : {}),
+        ...(Number.isFinite(ratingCount) && ratingCount > 0 ? { ratingCount } : {}),
+        platforms: ["ps4"],
+        ...(cover ? { icon: cover } : {}),
+        ...(screenshots.length ? { screenshots } : cover ? { screenshots: [cover] } : {}),
+        ...(isoOrUndefined(detail.release_date ?? pick.release_date)
+          ? { created: isoOrUndefined(detail.release_date ?? pick.release_date) }
+          : {}),
+      });
+    } catch (error) {
+      skipped++;
+      console.warn(`    playstation "${title}" skipped: ${error.message}`);
+    }
+    await sleep(250);
+  }
+  const free = items.filter((item) => item.price === 0).length;
+  process.stdout.write(`  playstation: ${items.length} PS4 games (${free} free, ${items.length - free} paid, ${skipped} skipped)\n`);
+  if (items.length === 0) throw new Error("PlayStation Store collection produced no games");
+  return {
+    items,
+    label: "official PS4 games (PlayStation Store)",
+    source: "https://store.playstation.com/store/api/chihiro/00_09_000 (tumbler search + container detail, US store)",
+    note: `Official PS4 games from the PlayStation Store US storefront (en-US, USD) via Sony's public chihiro API: a curated list of well-known titles, each verified as an exact-name Full Game/Bundle playable on PS4 (cross-gen PS4 & PS5 products included and tagged ps4-ps5). Cover art, genre, publisher, release date and the store star rating (rating, out of 5; ratingCount is the number of store ratings) are Sony's. price is the current USD price of the game's own SKU at collection time and may be a sale price; chihiro publishes no pre-sale price, so none is shown. Price 0 means free to download/play on the US store, not free of in-game purchases. Links go to each game's PlayStation Store page. This snapshot: ${free} free, ${items.length - free} paid.`,
+  };
+}
+
+/* Android games — F-Droid's public repo index, no key. The index is a bulk
+ * file (~80MB with every app's metadata); it is filtered down to game
+ * categories here and never committed. A curated set of well-known open
+ * source games comes first, then the most recently updated other games
+ * (at most two per author, so one prolific publisher cannot flood the
+ * list). FreeToGame has no mobile/Android platform in its public API
+ * (platform=mobile returns 404), so it contributes nothing here.
+ * Everything on F-Droid is free; price 0 says exactly that. */
+
+const FDROID_GAME_CATEGORIES = new Set([
+  "Action Game", "Board Game", "Card Game", "Casual Game",
+  "Educational Game", "Party Game", "Platformer Game", "Puzzle Game",
+  "Role-Playing Game", "Shooter Game", "Sport Game", "Strategy Game",
+  "Word Game",
+]);
+
+const FDROID_CURATED_GAMES = [
+  "com.shatteredpixel.shatteredpixeldungeon", "io.anuke.mindustry",
+  "org.supertuxkart.stk", "org.openttd.fdroid", "net.minetest.minetest",
+  "com.unciv.app", "com.github.thewierdnut.endless_mobile",
+  "org.develz.crawl", "name.boyle.chris.sgtpuzzles", "org.lichess.mobileV2",
+  "net.nullsum.freedoom", "org.secuso.privacyfriendly2048",
+  "org.moire.opensudoku", "jwtc.android.chess", "dev.lonami.klooni",
+  "com.agateau.tinywheels.android", "com.joeld.minesweeper",
+  "org.billthefarmer.crossword", "org.eehouse.android.xw4",
+  "com.dozingcatsoftware.bouncy", "me.mgerdes.open_golf",
+  "red.drugi.snakes", "me.lecaro.breakout", "io.gitlab.derjosef.jigsaw",
+  "com.clavierhaus.gnubg",
+];
+
+async function collectAndroid() {
+  const url = "https://f-droid.org/repo/index-v1.json";
+  process.stdout.write(`  android: ${url} (bulk index, filtered to game categories)\n`);
+  const data = await fetchExternalJson(url, { timeoutMs: 180_000 });
+  const apps = Array.isArray(data.apps) ? data.apps : [];
+  const packages = data.packages && typeof data.packages === "object" ? data.packages : {};
+  if (apps.length === 0) throw new Error("F-Droid index contained no apps");
+
+  const localized = (app) =>
+    app.localized?.["en-US"] ?? app.localized?.en ?? Object.values(app.localized ?? {})[0] ?? {};
+  const gameCategories = (app) =>
+    (Array.isArray(app.categories) ? app.categories : []).filter((category) =>
+      FDROID_GAME_CATEGORIES.has(category),
+    );
+  const byPackage = new Map(apps.map((app) => [app.packageName, app]));
+
+  const picked = [];
+  const seen = new Set();
+  for (const packageName of FDROID_CURATED_GAMES) {
+    const app = byPackage.get(packageName);
+    if (!app || gameCategories(app).length === 0) {
+      console.warn(`    android curated ${packageName} skipped: not a game in the F-Droid index`);
+      continue;
+    }
+    seen.add(packageName);
+    picked.push(app);
+  }
+  const perAuthor = new Map();
+  const recent = apps
+    .filter(
+      (app) =>
+        !seen.has(app.packageName) &&
+        gameCategories(app).length > 0 &&
+        app.icon &&
+        (localized(app).summary || localized(app).description) &&
+        localized(app).phoneScreenshots?.length,
+    )
+    .sort((a, b) => (b.lastUpdated ?? 0) - (a.lastUpdated ?? 0));
+  for (const app of recent) {
+    if (picked.length >= 56) break;
+    const author = cleanText(app.authorName, 80) || app.packageName;
+    if ((perAuthor.get(author) ?? 0) >= 2) continue;
+    perAuthor.set(author, (perAuthor.get(author) ?? 0) + 1);
+    seen.add(app.packageName);
+    picked.push(app);
+  }
+
+  const items = [];
+  for (const app of picked) {
+    const meta = localized(app);
+    const title = cleanText(meta.name, 120);
+    if (!title || !app.packageName) continue;
+    const categories = gameCategories(app);
+    const genre = categories[0]?.replace(/\s+Game$/i, "") || undefined;
+    const description =
+      cleanText(meta.summary) ||
+      cleanText(meta.description) ||
+      `${genre ?? "Open-source"} game for Android on F-Droid.`;
+    const story = cleanText(meta.description, 1200) || undefined;
+    const icon = app.icon ? `https://f-droid.org/repo/icons-640/${app.icon}` : undefined;
+    const screenshots = (Array.isArray(meta.phoneScreenshots) ? meta.phoneScreenshots : [])
+      .map((file) => `https://f-droid.org/repo/${app.packageName}/en-US/phoneScreenshots/${file}`)
+      .slice(0, 6);
+    const apk = (Array.isArray(packages[app.packageName]) ? packages[app.packageName] : []).find(
+      (entry) => String(entry.versionCode) === String(app.suggestedVersionCode) && entry.apkName,
+    );
+    const homepage = httpsOrUndefined(app.webSite) ?? httpsOrUndefined(app.sourceCode);
+    const version = cleanText(app.suggestedVersionName, 60) || undefined;
+    items.push({
+      id: app.packageName,
+      source: "fdroid",
+      kind: "game",
+      category: "games",
+      title,
+      ...(cleanText(app.authorName, 80) ? { owner: cleanText(app.authorName, 80) } : {}),
+      description,
+      ...(story && story !== description ? { story } : {}),
+      url: `https://f-droid.org/packages/${app.packageName}/`,
+      ...(homepage ? { homepage } : {}),
+      tags: [
+        ...new Set(
+          ["android", "f-droid", "open-source", "free", ...categories.map((category) => slugify(category.replace(/\s+Game$/i, "")))].filter(Boolean),
+        ),
+      ],
+      ...(genre ? { genre, store: categories.map((category) => slugify(category.replace(/\s+Game$/i, ""))).filter(Boolean) } : {}),
+      price: 0,
+      ...(cleanText(app.license, 80) ? { license: cleanText(app.license, 80) } : {}),
+      platforms: ["android"],
+      ...(icon ? { icon } : {}),
+      ...(screenshots.length ? { screenshots } : {}),
+      ...(apk ? { download: `https://f-droid.org/repo/${apk.apkName}` } : {}),
+      ...(version ? { version } : {}),
+      ...(Number.isFinite(app.added) ? { created: new Date(app.added).toISOString() } : {}),
+      ...(Number.isFinite(app.lastUpdated) ? { updated: new Date(app.lastUpdated).toISOString() } : {}),
+    });
+  }
+  process.stdout.write(`  android: ${items.length} F-Droid games (${Math.min(picked.length, FDROID_CURATED_GAMES.length)} curated first)\n`);
+  if (items.length === 0) throw new Error("F-Droid collection produced no games");
+  return {
+    items,
+    label: "Android games (F-Droid)",
+    source: "https://f-droid.org/repo/index-v1.json",
+    note: "Free and open-source Android games from F-Droid (https://f-droid.org): a curated set of well-known titles first, then the most recently updated other games in F-Droid's game categories (at most two per author). Names, summaries, icons, screenshots, licences and versions are F-Droid's; download is the suggested version's APK on f-droid.org. Price 0 means free on F-Droid. F-Droid publishes no ratings or download counts, so none are shown. FreeToGame's public API has no mobile/Android platform, so no FreeToGame games are included.",
+  };
+}
+
+/* iOS games — Apple keyless endpoints: the iTunes RSS top charts for the
+ * Games genre (US store) pick the titles and their chart order, then one
+ * batched iTunes Lookup request fills artwork, price, rating and
+ * screenshots. No API key; Apple asks for at most ~20 calls/minute, and
+ * this collector makes three. */
+
+async function collectIos() {
+  const charts = [
+    { url: "https://itunes.apple.com/us/rss/topfreeapplications/limit=50/genre=6014/json", tag: "top-free", take: 28 },
+    { url: "https://itunes.apple.com/us/rss/toppaidapplications/limit=50/genre=6014/json", tag: "top-paid", take: 28 },
+  ];
+  const charted = [];
+  const seen = new Set();
+  for (const chart of charts) {
+    process.stdout.write(`  ios: ${chart.url}\n`);
+    const data = await fetchExternalJson(chart.url);
+    const entries = Array.isArray(data.feed?.entry) ? data.feed.entry : [];
+    let taken = 0;
+    for (const entry of entries) {
+      if (taken >= chart.take) break;
+      const id = entry.id?.attributes?.["im:id"];
+      if (!id || seen.has(String(id))) continue;
+      if (entry.category?.attributes?.term && entry.category.attributes.term !== "Games") continue;
+      seen.add(String(id));
+      charted.push({ id: String(id), tag: chart.tag });
+      taken++;
+    }
+  }
+  if (charted.length === 0) throw new Error("Apple top charts returned no games");
+
+  const lookupUrl = `https://itunes.apple.com/lookup?id=${charted.map((entry) => entry.id).join(",")}&country=US`;
+  process.stdout.write(`  ios: lookup ${charted.length} charted games\n`);
+  const lookup = await fetchExternalJson(lookupUrl);
+  const byId = new Map(
+    (Array.isArray(lookup.results) ? lookup.results : []).map((result) => [String(result.trackId), result]),
+  );
+
+  const items = [];
+  for (const { id, tag } of charted) {
+    const app = byId.get(id);
+    if (!app) continue;
+    const title = cleanText(app.trackName, 140);
+    const url = httpsOrUndefined(app.trackViewUrl);
+    if (!title || !url) continue;
+    const genres = (Array.isArray(app.genres) ? app.genres : [])
+      .map((genre) => cleanText(genre, 60))
+      .filter((genre) => genre && genre !== "Games");
+    const genre = genres[0] ?? "Games";
+    const price = app.currency === "USD" && Number.isFinite(app.price) ? app.price : undefined;
+    const rating = Number.isFinite(app.averageUserRating)
+      ? Math.round(app.averageUserRating * 100) / 100
+      : undefined;
+    const description =
+      cleanText(app.description) || `${genre} game for iOS on the App Store.`;
+    const story = cleanText(app.description, 1200) || undefined;
+    const icon = httpsOrUndefined(app.artworkUrl512) ?? httpsOrUndefined(app.artworkUrl100);
+    const screenshots = (Array.isArray(app.screenshotUrls) ? app.screenshotUrls : [])
+      .map((shot) => httpsOrUndefined(shot))
+      .filter(Boolean)
+      .slice(0, 6);
+    const version = cleanText(app.version, 60) || undefined;
+    items.push({
+      id,
+      source: "apple",
+      kind: "game",
+      category: "games",
+      title,
+      ...(cleanText(app.sellerName ?? app.artistName, 80)
+        ? { owner: cleanText(app.sellerName ?? app.artistName, 80) }
+        : {}),
+      description,
+      ...(story && story !== description ? { story } : {}),
+      url,
+      tags: [...new Set(["ios", tag, price === 0 ? "free" : null, slugify(genre)].filter(Boolean))],
+      genre,
+      store: [slugify(genre)],
+      ...(price !== undefined ? { price } : {}),
+      ...(rating !== undefined && rating > 0
+        ? { rating, ratingText: `${rating}/5 on the App Store` }
+        : {}),
+      ...(Number.isFinite(app.userRatingCount) && app.userRatingCount > 0
+        ? { ratingCount: app.userRatingCount }
+        : {}),
+      platforms: ["ios"],
+      ...(icon ? { icon } : {}),
+      ...(screenshots.length ? { screenshots } : {}),
+      ...(version ? { version } : {}),
+      ...(isoOrUndefined(app.releaseDate) ? { created: isoOrUndefined(app.releaseDate) } : {}),
+      ...(isoOrUndefined(app.currentVersionReleaseDate)
+        ? { updated: isoOrUndefined(app.currentVersionReleaseDate) }
+        : {}),
+    });
+  }
+  const free = items.filter((item) => item.price === 0).length;
+  process.stdout.write(`  ios: ${items.length} games (${free} free, ${items.length - free} paid)\n`);
+  if (items.length === 0) throw new Error("Apple lookup returned no usable games");
+  return {
+    items,
+    label: "iOS games (App Store charts)",
+    source: "https://itunes.apple.com/us/rss/topfreeapplications + toppaidapplications (genre=6014) + https://itunes.apple.com/lookup",
+    note: `iOS games from Apple's US App Store top-free and top-paid Games charts (genre 6014), in chart order, enriched through the iTunes Lookup API. Artwork, screenshots, genre, seller and version are Apple's; price is USD at collection time (0 = free to download, not free of in-app purchases); rating is the App Store average user rating out of 5 and ratingCount the number of ratings behind it. Links go to each game's App Store page. This snapshot: ${free} free, ${items.length - free} paid.`,
+  };
+}
+
+/* GOG — public catalog API, no key. Bestselling games plus the bestselling
+ * free games (demos filtered out). The catalog publishes no description,
+ * so the description is composed from its own genre/developer fields and
+ * says so in the snapshot note; covers, screenshots, prices and the
+ * review rating are GOG's. */
+
+async function collectGog() {
+  const queries = [
+    {
+      url: "https://catalog.gog.com/v1/catalog?limit=48&order=desc%3Abestselling&productType=in%3Agame",
+      take: 44,
+      freeOnly: false,
+    },
+    {
+      url: "https://catalog.gog.com/v1/catalog?limit=96&order=desc%3Abestselling&productType=in%3Agame&price=between%3A0%2C0",
+      take: 12,
+      freeOnly: true,
+    },
+  ];
+  const items = [];
+  const seen = new Set();
+  for (const query of queries) {
+    process.stdout.write(`  gog: ${query.url}\n`);
+    const data = await fetchExternalJson(query.url);
+    const products = Array.isArray(data.products) ? data.products : [];
+    let taken = 0;
+    for (const product of products) {
+      if (taken >= query.take) break;
+      const title = cleanText(product.title, 140);
+      const url = httpsOrUndefined(product.storeLink);
+      if (!title || !url || !product.id || seen.has(String(product.id))) continue;
+      if (/\b(demo|trial)\b/i.test(title)) continue;
+      const finalAmount = Number.parseFloat(product.price?.finalMoney?.amount);
+      const baseAmount = Number.parseFloat(product.price?.baseMoney?.amount);
+      const price =
+        product.price?.finalMoney?.currency === "USD" && Number.isFinite(finalAmount)
+          ? finalAmount
+          : undefined;
+      if (query.freeOnly && price !== 0) continue;
+      seen.add(String(product.id));
+      taken++;
+
+      const genres = (Array.isArray(product.genres) ? product.genres : [])
+        .map((genre) => cleanText(genre?.name, 60))
+        .filter(Boolean);
+      const genre = genres[0] ?? undefined;
+      const developer = cleanText(product.developers?.[0], 80) || cleanText(product.publishers?.[0], 80);
+      const savings = Number.parseFloat(String(product.price?.discount ?? "").replace(/[^0-9.]/g, ""));
+      // reviewsRating is GOG's average review score times ten (48 = 4.8/5).
+      const rating =
+        Number.isFinite(product.reviewsRating) && product.reviewsRating > 0
+          ? Math.round(product.reviewsRating) / 10
+          : undefined;
+      const platforms = [];
+      for (const os of product.operatingSystems ?? []) {
+        const mapped = { windows: "windows", osx: "macos", macos: "macos", linux: "linux" }[String(os).toLowerCase()];
+        if (mapped && !platforms.includes(mapped)) platforms.push(mapped);
+      }
+      const icon = httpsOrUndefined(product.coverVertical) ?? httpsOrUndefined(product.coverHorizontal);
+      const screenshots = (Array.isArray(product.screenshots) ? product.screenshots : [])
+        .map((shot) =>
+          httpsOrUndefined(String(shot).replace("_{formatter}", "_product_card_v2_mobile_slider_639")),
+        )
+        .filter(Boolean)
+        .slice(0, 6);
+      const released = /^\d{4}\.\d{2}\.\d{2}$/.test(product.releaseDate ?? "")
+        ? isoOrUndefined(`${product.releaseDate.replace(/\./g, "-")}T00:00:00Z`)
+        : undefined;
+      items.push({
+        id: String(product.id),
+        source: "gog",
+        kind: "game",
+        category: "games",
+        title,
+        ...(developer ? { owner: developer } : {}),
+        description: `${genre ?? "PC"} game${developer ? ` by ${developer}` : ""}, sold DRM-free on GOG.`,
+        url,
+        tags: [
+          ...new Set(
+            ["gog", "drm-free", price === 0 ? "free" : null, ...genres.map((entry) => slugify(entry))].filter(Boolean),
+          ),
+        ],
+        ...(genre ? { genre, store: genres.map((entry) => slugify(entry)).filter(Boolean) } : {}),
+        ...(price !== undefined ? { price } : {}),
+        ...(price !== undefined && Number.isFinite(baseAmount) && baseAmount > price
+          ? { normalPrice: baseAmount }
+          : {}),
+        ...(Number.isFinite(savings) && savings > 0 ? { savings } : {}),
+        ...(rating !== undefined ? { rating, ratingText: `${rating}/5 on GOG` } : {}),
+        ...(Number.isFinite(product.reviewsCount) && product.reviewsCount > 0
+          ? { ratingCount: product.reviewsCount }
+          : {}),
+        ...(platforms.length ? { platforms } : {}),
+        ...(icon ? { icon } : {}),
+        ...(screenshots.length ? { screenshots } : {}),
+        ...(released ? { created: released } : {}),
+      });
+    }
+  }
+  const free = items.filter((item) => item.price === 0).length;
+  process.stdout.write(`  gog: ${items.length} games (${free} free, ${items.length - free} paid)\n`);
+  if (items.length === 0) throw new Error("GOG catalog returned no usable games");
+  return {
+    items,
+    label: "GOG games (DRM-free)",
+    source: "https://catalog.gog.com/v1/catalog?order=desc:bestselling&productType=in:game",
+    note: `Bestselling games on GOG (https://www.gog.com) from its public catalog API, plus its bestselling free games with demos filtered out. Covers, screenshots, genres, platforms and prices (USD at collection time; normalPrice/savings when GOG reports a discount) are GOG's; rating is GOG's average review score out of 5 and ratingCount the number of reviews. The catalog publishes no description, so each description is composed from GOG's genre and developer fields. Links go to each game's GOG store page. This snapshot: ${free} free, ${items.length - free} paid.`,
   };
 }
 
@@ -1116,6 +1699,10 @@ const EXTERNAL_SOURCES = [
     }),
   },
   { key: "steam", file: "games-steam.json", collect: collectSteam },
+  { key: "playstation", file: "ps4-games.json", collect: collectPlayStation },
+  { key: "android", file: "games-android.json", collect: collectAndroid },
+  { key: "ios", file: "games-ios.json", collect: collectIos },
+  { key: "gog", file: "games-gog.json", collect: collectGog },
   { key: "winget", file: "apps-winget.json", collect: collectWinget },
   { key: "homebrew", file: "apps-homebrew.json", collect: collectHomebrew },
 ];

@@ -24,6 +24,9 @@ const SOURCES = new Set([
   "winget",
   "homebrew",
   "steam",
+  "playstation",
+  "gog",
+  "apple",
   "ps4",
 ]);
 const CATEGORIES = new Set([
@@ -55,7 +58,7 @@ const KINDS = new Set([
   "script",
   "resource",
 ]);
-const PLATFORMS = new Set(["windows", "macos", "linux", "android", "ios", "web", "self-hosted"]);
+const PLATFORMS = new Set(["windows", "macos", "linux", "android", "ios", "web", "self-hosted", "ps4"]);
 
 const problems = [];
 let total = 0;
@@ -85,14 +88,22 @@ function checkResource(item, where, seen) {
   if (item.dealRating !== undefined && !(typeof item.dealRating === "number" && item.dealRating >= 0 && item.dealRating <= 10)) {
     problems.push(`${where}: dealRating must be a number between 0 and 10`);
   }
-  for (const key of ["storeName", "genre"]) {
+  // Rating scales differ per source (5-star stores, Metacritic 0-100,
+  // Steam percent); the label in ratingText carries the scale.
+  if (item.rating !== undefined && !(typeof item.rating === "number" && Number.isFinite(item.rating) && item.rating >= 0 && item.rating <= 100)) {
+    problems.push(`${where}: rating must be a number between 0 and 100`);
+  }
+  if (item.ratingCount !== undefined && !(Number.isInteger(item.ratingCount) && item.ratingCount >= 0)) {
+    problems.push(`${where}: ratingCount must be a non-negative integer`);
+  }
+  for (const key of ["storeName", "genre", "ratingText"]) {
     if (item[key] !== undefined && !(typeof item[key] === "string" && item[key].length > 0)) {
       problems.push(`${where}: ${key} must be a non-empty string`);
     }
   }
   // New games/apps sources only publish https links; older snapshots contain
   // some http homepages, so this check is scoped to the new sources.
-  if (["itch", "freetogame", "cheapshark", "winget", "homebrew", "steam"].includes(item.source)) {
+  if (["itch", "freetogame", "cheapshark", "winget", "homebrew", "steam", "playstation", "gog", "apple", "fdroid"].includes(item.source)) {
     for (const key of ["homepage", "icon", "download"]) {
       if (item[key] !== undefined && !/^https:\/\//.test(item[key])) {
         problems.push(`${where}: ${key} must be https`);
