@@ -1,0 +1,141 @@
+#!/usr/bin/env node
+/**
+ * Validates every committed snapshot. Run locally with `node scripts/validate.mjs`
+ * and in CI before the collector's changes are committed.
+ *
+ * Handles three shapes: resource snapshots (`items[]`), alternatives (`groups[]`),
+ * and the health/history files written by scripts/linkcheck.mjs and collect.mjs.
+ */
+import { readdir, readFile } from "node:fs/promises";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const DATA_DIR = join(dirname(fileURLToPath(import.meta.url)), "..", "public", "data");
+const REQUIRED = ["id", "title", "url", "source", "category", "kind"];
+const SOURCES = new Set(["github", "huggingface", "curated"]);
+const CATEGORIES = new Set([
+  "prompts",
+  "skills",
+  "tools",
+  "ai",
+  "hacking",
+  "scripts",
+  "apps",
+  "opensource",
+  "huggingface",
+  "developers",
+]);
+const KINDS = new Set([
+  "repo",
+  "model",
+  "dataset",
+  "space",
+  "prompt",
+  "skill",
+  "agent",
+  "mcp",
+  "tool",
+  "app",
+  "script",
+  "resource",
+]);
+const PLATFORMS = new Set(["windows", "macos", "linux", "android", "ios", "web", "self-hosted"]);
+
+const problems = [];
+let total = 0;
+let files = 0;
+
+function checkResource(item, where, seen) {
+  for (const key of REQUIRED) {
+    if (!item[key]) problems.push(`${where}: missing "${key}"`);
+  }
+  if (!/^https:\/\//.test(item.url ?? "")) problems.push(`${where}: url must be https`);
+  if (item.source && !SOURCES.has(item.source)) problems.push(`${where}: unknown source "${item.source}"`);
+  if (item.category && !CATEGORIES.has(item.category)) problems.push(`${where}: unknown category "${item.category}"`);
+  if (item.kind && !KINDS.has(item.kind)) problems.push(`${where}: unknown kind "${item.kind}"`);
+  for (const platform of item.platforms ?? []) {
+    if (!PLATFORMS.has(platform)) problems.push(`${where}: unknown platform "${platform}"`);
+  }
+  if (seen) {
+    if (seen.has(item.id)) problems.push(`${where}: duplicate id "${item.id}"`);
+    seen.add(item.id);
+  }
+  total++;
+}
+
+const entries = (await readdir(DATA_DIR)).filter((file) => file.endsWith(".json")).sort();
+if (entries.length === 0) problems.push("public/data contains no JSON files");
+
+for (const file of entries) {
+  let data;
+  try {
+    data = JSON.parse(await readFile(join(DATA_DIR, file), "utf8"));
+  } catch (error) {
+    problems.push(`${file}: invalid JSON (${error.message})`);
+    continue;
+  }
+  files++;
+
+  if (Array.isArray(data.groups)) {
+    data.groups.forEach((group, index) => {
+      const where = `${file}.groups[${index}]`;
+      for (const key of ["id", "target", "targetUrl", "targetNote", "category"]) {
+        if (!group[key]) problems.push(`${where}: missing "${key}"`);
+      }
+      if (!/^https:\/\//.test(group.targetUrl ?? "")) problems.push(`${where}: targetUrl must be https`);
+      if (!Array.isArray(group.alternatives) || group.alternatives.length === 0) {
+        problems.push(`${where}: alternatives must be a non-empty array`);
+        return;
+      }
+      group.alternatives.forEach((item, altIndex) => checkResource(item, `${where}.alternatives[${altIndex}]`));
+    });
+    console.log(`${file.padEnd(28)} ${String(data.groups.length).padStart(4)} groups`);
+    continue;
+  }
+
+  if (Array.isArray(data.snapshots)) {
+    if (!data.generatedAt) problems.push(`${file}: missing generatedAt`);
+    data.snapshots.forEach((snapshot, index) => {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(snapshot.date ?? "")) {
+        problems.push(`${file}.snapshots[${index}]: date must be YYYY-MM-DD`);
+      }
+      if (!snapshot.stars || typeof snapshot.stars !== "object") {
+        problems.push(`${file}.snapshots[${index}]: stars must be an object`);
+      }
+    });
+    console.log(`${file.padEnd(28)} ${String(data.snapshots.length).padStart(4)} snapshots`);
+    continue;
+  }
+
+  if (Array.isArray(data.entries)) {
+    if (!data.generatedAt) problems.push(`${file}: missing generatedAt`);
+    data.entries.forEach((entry, index) => {
+      const where = `${file}.entries[${index}]`;
+      if (!/^https:\/\//.test(entry.url ?? "")) problems.push(`${where}: url must be https`);
+      if (typeof entry.ok !== "boolean") problems.push(`${where}: ok must be a boolean`);
+      if (!entry.checkedAt) problems.push(`${where}: missing checkedAt`);
+    });
+    console.log(`${file.padEnd(28)} ${String(data.entries.length).padStart(4)} links`);
+    continue;
+  }
+
+  if (!Array.isArray(data.items)) {
+    problems.push(`${file}: unrecognised shape (expected items[], groups[], entries[] or snapshots[])`);
+    continue;
+  }
+  if (!data.generatedAt) problems.push(`${file}: missing generatedAt`);
+
+  const seen = new Set();
+  data.items.forEach((item, index) => checkResource(item, `${file}[${index}]`, seen));
+  if (data.items.length === 0) problems.push(`${file}: no records`);
+  console.log(`${file.padEnd(28)} ${String(data.items.length).padStart(4)} records`);
+}
+
+if (total === 0) problems.push("no records collected at all");
+
+if (problems.length) {
+  console.error(`\n✗ ${problems.length} problem(s):`);
+  for (const problem of problems.slice(0, 50)) console.error(`  - ${problem}`);
+  process.exit(1);
+}
+console.log(`\n✓ ${total} records across ${files} files`);
