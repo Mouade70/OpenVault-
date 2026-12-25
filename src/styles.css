@@ -2168,15 +2168,27 @@ kbd {
 /* reserve space so the snow bar never covers footer content / controls */
 .has-snow-ground .site-footer { padding-bottom: calc(128px + env(safe-area-inset-bottom, 0px)); }
 .has-snow-ground .back-to-top { bottom: calc(132px + env(safe-area-inset-bottom, 0px)); }
+/* At <=1040px the fixed bottom tab bar (z-index 70, ~73px tall incl. its
+   10px offset) sits over the snow ground (z-index 65), burying the drifts
+   and the snowman and swallowing every drag/tap. Lift the whole snow layer
+   so the drifts pile up behind/above the tab bar instead: the canvas base
+   tucks 3px under the tabs, the surface, snowman and controls stay fully
+   visible and touchable, and the tabs remain clickable. */
+@media (max-width: 1040px) {
+  .snow-ground { bottom: calc(70px + env(safe-area-inset-bottom, 0px)); }
+  .has-snow-ground .site-footer { padding-bottom: calc(200px + env(safe-area-inset-bottom, 0px)); }
+  .has-snow-ground .back-to-top { bottom: calc(202px + env(safe-area-inset-bottom, 0px)); }
+}
 @media (max-width: 720px) {
   .snow-ground { height: 150px; }
   .snow-ground-canvas-wrap { height: 82px; }
   .snowman { width: 74px; margin-left: -37px; }
-  .snow-ground-controls { bottom: calc(118px + env(safe-area-inset-bottom, 0px)); inset-inline-end: 10px; }
-  .snow-ground-hint { bottom: calc(164px + env(safe-area-inset-bottom, 0px)); inset-inline-start: 10px; }
+  /* offsets are relative to the lifted snow layer (see <=1040px rule above) */
+  .snow-ground-controls { bottom: 72px; inset-inline-end: 10px; }
+  .snow-ground-hint { bottom: 122px; inset-inline-start: 10px; }
   .snow-meter { display: none; }
-  .has-snow-ground .site-footer { padding-bottom: calc(150px + env(safe-area-inset-bottom, 0px)); }
-  .has-snow-ground .back-to-top { bottom: calc(172px + env(safe-area-inset-bottom, 0px)); }
+  .has-snow-ground .site-footer { padding-bottom: calc(210px + env(safe-area-inset-bottom, 0px)); }
+  .has-snow-ground .back-to-top { bottom: calc(196px + env(safe-area-inset-bottom, 0px)); }
 }
 @media print {
   .snow-ground { display: none; }
