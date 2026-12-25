@@ -243,7 +243,7 @@ export function CommandPalette({ open, onClose }: { open: boolean; onClose: () =
           <span>
             <CornerDownLeft size={11} /> open
           </span>
-          <span>↑↓ navigate</span>
+          <span>Arrow keys navigate</span>
           <span>Esc close</span>
         </div>
       </div>
