@@ -26,7 +26,7 @@ import {
 } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { ErrorState, LoadingGrid } from "../components/States";
-import { KIND_META, ResourceCard, SourceBadge } from "../components/ResourceCard";
+import { formatPrice, KIND_META, PriceRow, priced, ResourceCard, savingsPercent, sourceLabel, SourceBadge } from "../components/ResourceCard";
 import { AppIcon } from "../components/AppIcon";
 import { categoryById } from "../data/categories";
 import { useData } from "../data/DataContext";
@@ -199,6 +199,10 @@ export function DetailPage({ source, id }: { source: string; id: string }) {
           </div>
 
           <p className="detail-desc">{resource.description}</p>
+
+          <div style={{ marginTop: 12 }}>
+            <PriceRow resource={resource} showRating />
+          </div>
 
           {resource.tags.length > 0 && (
             <div className="row" style={{ marginTop: 16 }}>
@@ -456,8 +460,38 @@ export function DetailPage({ source, id }: { source: string; id: string }) {
             <dl>
               <div className="kv">
                 <dt>Source</dt>
-                <dd>{resource.source === "github" ? "GitHub" : resource.source === "huggingface" ? "Hugging Face" : "Curated"}</dd>
+                <dd>{sourceLabel(resource)}</dd>
               </div>
+              {typeof priced(resource).price === "number" && (
+                <div className="kv">
+                  <dt>Price</dt>
+                  <dd>
+                    {formatPrice(priced(resource).price as number)}
+                    {typeof priced(resource).normalPrice === "number" &&
+                    (priced(resource).normalPrice as number) > (priced(resource).price as number)
+                      ? ` (was ${formatPrice(priced(resource).normalPrice as number)}, -${savingsPercent(resource) ?? 0}%)`
+                      : ""}
+                  </dd>
+                </div>
+              )}
+              {priced(resource).storeName && (
+                <div className="kv">
+                  <dt>Store</dt>
+                  <dd>{priced(resource).storeName}</dd>
+                </div>
+              )}
+              {priced(resource).genre && (
+                <div className="kv">
+                  <dt>Genre</dt>
+                  <dd>{priced(resource).genre}</dd>
+                </div>
+              )}
+              {typeof priced(resource).dealRating === "number" && (
+                <div className="kv">
+                  <dt>Deal rating</dt>
+                  <dd>{(priced(resource).dealRating as number).toFixed(1)}/10</dd>
+                </div>
+              )}
               {resource.owner && (
                 <div className="kv">
                   <dt>Owner</dt>
