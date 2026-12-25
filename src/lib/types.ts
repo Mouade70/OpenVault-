@@ -1,4 +1,4 @@
-export type Source = "github" | "huggingface" | "curated";
+export type Source = "github" | "huggingface" | "curated" | "flathub" | "fdroid";
 
 export type Kind =
   | "repo"
@@ -11,6 +11,7 @@ export type Kind =
   | "mcp"
   | "tool"
   | "app"
+  | "game"
   | "script"
   | "resource";
 
@@ -24,7 +25,8 @@ export type CategoryId =
   | "apps"
   | "opensource"
   | "huggingface"
-  | "developers";
+  | "developers"
+  | "games";
 
 export type Platform = "windows" | "macos" | "linux" | "android" | "ios" | "web" | "self-hosted";
 
@@ -71,6 +73,14 @@ export interface Resource {
   store?: string[];
   /** App Store: "owner/name" when the project is hosted on GitHub. */
   repo?: string;
+  /** Games: icon URL published by Flathub / F-Droid. */
+  icon?: string;
+  /** Games: screenshot URLs published by the source. */
+  screenshots?: string[];
+  /** Games: direct package link (.flatpakref / APK) on the source server. */
+  download?: string;
+  /** Games: installs last month as reported by Flathub (never estimated). */
+  installs?: number;
 }
 
 export interface DataFile {
