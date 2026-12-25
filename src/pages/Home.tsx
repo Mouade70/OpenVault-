@@ -1,4 +1,19 @@
-import { ArrowRight, BadgePercent, Command, Database, Gamepad2, LibraryBig, Search, Sparkles, Store, Wrench } from "lucide-react";
+import {
+  ArrowRight,
+  BadgePercent,
+  Bot,
+  Command,
+  Database,
+  Gamepad2,
+  Joystick,
+  LibraryBig,
+  MonitorSmartphone,
+  Search,
+  Sparkles,
+  Store,
+  Wrench,
+  type LucideIcon,
+} from "lucide-react";
 import { useState } from "react";
 import { ChristmasTree, useChristmasPrefs } from "../components/Christmas";
 import { ResourceGrid } from "../components/ResourceCard";
@@ -13,11 +28,11 @@ import type { Resource } from "../lib/types";
 
 const SUGGESTIONS = ["AI agents", "prompt engineering", "rust cli", "video editor", "text generation"];
 
-const COLLECTIONS = [
-  { name: "AI agents & MCP", id: "agents", note: "Frameworks, MCP servers and skills." },
-  { name: "Free games", id: "free-games", note: "Open-source and free-to-play titles." },
-  { name: "Game deals", id: "game-deals", note: "Current discounts, biggest savings first." },
-  { name: "Desktop apps", id: "desktop-apps", note: "Windows and macOS, winget and Homebrew included." },
+const COLLECTIONS: { name: string; id: string; note: string; icon: LucideIcon }[] = [
+  { name: "AI agents & MCP", id: "agents", note: "Frameworks, MCP servers and skills.", icon: Bot },
+  { name: "Free games", id: "free-games", note: "Open-source and free-to-play titles.", icon: Joystick },
+  { name: "Game deals", id: "game-deals", note: "Current discounts, biggest savings first.", icon: BadgePercent },
+  { name: "Desktop apps", id: "desktop-apps", note: "Windows and macOS, winget and Homebrew included.", icon: MonitorSmartphone },
 ];
 
 function Section({
@@ -40,7 +55,7 @@ function Section({
           <p>{note}</p>
         </div>
         <a className="section-link" href={href(to)}>
-          View all <ArrowRight size={13} />
+          View all <ArrowRight size={13} className="rtl-flip" />
         </a>
       </div>
       <ResourceGrid items={items} />
@@ -82,6 +97,13 @@ export function HomePage() {
   );
   const updated = take(sortResources(items, "updated"), 4);
   const apps = take(items.filter((item) => item.kind === "app" && item.platforms?.length), 4);
+  const games = take(
+    sortResources(
+      items.filter((item) => item.kind === "game" && (item.screenshots?.length || item.icon)),
+      "likes",
+    ),
+    4,
+  );
 
   const stats = [
     { label: t("home.statsResources"), value: compact(items.length) },
@@ -94,8 +116,10 @@ export function HomePage() {
     <div className="container page">
       <section className={`hero${showTree ? " hero-with-tree" : ""}`}>
         <div className="hero-copy">
-        <p className="eyebrow">{t("home.eyebrow")}</p>
-        <h1 className="display" style={{ marginTop: 14 }}>
+        <p className="hero-eyebrow">
+          <Sparkles size={12} aria-hidden="true" /> {t("home.eyebrow")}
+        </p>
+        <h1 className="display">
           {t("home.title")}
         </h1>
         <p className="lede">{t("home.subtitle")}</p>
@@ -141,13 +165,19 @@ export function HomePage() {
 
       {loading ? (
         <div className="skeleton-grid" style={{ marginTop: 34 }} aria-busy="true">
-          {Array.from({ length: 4 }, (_, index) => (
-            <div className="skeleton" key={index} />
+          {Array.from({ length: 6 }, (_, index) => (
+            <div className="skeleton" key={index} aria-hidden="true"><span className="skeleton-line skeleton-line-short" /><span className="skeleton-line skeleton-line-title" /><span className="skeleton-line" /></div>
           ))}
         </div>
       ) : (
         <>
           <Section title={t("home.trending")} note={t("home.trendingNote")} to="/trending" items={trending} />
+          <Section
+            title={t("nav.games")}
+            note="Cover-first picks: free-to-play, indie and discounted titles, labelled by source."
+            to="/games"
+            items={games}
+          />
           <Section title={t("home.models")} note={t("home.modelsNote")} to="/huggingface?type=models" items={models} />
           <Section
             title={t("home.openSource")}
@@ -168,7 +198,7 @@ export function HomePage() {
                 <p>{t("home.collectionsNote")}</p>
               </div>
               <a className="section-link" href={href("/collections")}>
-                View all <ArrowRight size={13} />
+                View all <ArrowRight size={13} className="rtl-flip" />
               </a>
             </div>
             <div className="grid-3">
@@ -178,7 +208,9 @@ export function HomePage() {
                   key={collection.name}
                   href={href(`/collections?c=${collection.id}`)}
                 >
-                  <Sparkles size={16} />
+                  <span className="tile-icon" aria-hidden="true">
+                    <collection.icon size={17} strokeWidth={1.9} />
+                  </span>
                   <span className="category-tile-name">{collection.name}</span>
                   <span className="category-tile-meta">{collection.note}</span>
                 </a>
@@ -191,51 +223,51 @@ export function HomePage() {
       <section className="section">
         <div className="grid-3">
           <a className="source-panel" href={href("/store")}>
-            <Store size={18} style={{ color: "var(--text-muted)" }} />
+            <span className="tile-icon" aria-hidden="true"><Store size={17} strokeWidth={1.9} /></span>
             <h3>{t("nav.store")}</h3>
             <p>Curated open-source applications with real platform and licence metadata, linked to their official source.</p>
             <span className="section-link">
-              Browse apps <ArrowRight size={13} />
+              Browse apps <ArrowRight size={13} className="rtl-flip" />
             </span>
           </a>
           <a className="source-panel" href={href("/toolkit")}>
-            <Wrench size={18} style={{ color: "var(--text-muted)" }} />
+            <span className="tile-icon" aria-hidden="true"><Wrench size={17} strokeWidth={1.9} /></span>
             <h3>{t("nav.toolkit")}</h3>
             <p>Twelve utilities that run entirely in this tab: hashes, JSON, JWT, diff, Base64, timestamps and more.</p>
             <span className="section-link">
-              Open toolkit <ArrowRight size={13} />
+              Open toolkit <ArrowRight size={13} className="rtl-flip" />
             </span>
           </a>
           <a className="source-panel" href={href("/prompts")}>
-            <Sparkles size={18} style={{ color: "var(--text-muted)" }} />
+            <span className="tile-icon" aria-hidden="true"><Sparkles size={17} strokeWidth={1.9} /></span>
             <h3>{t("nav.prompts")}</h3>
             <p>Original prompts with a local playground. Nothing is sent to a model provider from this site.</p>
             <span className="section-link">
-              Open workspace <ArrowRight size={13} />
+              Open workspace <ArrowRight size={13} className="rtl-flip" />
             </span>
           </a>
           <a className="source-panel" href={href("/games")}>
-            <Gamepad2 size={18} style={{ color: "var(--text-muted)" }} />
+            <span className="tile-icon" aria-hidden="true"><Gamepad2 size={17} strokeWidth={1.9} /></span>
             <h3>{t("nav.games")}</h3>
             <p>Open-source and indie games, free-to-play picks and current store deals, each labelled by source.</p>
             <span className="section-link">
-              Browse games <ArrowRight size={13} />
+              Browse games <ArrowRight size={13} className="rtl-flip" />
             </span>
           </a>
           <a className="source-panel" href={href("/collections")}>
-            <LibraryBig size={18} style={{ color: "var(--text-muted)" }} />
+            <span className="tile-icon" aria-hidden="true"><LibraryBig size={17} strokeWidth={1.9} /></span>
             <h3>{t("nav.collections")}</h3>
             <p>Editorial collections filtered over the catalog with real counts, plus your own from the vault.</p>
             <span className="section-link">
-              Open collections <ArrowRight size={13} />
+              Open collections <ArrowRight size={13} className="rtl-flip" />
             </span>
           </a>
           <a className="source-panel" href={href("/sources")}>
-            <Database size={18} style={{ color: "var(--text-muted)" }} />
+            <span className="tile-icon" aria-hidden="true"><Database size={17} strokeWidth={1.9} /></span>
             <h3>{t("nav.sources")}</h3>
             <p>Every integrated source with its method, limits and attribution — and what is not integrated, and why.</p>
             <span className="section-link">
-              <BadgePercent size={13} /> How the data works <ArrowRight size={13} />
+              <BadgePercent size={13} /> How the data works <ArrowRight size={13} className="rtl-flip" />
             </span>
           </a>
         </div>
