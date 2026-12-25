@@ -1,18 +1,12 @@
-import { ArrowRight, BadgePercent, Download, Gamepad2, Search, ShieldCheck } from "lucide-react";
-import { useMemo, useState } from "react";
-import {
-  isFreeResource,
-  isOnSale,
-  PriceRow,
-  priced,
-  savingsPercent,
-  SOURCE_LABELS,
-} from "../components/ResourceCard";
+import { Gamepad2, Search } from "lucide-react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { isFreeResource, isOnSale, priced, savingsPercent } from "../components/ResourceCard";
+import { CoverCard, FeaturedHero, Shelf, ShowMore, StoreSkeleton } from "../components/StoreUI";
 import { EmptyState } from "../components/States";
 import { useData } from "../data/DataContext";
 import { useI18n } from "../i18n";
 import { useSeo } from "../lib/hooks";
-import { detailPath, href } from "../lib/router";
+import { href } from "../lib/router";
 import { searchWithin } from "../lib/search";
 import type { Resource } from "../lib/types";
 
@@ -63,77 +57,11 @@ type SourceFilter = (typeof SOURCES)[number]["id"];
 type PriceFilter = "all" | "free" | "sale";
 type SortMode = "installs" | "savings" | "price" | "title" | "rating";
 
-function GameCard({ resource }: { resource: Resource }) {
-  const item = priced(resource);
-  const source = resource.source as string;
-  return (
-    <article className="card store-card game-card">
-      {(resource.screenshots?.[0] ?? resource.icon) && (
-        <img className="game-cover" src={resource.screenshots?.[0] ?? resource.icon} alt="" loading="lazy" />
-      )}
-      <div className="store-head">
-        {resource.icon ? (
-          <img
-            src={resource.icon}
-            alt=""
-            width={44}
-            height={44}
-            loading="lazy"
-            style={{ borderRadius: 10, flexShrink: 0, objectFit: "cover" }}
-          />
-        ) : (
-          <span className="app-icon" aria-hidden="true">
-            <Gamepad2 size={20} />
-          </span>
-        )}
-        <div className="store-head-text">
-          <h3 className="store-name">
-            <a href={href(detailPath(resource.source, resource.id))}>{resource.title}</a>
-          </h3>
-          <p className="store-dev">{resource.owner ?? SOURCE_LABELS[source] ?? "Game"}</p>
-        </div>
-        {isOnSale(resource) && (
-          <span className="badge badge-good" title="Currently on sale">
-            <BadgePercent size={12} /> -{savingsPercent(resource) ?? 0}%
-          </span>
-        )}
-      </div>
-      <p className="card-desc">{resource.story ?? resource.description}</p>
-      <PriceRow resource={resource} showRating />
-      <div className="platform-chips">
-        <span className="platform-chip">{SOURCE_LABELS[source] ?? source}</span>
-        {isFreeResource(resource) && typeof item.price !== "number" && (
-          <span className="platform-chip">Free</span>
-        )}
-        {(resource.platforms ?? []).map((platform) => (
-          <span className="platform-chip" key={platform}>
-            {platform}
-          </span>
-        ))}
-        {(resource.store ?? []).slice(0, 2).map((genre) => (
-          <span className="platform-chip" key={genre}>
-            {genre}
-          </span>
-        ))}
-      </div>
-      <div className="card-meta">
-        {resource.license && (
-          <span className="metric" title="License">
-            <ShieldCheck /> {resource.license}
-          </span>
-        )}
-        {typeof resource.installs === "number" && (
-          <span className="metric" title="Installs last month, as reported by Flathub">
-            <Download /> {resource.installs.toLocaleString()}
-          </span>
-        )}
-        <span className="spacer" />
-        <a className="section-link" href={href(detailPath(resource.source, resource.id))}>
-          Details <ArrowRight size={12} />
-        </a>
-      </div>
-    </article>
-  );
+/** Normalised 0–5 score for sorting shelves (source scale honoured). */
+function scoreOf(game: Resource): number {
+  if (typeof game.metacritic === "number") return game.metacritic / 20;
+  if (typeof game.rating === "number") return game.rating <= 5 ? game.rating : game.rating / 20;
+  return -1;
 }
 
 export function GamesPage() {
@@ -148,6 +76,7 @@ export function GamesPage() {
   const [price, setPrice] = useState<PriceFilter>("all");
   const [sort, setSort] = useState<SortMode>("installs");
   const [platform, setPlatform] = useState<PlatformFilter>("all");
+  const [visible, setVisible] = useState(60);
 
   const games = useMemo(() => items.filter((item) => item.kind === "game"), [items]);
 
@@ -195,6 +124,35 @@ export function GamesPage() {
     setPrice("all");
     setPlatform("all");
   };
+
+  useEffect(() => setVisible(60), [query, source, price, sort, platform]);
+  const catalogueRef = useRef<HTMLDivElement>(null);
+  const showShelves = !query.trim() && source === "all" && platform === "all" && price === "all" && !loading;
+  const goCatalogue = (apply: () => void) => () => {
+    apply();
+    requestAnimationFrame(() =>
+      catalogueRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }),
+    );
+  };
+
+  const shelves = useMemo(() => {
+    const byScore = [...games].sort((a, b) => scoreOf(b) - scoreOf(a) || (b.ratingCount ?? 0) - (a.ratingCount ?? 0));
+    const hero = byScore.find((game) => game.screenshots?.length || game.icon) ?? byScore[0];
+    return {
+      hero,
+      topRated: byScore.filter((game) => scoreOf(game) > 0).slice(0, 12),
+      free: games.filter(isFreeResource).sort((a, b) => scoreOf(b) - scoreOf(a)).slice(0, 12),
+      sale: games
+        .filter(isOnSale)
+        .sort((a, b) => (savingsPercent(b) ?? 0) - (savingsPercent(a) ?? 0))
+        .slice(0, 12),
+      openSource: games
+        .filter((game) => game.source === "flathub" || game.source === "fdroid")
+        .sort((a, b) => (b.installs ?? -1) - (a.installs ?? -1))
+        .slice(0, 12),
+      indie: games.filter((game) => game.source === "itch").slice(0, 12),
+    };
+  }, [games]);
 
   return (
     <div className="container page">
@@ -278,17 +236,92 @@ export function GamesPage() {
         </div>
       </div>
 
+      {showShelves && shelves.hero && (
+        <>
+          <FeaturedHero resource={shelves.hero} eyebrow="Featured game" />
+          {shelves.topRated.length >= 4 && (
+            <Shelf
+              title="Top rated"
+              subtitle="Highest scores reported by their stores"
+              seeAll={{ onClick: goCatalogue(() => setSort("rating")) }}
+            >
+              {shelves.topRated.map((game) => (
+                <div className="shelf-card-cover" key={`${game.source}:${game.id}`}>
+                  <CoverCard resource={game} />
+                </div>
+              ))}
+            </Shelf>
+          )}
+          {shelves.free.length >= 4 && (
+            <Shelf
+              title="Free to play"
+              subtitle="No price tag — open-source and free-to-play picks"
+              seeAll={{ onClick: goCatalogue(() => setPrice("free")) }}
+            >
+              {shelves.free.map((game) => (
+                <div className="shelf-card-cover" key={`${game.source}:${game.id}`}>
+                  <CoverCard resource={game} />
+                </div>
+              ))}
+            </Shelf>
+          )}
+          {shelves.sale.length >= 4 && (
+            <Shelf
+              title="On sale now"
+              subtitle="Biggest current discounts first"
+              seeAll={{
+                onClick: goCatalogue(() => {
+                  setPrice("sale");
+                  setSort("savings");
+                }),
+              }}
+            >
+              {shelves.sale.map((game) => (
+                <div className="shelf-card-cover" key={`${game.source}:${game.id}`}>
+                  <CoverCard resource={game} />
+                </div>
+              ))}
+            </Shelf>
+          )}
+          {shelves.openSource.length >= 4 && (
+            <Shelf
+              title="Open-source games"
+              subtitle="From Flathub and F-Droid, most installed first"
+              seeAll={{ onClick: goCatalogue(() => setSource("flathub")) }}
+            >
+              {shelves.openSource.map((game) => (
+                <div className="shelf-card-cover" key={`${game.source}:${game.id}`}>
+                  <CoverCard resource={game} />
+                </div>
+              ))}
+            </Shelf>
+          )}
+          {shelves.indie.length >= 4 && (
+            <Shelf
+              title="Indie on itch.io"
+              subtitle="Creator-priced indie games"
+              seeAll={{ onClick: goCatalogue(() => setSource("itch")) }}
+            >
+              {shelves.indie.map((game) => (
+                <div className="shelf-card-cover" key={`${game.source}:${game.id}`}>
+                  <CoverCard resource={game} />
+                </div>
+              ))}
+            </Shelf>
+          )}
+        </>
+      )}
+
+      <div ref={catalogueRef} className="catalogue-head">
+        <h2 className="shelf-title">{showShelves ? "All games" : "Results"}</h2>
+      </div>
       <p className="small faint" style={{ marginBottom: 14 }}>
         {filtered.length} {filtered.length === 1 ? "game" : "games"}
         {price === "sale" ? " on sale" : price === "free" ? " free" : ""}
       </p>
 
       {loading ? (
-        <div className="skeleton-grid" aria-busy="true">
-          {Array.from({ length: 6 }, (_, index) => (
-            <div className="skeleton" key={index} />
-          ))}
-        </div>
+        <StoreSkeleton variant="cover" count={6} />
       ) : filtered.length === 0 ? (
         <EmptyState
           title={t("state.noResults")}
@@ -304,11 +337,14 @@ export function GamesPage() {
           }
         />
       ) : (
-        <div className="grid">
-          {filtered.map((game) => (
-            <GameCard key={`${game.source}:${game.id}`} resource={game} />
-          ))}
-        </div>
+        <>
+          <div className="store-grid">
+            {filtered.slice(0, visible).map((game) => (
+              <CoverCard key={`${game.source}:${game.id}`} resource={game} showDesc />
+            ))}
+          </div>
+          <ShowMore shown={Math.min(visible, filtered.length)} total={filtered.length} noun="games" onMore={() => setVisible((v) => v + 60)} />
+        </>
       )}
 
       <div className="notice" style={{ marginTop: 26 }}>
