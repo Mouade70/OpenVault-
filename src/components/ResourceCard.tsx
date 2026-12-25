@@ -1,32 +1,12 @@
-import {
-  AppWindow,
-  BadgePercent,
-  Bookmark,
-  Boxes,
-  Brain,
-  Clock,
-  Download,
-  FileCode2,
-  GitFork,
-  Gamepad2,
-  Gift,
-  Github,
-  GraduationCap,
-  Heart,
-  Joystick,
-  Layers,
-  Package,
-  ShieldCheck,
-  Sparkles,
-  Star,
-  Terminal,
-  Wrench,
-  type LucideIcon,
-} from "lucide-react";
+import { Clock, Download, GitFork, Heart, Package, ShieldCheck, Star } from "lucide-react";
 import { compact, relativeTime } from "../lib/format";
 import { detailPath, href } from "../lib/router";
-import { isBookmarked, toggleBookmark, useVault } from "../lib/store";
 import type { Resource } from "../lib/types";
+import { AppIcon } from "./AppIcon";
+import { cleanText, KIND_META, SaveButton, sourceLabel, SourceBadge } from "./cardShared";
+import { AppRow, CoverCard, GetButton, PricePill, RatingStars } from "./StoreUI";
+
+export { cleanText, KIND_META, SaveButton, SOURCE_LABELS, sourceLabel, SourceBadge } from "./cardShared";
 
 /**
  * Commerce / catalogue fields added by the itch.io, FreeToGame, CheapShark,
@@ -35,26 +15,12 @@ import type { Resource } from "../lib/types";
  * carries the same optional fields this stays compatible.
  */
 export interface PricedResource extends Resource {
-  /** Current price in USD. 0 means free. Undefined: no price published. */
   price?: number;
-  /** Regular (pre-sale) price in USD, when the source publishes one. */
   normalPrice?: number;
-  /** Discount percentage (0-100), when the source publishes one. */
   savings?: number;
-  /** CheapShark deal rating (0-10), when available. */
   dealRating?: number;
-  /** Store the deal is at (Steam, GOG, ...), when available. */
   storeName?: string;
-  /** Primary genre, when the source publishes one. */
   genre?: string;
-}
-
-/** Card copy without embedded emoji: UI chrome uses real icons only. */
-export function cleanText(value: string): string {
-  return value
-    .replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}\u{200D}]/gu, "")
-    .replace(/\s{2,}/g, " ")
-    .trim();
 }
 
 export function priced(resource: Resource): PricedResource {
@@ -98,124 +64,20 @@ export function savingsPercent(resource: Resource): number | null {
   return null;
 }
 
-export const SOURCE_LABELS: Record<string, string> = {
-  github: "GitHub",
-  huggingface: "Hugging Face",
-  curated: "Curated",
-  flathub: "Flathub",
-  fdroid: "F-Droid",
-  itch: "itch.io",
-  freetogame: "FreeToGame",
-  cheapshark: "CheapShark deals",
-  winget: "winget",
-  homebrew: "Homebrew",
-  steam: "Steam",
-  ps4: "PS4 Homebrew",
-  ps5: "PS5 Homebrew",
-  playstation: "PlayStation Store",
-  gog: "GOG",
-  apple: "App Store",
-};
-
-const SOURCE_META: Record<string, { label: string; icon: LucideIcon; className: string }> = {
-  github: { label: "GitHub", icon: Github, className: "badge-github" },
-  huggingface: { label: "Hugging Face", icon: Boxes, className: "badge-huggingface" },
-  curated: { label: "Curated", icon: Sparkles, className: "badge-curated" },
-  flathub: { label: "Flathub", icon: Gamepad2, className: "badge-curated" },
-  fdroid: { label: "F-Droid", icon: Gamepad2, className: "badge-curated" },
-  itch: { label: "itch.io", icon: Joystick, className: "badge-curated" },
-  freetogame: { label: "FreeToGame", icon: Gift, className: "badge-good" },
-  cheapshark: { label: "Deal", icon: BadgePercent, className: "badge-warn" },
-  winget: { label: "winget", icon: Package, className: "badge-curated" },
-  homebrew: { label: "Homebrew", icon: Terminal, className: "badge-curated" },
-  steam: { label: "Steam", icon: Gamepad2, className: "badge-curated" },
-  ps4: { label: "PS4", icon: Joystick, className: "badge-curated" },
-  ps5: { label: "PS5", icon: Joystick, className: "badge-curated" },
-  playstation: { label: "PlayStation", icon: Joystick, className: "badge-curated" },
-  gog: { label: "GOG", icon: Gamepad2, className: "badge-curated" },
-  apple: { label: "iOS", icon: Gamepad2, className: "badge-curated" },
-};
-
-export const KIND_META: Record<string, { label: string; icon: LucideIcon }> = {
-  repo: { label: "Repository", icon: Github },
-  model: { label: "Model", icon: Brain },
-  dataset: { label: "Dataset", icon: Layers },
-  space: { label: "Space", icon: AppWindow },
-  prompt: { label: "Prompt library", icon: FileCode2 },
-  agent: { label: "Agent", icon: Sparkles },
-  mcp: { label: "MCP server", icon: Package },
-  skill: { label: "Skill", icon: Sparkles },
-  tool: { label: "Tool", icon: Wrench },
-  app: { label: "App", icon: AppWindow },
-  game: { label: "Game", icon: Gamepad2 },
-  script: { label: "Script", icon: Terminal },
-  resource: { label: "Resource", icon: GraduationCap },
-};
-
-export function sourceLabel(resource: Resource): string {
-  return SOURCE_LABELS[resource.source as string] ?? SOURCE_META[resource.source as string]?.label ?? "Resource";
-}
-
-export function SourceBadge({ resource }: { resource: Resource }) {
-  const meta = SOURCE_META[resource.source as string] ?? SOURCE_META.curated;
-  const Icon = meta.icon;
-  return (
-    <span className={`badge ${meta.className}`}>
-      <Icon /> {meta.label}
-    </span>
-  );
-}
-
-export function SaveButton({ resource, className = "card-save" }: { resource: Resource; className?: string }) {
-  const vault = useVault();
-  const saved = isBookmarked(vault, resource);
-  return (
-    <button
-      type="button"
-      className={className}
-      aria-pressed={saved}
-      aria-label={saved ? `Remove ${resource.title} from bookmarks` : `Bookmark ${resource.title}`}
-      title={saved ? "Remove bookmark" : "Bookmark"}
-      onClick={(event) => {
-        event.preventDefault();
-        event.stopPropagation();
-        toggleBookmark(resource);
-      }}
-    >
-      <Bookmark size={16} fill={saved ? "currentColor" : "none"} />
-    </button>
-  );
-}
-
-/** Sale / normal price, savings badge and store, when the source publishes them. */
+/** Sale / normal price, savings, rating stars and store, when published. */
 export function PriceRow({ resource, showRating = false }: { resource: Resource; showRating?: boolean }) {
   const item = priced(resource);
-  const savings = savingsPercent(resource);
-  const hasPrice = typeof item.price === "number";
-  if (!hasPrice && !item.storeName && !item.genre && !(showRating && (resource.ratingText || typeof resource.rating === "number" || typeof resource.metacritic === "number"))) return null;
+  const hasRating =
+    showRating &&
+    (typeof resource.rating === "number" || resource.ratingText || typeof resource.metacritic === "number");
+  if (typeof item.price !== "number" && !item.storeName && !item.genre && !hasRating && !isFreeResource(resource)) {
+    return null;
+  }
   return (
     <div className="price-row">
-      {hasPrice && <span className="price-now">{formatPrice(item.price as number)}</span>}
-      {typeof item.normalPrice === "number" &&
-        typeof item.price === "number" &&
-        item.normalPrice > item.price && (
-          <span className="price-was">{formatPrice(item.normalPrice)}</span>
-        )}
-      {savings !== null && savings > 0 && <span className="badge badge-good">-{savings}%</span>}
+      <PricePill resource={resource} showCurrent />
       {item.storeName && <span className="price-store">at {item.storeName}</span>}
-      {showRating && (typeof resource.rating === "number" || resource.ratingText) && (
-        <span className="price-store" title="Rating as reported by the source">
-          <Star size={12} /> {resource.ratingText ?? resource.rating}
-          {typeof resource.ratingCount === "number" && resource.ratingCount > 0
-            ? ` (${compact(resource.ratingCount)})`
-            : ""}
-        </span>
-      )}
-      {showRating && typeof resource.metacritic === "number" && (
-        <span className="price-store" title="Metascore as reported by the source">
-          Metacritic {resource.metacritic}
-        </span>
-      )}
+      {hasRating && <RatingStars resource={resource} />}
       {showRating && typeof item.dealRating === "number" && (
         <span className="price-store" title="CheapShark deal rating">
           Deal rating {item.dealRating.toFixed(1)}/10
@@ -236,56 +98,43 @@ export function DownloadRow({ resource }: { resource: Resource }) {
           <Download size={13} /> Direct download
         </a>
       )}
-      {resource.install && <code className="tag" title="Install command">{resource.install}</code>}
+      {resource.install && (
+        <code className="tag" title="Install command">
+          {resource.install}
+        </code>
+      )}
       {resource.version && <span className="price-store">v{resource.version}</span>}
     </div>
   );
 }
 
+/**
+ * Storefront card. Games get the uniform landscape-cover treatment, apps
+ * the squircle-icon row; everything else keeps a content card with a
+ * squircle icon/monogram, full wrapping title (never ellipsised),
+ * subtitle, metrics and an Open/GET pill + save in the footer.
+ */
 export function ResourceCard({ resource }: { resource: Resource }) {
-  const kind = KIND_META[resource.kind];
-  const KindIcon = kind?.icon ?? Package;
-  const cover =
-    resource.kind === "game" ? (resource.screenshots?.[0] ?? resource.icon) : undefined;
-  const appIcon = !cover && resource.kind === "app" ? resource.icon : undefined;
-  const savings = savingsPercent(resource);
-  return (
-    <article className={`card${cover ? " card-cover-first" : ""}`}>
-      {cover && (
-        <div className="card-cover-wrap">
-          <img className="card-cover" src={cover} alt="" loading="lazy" decoding="async" />
-          <span className="card-cover-scrim" aria-hidden="true" />
-          <span className="card-cover-badge">
-            <SourceBadge resource={resource} />
-          </span>
-          {savings !== null && savings > 0 && (
-            <span className="card-cover-sale">-{savings}%</span>
-          )}
-        </div>
-      )}
+  if (resource.kind === "game") return <CoverCard resource={resource} showDesc />;
+  if (resource.kind === "app") return <AppRow resource={resource} card />;
 
-      <div className="card-head">
-        {appIcon ? (
-          <img className="card-app-icon" src={appIcon} alt="" loading="lazy" decoding="async" />
-        ) : (
-          !cover && (
-            <span className="card-kind-icon" aria-hidden="true">
-              <KindIcon size={17} strokeWidth={1.9} />
-            </span>
-          )
-        )}
-        <span className="card-head-text">
-          <h3 className="card-title">
+  const kind = KIND_META[resource.kind];
+  return (
+    <article className="card resource-card">
+      <div className="store-card-head">
+        <AppIcon resource={resource} size={44} />
+        <div className="store-card-text">
+          <h3 className="store-title">
             <a href={href(detailPath(resource.source, resource.id))}>{cleanText(resource.title)}</a>
           </h3>
-          <span className="card-owner">
-            {resource.owner ?? kind?.label ?? sourceLabel(resource)}
-          </span>
-        </span>
-        {!cover && <SourceBadge resource={resource} />}
+          <p className="store-subtitle">
+            {resource.owner ? `${resource.owner} · ` : ""}
+            {kind?.label ?? sourceLabel(resource)}
+          </p>
+        </div>
       </div>
 
-      <p className="card-desc">{cleanText(resource.description)}</p>
+      <p className="store-desc">{cleanText(resource.description)}</p>
 
       <PriceRow resource={resource} showRating />
       <DownloadRow resource={resource} />
@@ -325,6 +174,11 @@ export function ResourceCard({ resource }: { resource: Resource }) {
             <Heart /> {compact(resource.likes)}
           </span>
         )}
+        {typeof resource.installs === "number" && (
+          <span className="metric" title="Installs last month, as reported by the source">
+            <Download /> {compact(resource.installs)}
+          </span>
+        )}
         {resource.language && (
           <span className="metric">
             <span className="lang-dot" aria-hidden="true" />
@@ -348,7 +202,13 @@ export function ResourceCard({ resource }: { resource: Resource }) {
         )}
       </div>
 
-      <SaveButton resource={resource} />
+      <div className="store-card-foot resource-card-foot">
+        <SourceBadge resource={resource} />
+        <span className="store-card-actions">
+          <GetButton resource={resource} />
+          <SaveButton resource={resource} className="store-save" />
+        </span>
+      </div>
     </article>
   );
 }
