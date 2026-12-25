@@ -31,11 +31,12 @@ const SOURCES = [
   { id: "itch", label: "itch.io" },
   { id: "freetogame", label: "FreeToGame" },
   { id: "cheapshark", label: "Deals" },
+  { id: "steam", label: "Steam" },
 ] as const;
 
 type SourceFilter = (typeof SOURCES)[number]["id"];
 type PriceFilter = "all" | "free" | "sale";
-type SortMode = "installs" | "savings" | "price" | "title";
+type SortMode = "installs" | "savings" | "price" | "title" | "rating";
 
 function GameCard({ resource }: { resource: Resource }) {
   const item = priced(resource);
@@ -69,7 +70,7 @@ function GameCard({ resource }: { resource: Resource }) {
           </span>
         )}
       </div>
-      <p className="card-desc">{resource.description}</p>
+      <p className="card-desc">{resource.story ?? resource.description}</p>
       <PriceRow resource={resource} showRating />
       <div className="platform-chips">
         <span className="platform-chip">{SOURCE_LABELS[source] ?? source}</span>
@@ -142,6 +143,13 @@ export function GamesPage() {
       case "price":
         list.sort((a, b) => priceOf(a) - priceOf(b) || a.title.localeCompare(b.title));
         break;
+      case "rating":
+        list.sort(
+          (a, b) =>
+            (b.metacritic ?? b.rating ?? -1) - (a.metacritic ?? a.rating ?? -1) ||
+            a.title.localeCompare(b.title),
+        );
+        break;
       case "title":
         list.sort((a, b) => a.title.localeCompare(b.title));
         break;
@@ -164,7 +172,7 @@ export function GamesPage() {
         <h1 className="h1">{t("nav.games")}</h1>
         <p className="lede">
           {games.length} games: open-source titles from Flathub and F-Droid, indie games from itch.io,
-          free-to-play picks from FreeToGame and current store deals via CheapShark. OpenVault links to the
+          free-to-play picks from FreeToGame, featured Steam titles with ratings and story, and current store deals via CheapShark. OpenVault links to the
           source; it never redistributes packages or sells games.
         </p>
       </div>
@@ -212,6 +220,7 @@ export function GamesPage() {
             <option value="installs">Most installed</option>
             <option value="savings">Biggest savings</option>
             <option value="price">Price: low to high</option>
+            <option value="rating">Top rated</option>
             <option value="title">Title A–Z</option>
           </select>
         </div>
