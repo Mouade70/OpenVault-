@@ -113,10 +113,14 @@ function checkResource(item, where, seen) {
       problems.push(`${where}: ${key} must be a non-empty string`);
     }
   }
+  // Icons are derived or published as https for every source now.
+  if (item.icon !== undefined && !/^https:\/\//.test(item.icon)) {
+    problems.push(`${where}: icon must be https`);
+  }
   // New games/apps sources only publish https links; older snapshots contain
   // some http homepages, so this check is scoped to the new sources.
   if (["itch", "freetogame", "cheapshark", "winget", "homebrew", "steam", "playstation", "gog", "apple", "fdroid"].includes(item.source)) {
-    for (const key of ["homepage", "icon", "download"]) {
+    for (const key of ["homepage", "download"]) {
       if (item[key] !== undefined && !/^https:\/\//.test(item[key])) {
         problems.push(`${where}: ${key} must be https`);
       }
