@@ -1,8 +1,8 @@
 {
   "__label": "Windows apps (winget)",
-  "generatedAt": "2026-12-25T21:13:52.854Z",
+  "generatedAt": "2026-12-25T21:30:10.251Z",
   "source": "https://github.com/microsoft/winget-pkgs",
-  "note": "Curated popular Windows apps from the winget community repository (microsoft/winget-pkgs), latest manifest version at collection time. Names, publishers, descriptions and licences come from each package's own manifest; links go to the manifest folder. Install with: winget install <package id>.",
+  "note": "Curated popular Windows apps from the winget community repository (microsoft/winget-pkgs), latest manifest version at collection time. Names, publishers, descriptions and licences come from each package's own manifest; links go to the manifest folder. download is the direct https installer URL from the package's installer manifest (x64 preferred) when one is published; install is the winget command for the package.",
   "items": [
     {
       "id": "Microsoft.VisualStudioCode",
@@ -14,6 +14,9 @@
       "description": "Microsoft Visual Studio Code is a code editor redefined and optimized for building and debugging modern web and cloud applications. Microsoft Visual Studio Code is free and available on your favorite platform - Linux, macOS, and Windows.",
       "url": "https://github.com/microsoft/winget-pkgs/tree/master/manifests/m/Microsoft/VisualStudioCode/1.151.1",
       "homepage": "https://code.visualstudio.com/",
+      "download": "https://vscode.download.prss.microsoft.com/dbazure/download/stable/5333c1dd678257d8b3d71cbd683e0923ad2d3d0d/VSCodeUserSetup-x64-1.151.1.exe",
+      "install": "winget install Microsoft.VisualStudioCode",
+      "version": "1.151.1",
       "tags": [
         "developer-tools",
         "editor"
@@ -33,6 +36,9 @@
       "description": "The new Windows Terminal, a tabbed command line experience for Windows.",
       "url": "https://github.com/microsoft/winget-pkgs/tree/master/manifests/m/Microsoft/WindowsTerminal/1.25.3551.0",
       "homepage": "https://docs.microsoft.com/windows/terminal",
+      "download": "https://github.com/microsoft/terminal/releases/download/v1.25.3551.0/Microsoft.WindowsTerminal_1.25.3551.0_8wekyb3d8bbwe.msixbundle",
+      "install": "winget install Microsoft.WindowsTerminal",
+      "version": "1.25.3551.0",
       "tags": [
         "cli",
         "cmd",
@@ -58,6 +64,9 @@
       "description": "PowerShell is a cross-platform task automation solution made up of a command-line shell, a scripting language, and a configuration management framework.",
       "url": "https://github.com/microsoft/winget-pkgs/tree/master/manifests/m/Microsoft/PowerShell/7.7.1.0",
       "homepage": "https://microsoft.com/PowerShell",
+      "download": "https://download.microsoft.com/download/a6b99c0d-6a1d-446b-8e1c-ff59228c5965/PowerShell-7.7.1.msixbundle",
+      "install": "winget install Microsoft.PowerShell",
+      "version": "7.7.1.0",
       "tags": [
         "command-line",
         "cross-platform",
@@ -81,6 +90,9 @@
       "description": "The Fast & Secure Web Browser Built to be Yours",
       "url": "https://github.com/microsoft/winget-pkgs/tree/master/manifests/g/Google/Chrome/159.0.8154.113",
       "homepage": "https://www.google.com/chrome/",
+      "download": "https://dl.google.com/dl/chrome/install/googlechromestandaloneenterprise64.msi",
+      "install": "winget install Google.Chrome",
+      "version": "159.0.8154.113",
       "tags": [
         "browser",
         "chromium",
@@ -106,6 +118,9 @@
       "description": "Mozilla Firefox is free and open source software, built by a community of thousands from all over the world.",
       "url": "https://github.com/microsoft/winget-pkgs/tree/master/manifests/m/Mozilla/Firefox/162.0.2",
       "homepage": "https://www.mozilla.org/firefox/",
+      "download": "https://download-installer.cdn.mozilla.net/pub/firefox/releases/162.0.2/win64/en-US/Firefox%20Setup%20162.0.2.exe",
+      "install": "winget install Mozilla.Firefox",
+      "version": "162.0.2",
       "tags": [
         "browser",
         "gecko",
@@ -131,6 +146,9 @@
       "description": "Secure, Fast & Private Web Browser with Adblocker",
       "url": "https://github.com/microsoft/winget-pkgs/tree/master/manifests/b/Brave/Brave/159.1.101.68",
       "homepage": "https://brave.com/download",
+      "download": "https://github.com/brave/brave-browser/releases/download/v1.101.68/BraveBrowserStandaloneSilentSetup.exe",
+      "install": "winget install Brave.Brave",
+      "version": "159.1.101.68",
       "tags": [
         "browser",
         "chromium",
@@ -154,6 +172,9 @@
       "description": "The Opera browser includes everything you need for private, safe, and efficient browsing, along with a variety of unique features to enhance your capabilities online.",
       "url": "https://github.com/microsoft/winget-pkgs/tree/master/manifests/o/Opera/Opera/142.0.6098.63",
       "homepage": "https://www.opera.com/browsers/opera",
+      "download": "https://get.geo.opera.com/pub/opera/desktop/142.0.6098.63/win/Opera_142.0.6098.63_Setup_x64.exe",
+      "install": "winget install Opera.Opera",
+      "version": "142.0.6098.63",
       "tags": [
         "chromium",
         "internet",
@@ -179,6 +200,9 @@
       "description": "Microsoft Edge is a cross-platform web browser built for modern life.",
       "url": "https://github.com/microsoft/winget-pkgs/tree/master/manifests/m/Microsoft/Edge/159.0.4402.70",
       "homepage": "https://www.microsoft.com/en-us/edge",
+      "download": "https://download.microsoft.com/download/95817642-04c6-4382-ac01-c00310522ce2/MicrosoftEdgeEnterpriseX64.msi",
+      "install": "winget install Microsoft.Edge",
+      "version": "159.0.4402.70",
       "tags": [
         "browser",
         "chromium",
@@ -199,6 +223,9 @@
       "description": "VLC is a free and open source cross-platform multimedia player and framework that plays most multimedia files, and various streaming protocols.",
       "url": "https://github.com/microsoft/winget-pkgs/tree/master/manifests/v/VideoLAN/VLC/3.0.24",
       "homepage": "https://www.videolan.org/vlc/",
+      "download": "https://download.videolan.org/pub/videolan/vlc/3.0.24/win64/vlc-3.0.24-win64.exe",
+      "install": "winget install VideoLAN.VLC",
+      "version": "3.0.24",
       "tags": [
         "audio-player",
         "audioplayer",
@@ -224,6 +251,9 @@
       "description": "All the music you’ll ever need.",
       "url": "https://github.com/microsoft/winget-pkgs/tree/master/manifests/s/Spotify/Spotify/1.3.14.3042.gfdd7fef95d9f",
       "homepage": "https://www.spotify.com/download/windows/",
+      "download": "https://download.scdn.co/SpotifyFullSetupX64.exe",
+      "install": "winget install Spotify.Spotify",
+      "version": "1.3.14.3042.gfdd7fef95d9f",
       "tags": [
         "9ncbcszsjrsb",
         "albums",
@@ -249,6 +279,9 @@
       "description": "Your Place to Talk and Hang Out",
       "url": "https://github.com/microsoft/winget-pkgs/tree/master/manifests/d/Discord/Discord/1.0.9275",
       "homepage": "https://discord.com/download",
+      "download": "https://stable.dl2.discordapp.net/distro/app/stable/win/x64/1.0.9275/DiscordSetup.exe",
+      "install": "winget install Discord.Discord",
+      "version": "1.0.9275",
       "tags": [
         "chat",
         "community",
@@ -274,6 +307,9 @@
       "description": "Slack brings the team together, wherever you are.",
       "url": "https://github.com/microsoft/winget-pkgs/tree/master/manifests/s/SlackTechnologies/Slack/4.53.304",
       "homepage": "https://slack.com/",
+      "download": "https://downloads.slack-edge.com/desktop-releases/windows/arm64/4.53.304/Slack.msix",
+      "install": "winget install SlackTechnologies.Slack",
+      "version": "4.53.304",
       "tags": [
         "9wzdncrdk3wp",
         "business",
@@ -299,6 +335,9 @@
       "description": "Team Chat, Phone, Video & More",
       "url": "https://github.com/microsoft/winget-pkgs/tree/master/manifests/z/Zoom/Zoom/7.3.55624",
       "homepage": "https://zoom.us/",
+      "download": "https://zoom.us/client/7.3.0.55624/ZoomInstallerFull.msi?archType=x64",
+      "install": "winget install Zoom.Zoom",
+      "version": "7.3.55624",
       "tags": [
         "chat",
         "collaborate",
@@ -324,6 +363,9 @@
       "description": "A cloud-based mobile and desktop messaging app with a focus on security and speed.",
       "url": "https://github.com/microsoft/winget-pkgs/tree/master/manifests/t/Telegram/TelegramDesktop/7.5.4",
       "homepage": "https://desktop.telegram.org/",
+      "download": "https://github.com/telegramdesktop/tdesktop/releases/download/v7.5.4/td-setup-win-x64-7.5.4.exe",
+      "install": "winget install Telegram.TelegramDesktop",
+      "version": "7.5.4",
       "tags": [
         "chat",
         "messaging",
@@ -345,6 +387,9 @@
       "description": "Powerful and intelligent flash cards.",
       "url": "https://github.com/microsoft/winget-pkgs/tree/master/manifests/a/Anki/Anki/26.11",
       "homepage": "https://apps.ankiweb.net/",
+      "download": "https://github.com/ankitects/anki/releases/download/26.11/anki-26.11-win-x64.msi",
+      "install": "winget install Anki.Anki",
+      "version": "26.11",
       "tags": [
         "education",
         "flashcard",
@@ -365,6 +410,9 @@
       "description": "Tailscale is a WireGuard based mesh VPN, used to connect your computers and other devices together securely without proxies.",
       "url": "https://github.com/microsoft/winget-pkgs/tree/master/manifests/t/Tailscale/Tailscale/1.106.6",
       "homepage": "https://tailscale.com/download",
+      "download": "https://pkgs.tailscale.com/stable/tailscale-setup-full-1.106.6.exe",
+      "install": "winget install Tailscale.Tailscale",
+      "version": "1.106.6",
       "tags": [
         "mesh",
         "network",
@@ -386,6 +434,9 @@
       "description": "Free and open source software for video recording and live streaming.",
       "url": "https://github.com/microsoft/winget-pkgs/tree/master/manifests/o/OBSProject/OBSStudio/33.0.3",
       "homepage": "https://obsproject.com/",
+      "download": "https://github.com/obsproject/obs-studio/releases/download/33.0.3/OBS-Studio-33.0.3-Windows-x64-Installer.exe",
+      "install": "winget install OBSProject.OBSStudio",
+      "version": "33.0.3",
       "tags": [
         "foss",
         "live",
@@ -410,6 +461,9 @@
       "owner": "Blender Foundation",
       "description": "Free and Open 3D Creation Software",
       "url": "https://github.com/microsoft/winget-pkgs/tree/master/manifests/b/BlenderFoundation/Blender/5.3.1",
+      "download": "https://download.blender.org/release/Blender5.3/blender-5.3.1-windows-x64.msi",
+      "install": "winget install BlenderFoundation.Blender",
+      "version": "5.3.1",
       "tags": [
         "3d",
         "animation",
@@ -433,6 +487,9 @@
       "description": "GIMP is an acronym for GNU Image Manipulation Program. It is a freely distributed program for such tasks as photo retouching, image composition and image authoring.",
       "url": "https://github.com/microsoft/winget-pkgs/tree/master/manifests/g/GIMP/GIMP/3.2.6",
       "homepage": "https://www.gimp.org/downloads/",
+      "download": "https://download.gimp.org/gimp/v3.2/windows/gimp-3.2.6-setup.exe",
+      "install": "winget install GIMP.GIMP",
+      "version": "3.2.6",
       "tags": [
         "9pnsjclxdz0v",
         "gnu-image-manipulation-program",
@@ -458,6 +515,9 @@
       "description": "A professional vector graphics software which runs on Linux, macOS and Windows desktop computers.",
       "url": "https://github.com/microsoft/winget-pkgs/tree/master/manifests/i/Inkscape/Inkscape/1.4.4",
       "homepage": "https://inkscape.org/release/",
+      "download": "https://media.inkscape.org/dl/resources/file/inkscape-1.4.4_2026-05-05_dcaf3e7-x64.signed_xMx7DJV.msi",
+      "install": "winget install Inkscape.Inkscape",
+      "version": "1.4.4",
       "tags": [
         "9pd9bhglfc7h",
         "art",
@@ -483,6 +543,9 @@
       "description": "Fast, Modern, Secure VPN Tunnel",
       "url": "https://github.com/microsoft/winget-pkgs/tree/master/manifests/w/WireGuard/WireGuard/1.1.1",
       "homepage": "https://www.wireguard.com/install/",
+      "download": "https://download.wireguard.com/windows-client/wireguard-amd64-1.1.1.msi",
+      "install": "winget install WireGuard.WireGuard",
+      "version": "1.1.1",
       "tags": [
         "network",
         "secure",
@@ -505,6 +568,9 @@
       "description": "LibreOffice is a free and powerful office suite, and a successor to OpenOffice.org (commonly known as OpenOffice). Its clean interface and feature-rich tools help you unleash your creativity and enhance your productivity.",
       "url": "https://github.com/microsoft/winget-pkgs/tree/master/manifests/t/TheDocumentFoundation/LibreOffice/26.8.4.1",
       "homepage": "https://www.libreoffice.org/",
+      "download": "https://download.documentfoundation.org/libreoffice/stable/26.8.4/win/x86_64/LibreOffice_26.8.4_Win_x86-64.msi",
+      "install": "winget install TheDocumentFoundation.LibreOffice",
+      "version": "26.8.4.1",
       "tags": [
         "docs",
         "document",
@@ -530,6 +596,9 @@
       "description": "Thunderbird is a free email application that is easy to set up and customize - and it's loaded with great features!",
       "url": "https://github.com/microsoft/winget-pkgs/tree/master/manifests/m/Mozilla/Thunderbird/162.0",
       "homepage": "https://www.thunderbird.net/",
+      "download": "https://download-installer.cdn.mozilla.net/pub/thunderbird/releases/162.0/win64/en-US/Thunderbird%20Setup%20162.0.exe",
+      "install": "winget install Mozilla.Thunderbird",
+      "version": "162.0",
       "tags": [
         "email",
         "mail"
@@ -549,6 +618,9 @@
       "description": "A secure and free password manager for all of your devices.",
       "url": "https://github.com/microsoft/winget-pkgs/tree/master/manifests/b/Bitwarden/Bitwarden/2026.11.2",
       "homepage": "https://bitwarden.com/",
+      "download": "https://github.com/bitwarden/clients/releases/download/desktop-v2026.11.2/bit-Bitwarden-Installer-2026.11.2.exe",
+      "install": "winget install Bitwarden.Bitwarden",
+      "version": "2026.11.2",
       "tags": [
         "card-storage",
         "credentials",
@@ -574,6 +646,9 @@
       "description": "Top-Rated Password Manager for Personal & Business Use",
       "url": "https://github.com/microsoft/winget-pkgs/tree/master/manifests/a/AgileBits/1Password/8.12.50.20",
       "homepage": "https://1password.com/downloads/windows",
+      "download": "https://c.1password.com/dist/1P/win8/1PasswordSetup-8.12.50.msi",
+      "install": "winget install AgileBits.1Password",
+      "version": "8.12.50.20",
       "tags": [
         "credential",
         "password",
@@ -597,6 +672,9 @@
       "description": "KeePassXC is a cross-platform community-driven port of the Windows application “Keepass Password Safe”.",
       "url": "https://github.com/microsoft/winget-pkgs/tree/master/manifests/k/KeePassXCTeam/KeePassXC/2.8.0",
       "homepage": "https://keepassxc.org/",
+      "download": "https://github.com/keepassxreboot/keepassxc/releases/download/2.8.0/KeePassXC-2.8.0-x64.msi",
+      "install": "winget install KeePassXCTeam.KeePassXC",
+      "version": "2.8.0",
       "tags": [
         "credential",
         "password",
@@ -620,6 +698,9 @@
       "description": "A free and open source distributed version control system",
       "url": "https://github.com/microsoft/winget-pkgs/tree/master/manifests/g/Git/Git/2.56.1.2",
       "homepage": "https://gitforwindows.org/",
+      "download": "https://github.com/git-for-windows/git/releases/download/v2.56.1.windows.2/Git-2.56.1.2-64-bit.exe",
+      "install": "winget install Git.Git",
+      "version": "2.56.1.2",
       "tags": [
         "git",
         "vcs"
@@ -639,6 +720,9 @@
       "description": "Take GitHub to the command line",
       "url": "https://github.com/microsoft/winget-pkgs/tree/master/manifests/g/GitHub/cli/2.108.0",
       "homepage": "https://cli.github.com/",
+      "download": "https://github.com/cli/cli/releases/download/v2.108.0/gh_2.108.0_windows_amd64.msi",
+      "install": "winget install GitHub.cli",
+      "version": "2.108.0",
       "tags": [
         "cli",
         "command-line",
@@ -664,6 +748,9 @@
       "description": "Focus on what matters instead of fighting with Git.",
       "url": "https://github.com/microsoft/winget-pkgs/tree/master/manifests/g/GitHub/GitHubDesktop/4.0.1",
       "homepage": "https://github.com/apps/desktop",
+      "download": "https://desktop.githubusercontent.com/releases/4.0.1-53be01da/GitHubDesktopSetup-x64.exe",
+      "install": "winget install GitHub.GitHubDesktop",
+      "version": "4.0.1",
       "tags": [
         "git",
         "github"
@@ -683,6 +770,9 @@
       "description": "An application for the building and sharing of containerized applications.",
       "url": "https://github.com/microsoft/winget-pkgs/tree/master/manifests/d/Docker/DockerDesktop/4.103.0",
       "homepage": "https://www.docker.com/products/docker-desktop",
+      "download": "https://desktop.docker.com/win/main/amd64/249122/Docker%20Desktop%20Installer.exe",
+      "install": "winget install Docker.DockerDesktop",
+      "version": "4.103.0",
       "tags": [
         "container",
         "containerization",
@@ -706,6 +796,9 @@
       "description": "The Collaboration Platform for API Development",
       "url": "https://github.com/microsoft/winget-pkgs/tree/master/manifests/p/Postman/Postman/12.42.3",
       "homepage": "https://www.postman.com/downloads/",
+      "download": "https://dl.pstmn.io/download/version/12.42.3/windows_64",
+      "install": "winget install Postman.Postman",
+      "version": "12.42.3",
       "tags": [
         "api",
         "automation",
@@ -731,6 +824,9 @@
       "description": "The Desktop API client for REST and GraphQL. Make requests, inspect responses.",
       "url": "https://github.com/microsoft/winget-pkgs/tree/master/manifests/i/Insomnia/Insomnia/13.5.0",
       "homepage": "https://insomnia.rest/",
+      "download": "https://github.com/Kong/insomnia/releases/download/core@13.5.0/Insomnia.Core-13.5.0.exe",
+      "install": "winget install Insomnia.Insomnia",
+      "version": "13.5.0",
       "tags": [
         "insomnia",
         "insomnia-core"
@@ -750,6 +846,9 @@
       "description": "Notepad++ is a free source code editor that supports several languages.",
       "url": "https://github.com/microsoft/winget-pkgs/tree/master/manifests/n/Notepad++/Notepad++/8.9.9.1",
       "homepage": "https://notepad-plus-plus.org/",
+      "download": "https://github.com/notepad-plus-plus/notepad-plus-plus/releases/download/v8.9.9.1/npp.8.9.9.1.Installer.x64.exe",
+      "install": "winget install Notepad++.Notepad++",
+      "version": "8.9.9.1",
       "tags": [
         "development",
         "editor",
@@ -774,6 +873,9 @@
       "description": "Python is a programming language that lets you work more quickly and integrate your systems more effectively.",
       "url": "https://github.com/microsoft/winget-pkgs/tree/master/manifests/p/Python/Python/3/13/3.13.17",
       "homepage": "https://www.python.org/",
+      "download": "https://www.python.org/ftp/python/3.13.17/python-3.13.17-amd64.exe",
+      "install": "winget install Python.Python.3.13",
+      "version": "3.13.17",
       "tags": [
         "9pnrbtzxmb4z",
         "idna",
@@ -799,6 +901,9 @@
       "description": "Run JavaScript Everywhere",
       "url": "https://github.com/microsoft/winget-pkgs/tree/master/manifests/o/OpenJS/NodeJS/LTS/26.15.1",
       "homepage": "https://nodejs.org/",
+      "download": "https://nodejs.org/dist/v26.15.1/node-v26.15.1-x64.msi",
+      "install": "winget install OpenJS.NodeJS.LTS",
+      "version": "26.15.1",
       "tags": [
         "coding",
         "cross-platform",
@@ -824,6 +929,9 @@
       "description": "The Leading Java and Kotlin IDE",
       "url": "https://github.com/microsoft/winget-pkgs/tree/master/manifests/j/JetBrains/IntelliJIDEA/Community/2025.3",
       "homepage": "https://www.jetbrains.com/idea",
+      "download": "https://download.jetbrains.com/idea/idea-2025.3.exe",
+      "install": "winget install JetBrains.IntelliJIDEA.Community",
+      "version": "2025.3",
       "tags": [
         "code",
         "coding",
@@ -848,6 +956,9 @@
       "description": "Steam is the ultimate destination for playing, discussing, and creating games.",
       "url": "https://github.com/microsoft/winget-pkgs/tree/master/manifests/v/Valve/Steam/2.10.91.91",
       "homepage": "https://store.steampowered.com/about/",
+      "download": "https://cdn.akamai.steamstatic.com/client/installer/SteamSetup.exe",
+      "install": "winget install Valve.Steam",
+      "version": "2.10.91.91",
       "tags": [
         "community",
         "content-delivery",
@@ -873,6 +984,9 @@
       "description": "Epic Games Launcher for the Epic Games Store and Unreal Engine.",
       "url": "https://github.com/microsoft/winget-pkgs/tree/master/manifests/e/EpicGames/EpicGamesLauncher/1.3.210.0",
       "homepage": "https://epicgames.com/help/epic-games-store-c-32735058/tutorials-c-31292734/how-do-i-download-the-legacy-epic-games-launcher-a18308251",
+      "download": "https://epicgames-download1.akamaized.net/Builds/UnrealEngineLauncher/Installers/Windows/EpicInstaller-20.3.3.msi?launcherfilename=EpicInstaller-20.3.3.msi",
+      "install": "winget install EpicGames.EpicGamesLauncher",
+      "version": "1.3.210.0",
       "tags": [
         "distribute",
         "epic",
@@ -898,6 +1012,9 @@
       "description": "All your games and friends in one place.",
       "url": "https://github.com/microsoft/winget-pkgs/tree/master/manifests/g/GOG/Galaxy/2.1.10.56",
       "homepage": "https://www.gog.com/galaxy",
+      "download": "https://content-system.gog.com/open_link/download?path=/open/galaxy/client/setup_galaxy_2.1.10.56.exe",
+      "install": "winget install GOG.Galaxy",
+      "version": "2.1.10.56",
       "tags": [
         "game-client",
         "game-launcher",
@@ -923,6 +1040,9 @@
       "description": "Free and reliable P2P Bittorent client.",
       "url": "https://github.com/microsoft/winget-pkgs/tree/master/manifests/q/qBittorrent/qBittorrent/5.3.2",
       "homepage": "https://www.qbittorrent.org/",
+      "download": "https://sourceforge.net/projects/qbittorrent/files/qbittorrent-win32/qbittorrent-5.3.2/qbittorrent_5.3.2_x64_setup.exe/download",
+      "install": "winget install qBittorrent.qBittorrent",
+      "version": "5.3.2",
       "tags": [
         "bittorrent",
         "bt",
@@ -948,6 +1068,9 @@
       "description": "A file archiver with a high compression ratio.",
       "url": "https://github.com/microsoft/winget-pkgs/tree/master/manifests/7/7zip/7zip/26.06",
       "homepage": "https://7-zip.org/download.html",
+      "download": "https://github.com/ip7z/7zip/releases/download/26.06/7z2606-x64.exe",
+      "install": "winget install 7zip.7zip",
+      "version": "26.06",
       "tags": [
         "7zfiles",
         "archive",
@@ -973,6 +1096,9 @@
       "description": "Compress, Encrypt, Package and Backup with only one utility.",
       "url": "https://github.com/microsoft/winget-pkgs/tree/master/manifests/r/RARLab/WinRAR/7.30.0",
       "homepage": "https://www.win-rar.com/",
+      "download": "https://www.rarlab.com/rar/winrar-x64-730vn.exe",
+      "install": "winget install RARLab.WinRAR",
+      "version": "7.30.0",
       "tags": [
         "archive",
         "archiver",
@@ -998,6 +1124,9 @@
       "description": "SumatraPDF is a multi-format (PDF, EPUB, MOBI, CBZ, CBR, FB2, CHM, XPS, DjVu) reader for Windows.",
       "url": "https://github.com/microsoft/winget-pkgs/tree/master/manifests/s/SumatraPDF/SumatraPDF/3.6.1",
       "homepage": "https://github.com/sumatrapdfreader/sumatrapdf",
+      "download": "https://www.sumatrapdfreader.org/dl/rel/3.6.1/SumatraPDF-3.6.1-64-install.exe",
+      "install": "winget install SumatraPDF.SumatraPDF",
+      "version": "3.6.1",
       "tags": [
         "cbr",
         "cbz",
@@ -1022,6 +1151,9 @@
       "owner": "Adobe",
       "description": "The free global standard for reliably viewing, printing, signing, and commenting on PDF documents.",
       "url": "https://github.com/microsoft/winget-pkgs/tree/master/manifests/a/Adobe/Acrobat/Reader/64-bit/26.003.22210",
+      "download": "https://ardownload3.adobe.com/pub/adobe/acrobat/win/AcrobatDC/2600322210/AcroRdrDCx642600322210_MUI.exe",
+      "install": "winget install Adobe.Acrobat.Reader.64-bit",
+      "version": "26.003.22210",
       "tags": [
         "adobe-acrobat-reader-dc",
         "adobe-reader",
@@ -1047,6 +1179,9 @@
       "description": "The world’s most popular free software for recording and editing audio.",
       "url": "https://github.com/microsoft/winget-pkgs/tree/master/manifests/a/Audacity/Audacity/4.0.2.263060742",
       "homepage": "https://www.audacityteam.org/",
+      "download": "https://github.com/audacity/audacity/releases/download/Audacity-4.0.2/audacity-win-4.0.2-x86_64.msi",
+      "install": "winget install Audacity.Audacity",
+      "version": "4.0.2.263060742",
       "tags": [
         "audio",
         "audio-editor",
@@ -1072,6 +1207,9 @@
       "description": "HandBrake is a open-source tool, built by volunteers, for converting video from nearly any format to a selection of modern, widely supported codecs.",
       "url": "https://github.com/microsoft/winget-pkgs/tree/master/manifests/h/HandBrake/HandBrake/1.12.0",
       "homepage": "https://handbrake.fr/",
+      "download": "https://github.com/HandBrake/HandBrake/releases/download/1.12.0/HandBrake-1.12.0-x86_64-Win_GUI.exe",
+      "install": "winget install HandBrake.HandBrake",
+      "version": "1.12.0",
       "tags": [
         "audio",
         "convert",
@@ -1097,6 +1235,9 @@
       "description": "Screen capture, file sharing and productivity tool",
       "url": "https://github.com/microsoft/winget-pkgs/tree/master/manifests/s/ShareX/ShareX/22.5.0",
       "homepage": "https://getsharex.com/",
+      "download": "https://github.com/ShareX/ShareX/releases/download/v22.5.0/ShareX-22.5.0-setup-x64.exe",
+      "install": "winget install ShareX.ShareX",
+      "version": "22.5.0",
       "tags": [
         "annotate",
         "annotation",
@@ -1122,6 +1263,9 @@
       "description": "The Collaborative Interface Design Tool",
       "url": "https://github.com/microsoft/winget-pkgs/tree/master/manifests/f/Figma/Figma/126.13.7",
       "homepage": "https://www.figma.com/downloads/",
+      "download": "https://desktop.figma.com/win/build/Figma-126.13.7.exe",
+      "install": "winget install Figma.Figma",
+      "version": "126.13.7",
       "tags": [
         "build",
         "design",
@@ -1147,6 +1291,9 @@
       "description": "A new tool that blends your everyday work apps into one. It's the all-in-one workspace for you and your team.",
       "url": "https://github.com/microsoft/winget-pkgs/tree/master/manifests/n/Notion/Notion/7.48.0",
       "homepage": "https://www.notion.com/",
+      "download": "https://desktop-release.notion-static.com/Notion%20Setup%207.48.0.exe",
+      "install": "winget install Notion.Notion",
+      "version": "7.48.0",
       "tags": [
         "backlink",
         "bi-directional-link",
@@ -1172,6 +1319,9 @@
       "description": "Obsidian is the private and flexible writing app that adapts to the way you think.",
       "url": "https://github.com/microsoft/winget-pkgs/tree/master/manifests/o/Obsidian/Obsidian/1.15.1",
       "homepage": "https://obsidian.md/",
+      "download": "https://github.com/obsidianmd/obsidian-releases/releases/download/v1.15.1/Obsidian-1.15.1.exe",
+      "install": "winget install Obsidian.Obsidian",
+      "version": "1.15.1",
       "tags": [
         "backlink",
         "bi-directional-link",
