@@ -88,7 +88,7 @@ const SIDEBAR: { title: string; items: NavItem[] }[] = [
     items: [
       { to: "/store", key: "nav.store", icon: Store },
       { to: "/games", key: "nav.games", icon: Gamepad2 },
-      { to: "/ps4", key: "nav.ps4", icon: Joystick },
+      { to: "/playstation", key: "nav.playstation", icon: Joystick },
       { to: "/prompts", key: "nav.prompts", icon: FileText },
       { to: "/skills", key: "nav.categories", icon: Layers },
       { to: "/alternatives", key: "nav.alternatives", icon: Repeat },
@@ -203,6 +203,17 @@ export function Layout({ children }: { children: ReactNode }) {
   const [showBackToTop, setShowBackToTop] = useState(false);
   const [updateReady, setUpdateReady] = useState(false);
   const langRef = useRef<HTMLDetailsElement>(null);
+
+  // A cover/icon the source no longer serves must vanish, not show a
+  // broken-image glyph over a grey slab (capture phase: img errors don't bubble).
+  useEffect(() => {
+    const onError = (event: Event) => {
+      const el = event.target as HTMLElement | null;
+      if (el?.tagName === "IMG") el.classList.add("img-broken");
+    };
+    document.addEventListener("error", onError, true);
+    return () => document.removeEventListener("error", onError, true);
+  }, []);
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
@@ -340,7 +351,12 @@ export function Layout({ children }: { children: ReactNode }) {
     };
   }, [t]);
 
-  const isActive = (to: string) => (to === "/" ? route.path === "/" : route.path === to || route.path.startsWith(to + "/"));
+  const isActive = (to: string) =>
+    to === "/playstation"
+      ? ["/playstation", "/ps4", "/ps5"].includes(route.path)
+      : to === "/"
+        ? route.path === "/"
+        : route.path === to || route.path.startsWith(to + "/");
 
   const promptInstall = async () => {
     if (!install) return;
@@ -429,7 +445,7 @@ export function Layout({ children }: { children: ReactNode }) {
               </button>
             )}
 
-            <details className="menu lang-menu" ref={langRef}>
+            <details className="menu lang-menu hide-compact" ref={langRef}>
               <summary className="icon-btn" aria-label={t("action.language")} title={t("action.language")}>
                 <Languages size={16} />
               </summary>
@@ -450,7 +466,7 @@ export function Layout({ children }: { children: ReactNode }) {
 
             <button
               type="button"
-              className="icon-btn recent-trigger"
+              className="icon-btn recent-trigger hide-compact"
               onClick={() => setRecentOpen(true)}
               aria-label={t("nav.recent")}
               aria-haspopup="dialog"
@@ -473,7 +489,7 @@ export function Layout({ children }: { children: ReactNode }) {
             </button>
 
             <a
-              className="icon-btn"
+              className="icon-btn hide-compact"
               href={href("/vault")}
               aria-label={t("nav.vault")}
               aria-current={isActive("/vault") ? "page" : undefined}
@@ -516,7 +532,7 @@ export function Layout({ children }: { children: ReactNode }) {
             <span className="sidebar-label">{t("nav.about")}</span>
           </a>
           <button className="sidebar-toggle" onClick={() => setRail((value) => !value)} aria-label="Collapse sidebar">
-            {rail ? <ChevronRight size={15} /> : <PanelLeftClose size={15} />}
+            {rail ? <ChevronRight size={15} className="rtl-flip" /> : <PanelLeftClose size={15} className="rtl-flip" />}
             <span className="sidebar-label">{rail ? "" : "Collapse"}</span>
           </button>
           <p className="tiny faint" style={{ padding: "6px 10px 0" }}>
@@ -621,6 +637,7 @@ export function Layout({ children }: { children: ReactNode }) {
           onMouseDown={(event) => event.target === event.currentTarget && setSheetOpen(false)}
         >
           <div className="sheet" role="dialog" aria-modal="true" aria-label={t("action.menu")}>
+            <span className="sheet-grabber" aria-hidden="true" />
             <div className="row" style={{ justifyContent: "space-between", marginBottom: 12 }}>
               <span className="strong">OpenVault</span>
               <button className="icon-btn" onClick={() => setSheetOpen(false)} aria-label={t("action.close")}>
