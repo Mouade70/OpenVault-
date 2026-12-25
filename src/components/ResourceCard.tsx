@@ -49,6 +49,14 @@ export interface PricedResource extends Resource {
   genre?: string;
 }
 
+/** Card copy without embedded emoji: UI chrome uses real icons only. */
+export function cleanText(value: string): string {
+  return value
+    .replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}\u{200D}]/gu, "")
+    .replace(/\s{2,}/g, " ")
+    .trim();
+}
+
 export function priced(resource: Resource): PricedResource {
   return resource as PricedResource;
 }
@@ -103,6 +111,7 @@ export const SOURCE_LABELS: Record<string, string> = {
   homebrew: "Homebrew",
   steam: "Steam",
   ps4: "PS4 Homebrew",
+  ps5: "PS5 Homebrew",
   playstation: "PlayStation Store",
   gog: "GOG",
   apple: "App Store",
@@ -121,7 +130,8 @@ const SOURCE_META: Record<string, { label: string; icon: LucideIcon; className: 
   homebrew: { label: "Homebrew", icon: Terminal, className: "badge-curated" },
   steam: { label: "Steam", icon: Gamepad2, className: "badge-curated" },
   ps4: { label: "PS4", icon: Joystick, className: "badge-curated" },
-  playstation: { label: "PS4", icon: Joystick, className: "badge-curated" },
+  ps5: { label: "PS5", icon: Joystick, className: "badge-curated" },
+  playstation: { label: "PlayStation", icon: Joystick, className: "badge-curated" },
   gog: { label: "GOG", icon: Gamepad2, className: "badge-curated" },
   apple: { label: "iOS", icon: Gamepad2, className: "badge-curated" },
 };
@@ -172,7 +182,7 @@ export function SaveButton({ resource, className = "card-save" }: { resource: Re
         toggleBookmark(resource);
       }}
     >
-      <Bookmark size={15} fill={saved ? "currentColor" : "none"} />
+      <Bookmark size={16} fill={saved ? "currentColor" : "none"} />
     </button>
   );
 }
@@ -234,22 +244,48 @@ export function DownloadRow({ resource }: { resource: Resource }) {
 
 export function ResourceCard({ resource }: { resource: Resource }) {
   const kind = KIND_META[resource.kind];
-  const showKind = resource.source === "huggingface" && kind;
+  const KindIcon = kind?.icon ?? Package;
+  const cover =
+    resource.kind === "game" ? (resource.screenshots?.[0] ?? resource.icon) : undefined;
+  const appIcon = !cover && resource.kind === "app" ? resource.icon : undefined;
+  const savings = savingsPercent(resource);
   return (
-    <article className="card">
+    <article className={`card${cover ? " card-cover-first" : ""}`}>
+      {cover && (
+        <div className="card-cover-wrap">
+          <img className="card-cover" src={cover} alt="" loading="lazy" decoding="async" />
+          <span className="card-cover-scrim" aria-hidden="true" />
+          <span className="card-cover-badge">
+            <SourceBadge resource={resource} />
+          </span>
+          {savings !== null && savings > 0 && (
+            <span className="card-cover-sale">-{savings}%</span>
+          )}
+        </div>
+      )}
+
       <div className="card-head">
-        <span className="card-source">
-          <SourceBadge resource={resource} />
+        {appIcon ? (
+          <img className="card-app-icon" src={appIcon} alt="" loading="lazy" decoding="async" />
+        ) : (
+          !cover && (
+            <span className="card-kind-icon" aria-hidden="true">
+              <KindIcon size={17} strokeWidth={1.9} />
+            </span>
+          )
+        )}
+        <span className="card-head-text">
+          <h3 className="card-title">
+            <a href={href(detailPath(resource.source, resource.id))}>{cleanText(resource.title)}</a>
+          </h3>
+          <span className="card-owner">
+            {resource.owner ?? kind?.label ?? sourceLabel(resource)}
+          </span>
         </span>
-        {showKind && <span className="badge">{kind.label}</span>}
-        <span className="card-owner">{resource.owner}</span>
+        {!cover && <SourceBadge resource={resource} />}
       </div>
 
-      <h3 className="card-title">
-        <a href={href(detailPath(resource.source, resource.id))}>{resource.title}</a>
-      </h3>
-
-      <p className="card-desc">{resource.description}</p>
+      <p className="card-desc">{cleanText(resource.description)}</p>
 
       <PriceRow resource={resource} showRating />
       <DownloadRow resource={resource} />
@@ -291,10 +327,7 @@ export function ResourceCard({ resource }: { resource: Resource }) {
         )}
         {resource.language && (
           <span className="metric">
-            <span
-              aria-hidden="true"
-              style={{ width: 7, height: 7, borderRadius: 99, background: "currentColor", opacity: 0.45 }}
-            />
+            <span className="lang-dot" aria-hidden="true" />
             {resource.language}
           </span>
         )}
