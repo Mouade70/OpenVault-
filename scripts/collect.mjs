@@ -2,12 +2,20 @@
 /**
  * OpenVault data collector.
  *
- * Pulls public metadata from the GitHub REST API and the Hugging Face Hub API,
- * validates + normalizes every record, and writes the JSON snapshots the static
- * site reads at runtime.
+ * Pulls public metadata from the GitHub REST API, the Hugging Face Hub API,
+ * itch.io RSS feeds, the FreeToGame catalog, CheapShark deals, winget-pkgs
+ * manifests and the Homebrew Cask API; validates + normalizes every record,
+ * and writes the JSON snapshots the static site reads at runtime. The
+ * games/apps sources are keyless; no API key ever reaches the browser.
  *
  * Usage:
  *   GITHUB_TOKEN=... node scripts/collect.mjs
+ *   node scripts/collect.mjs --only=itch,freetogame,cheapshark,winget,homebrew
+ *
+ * A source that fails (or returns far fewer records than the committed
+ * snapshot) never overwrites good data: the previous snapshot is kept and
+ * the failure is logged. CheapShark bot-blocks some networks; with no
+ * previous snapshot it writes an empty file whose note says so.
  *
  * Tokens are read from the environment only. They are never written to disk.
  * Optional: HF_TOKEN raises Hugging Face rate limits, GH_TOKEN is an alias.
@@ -33,7 +41,7 @@ const HEADERS = {
 };
 
 async function gh(path, params) {
-  const url = `https://api.github.com${path}?${new URLSearchParams(params)}`;
+  const url = `https://api.github.com${path}${params ? `?${new URLSearchParams(params)}` : ""}`;
   for (let attempt = 0; attempt < 3; attempt++) {
     const response = await fetch(url, { headers: HEADERS });
     if (response.ok) return response.json();
@@ -282,6 +290,494 @@ async function collectHub(type, file, label, sorts) {
   return { items, label };
 }
 
+/* ------------------------------------------------------- games & app stores */
+
+// Descriptive UA: CheapShark (and polite APIs generally) ask callers to
+// identify themselves instead of impersonating a browser.
+const COLLECTOR_UA = "OpenVault/1.0 (open-source discovery; +https://github.com/Mouade70/OpenVault-)";
+
+async function fetchExternal(url, { timeoutMs = 30_000, headers = {} } = {}) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    return await fetch(url, {
+      headers: { "User-Agent": COLLECTOR_UA, ...headers },
+      signal: controller.signal,
+      redirect: "follow",
+    });
+  } catch (error) {
+    throw new Error(`${url} -> ${error.name === "AbortError" ? `timed out after ${timeoutMs}ms` : error.message}`);
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+async function fetchExternalText(url, options) {
+  const response = await fetchExternal(url, options);
+  if (!response.ok) throw new Error(`${url} -> HTTP ${response.status}`);
+  return response.text();
+}
+
+async function fetchExternalJson(url, options) {
+  const response = await fetchExternal(url, { ...options, headers: { Accept: "application/json", ...options?.headers } });
+  if (!response.ok) throw new Error(`${url} -> HTTP ${response.status}`);
+  const text = await response.text();
+  try {
+    return JSON.parse(text);
+  } catch {
+    // A bot-check interstitial (e.g. Cloudflare) returns HTML with HTTP 200/403;
+    // never treat that as data.
+    throw new Error(`${url} -> response was not JSON (bot check or upstream error page)`);
+  }
+}
+
+const NAMED_ENTITIES = {
+  amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " ", hellip: "…",
+  mdash: "—", ndash: "–", rsquo: "’", lsquo: "‘", ldquo: "“", rdquo: "”",
+  copy: "©", reg: "®", trade: "™",
+};
+
+function decodeEntities(text) {
+  return String(text ?? "")
+    .replace(/&#x([0-9a-f]+);/gi, (_, hex) => String.fromCodePoint(parseInt(hex, 16)))
+    .replace(/&#(\d+);/g, (_, dec) => String.fromCodePoint(Number(dec)))
+    .replace(/&([a-z]+);/gi, (match, name) => NAMED_ENTITIES[name.toLowerCase()] ?? match);
+}
+
+/**
+ * Plain-text cleanup for titles/descriptions from external feeds: decode
+ * entities, strip markup and emoji (product UI uses real icons, not emoji),
+ * collapse whitespace, and cap length at a word boundary.
+ */
+function cleanText(value, maxLength = 300) {
+  let text = decodeEntities(value)
+    .replace(/<[^>]*>/g, " ")
+    .replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\uFE0F\u200D\u20E3]/gu, "")
+    .replace(/[\u200B-\u200F\uFEFF]/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+  if (text.length > maxLength) {
+    text = text.slice(0, maxLength).replace(/\s+\S*$/, "").trim() + "…";
+  }
+  return text;
+}
+
+function slugify(value) {
+  return cleanText(value, 80).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+}
+
+function httpsOrUndefined(value) {
+  return typeof value === "string" && /^https:\/\//i.test(value.trim()) ? value.trim() : undefined;
+}
+
+function isoOrUndefined(value) {
+  const date = new Date(value);
+  return Number.isNaN(date.getTime()) ? undefined : date.toISOString();
+}
+
+/* itch.io — public RSS feeds, no key. Newest + top-rated, deduped by game URL. */
+
+const ITCH_PLATFORM_NAMES = new Set(["windows", "macos", "linux", "android", "ios", "html5", "web"]);
+const ITCH_PLATFORM_MAP = { windows: "windows", osx: "macos", macos: "macos", linux: "linux", android: "android", ios: "ios", html: "web" };
+
+function rssTag(block, tag) {
+  const match = block.match(new RegExp(`<${tag}>(?:<!\\[CDATA\\[)?([\\s\\S]*?)(?:\\]\\]>)?</${tag}>`));
+  return match ? match[1].trim() : "";
+}
+
+function parseItchFeed(xml, feedTag) {
+  const items = [];
+  for (const [, block] of xml.matchAll(/<item>([\s\S]*?)<\/item>/g)) {
+    const link = rssTag(block, "link");
+    const title = cleanText(rssTag(block, "plainTitle"), 120);
+    if (!/^https:\/\/[^/]+\.itch\.io\//.test(link) || !title) continue;
+
+    const owner = new URL(link).hostname.replace(/\.itch\.io$/, "");
+    const slug = new URL(link).pathname.replace(/^\/+|\/+$/g, "");
+    // Bracketed title suffixes look like: [Free] [Visual Novel] [Windows] [macOS]
+    const brackets = [...decodeEntities(rssTag(block, "title")).matchAll(/\[([^\]]+)\]/g)].map((m) => m[1].trim());
+    const genre = brackets.find(
+      (bracket) => !/^free$/i.test(bracket) && !/%\s*off$/i.test(bracket) && !ITCH_PLATFORM_NAMES.has(bracket.toLowerCase()),
+    );
+
+    const platforms = [];
+    const platformBlock = block.match(/<platforms>([\s\S]*?)<\/platforms>/)?.[1] ?? "";
+    for (const [, name] of platformBlock.matchAll(/<(\w+)>/g)) {
+      const mapped = ITCH_PLATFORM_MAP[name.toLowerCase()];
+      if (mapped && !platforms.includes(mapped)) platforms.push(mapped);
+    }
+    // The RSS <platforms> element often lists only "html"; the bracketed
+    // title suffix carries the downloadable platforms, so merge both.
+    for (const bracket of brackets) {
+      const mapped = ITCH_PLATFORM_MAP[bracket.toLowerCase()];
+      if (mapped && !platforms.includes(mapped)) platforms.push(mapped);
+    }
+
+    const currency = rssTag(block, "currency") || "USD";
+    const price = currency === "USD" ? Number.parseFloat(rssTag(block, "price").replace(/[^0-9.]/g, "")) : NaN;
+    const image = httpsOrUndefined(rssTag(block, "imageurl"));
+    const description =
+      cleanText(rssTag(block, "description")) ||
+      `${genre ? `${genre} game` : "Game"} on itch.io by ${owner}.`;
+
+    items.push({
+      id: `${owner}/${slug}`,
+      source: "itch",
+      kind: "game",
+      category: "games",
+      title,
+      owner,
+      description,
+      url: link,
+      tags: [...new Set([genre ? slugify(genre) : null, feedTag, price === 0 ? "free" : null].filter(Boolean))],
+      ...(genre ? { genre, store: [slugify(genre)] } : {}),
+      ...(Number.isFinite(price) ? { price } : {}),
+      ...(platforms.length ? { platforms } : {}),
+      ...(image ? { icon: image, screenshots: [image] } : {}),
+      ...(isoOrUndefined(rssTag(block, "createDate")) ? { created: isoOrUndefined(rssTag(block, "createDate")) } : {}),
+      ...(isoOrUndefined(rssTag(block, "updateDate")) ? { updated: isoOrUndefined(rssTag(block, "updateDate")) } : {}),
+    });
+  }
+  return items;
+}
+
+async function collectItch() {
+  const feeds = [
+    { url: "https://itch.io/games/top-rated.xml", tag: "top-rated" },
+    { url: "https://itch.io/games/newest.xml", tag: "newest" },
+  ];
+  const items = [];
+  const seen = new Set();
+  for (const feed of feeds) {
+    process.stdout.write(`  itch: ${feed.url}\n`);
+    const xml = await fetchExternalText(feed.url, { headers: { Accept: "application/rss+xml, application/xml" } });
+    for (const item of parseItchFeed(xml, feed.tag)) {
+      if (seen.has(item.id)) continue;
+      seen.add(item.id);
+      items.push(item);
+    }
+  }
+  if (items.length === 0) throw new Error("itch.io feeds returned no usable games");
+  return {
+    items: items.slice(0, 60),
+    label: "itch.io games",
+    source: "https://itch.io/games/top-rated.xml + https://itch.io/games/newest.xml",
+    note: "Games from itch.io's public top-rated and newest RSS feeds (top-rated first, deduped, capped at 60). Titles, prices, genres and platforms are as published by each developer on itch.io; links go to the game's itch.io page.",
+  };
+}
+
+/* FreeToGame — public catalog API, no key. Sorted by popularity upstream. */
+
+async function collectFreeToGame() {
+  const url = "https://www.freetogame.com/api/games?sort-by=popularity";
+  process.stdout.write(`  freetogame: ${url}\n`);
+  const data = await fetchExternalJson(url);
+  if (!Array.isArray(data)) throw new Error("FreeToGame catalog was not a list");
+
+  const items = [];
+  for (const game of data.slice(0, 80)) {
+    const title = cleanText(game.title, 120);
+    const profile = httpsOrUndefined(game.freetogame_profile_url);
+    if (!title || !profile || game.id === undefined) continue;
+    const platforms = [];
+    if (/windows/i.test(game.platform ?? "")) platforms.push("windows");
+    if (/web browser/i.test(game.platform ?? "")) platforms.push("web");
+    const genre = cleanText(game.genre, 60) || undefined;
+    const thumbnail = httpsOrUndefined(game.thumbnail);
+    const released = /^\d{4}-\d{2}-\d{2}$/.test(game.release_date ?? "") && !game.release_date.startsWith("0000")
+      ? isoOrUndefined(`${game.release_date}T00:00:00Z`)
+      : undefined;
+    items.push({
+      id: String(game.id),
+      source: "freetogame",
+      kind: "game",
+      category: "games",
+      title,
+      ...(cleanText(game.developer, 80) ? { owner: cleanText(game.developer, 80) } : {}),
+      description: cleanText(game.short_description) || `${genre ?? "Free-to-play"} game catalogued by FreeToGame.`,
+      url: profile,
+      tags: [...new Set([genre ? slugify(genre) : null, "free-to-play"].filter(Boolean))],
+      ...(genre ? { genre, store: [slugify(genre)] } : {}),
+      price: 0,
+      ...(platforms.length ? { platforms } : {}),
+      ...(thumbnail ? { icon: thumbnail, screenshots: [thumbnail] } : {}),
+      ...(released ? { created: released } : {}),
+    });
+  }
+  if (items.length === 0) throw new Error("FreeToGame catalog returned no usable games");
+  return {
+    items,
+    label: "free-to-play games",
+    source: "https://www.freetogame.com/api/games?sort-by=popularity",
+    note: "Top free-to-play games by popularity from the FreeToGame catalog (https://www.freetogame.com). Metadata is FreeToGame's; links go to each game's FreeToGame profile. Price 0 means free to play, not free of in-game purchases.",
+  };
+}
+
+/* CheapShark — public deals API, no key. Bot-blocks some networks: callers
+ * keep the previous snapshot when this throws. */
+
+async function collectCheapShark() {
+  const storeNames = new Map();
+  try {
+    const stores = await fetchExternalJson("https://www.cheapshark.com/api/1.0/stores");
+    for (const store of Array.isArray(stores) ? stores : []) {
+      if (store.isActive && store.storeName) storeNames.set(String(store.storeID), cleanText(store.storeName, 60));
+    }
+  } catch (error) {
+    console.warn(`    cheapshark stores lookup skipped: ${error.message}`);
+  }
+
+  const url = "https://www.cheapshark.com/api/1.0/deals?pageSize=60&sortBy=Deal%20Rating&desc=1&onSale=1";
+  process.stdout.write(`  cheapshark: ${url}\n`);
+  const data = await fetchExternalJson(url);
+  if (!Array.isArray(data)) throw new Error("CheapShark deals response was not a list");
+
+  const items = [];
+  const seen = new Set();
+  for (const deal of data) {
+    const title = cleanText(deal.title, 120);
+    if (!title || !deal.dealID || seen.has(deal.dealID)) continue;
+    seen.add(deal.dealID);
+    const price = Number.parseFloat(deal.salePrice);
+    const normalPrice = Number.parseFloat(deal.normalPrice);
+    const savings = Number.parseFloat(deal.savings);
+    const dealRating = Number.parseFloat(deal.dealRating);
+    const storeName = storeNames.get(String(deal.storeID));
+    const thumb = httpsOrUndefined(deal.thumb);
+    const money = (value) => `$${value.toFixed(2)}`;
+    const description =
+      Number.isFinite(price) && Number.isFinite(normalPrice) && Number.isFinite(savings)
+        ? `${Math.round(savings)}% off${storeName ? ` at ${storeName}` : ""}: ${money(price)} instead of ${money(normalPrice)}${Number.isFinite(dealRating) ? ` (CheapShark deal rating ${dealRating}/10)` : ""}. Prices change fast; check the store before buying.`
+        : `Game deal tracked by CheapShark${storeName ? ` at ${storeName}` : ""}. Prices change fast; check the store before buying.`;
+    items.push({
+      id: String(deal.dealID),
+      source: "cheapshark",
+      kind: "game",
+      category: "games",
+      title,
+      description,
+      url: `https://www.cheapshark.com/redirect?dealID=${encodeURIComponent(deal.dealID)}`,
+      tags: ["deal", ...(Number.isFinite(savings) && savings >= 90 ? ["deep-discount"] : [])],
+      ...(Number.isFinite(price) ? { price } : {}),
+      ...(Number.isFinite(normalPrice) ? { normalPrice } : {}),
+      ...(Number.isFinite(savings) ? { savings: Math.round(savings * 10) / 10 } : {}),
+      ...(Number.isFinite(dealRating) ? { dealRating } : {}),
+      ...(storeName ? { storeName } : {}),
+      ...(deal.steamAppID ? { homepage: `https://store.steampowered.com/app/${deal.steamAppID}` } : {}),
+      ...(thumb ? { icon: thumb, screenshots: [thumb] } : {}),
+      ...(Number(deal.releaseDate) > 0 ? { created: new Date(Number(deal.releaseDate) * 1000).toISOString() } : {}),
+      ...(Number(deal.lastChange) > 0 ? { updated: new Date(Number(deal.lastChange) * 1000).toISOString() } : {}),
+    });
+  }
+  if (items.length === 0) throw new Error("CheapShark returned no usable deals");
+  return {
+    items: items.slice(0, 60),
+    label: "game deals",
+    source: "https://www.cheapshark.com/api/1.0/deals",
+    note: "Current game deals from CheapShark (https://www.cheapshark.com), sorted by CheapShark's deal rating. Prices, savings and ratings are CheapShark's snapshot at collection time and change fast; links go through CheapShark to the store.",
+  };
+}
+
+/* winget — curated popular packages from microsoft/winget-pkgs. One GitHub
+ * API listing per package (latest version folder) + the raw locale manifest.
+ * Uses GITHUB_TOKEN when set (CI); unauthenticated runs are rate-limited and
+ * individual failures are skipped, never fatal to the whole snapshot. */
+
+const WINGET_PACKAGES = [
+  "Microsoft.VisualStudioCode", "Microsoft.WindowsTerminal", "Microsoft.PowerShell",
+  "Google.Chrome", "Mozilla.Firefox",
+  "Brave.Brave", "Opera.Opera", "Microsoft.Edge", "VideoLAN.VLC",
+  "Spotify.Spotify", "Discord.Discord", "SlackTechnologies.Slack", "Zoom.Zoom",
+  "Telegram.TelegramDesktop", "Anki.Anki", "Tailscale.Tailscale",
+  "OBSProject.OBSStudio", "BlenderFoundation.Blender", "GIMP.GIMP",
+  "Inkscape.Inkscape", "WireGuard.WireGuard", "TheDocumentFoundation.LibreOffice",
+  "Mozilla.Thunderbird", "Bitwarden.Bitwarden", "AgileBits.1Password",
+  "KeePassXCTeam.KeePassXC", "Git.Git", "GitHub.cli", "GitHub.GitHubDesktop",
+  "Docker.DockerDesktop", "Postman.Postman", "Insomnia.Insomnia",
+  "Notepad++.Notepad++", "Python.Python.3.13", "OpenJS.NodeJS.LTS",
+  "JetBrains.IntelliJIDEA.Community", "Valve.Steam", "EpicGames.EpicGamesLauncher",
+  "GOG.Galaxy", "qBittorrent.qBittorrent", "7zip.7zip", "RARLab.WinRAR",
+  "SumatraPDF.SumatraPDF", "Adobe.Acrobat.Reader.64-bit", "Audacity.Audacity",
+  "HandBrake.HandBrake", "ShareX.ShareX", "Figma.Figma", "Notion.Notion",
+  "Obsidian.Obsidian",
+];
+
+function wingetManifestDir(packageId) {
+  const segments = packageId.split(".");
+  return `manifests/${segments[0][0].toLowerCase()}/${segments.join("/")}`;
+}
+
+function compareVersions(a, b) {
+  const parts = (version) => version.split(/[^0-9A-Za-z]+/).filter(Boolean);
+  const left = parts(a);
+  const right = parts(b);
+  for (let i = 0; i < Math.max(left.length, right.length); i++) {
+    if (left[i] === undefined) return /^\d+$/.test(right[i]) ? -1 : 1;
+    if (right[i] === undefined) return /^\d+$/.test(left[i]) ? 1 : -1;
+    const leftNum = /^\d+$/.test(left[i]) ? Number(left[i]) : null;
+    const rightNum = /^\d+$/.test(right[i]) ? Number(right[i]) : null;
+    if (leftNum !== null && rightNum !== null && leftNum !== rightNum) return leftNum - rightNum;
+    if (leftNum !== null && rightNum === null) return 1;
+    if (leftNum === null && rightNum !== null) return -1;
+    if (leftNum === null && left[i] !== right[i]) return left[i] < right[i] ? -1 : 1;
+  }
+  return 0;
+}
+
+/** Minimal YAML reader for the flat winget locale/singleton manifests. */
+function parseWingetYaml(text) {
+  const fields = {};
+  const lines = text.split(/\r?\n/);
+  for (let i = 0; i < lines.length; i++) {
+    const match = lines[i].match(/^([A-Za-z][A-Za-z0-9]*):\s?(.*)$/);
+    if (!match) continue;
+    const [, key, rawValue] = match;
+    const value = rawValue.trim();
+    if (value === "|" || value === ">" || value === "|-" || value === ">-") {
+      const block = [];
+      while (i + 1 < lines.length && (/^\s+\S/.test(lines[i + 1]) || lines[i + 1].trim() === "")) {
+        block.push(lines[++i].trim());
+      }
+      fields[key] = block.filter(Boolean).join(" ");
+    } else if (value === "") {
+      const list = [];
+      while (i + 1 < lines.length && /^\s*-\s+/.test(lines[i + 1])) {
+        list.push(lines[++i].replace(/^\s*-\s+/, "").trim());
+      }
+      if (list.length) fields[key] = list;
+    } else {
+      fields[key] = value.replace(/^'(.*)'$/, "$1").replace(/^"(.*)"$/, "$1");
+    }
+  }
+  return fields;
+}
+
+async function collectWinget() {
+  const items = [];
+  let failures = 0;
+  for (const packageId of [...new Set(WINGET_PACKAGES)]) {
+    const dir = wingetManifestDir(packageId);
+    try {
+      const listing = await fetchExternalJson(
+        `https://api.github.com/repos/microsoft/winget-pkgs/contents/${dir.split("/").map(encodeURIComponent).join("/")}`,
+        { headers: HEADERS },
+      );
+      const versions = (Array.isArray(listing) ? listing : [])
+        .filter((entry) => entry.type === "dir" && /^\d/.test(entry.name))
+        .map((entry) => entry.name)
+        .sort(compareVersions);
+      const version = versions[versions.length - 1];
+      if (!version) throw new Error("no version folders");
+
+      const rawBase = `https://raw.githubusercontent.com/microsoft/winget-pkgs/master/${dir}/${encodeURIComponent(version)}`;
+      let yaml = null;
+      for (const file of [`${packageId}.locale.en-US.yaml`, `${packageId}.yaml`]) {
+        try {
+          yaml = await fetchExternalText(`${rawBase}/${encodeURIComponent(file)}`);
+          break;
+        } catch {
+          // Try the next manifest shape.
+        }
+      }
+      if (!yaml) throw new Error(`no locale/singleton manifest for ${version}`);
+      const manifest = parseWingetYaml(yaml);
+
+      const title = cleanText(manifest.PackageName, 120) || packageId.split(".").slice(1).join(" ");
+      const description =
+        cleanText(manifest.ShortDescription || manifest.Description) ||
+        `${title} for Windows, installable with winget (winget install ${packageId}).`;
+      const homepage = httpsOrUndefined(manifest.PackageUrl) ?? httpsOrUndefined(manifest.PublisherUrl);
+      const license = cleanText(manifest.License, 80);
+      const tags = (Array.isArray(manifest.Tags) ? manifest.Tags : [])
+        .map((tag) => slugify(tag))
+        .filter(Boolean)
+        .slice(0, 8);
+      items.push({
+        id: packageId,
+        source: "winget",
+        kind: "app",
+        category: "apps",
+        title,
+        owner: cleanText(manifest.Publisher, 80) || packageId.split(".")[0],
+        description,
+        url: `https://github.com/microsoft/winget-pkgs/tree/master/${dir}/${encodeURIComponent(version)}`,
+        ...(homepage ? { homepage } : {}),
+        tags: tags.length ? tags : ["windows"],
+        ...(license && !/^unknown$/i.test(license) ? { license } : {}),
+        platforms: ["windows"],
+      });
+    } catch (error) {
+      failures++;
+      console.warn(`    winget ${packageId} skipped: ${error.message}`);
+    }
+    await sleep(120);
+  }
+  process.stdout.write(`  winget: ${items.length}/${WINGET_PACKAGES.length} packages (${failures} skipped)\n`);
+  if (items.length === 0) throw new Error("winget collection produced no packages");
+  return {
+    items,
+    label: "Windows apps (winget)",
+    source: "https://github.com/microsoft/winget-pkgs",
+    note: "Curated popular Windows apps from the winget community repository (microsoft/winget-pkgs), latest manifest version at collection time. Names, publishers, descriptions and licences come from each package's own manifest; links go to the manifest folder. Install with: winget install <package id>.",
+  };
+}
+
+/* Homebrew Cask — curated popular casks. The bulk API file is ~20MB; it is
+ * filtered down to the curated subset here and never committed. */
+
+const HOMEBREW_CASKS = [
+  "firefox", "google-chrome", "brave-browser", "tor-browser", "visual-studio-code",
+  "zed", "sublime-text", "jetbrains-toolbox", "github", "iterm2", "warp", "ghostty",
+  "docker-desktop", "orbstack", "postman", "insomnia", "tableplus",
+  "dbeaver-community", "figma", "notion", "obsidian", "slack", "discord",
+  "telegram", "whatsapp", "signal", "zoom", "microsoft-teams", "spotify",
+  "vlc", "iina", "obs", "audacity", "handbrake-app", "blender", "gimp",
+  "inkscape", "krita", "libreoffice", "thunderbird", "bitwarden",
+  "1password", "keepassxc", "rectangle", "raycast", "alfred",
+  "cleanshot", "little-snitch", "tailscale-app",
+  "protonvpn", "nordvpn", "google-drive", "dropbox", "syncthing-app",
+  "transmission", "localsend", "calibre", "anki", "steam",
+  "epic-games", "gog-galaxy",
+];
+
+async function collectHomebrew() {
+  const url = "https://formulae.brew.sh/api/cask.json";
+  process.stdout.write(`  homebrew: ${url} (bulk file, filtered to ${HOMEBREW_CASKS.length} curated casks)\n`);
+  const data = await fetchExternalJson(url, { timeoutMs: 120_000 });
+  if (!Array.isArray(data)) throw new Error("Homebrew cask API was not a list");
+  const byToken = new Map(data.map((cask) => [cask.token, cask]));
+
+  const items = [];
+  for (const token of [...new Set(HOMEBREW_CASKS)]) {
+    const cask = byToken.get(token);
+    if (!cask || cask.deprecated || cask.disabled) {
+      console.warn(`    homebrew ${token} skipped: ${cask ? "deprecated/disabled" : "not in cask API"}`);
+      continue;
+    }
+    const title = cleanText(Array.isArray(cask.name) ? cask.name[0] : cask.name, 120) || token;
+    const homepage = httpsOrUndefined(cask.homepage);
+    items.push({
+      id: token,
+      source: "homebrew",
+      kind: "app",
+      category: "apps",
+      title,
+      description: cleanText(cask.desc) || `${title} for macOS, installable with Homebrew (brew install --cask ${token}).`,
+      url: `https://formulae.brew.sh/cask/${encodeURIComponent(token)}`,
+      ...(homepage ? { homepage } : {}),
+      tags: ["homebrew", "macos"],
+      platforms: ["macos"],
+    });
+  }
+  if (items.length === 0) throw new Error("Homebrew collection produced no casks");
+  return {
+    items,
+    label: "macOS apps (Homebrew Cask)",
+    source: "https://formulae.brew.sh/api/cask.json",
+    note: "Curated popular macOS apps from Homebrew Cask (https://formulae.brew.sh), filtered from the bulk cask API at collection time. Names and descriptions are Homebrew's; links go to each cask's formulae.brew.sh page. Install with: brew install --cask <token>.",
+  };
+}
+
 /* ---------------------------------------------------------------- writing */
 
 function validate(items) {
@@ -305,7 +801,7 @@ async function readExisting(file) {
   }
 }
 
-async function writeSnapshot(file, { items, label }, extra = {}) {
+async function writeSnapshot(file, { items, label, source, note }, extra = {}) {
   const clean = validate(items);
   const previous = await readExisting(file);
   const previousItems = previous?.items ?? [];
@@ -332,11 +828,12 @@ async function writeSnapshot(file, { items, label }, extra = {}) {
   const payload = {
     __label: label,
     generatedAt: NOW,
-    source: file.startsWith("huggingface-") ? "huggingface-hub-api" : "github-rest-api",
+    source: source ?? (file.startsWith("huggingface-") ? "huggingface-hub-api" : "github-rest-api"),
     note:
-      file.startsWith("huggingface-")
+      note ??
+      (file.startsWith("huggingface-")
         ? "Public metrics snapshot from https://huggingface.co/api. Not every Hub resource is publicly accessible; missing fields are omitted."
-        : "Public repository metadata snapshot from the GitHub REST API. starsDelta is measured against the previous committed snapshot.",
+        : "Public repository metadata snapshot from the GitHub REST API. starsDelta is measured against the previous committed snapshot."),
     ...extra,
     items: clean,
   };
@@ -384,27 +881,91 @@ async function writeHistory(github) {
   return true;
 }
 
+/**
+ * Games/apps sources with graceful failure: a failed or suspiciously small
+ * collection keeps the previous committed snapshot instead of overwriting
+ * good data with nothing. Only CheapShark may write an empty first snapshot
+ * (it bot-blocks some networks), and its note says exactly that.
+ */
+const EXTERNAL_SOURCES = [
+  { key: "itch", file: "games-itch.json", collect: collectItch },
+  { key: "freetogame", file: "games-freetogame.json", collect: collectFreeToGame },
+  {
+    key: "cheapshark",
+    file: "games-deals.json",
+    collect: collectCheapShark,
+    emptySnapshot: (reason) => ({
+      items: [],
+      label: "game deals",
+      source: "https://www.cheapshark.com/api/1.0/deals",
+      note: `No deals in this snapshot: CheapShark could not be collected from the collector's network (${reason}). CheapShark bot-blocks some networks with a browser check; the next successful collection run will fill this file. No deals are invented in the meantime.`,
+    }),
+  },
+  { key: "winget", file: "apps-winget.json", collect: collectWinget },
+  { key: "homebrew", file: "apps-homebrew.json", collect: collectHomebrew },
+];
+
+async function collectExternalSource({ key, file, collect, emptySnapshot }) {
+  console.log(`Collecting ${key}…`);
+  const previousCount = (await readExisting(file))?.items?.length ?? 0;
+  let snapshot;
+  try {
+    snapshot = await collect();
+  } catch (error) {
+    console.warn(`  ! ${key} failed: ${error.message}`);
+    if (previousCount > 0) {
+      console.warn(`  = ${file} kept previous snapshot (${previousCount} items)`);
+      return false;
+    }
+    if (!emptySnapshot) return false;
+    snapshot = emptySnapshot(error.message);
+  }
+  if (previousCount > 0 && snapshot.items.length < previousCount / 2) {
+    console.warn(
+      `  ! ${key} returned only ${snapshot.items.length} items vs ${previousCount} previously; keeping previous snapshot`,
+    );
+    return false;
+  }
+  return writeSnapshot(file, snapshot);
+}
+
 async function main() {
   await mkdir(DATA_DIR, { recursive: true });
-  if (!GH_TOKEN) console.warn("! GITHUB_TOKEN is not set: unauthenticated GitHub search is limited to 10 requests/minute.");
-  if (!HF_TOKEN) console.warn("! HF_TOKEN is not set: using the anonymous Hugging Face rate limit.");
+  const onlyArg = process.argv.find((arg) => arg.startsWith("--only="))?.slice("--only=".length);
+  const only = onlyArg ? new Set(onlyArg.split(",").map((key) => key.trim()).filter(Boolean)) : null;
+  const wanted = (key) => !only || only.has(key);
 
-  console.log("Collecting GitHub repositories…");
-  const github = await collectGitHub();
-
-  console.log("Collecting Hugging Face Hub resources…");
-  const hub = {
-    "huggingface-models.json": await collectHub("models", "", "models", ["downloads", "likes", "lastModified"]),
-    "huggingface-datasets.json": await collectHub("datasets", "", "datasets", ["downloads", "likes"]),
-    "huggingface-spaces.json": await collectHub("spaces", "", "spaces", ["likes", "lastModified"]),
-  };
+  if (wanted("github") && !GH_TOKEN) console.warn("! GITHUB_TOKEN is not set: unauthenticated GitHub search is limited to 10 requests/minute.");
+  if (wanted("huggingface") && !HF_TOKEN) console.warn("! HF_TOKEN is not set: using the anonymous Hugging Face rate limit.");
+  if (wanted("winget") && !GH_TOKEN) console.warn("! GITHUB_TOKEN is not set: winget uses one GitHub API request per package and may hit the unauthenticated rate limit.");
 
   let changed = 0;
-  for (const [file, snapshot] of [...github.entries(), ...Object.entries(hub)]) {
-    if (await writeSnapshot(file, snapshot)) changed++;
+
+  if (wanted("github")) {
+    console.log("Collecting GitHub repositories…");
+    const github = await collectGitHub();
+    for (const [file, snapshot] of github.entries()) {
+      if (await writeSnapshot(file, snapshot)) changed++;
+    }
+    if (await writeHistory(github)) changed++;
   }
 
-  if (await writeHistory(github)) changed++;
+  if (wanted("huggingface")) {
+    console.log("Collecting Hugging Face Hub resources…");
+    const hub = {
+      "huggingface-models.json": await collectHub("models", "", "models", ["downloads", "likes", "lastModified"]),
+      "huggingface-datasets.json": await collectHub("datasets", "", "datasets", ["downloads", "likes"]),
+      "huggingface-spaces.json": await collectHub("spaces", "", "spaces", ["likes", "lastModified"]),
+    };
+    for (const [file, snapshot] of Object.entries(hub)) {
+      if (await writeSnapshot(file, snapshot)) changed++;
+    }
+  }
+
+  for (const source of EXTERNAL_SOURCES) {
+    if (wanted(source.key) && (await collectExternalSource(source))) changed++;
+  }
+
   console.log(`\nDone. ${changed} file(s) updated.`);
 }
 
