@@ -23,6 +23,8 @@ const SOURCES = new Set([
   "cheapshark",
   "winget",
   "homebrew",
+  "steam",
+  "ps4",
 ]);
 const CATEGORIES = new Set([
   "prompts",
@@ -36,6 +38,7 @@ const CATEGORIES = new Set([
   "huggingface",
   "developers",
   "games",
+  "ps4",
 ]);
 const KINDS = new Set([
   "repo",
@@ -89,7 +92,7 @@ function checkResource(item, where, seen) {
   }
   // New games/apps sources only publish https links; older snapshots contain
   // some http homepages, so this check is scoped to the new sources.
-  if (["itch", "freetogame", "cheapshark", "winget", "homebrew"].includes(item.source)) {
+  if (["itch", "freetogame", "cheapshark", "winget", "homebrew", "steam"].includes(item.source)) {
     for (const key of ["homepage", "icon", "download"]) {
       if (item[key] !== undefined && !/^https:\/\//.test(item[key])) {
         problems.push(`${where}: ${key} must be https`);
