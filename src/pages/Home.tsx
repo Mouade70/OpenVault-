@@ -16,7 +16,8 @@ import {
 } from "lucide-react";
 import { useState } from "react";
 import { ChristmasTree, useChristmasPrefs } from "../components/Christmas";
-import { ResourceGrid } from "../components/ResourceCard";
+import { ResourceCard } from "../components/ResourceCard";
+import { AppRow, chunk, CoverCard, FeaturedHero, Shelf } from "../components/StoreUI";
 import { useData } from "../data/DataContext";
 import { site } from "../data/site";
 import { useI18n } from "../i18n";
@@ -40,26 +41,34 @@ function Section({
   note,
   to,
   items,
+  variant = "resource",
 }: {
   title: string;
   note: string;
   to: string;
   items: Resource[];
+  variant?: "resource" | "cover" | "app";
 }) {
   if (!items.length) return null;
   return (
-    <section className="section">
-      <div className="section-head">
-        <div>
-          <h2 className="h2">{title}</h2>
-          <p>{note}</p>
-        </div>
-        <a className="section-link" href={href(to)}>
-          View all <ArrowRight size={13} className="rtl-flip" />
-        </a>
-      </div>
-      <ResourceGrid items={items} />
-    </section>
+    <Shelf title={title} subtitle={note} seeAll={{ href: href(to), label: "See All" }}>
+      {variant === "app"
+        ? chunk(items, 3).map((column, index) => (
+            <div className="shelf-rows" key={index}>
+              {column.map((item) => (
+                <AppRow key={`${item.source}:${item.id}`} resource={item} />
+              ))}
+            </div>
+          ))
+        : items.map((item) => (
+            <div
+              className={variant === "cover" ? "shelf-card-cover" : "shelf-card-resource"}
+              key={`${item.source}:${item.id}`}
+            >
+              {variant === "cover" ? <CoverCard resource={item} /> : <ResourceCard resource={item} />}
+            </div>
+          ))}
+    </Shelf>
   );
 }
 
@@ -80,30 +89,35 @@ export function HomePage() {
   const hub = items.filter((item) => item.source === "huggingface");
   const take = (list: Resource[], count = 4) => list.slice(0, count);
 
-  const trending = take(sortResources(github, "stars"), 6);
-  const models = take(sortResources(hub.filter((item) => item.kind === "model"), "downloads"), 4);
+  const trending = take(sortResources(github, "stars"), 10);
+  const models = take(sortResources(hub.filter((item) => item.kind === "model"), "downloads"), 8);
   const openSource = take(
     sortResources(items.filter((item) => item.category === "opensource" && !item.curated), "stars"),
-    4,
+    8,
   );
-  const essentials = take(sortResources(items.filter((item) => item.category === "tools"), "stars"), 4);
+  const essentials = take(sortResources(items.filter((item) => item.category === "tools"), "stars"), 8);
   const agents = take(
     items.filter((item) => item.kind === "agent" || item.kind === "mcp" || item.kind === "skill"),
-    4,
+    8,
   );
   const discoveries = take(
     sortResources(hub.filter((item) => item.kind === "dataset" || item.kind === "space"), "likes"),
-    4,
+    8,
   );
-  const updated = take(sortResources(items, "updated"), 4);
-  const apps = take(items.filter((item) => item.kind === "app" && item.platforms?.length), 4);
+  const updated = take(sortResources(items, "updated"), 8);
+  const apps = take(items.filter((item) => item.kind === "app" && item.platforms?.length), 12);
   const games = take(
     sortResources(
       items.filter((item) => item.kind === "game" && (item.screenshots?.length || item.icon)),
       "likes",
     ),
-    4,
+    12,
   );
+  const featuredGame =
+    [...items.filter((item) => item.kind === "game" && (item.screenshots?.length || item.icon))].sort(
+      (a, b) => (b.metacritic ?? (b.rating && b.rating <= 5 ? b.rating * 20 : b.rating) ?? -1) -
+        (a.metacritic ?? (a.rating && a.rating <= 5 ? a.rating * 20 : a.rating) ?? -1),
+    )[0] ?? games[0];
 
   const stats = [
     { label: t("home.statsResources"), value: compact(items.length) },
@@ -171,12 +185,18 @@ export function HomePage() {
         </div>
       ) : (
         <>
+          {featuredGame && (
+            <div style={{ marginTop: 26 }}>
+              <FeaturedHero resource={featuredGame} eyebrow="Featured game" />
+            </div>
+          )}
           <Section title={t("home.trending")} note={t("home.trendingNote")} to="/trending" items={trending} />
           <Section
             title={t("nav.games")}
             note="Cover-first picks: free-to-play, indie and discounted titles, labelled by source."
             to="/games"
             items={games}
+            variant="cover"
           />
           <Section title={t("home.models")} note={t("home.modelsNote")} to="/huggingface?type=models" items={models} />
           <Section
@@ -189,7 +209,7 @@ export function HomePage() {
           <Section title={t("home.agents")} note={t("home.agentsNote")} to="/ai" items={agents} />
           <Section title={t("home.hub")} note={t("home.hubNote")} to="/huggingface" items={discoveries} />
           <Section title={t("home.updated")} note={t("home.updatedNote")} to="/search?sort=updated" items={updated} />
-          <Section title={t("home.apps")} note={t("home.appsNote")} to="/store" items={apps} />
+          <Section title={t("home.apps")} note={t("home.appsNote")} to="/store" items={apps} variant="app" />
 
           <section className="section">
             <div className="section-head">
