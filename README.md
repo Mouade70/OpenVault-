@@ -55,10 +55,10 @@ Real screenshots of the published app (Christmas edition, live on Vercel) — no
   <img src="docs/screenshots/home-mobile.svg" alt="OpenVault on mobile, Christmas edition" width="280" />
 </p>
 
-> The seasonal Christmas design (snowfall, garland, ornaments, greeting banner, and an accumulating snow ground you can drag into drifts and build a snowman on) now lives in
+> The seasonal Christmas design (garland, ornaments, greeting banner, string lights and a homepage tree) now lives in
 > this repository's source (`src/components/Christmas.tsx`), ported from the published Vercel
 > edition. It turns on automatically in season (1 December – 6 January) and can be toggled
-> anytime from the snowflake button in the header.
+> anytime from the holiday decorations button in the header.
 
 
 ---
@@ -67,10 +67,10 @@ Real screenshots of the published app (Christmas edition, live on Vercel) — no
 
 | | Area | What it does |
 | :---: | --- | --- |
-| <img src="docs/icons/search.svg" width="22" alt="" /> | **Global search** | Fuse.js fuzzy search over 1,344 local records (weighted title / owner / description / tags), instant suggestions, Arabic-aware folding, recent queries, plus explicit live GitHub and Hugging Face search. |
+| <img src="docs/icons/search.svg" width="22" alt="" /> | **Global search** | Fuse.js fuzzy search over 1,657 local records (weighted title / owner / description / tags), instant suggestions, Arabic-aware folding, recent queries, plus explicit live GitHub and Hugging Face search. |
 | <img src="docs/icons/sparkles.svg" width="22" alt="" /> | **AI Discovery** | 12 capability areas computed from the index, a model explorer with pipeline filters, and agent / MCP listings. |
 | <img src="docs/icons/store.svg" width="22" alt="" /> | **App Store** | 36 curated open-source apps with category and platform filters, licence metadata, and live releases on the detail page. |
-| <img src="docs/icons/gamepad.svg" width="22" alt="" /> | **Games** | 269 games: open-source titles from Flathub and F-Droid, indie games from itch.io, free-to-play picks from FreeToGame (with story and system requirements), featured Steam titles with Metacritic ratings and story, and store deals via CheapShark — with source, price and rating filters. Apps add winget (Windows) and Homebrew Cask (macOS) catalogues with direct installer downloads and install commands. A PS4 Homebrew section lists 35 legitimate exploits/hosts, payloads, homebrew apps and tools with firmware filters (no pirated games). |
+| <img src="docs/icons/gamepad.svg" width="22" alt="" /> | **Games** | 564 games: open-source titles from Flathub and F-Droid, indie games from itch.io, free-to-play picks from FreeToGame (with story and system requirements), Steam and GOG titles with ratings and story, official PS4 games with US store prices and free-to-play picks, Android games from F-Droid, iOS chart games from the App Store, and store deals via CheapShark — with source, price and rating filters. Apps add winget (Windows) and Homebrew Cask (macOS) catalogues with direct installer downloads and install commands. A PS4 section lists 63 official PlayStation Store games with cover art and prices (19 free to play) plus 35 legitimate homebrew exploits/hosts, payloads, apps and tools with firmware filters (no pirated games). |
 | <img src="docs/icons/vault.svg" width="22" alt="" /> | **Personal Vault** | Bookmarks, collections, private notes, personal tags, download and search history, JSON export and validating merge import — all in `localStorage`. |
 | <img src="docs/icons/trending.svg" width="22" alt="" /> | **Trending radar** | Daily / weekly / monthly star growth, shown only when two committed snapshots overlap; otherwise honestly labelled popularity. |
 | <img src="docs/icons/scale.svg" width="22" alt="" /> | **Compare & Alternatives** | Compare two or three resources on collected fields only, with shareable links; 19 curated proprietary → open-source alternative groups (30 alternatives). |
@@ -100,7 +100,7 @@ independently indexable by search engines.
 | `/trending` | Star growth (from `history.json`), popularity, rising repos |
 | `/ai` | AI discovery: 12 capability areas + model explorer + agent stack |
 | `/store` | App Store: 36 curated apps, category and platform filters |
-| `/games` | Games: 269 titles from Flathub, F-Droid, itch.io, FreeToGame and Steam (ratings + story), plus CheapShark deals |
+| `/games` | Games: 564 titles from Flathub, F-Droid, itch.io, FreeToGame and Steam (ratings + story), plus CheapShark deals |
 | `/ps4` | PS4 Homebrew: 35 exploits/hosts, payloads, homebrew apps and tools with firmware filters |
 | `/collections` | Editorial collections as filters over the catalog, plus your own |
 | `/sources` | Every data source, its method, limits and attribution |
@@ -367,7 +367,7 @@ BASE_PATH=/openvault/ npm run build
 
 **Shipped (V3):** discovery, search, live source explorers, AI hub, store, downloads, compare,
 alternatives, prompts, toolkit, vault, health, trending growth, detail intelligence, command palette,
-i18n with RTL, theme, PWA shell, three workflows, strict validation, games catalogue (269 records), itch.io / FreeToGame / Steam / CheapShark / winget / Homebrew sources, PS4 Homebrew section, direct installer downloads, Collections and Sources pages, Christmas tree on the homepage,
+i18n with RTL, theme, PWA shell, three workflows, strict validation, games catalogue (564 records), itch.io / FreeToGame / Steam / GOG / PlayStation Store / App Store / CheapShark / winget / Homebrew sources, PS4 official games + homebrew section, direct installer downloads, Collections and Sources pages, Christmas tree on the homepage,
 and a seasonal Christmas layer (1 December – 6 January, toggleable).
 
 **Next:**
