@@ -32,7 +32,26 @@ const SOURCES = [
   { id: "freetogame", label: "FreeToGame" },
   { id: "cheapshark", label: "Deals" },
   { id: "steam", label: "Steam" },
+  { id: "gog", label: "GOG" },
+  { id: "apple", label: "iOS App Store" },
+  { id: "playstation", label: "PS4" },
 ] as const;
+
+const PLATFORMS = [
+  { id: "all", label: "All platforms" },
+  { id: "pc", label: "PC" },
+  { id: "android", label: "Android" },
+  { id: "ios", label: "iOS" },
+  { id: "ps4", label: "PS4" },
+] as const;
+type PlatformFilter = (typeof PLATFORMS)[number]["id"];
+function gamePlatform(g: Resource): PlatformFilter {
+  const pl = (g.platforms ?? []) as string[];
+  if (pl.includes("ps4")) return "ps4";
+  if (pl.includes("ios")) return "ios";
+  if (pl.includes("android")) return "android";
+  return "pc";
+}
 
 type SourceFilter = (typeof SOURCES)[number]["id"];
 type PriceFilter = "all" | "free" | "sale";
@@ -42,7 +61,10 @@ function GameCard({ resource }: { resource: Resource }) {
   const item = priced(resource);
   const source = resource.source as string;
   return (
-    <article className="card store-card">
+    <article className="card store-card game-card">
+      {(resource.screenshots?.[0] ?? resource.icon) && (
+        <img className="game-cover" src={resource.screenshots?.[0] ?? resource.icon} alt="" loading="lazy" />
+      )}
       <div className="store-head">
         {resource.icon ? (
           <img
@@ -119,6 +141,7 @@ export function GamesPage() {
   const [source, setSource] = useState<SourceFilter>("all");
   const [price, setPrice] = useState<PriceFilter>("all");
   const [sort, setSort] = useState<SortMode>("installs");
+  const [platform, setPlatform] = useState<PlatformFilter>("all");
 
   const games = useMemo(() => items.filter((item) => item.kind === "game"), [items]);
 
@@ -131,6 +154,7 @@ export function GamesPage() {
   const filtered = useMemo(() => {
     let list = query.trim() ? searchWithin(games, query, 400) : [...games];
     if (source !== "all") list = list.filter((game) => (game.source as string) === source);
+    if (platform !== "all") list = list.filter((game) => gamePlatform(game) === platform);
     if (price === "free") list = list.filter(isFreeResource);
     if (price === "sale") list = list.filter(isOnSale);
     const priceOf = (game: Resource) => priced(game).price ?? Number.POSITIVE_INFINITY;
@@ -157,12 +181,13 @@ export function GamesPage() {
         list.sort((a, b) => (b.installs ?? -1) - (a.installs ?? -1) || a.title.localeCompare(b.title));
     }
     return list;
-  }, [games, query, source, price, sort]);
+  }, [games, query, source, price, sort, platform]);
 
   const clear = () => {
     setQuery("");
     setSource("all");
     setPrice("all");
+    setPlatform("all");
   };
 
   return (
@@ -172,7 +197,7 @@ export function GamesPage() {
         <h1 className="h1">{t("nav.games")}</h1>
         <p className="lede">
           {games.length} games: open-source titles from Flathub and F-Droid, indie games from itch.io,
-          free-to-play picks from FreeToGame, featured Steam titles with ratings and story, and current store deals via CheapShark. OpenVault links to the
+          free-to-play picks from FreeToGame, Steam and GOG titles with ratings and story, official PS4 games with prices, Android games from F-Droid, iOS chart games from the App Store, and current store deals via CheapShark. OpenVault links to the
           source; it never redistributes packages or sells games.
         </p>
       </div>
@@ -199,6 +224,16 @@ export function GamesPage() {
                 {entry.label}
                 {entry.id !== "all" ? ` (${sourceCounts.get(entry.id) ?? 0})` : ""}
               </option>
+            ))}
+          </select>
+          <select
+            className="select"
+            value={platform}
+            onChange={(event) => setPlatform(event.target.value as PlatformFilter)}
+            aria-label="Platform"
+          >
+            {PLATFORMS.map((entry) => (
+              <option key={entry.id} value={entry.id}>{entry.label}</option>
             ))}
           </select>
           <select
