@@ -1,6 +1,5 @@
-import { Eraser, Lightbulb, Snowflake, Sparkles, TreePine, X } from "lucide-react";
-import { useI18n } from "../i18n";
-import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
+import { Lightbulb, Sparkles, TreePine, X } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
 
 /**
  * Christmas decoration layer, ported from the live Vercel edition
@@ -9,17 +8,15 @@ import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react"
  * Preferences persist in localStorage under the same key the live build
  * used ("openvault:christmas-decor"), so existing visitors keep their
  * choices. First-time visitors get decorations only in season
- * (1 December – 6 January); the snowflake button in the header can
- * toggle everything at any time of year.
+ * (1 December – 6 January); the holiday decorations button in the
+ * header can toggle everything at any time of year.
  */
-
-export type SnowLevel = "light" | "medium" | "heavy";
 
 export interface ChristmasPrefs {
   enabled: boolean;
   /**
    * True only when the visitor explicitly toggled Decorations in the
-   * snowflake menu. Without it, `enabled` is just the seasonal default
+   * holiday decorations menu. Without it, `enabled` is just the seasonal default
    * that got persisted on an earlier visit (the shell saves prefs on
    * mount), so it must follow the season instead of locking decorations
    * off all December because of a November visit — or on all February
@@ -28,13 +25,9 @@ export interface ChristmasPrefs {
   enabledByUser?: boolean;
   garland: boolean;
   lights: boolean;
-  snow: boolean;
-  snowLevel: SnowLevel;
   banner: boolean;
   /** Decorated tree in the homepage hero. */
   tree: boolean;
-  /** Accumulating snow ground bar + buildable snowman. */
-  snowGround: boolean;
 }
 
 const STORAGE_KEY = "openvault:christmas-decor";
@@ -52,18 +45,33 @@ const DEFAULTS: ChristmasPrefs = {
   enabled: true,
   garland: true,
   lights: true,
-  snow: true,
-  snowLevel: "medium",
   banner: true,
   tree: true,
-  snowGround: true,
 };
+
+/**
+ * Pick only the known preference keys, filling gaps from DEFAULTS.
+ * Legacy or unknown keys in stored prefs are dropped here, so they are
+ * ignored on load and never written back on the next save.
+ */
+function normalizePrefs(source: Partial<ChristmasPrefs>): ChristmasPrefs {
+  return {
+    enabled: source.enabled ?? DEFAULTS.enabled,
+    ...(source.enabledByUser !== undefined
+      ? { enabledByUser: source.enabledByUser }
+      : null),
+    garland: source.garland ?? DEFAULTS.garland,
+    lights: source.lights ?? DEFAULTS.lights,
+    banner: source.banner ?? DEFAULTS.banner,
+    tree: source.tree ?? DEFAULTS.tree,
+  };
+}
 
 export function loadChristmasPrefs(): ChristmasPrefs {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (raw) {
-      const prefs = { ...DEFAULTS, ...(JSON.parse(raw) as Partial<ChristmasPrefs>) };
+      const prefs = normalizePrefs(JSON.parse(raw) as Partial<ChristmasPrefs>);
       // Stored prefs from before the marker existed (including the old live
       // build) have no enabledByUser: their `enabled` may be an auto-saved
       // out-of-season default rather than a choice, so re-derive it from
@@ -78,12 +86,13 @@ export function loadChristmasPrefs(): ChristmasPrefs {
 }
 
 export function saveChristmasPrefs(prefs: ChristmasPrefs): void {
+  const clean = normalizePrefs(prefs);
   try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(prefs));
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(clean));
   } catch {
     /* ignore */
   }
-  window.dispatchEvent(new CustomEvent(CHRISTMAS_PREFS_EVENT, { detail: prefs }));
+  window.dispatchEvent(new CustomEvent(CHRISTMAS_PREFS_EVENT, { detail: clean }));
 }
 
 /** Read prefs and stay in sync with the header FestiveMenu (same tab) and other tabs. */
@@ -93,7 +102,7 @@ export function useChristmasPrefs(): ChristmasPrefs {
     const reload = () => setPrefs(loadChristmasPrefs());
     const onCustom = (event: Event) => {
       const detail = (event as CustomEvent<ChristmasPrefs>).detail;
-      if (detail) setPrefs({ ...loadChristmasPrefs(), ...detail });
+      if (detail) setPrefs(normalizePrefs({ ...loadChristmasPrefs(), ...detail }));
       else reload();
     };
     window.addEventListener(CHRISTMAS_PREFS_EVENT, onCustom);
@@ -104,21 +113,6 @@ export function useChristmasPrefs(): ChristmasPrefs {
     };
   }, []);
   return prefs;
-}
-
-function SnowflakeGlyph({ size }: { size: number }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      <g stroke="currentColor" strokeWidth="1.4" strokeLinecap="round">
-        <path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93L4.93 19.07" />
-        <path d="M12 5l-2-2M12 5l2-2M12 19l-2 2M12 19l2 2" />
-        <path d="M5 12l-2-2M5 12l-2 2M19 12l2-2M19 12l2 2" />
-        <path d="M7.05 7.05l-2.6.5M7.05 7.05l.5-2.6M16.95 16.95l2.6-.5M16.95 16.95l-.5 2.6" />
-        <path d="M16.95 7.05l2.6.5M16.95 7.05l-.5-2.6M7.05 16.95l-2.6-.5M7.05 16.95l.5 2.6" />
-      </g>
-      <circle cx="12" cy="12" r="1.5" fill="currentColor" />
-    </svg>
-  );
 }
 
 interface OrnamentSpec {
@@ -259,16 +253,6 @@ function Garland({ showLights }: { showLights: boolean }) {
                 strokeDasharray="3 9"
                 opacity="0.45"
               />
-              {/* snow dusting settled on top of the swag */}
-              <path
-                d={`M ${start + 14} 1 Q ${mid} 19 ${end - 14} 1`}
-                fill="none"
-                stroke="#f8fafc"
-                strokeWidth="2.4"
-                strokeLinecap="round"
-                strokeDasharray="1 14"
-                opacity="0.75"
-              />
             </g>
           );
         })}
@@ -328,47 +312,6 @@ function CornerSprig({ side }: { side: "left" | "right" }) {
   );
 }
 
-function Snowfall({ level }: { level: SnowLevel }) {
-  const count = level === "light" ? 14 : level === "heavy" ? 42 : 26;
-  const flakes = useMemo(
-    () =>
-      Array.from({ length: count }, (_, index) => ({
-        id: index,
-        left: (index * 37.7) % 100,
-        size: 11 + (index % 5) * 4,
-        duration: 9 + (index % 7) * 2.1,
-        delay: -((index * 1.45) % 14),
-        opacity: 0.35 + (index % 5) * 0.11,
-        sway: 14 + (index % 4) * 9,
-      })),
-    [count],
-  );
-
-  return (
-    <div className="christmas-snow" aria-hidden="true">
-      {flakes.map((flake) => (
-        <span
-          key={flake.id}
-          className="snowflake"
-          style={
-            {
-              left: `${flake.left}%`,
-              top: "-6%",
-              animationDelay: `${flake.delay}s`,
-              "--snow-size": `${flake.size}px`,
-              "--snow-duration": `${flake.duration}s`,
-              "--snow-opacity": String(flake.opacity),
-              "--snow-sway": `${flake.sway}px`,
-            } as CSSProperties
-          }
-        >
-          <SnowflakeGlyph size={flake.size} />
-        </span>
-      ))}
-    </div>
-  );
-}
-
 const TREE_ORNAMENTS: { x: number; y: number; r: number; fill: string; delay: number }[] = [
   { x: 150, y: 96, r: 7, fill: "url(#treeBallRed)", delay: 0 },
   { x: 196, y: 108, r: 6, fill: "url(#treeBallGold)", delay: 0.6 },
@@ -408,8 +351,8 @@ const TREE_LIGHTS: { x: number; y: number; fill: string; delay: number }[] = [
 
 /**
  * Refined SVG Christmas tree for the homepage hero: four layered pine
- * tiers with scalloped branch edges, snow caps, gold garland swags,
- * baubles, twinkling string lights, a gold star, gifts and snow ground.
+ * tiers with scalloped branch edges and pale branch highlights, gold
+ * garland swags, baubles, twinkling string lights, a gold star and gifts.
  * Purely decorative; animation is disabled under prefers-reduced-motion
  * in styles.css.
  */
@@ -459,14 +402,14 @@ export function ChristmasTree({ className = "" }: { className?: string }) {
             <stop offset="55%" stopColor="#0284c7" />
             <stop offset="100%" stopColor="#0c4a6e" />
           </radialGradient>
-          <linearGradient id="treeSnow" x1="0" y1="0" x2="0" y2="1">
+          <linearGradient id="treeGround" x1="0" y1="0" x2="0" y2="1">
             <stop offset="0%" stopColor="#ffffff" />
             <stop offset="100%" stopColor="#dbeafe" />
           </linearGradient>
         </defs>
 
-        {/* snow ground */}
-        <ellipse cx="170" cy="364" rx="152" ry="24" fill="url(#treeSnow)" opacity="0.95" />
+        {/* pale ground */}
+        <ellipse cx="170" cy="364" rx="152" ry="24" fill="url(#treeGround)" opacity="0.95" />
         <ellipse cx="96" cy="356" rx="58" ry="13" fill="#ffffff" opacity="0.85" />
         <ellipse cx="248" cy="358" rx="64" ry="14" fill="#ffffff" opacity="0.8" />
 
@@ -503,7 +446,7 @@ export function ChristmasTree({ className = "" }: { className?: string }) {
           <path d="M116 240l-14 12M226 240l14 12M104 300l-15 12M238 300l15 12" />
         </g>
 
-        {/* snow caps on branch edges */}
+        {/* pale highlights on branch edges */}
         <g stroke="#f8fafc" strokeWidth="3" strokeLinecap="round" fill="none" opacity="0.5">
           <path d="M124 116 Q146 96 166 66" />
           <path d="M216 116 Q196 94 178 68" />
@@ -601,15 +544,13 @@ export function ChristmasDecor({
           <CornerSprig side="right" />
         </>
       )}
-      {prefs.snow && <Snowfall level={prefs.snowLevel} />}
-      {prefs.snow && prefs.snowGround && <SnowGround level={prefs.snowLevel} />}
       {prefs.banner && (
         <div className="xmas-banner" role="status">
           <span className="row" style={{ gap: 8, justifyContent: "center" }}>
             <TreePine size={15} aria-hidden="true" />
             <span>
-              <strong>Merry Christmas!</strong> Happy Holidays from OpenVault — toggle garland, lights
-              &amp; snow anytime from the snowflake button above.
+              <strong>Merry Christmas!</strong> Happy Holidays from OpenVault — toggle garland,
+              lights &amp; tree anytime from the holiday decorations button above.
             </span>
           </span>
           <button
@@ -655,7 +596,7 @@ function ToggleRow({
   );
 }
 
-/** Snowflake button + settings popover for the header. */
+/** Holiday decorations button + settings popover for the header. */
 export function FestiveMenu({
   prefs,
   onChange,
@@ -699,9 +640,9 @@ export function FestiveMenu({
         onClick={() => setOpen((value) => !value)}
         aria-expanded={open}
         aria-label="Holiday decorations"
-        title="Holiday decorations & snow"
+        title="Holiday decorations"
       >
-        <Snowflake size={16} />
+        <Sparkles size={16} />
       </button>
       {open && (
         <div className="festive-popover" role="dialog" aria-label="Christmas decoration settings">
@@ -742,37 +683,6 @@ export function FestiveMenu({
             onToggle={() => update({ lights: !prefs.lights })}
           />
           <ToggleRow
-            label="Falling Snow"
-            icon={<Snowflake size={14} />}
-            on={prefs.snow}
-            disabled={!prefs.enabled}
-            onToggle={() => update({ snow: !prefs.snow })}
-          />
-          <ToggleRow
-            label="Snow Ground & Snowman"
-            icon={<Snowflake size={14} />}
-            on={prefs.snowGround}
-            disabled={!prefs.enabled || !prefs.snow}
-            onToggle={() => update({ snowGround: !prefs.snowGround })}
-          />
-          <div className="festive-density">
-            <span className="tiny faint">Snow intensity</span>
-            <div className="row" style={{ gap: 4 }}>
-              {(["light", "medium", "heavy"] as SnowLevel[]).map((level) => (
-                <button
-                  key={level}
-                  type="button"
-                  className="chip"
-                  disabled={!prefs.enabled || !prefs.snow}
-                  aria-pressed={prefs.snowLevel === level}
-                  onClick={() => update({ snowLevel: level })}
-                >
-                  {level}
-                </button>
-              ))}
-            </div>
-          </div>
-          <ToggleRow
             label="Greeting Banner"
             icon={<TreePine size={14} />}
             on={prefs.banner}
@@ -785,457 +695,3 @@ export function FestiveMenu({
   );
 }
 
-/* ------------------------------------------------------------------ */
-/* Accumulating snow ground + buildable snowman                        */
-/*                                                                     */
-/* Falling snow settles into a ground bar fixed to the bottom of the  */
-/* viewport. The drifts grow unevenly up to a hard height limit,     */
-/* faster with heavier snowfall. Dragging across the snow piles it    */
-/* up (snow is scooped from the sides), dragging down flattens it,    */
-/* and tapping the snow — or the Build button — rolls the next        */
-/* snowman stage: base, middle, head, face, then arms/scarf/hat.      */
-/* The snowman itself can be dragged along the bar. State persists    */
-/* in localStorage; Melt resets everything.                           */
-/* ------------------------------------------------------------------ */
-
-const SNOW_GROUND_KEY = "openvault:snow-ground";
-const SNOW_COLS = 72;
-const SNOWMAN_MAX_STAGE = 5;
-// Low enough that a fresh visitor (starting level 0.4) can roll the first
-// three stages straight away; at 0.16 the second Build tap always failed
-// with "not enough snow", which read as the button being broken.
-const SNOWMAN_COST = 0.11;
-
-interface SnowGroundState {
-  /** 0..1 — how full the ground bar is (1 = height limit reached). */
-  level: number;
-  /** Per-column drift shape, roughly 0.45..1.15. */
-  drifts: number[];
-  /** Snowman stage 0..5. */
-  stage: number;
-  /** Snowman horizontal position, 0..1 of viewport width. */
-  x: number;
-  hintSeen: boolean;
-}
-
-function defaultDrifts(): number[] {
-  return Array.from({ length: SNOW_COLS }, (_, i) => {
-    const shape =
-      0.74 +
-      0.16 * Math.sin(i * 0.52) +
-      0.09 * Math.sin(i * 1.37 + 1.8) +
-      0.05 * Math.cos(i * 2.9);
-    return Math.min(1.05, Math.max(0.48, shape));
-  });
-}
-
-function loadSnowGround(): SnowGroundState {
-  const fallback: SnowGroundState = {
-    level: 0.4,
-    drifts: defaultDrifts(),
-    stage: 0,
-    x: 0.14,
-    hintSeen: false,
-  };
-  try {
-    const raw = localStorage.getItem(SNOW_GROUND_KEY);
-    if (!raw) return fallback;
-    const parsed = JSON.parse(raw) as Partial<SnowGroundState>;
-    return {
-      level: Math.min(1, Math.max(0, parsed.level ?? fallback.level)),
-      drifts:
-        Array.isArray(parsed.drifts) && parsed.drifts.length === SNOW_COLS
-          ? parsed.drifts.map((d) => Math.min(1.2, Math.max(0.3, Number(d) || 0.7)))
-          : fallback.drifts,
-      stage: Math.min(SNOWMAN_MAX_STAGE, Math.max(0, Math.round(parsed.stage ?? 0))),
-      x: Math.min(0.95, Math.max(0.05, parsed.x ?? fallback.x)),
-      hintSeen: Boolean(parsed.hintSeen),
-    };
-  } catch {
-    return fallback;
-  }
-}
-
-function usePrefersReducedMotion(): boolean {
-  const [reduced, setReduced] = useState(
-    () =>
-      typeof window !== "undefined" &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches,
-  );
-  useEffect(() => {
-    const query = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const onChange = () => setReduced(query.matches);
-    query.addEventListener("change", onChange);
-    return () => query.removeEventListener("change", onChange);
-  }, []);
-  return reduced;
-}
-
-function SnowmanFigure({ stage }: { stage: number }) {
-  if (stage <= 0) return null;
-  const ball = (cx: number, cy: number, r: number) => (
-    <g>
-      <circle cx={cx} cy={cy} r={r} fill="url(#snowmanSnow)" stroke="#bae6fd" strokeWidth="1.4" />
-      <ellipse cx={cx - r * 0.36} cy={cy - r * 0.42} rx={r * 0.34} ry={r * 0.2} fill="#ffffff" opacity="0.9" />
-    </g>
-  );
-  return (
-    <svg viewBox="0 0 120 142" aria-hidden="true" focusable="false">
-      <defs>
-        <radialGradient id="snowmanSnow" cx="36%" cy="30%" r="75%">
-          <stop offset="0%" stopColor="#ffffff" />
-          <stop offset="70%" stopColor="#f0f9ff" />
-          <stop offset="100%" stopColor="#bae6fd" />
-        </radialGradient>
-        <linearGradient id="snowmanScarf" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0%" stopColor="#b91c1c" />
-          <stop offset="50%" stopColor="#dc2626" />
-          <stop offset="100%" stopColor="#991b1b" />
-        </linearGradient>
-      </defs>
-      <ellipse cx="60" cy="136" rx="34" ry="5" fill="#7dd3fc" opacity="0.35" />
-      {stage >= 5 && (
-        <g stroke="#6b4423" strokeWidth="3.4" strokeLinecap="round" fill="none">
-          <path d="M44 76 L16 58" />
-          <path d="M26 64 L20 50 M30 67 L36 54" strokeWidth="2.4" />
-          <path d="M76 76 L104 56" />
-          <path d="M94 63 L98 48 M90 66 L82 54" strokeWidth="2.4" />
-        </g>
-      )}
-      {ball(60, 110, 27)}
-      {stage >= 2 && ball(60, 70, 20)}
-      {stage >= 3 && ball(60, 38, 15)}
-      {stage >= 4 && (
-        <g>
-          <circle cx="54.5" cy="35" r="2.1" fill="#1f2937" />
-          <circle cx="65.5" cy="35" r="2.1" fill="#1f2937" />
-          <polygon points="60,39 60,43 76,41.5" fill="#f97316" stroke="#c2410c" strokeWidth="0.7" strokeLinejoin="round" />
-          <path d="M52 46 Q60 51 68 46" fill="none" stroke="#374151" strokeWidth="1.6" strokeLinecap="round" strokeDasharray="0.1 4" />
-          <circle cx="60" cy="63" r="2.4" fill="#1f2937" />
-          <circle cx="60" cy="73" r="2.4" fill="#1f2937" />
-          <circle cx="60" cy="103" r="2.6" fill="#1f2937" />
-          <circle cx="60" cy="114" r="2.6" fill="#1f2937" />
-          <circle cx="48" cy="43" r="3.4" fill="#fda4af" opacity="0.65" />
-          <circle cx="72" cy="43" r="3.4" fill="#fda4af" opacity="0.65" />
-        </g>
-      )}
-      {stage >= 5 && (
-        <g>
-          <rect x="43" y="49" width="34" height="9" rx="4.5" fill="url(#snowmanScarf)" />
-          <path d="M68 56 h10 l-2 22 h-9 z" fill="url(#snowmanScarf)" />
-          <path d="M67 74 h10 M66.6 78 h9.6" stroke="#fde68a" strokeWidth="2" />
-          <rect x="44" y="14" width="32" height="6" rx="3" fill="#1f2937" />
-          <path d="M49 14 v-9 a3 3 0 0 1 3-3 h16 a3 3 0 0 1 3 3 v9 z" fill="#111827" />
-          <rect x="49" y="9" width="22" height="5" fill="#b91c1c" />
-        </g>
-      )}
-    </svg>
-  );
-}
-
-function SnowGround({ level }: { level: SnowLevel }) {
-  const { t } = useI18n();
-  const reducedMotion = usePrefersReducedMotion();
-  const [state, setState] = useState<SnowGroundState>(() => loadSnowGround());
-  const [needSnow, setNeedSnow] = useState(false);
-  const [isMobile, setIsMobile] = useState(
-    () => typeof window !== "undefined" && window.innerWidth <= 720,
-  );
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-  const stateRef = useRef(state);
-  stateRef.current = state;
-
-  const maxSnowPx = isMobile ? 50 : 64;
-  const displayLevel = reducedMotion ? Math.max(state.level, 0.7) : state.level;
-  const canBuild =
-    state.stage < SNOWMAN_MAX_STAGE && (reducedMotion || state.level >= SNOWMAN_COST);
-
-  /* Reserve footer space so the bar never covers page content. */
-  useEffect(() => {
-    document.documentElement.classList.add("has-snow-ground");
-    return () => document.documentElement.classList.remove("has-snow-ground");
-  }, []);
-
-  useEffect(() => {
-    const onResize = () => setIsMobile(window.innerWidth <= 720);
-    window.addEventListener("resize", onResize);
-    return () => window.removeEventListener("resize", onResize);
-  }, []);
-
-  /* Persist (debounced) so drifts and the snowman survive reloads. */
-  useEffect(() => {
-    const id = window.setTimeout(() => {
-      try {
-        localStorage.setItem(SNOW_GROUND_KEY, JSON.stringify(state));
-      } catch {
-        /* ignore */
-      }
-    }, 300);
-    return () => window.clearTimeout(id);
-  }, [state]);
-
-  /* Snow settles: the bar fills gradually, faster in heavier snowfall. */
-  useEffect(() => {
-    if (reducedMotion) return;
-    const rate = level === "light" ? 0.0016 : level === "heavy" ? 0.006 : 0.0032;
-    const id = window.setInterval(() => {
-      setState((prev) =>
-        prev.level >= 1 ? prev : { ...prev, level: Math.min(1, prev.level + rate) },
-      );
-    }, 600);
-    return () => window.clearInterval(id);
-  }, [level, reducedMotion]);
-
-  /* Draw the drifts. */
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const draw = () => {
-      const parent = canvas.parentElement;
-      if (!parent) return;
-      const w = parent.clientWidth;
-      const h = parent.clientHeight;
-      const dpr = Math.min(2, window.devicePixelRatio || 1);
-      canvas.width = Math.round(w * dpr);
-      canvas.height = Math.round(h * dpr);
-      const ctx = canvas.getContext("2d");
-      if (!ctx) return;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      ctx.clearRect(0, 0, w, h);
-      const { drifts } = stateRef.current;
-      const lvl = reducedMotion ? Math.max(stateRef.current.level, 0.7) : stateRef.current.level;
-      const surfaceY = (i: number) => h - (5 + lvl * maxSnowPx * drifts[i]);
-      const colW = w / (SNOW_COLS - 1);
-      ctx.beginPath();
-      ctx.moveTo(-4, h + 2);
-      ctx.lineTo(-4, surfaceY(0));
-      for (let i = 0; i < SNOW_COLS - 1; i++) {
-        const x0 = i * colW;
-        const x1 = (i + 1) * colW;
-        const midX = (x0 + x1) / 2;
-        const midY = (surfaceY(i) + surfaceY(i + 1)) / 2;
-        ctx.quadraticCurveTo(x0, surfaceY(i), midX, midY);
-      }
-      ctx.lineTo(w + 4, surfaceY(SNOW_COLS - 1));
-      ctx.lineTo(w + 4, h + 2);
-      ctx.closePath();
-      const gradient = ctx.createLinearGradient(0, h - maxSnowPx - 14, 0, h);
-      gradient.addColorStop(0, "#ffffff");
-      gradient.addColorStop(0.55, "#f0f9ff");
-      gradient.addColorStop(1, "#c7e7fb");
-      ctx.fillStyle = gradient;
-      ctx.shadowColor = "rgba(56, 150, 210, 0.35)";
-      ctx.shadowBlur = 10;
-      ctx.shadowOffsetY = -3;
-      ctx.fill();
-      ctx.shadowBlur = 0;
-      ctx.shadowOffsetY = 0;
-      /* sparkles settled on the surface */
-      ctx.fillStyle = "rgba(255,255,255,0.95)";
-      for (let i = 2; i < SNOW_COLS - 2; i += 3) {
-        const x = i * colW + ((i * 37) % 13) - 6;
-        const y = surfaceY(i) + 3 + ((i * 53) % 9);
-        ctx.beginPath();
-        ctx.arc(x, y, 1.3, 0, Math.PI * 2);
-        ctx.fill();
-      }
-      ctx.fillStyle = "rgba(125,211,252,0.8)";
-      for (let i = 4; i < SNOW_COLS - 4; i += 5) {
-        const x = i * colW + ((i * 29) % 11) - 5;
-        const y = surfaceY(i) + 8 + ((i * 41) % 12);
-        ctx.beginPath();
-        ctx.arc(x, y, 1.1, 0, Math.PI * 2);
-        ctx.fill();
-      }
-    };
-    draw();
-    window.addEventListener("resize", draw);
-    return () => window.removeEventListener("resize", draw);
-  }, [state, maxSnowPx, reducedMotion]);
-
-  const tryBuild = () => {
-    const prev = stateRef.current;
-    if (prev.stage >= SNOWMAN_MAX_STAGE) return;
-    if (!reducedMotion && prev.level < SNOWMAN_COST) {
-      setNeedSnow(true);
-      window.setTimeout(() => setNeedSnow(false), 2400);
-      return;
-    }
-    setState((s) => ({
-      ...s,
-      stage: Math.min(SNOWMAN_MAX_STAGE, s.stage + 1),
-      level: reducedMotion ? s.level : Math.max(0.08, s.level - SNOWMAN_COST),
-      hintSeen: true,
-    }));
-  };
-
-  const melt = () =>
-    setState((s) => ({ ...s, stage: 0, level: 0.4, drifts: defaultDrifts(), hintSeen: true }));
-
-  /* Dragging across the snow piles it up; pushing down flattens it. */
-  const dragRef = useRef<{ id: number; lastX: number; lastY: number; moved: boolean } | null>(null);
-  const onSnowPointerDown = (event: React.PointerEvent<HTMLCanvasElement>) => {
-    event.currentTarget.setPointerCapture(event.pointerId);
-    dragRef.current = { id: event.pointerId, lastX: event.clientX, lastY: event.clientY, moved: false };
-  };
-  const onSnowPointerMove = (event: React.PointerEvent<HTMLCanvasElement>) => {
-    const drag = dragRef.current;
-    if (!drag || drag.id !== event.pointerId) return;
-    const dx = event.clientX - drag.lastX;
-    const dy = event.clientY - drag.lastY;
-    if (Math.abs(dx) + Math.abs(dy) < 3) return;
-    drag.moved = true;
-    drag.lastX = event.clientX;
-    drag.lastY = event.clientY;
-    const rect = event.currentTarget.getBoundingClientRect();
-    const center = ((event.clientX - rect.left) / rect.width) * (SNOW_COLS - 1);
-    setState((prev) => {
-      const drifts = [...prev.drifts];
-      if (dy > 5) {
-        /* press down: flatten a patch toward its neighbourhood average */
-        for (let i = 0; i < SNOW_COLS; i++) {
-          const dist = Math.abs(i - center);
-          if (dist > 7) continue;
-          const weight = (1 - dist / 8) * 0.16;
-          drifts[i] += (0.62 - drifts[i]) * weight;
-        }
-      } else {
-        /* scoop and pile: raise near the hand, borrow from the sides */
-        const amount = Math.min(0.075, Math.abs(dx) * 0.0022 + Math.max(0, -dy) * 0.008);
-        if (amount <= 0) return prev;
-        for (let i = 0; i < SNOW_COLS; i++) {
-          const dist = Math.abs(i - center);
-          if (dist <= 6) {
-            drifts[i] = Math.min(1.2, drifts[i] + amount * Math.exp(-(dist * dist) / 9));
-          } else if (dist <= 15) {
-            drifts[i] = Math.max(0.34, drifts[i] - amount * 0.32 * Math.exp(-((dist - 9) ** 2) / 18));
-          }
-        }
-      }
-      return { ...prev, drifts, hintSeen: true };
-    });
-  };
-  const onSnowPointerUp = (event: React.PointerEvent<HTMLCanvasElement>) => {
-    const drag = dragRef.current;
-    dragRef.current = null;
-    if (drag && drag.id === event.pointerId && !drag.moved) tryBuild();
-  };
-
-  /* Drag the snowman along the bar; a tap also builds the next stage. */
-  const manDragRef = useRef<{ id: number; startX: number; moved: boolean } | null>(null);
-  const onManPointerDown = (event: React.PointerEvent<HTMLDivElement>) => {
-    event.currentTarget.setPointerCapture(event.pointerId);
-    manDragRef.current = { id: event.pointerId, startX: event.clientX, moved: false };
-  };
-  const onManPointerMove = (event: React.PointerEvent<HTMLDivElement>) => {
-    const drag = manDragRef.current;
-    if (!drag || drag.id !== event.pointerId) return;
-    if (Math.abs(event.clientX - drag.startX) > 5) drag.moved = true;
-    if (!drag.moved) return;
-    const x = Math.min(0.95, Math.max(0.05, event.clientX / window.innerWidth));
-    setState((prev) => ({ ...prev, x, hintSeen: true }));
-  };
-  const onManPointerUp = (event: React.PointerEvent<HTMLDivElement>) => {
-    const drag = manDragRef.current;
-    manDragRef.current = null;
-    if (drag && drag.id === event.pointerId && !drag.moved) tryBuild();
-  };
-
-  const driftAtMan =
-    state.drifts[Math.round(state.x * (SNOW_COLS - 1))] ?? 0.75;
-  const manBottom = Math.max(2, 5 + displayLevel * maxSnowPx * driftAtMan - 8);
-
-  return (
-    <div className="snow-ground" role="group" aria-label={t("snow.ground")}>
-      {!state.hintSeen && (
-        <div className="snow-ground-hint" role="status">
-          <Snowflake size={13} aria-hidden="true" />
-          <span>{t("snow.hint")}</span>
-        </div>
-      )}
-      {needSnow && (
-        <div className="snow-ground-hint snow-ground-hint-warn" role="status">
-          <Snowflake size={13} aria-hidden="true" />
-          <span>{t("snow.need")}</span>
-        </div>
-      )}
-      <div className="snow-ground-controls">
-        <span
-          className="snow-meter"
-          role="meter"
-          aria-label={t("snow.ground")}
-          aria-valuemin={0}
-          aria-valuemax={100}
-          aria-valuenow={Math.round(displayLevel * 100)}
-          title={`${Math.round(displayLevel * 100)}%`}
-        >
-          <span style={{ width: `${Math.round(displayLevel * 100)}%` }} />
-        </span>
-        <button
-          type="button"
-          className="snow-ground-btn snow-ground-btn-build"
-          onClick={tryBuild}
-          disabled={state.stage >= SNOWMAN_MAX_STAGE}
-          aria-label={t("snow.build")}
-          title={canBuild ? t("snow.build") : t("snow.need")}
-        >
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <circle cx="12" cy="17.5" r="4.6" fill="currentColor" opacity="0.95" />
-            <circle cx="12" cy="10.6" r="3.4" fill="currentColor" opacity="0.8" />
-            <circle cx="12" cy="5.2" r="2.4" fill="currentColor" opacity="0.65" />
-          </svg>
-          <span>{state.stage >= SNOWMAN_MAX_STAGE ? t("snow.done") : t("snow.build")}</span>
-        </button>
-        <button
-          type="button"
-          className="snow-ground-btn"
-          onClick={melt}
-          aria-label={t("snow.melt")}
-          title={t("snow.melt")}
-        >
-          <Eraser size={14} aria-hidden="true" />
-          <span>{t("snow.melt")}</span>
-        </button>
-      </div>
-      {state.stage > 0 && (
-        <div
-          className="snowman"
-          style={{ left: `${state.x * 100}%`, bottom: manBottom }}
-          onPointerDown={onManPointerDown}
-          onPointerMove={onManPointerMove}
-          onPointerUp={onManPointerUp}
-          onPointerCancel={() => (manDragRef.current = null)}
-          role="button"
-          tabIndex={0}
-          aria-label={t("snow.build")}
-          onKeyDown={(event) => {
-            if (event.key === "Enter" || event.key === " ") {
-              event.preventDefault();
-              tryBuild();
-            }
-            if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
-              const delta = event.key === "ArrowLeft" ? -0.03 : 0.03;
-              setState((prev) => ({
-                ...prev,
-                x: Math.min(0.95, Math.max(0.05, prev.x + delta)),
-              }));
-            }
-          }}
-        >
-          <SnowmanFigure stage={state.stage} />
-        </div>
-      )}
-      <div className="snow-ground-canvas-wrap">
-        <canvas
-          ref={canvasRef}
-          className="snow-ground-canvas"
-          onPointerDown={onSnowPointerDown}
-          onPointerMove={onSnowPointerMove}
-          onPointerUp={onSnowPointerUp}
-          onPointerCancel={() => (dragRef.current = null)}
-          aria-hidden="true"
-        />
-      </div>
-    </div>
-  );
-}
