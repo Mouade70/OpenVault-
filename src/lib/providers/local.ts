@@ -13,6 +13,7 @@ export const LOCAL_FILES = [
   "opensource.json",
   "developers.json",
   "app-store.json",
+  "games.json",
   "mcp-servers.json",
   "ai-agents.json",
   "prompt-library.json",
