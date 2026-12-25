@@ -12,7 +12,7 @@ import { fileURLToPath } from "node:url";
 
 const DATA_DIR = join(dirname(fileURLToPath(import.meta.url)), "..", "public", "data");
 const REQUIRED = ["id", "title", "url", "source", "category", "kind"];
-const SOURCES = new Set(["github", "huggingface", "curated"]);
+const SOURCES = new Set(["github", "huggingface", "curated", "flathub", "fdroid"]);
 const CATEGORIES = new Set([
   "prompts",
   "skills",
@@ -24,6 +24,7 @@ const CATEGORIES = new Set([
   "opensource",
   "huggingface",
   "developers",
+  "games",
 ]);
 const KINDS = new Set([
   "repo",
@@ -36,6 +37,7 @@ const KINDS = new Set([
   "mcp",
   "tool",
   "app",
+  "game",
   "script",
   "resource",
 ]);
