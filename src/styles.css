@@ -1933,9 +1933,9 @@ kbd {
   @keyframes xmas-fall {
     0% { transform: translateY(0) translateX(0) rotate(0deg); opacity: 0; }
     10% { opacity: var(--snow-opacity, 0.55); }
-    50% { transform: translateY(52vh) translateX(22px) rotate(180deg); }
+    50% { transform: translateY(52vh) translateX(var(--snow-sway, 22px)) rotate(180deg); }
     90% { opacity: var(--snow-opacity, 0.55); }
-    100% { transform: translateY(108vh) translateX(-14px) rotate(360deg); opacity: 0; }
+    100% { transform: translateY(108vh) translateX(calc(var(--snow-sway, 22px) * -0.6)) rotate(360deg); opacity: 0; }
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -1944,4 +1944,141 @@ kbd {
 }
 @media print {
   .xmas-garland-wrap, .xmas-corner, .christmas-snow, .xmas-banner, .festive-menu { display: none; }
+}
+
+/* ---- scroll progress + back to top (live edition extras) ---- */
+.scroll-progress {
+  position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 200;
+  background: transparent; pointer-events: none;
+}
+.scroll-progress span {
+  display: block; height: 100%; width: 100%;
+  background: linear-gradient(90deg, #166534, #16a34a, #eab308);
+  transform-origin: 0 50%; transform: scaleX(0);
+}
+[dir="rtl"] .scroll-progress span { transform-origin: 100% 50%; }
+.back-to-top {
+  position: fixed; inset-inline-end: 20px; bottom: 24px; z-index: 120;
+  width: 42px; height: 42px; border-radius: 999px; display: grid; place-items: center;
+  background: var(--glass-strong); color: var(--text);
+  border: 1px solid var(--line-strong); box-shadow: var(--shadow-float);
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  cursor: pointer; transition: transform var(--motion), background var(--motion);
+}
+.back-to-top:hover { transform: translateY(-2px); background: var(--surface-solid); }
+@media (max-width: 720px) {
+  .back-to-top { bottom: 86px; inset-inline-end: 14px; }
+}
+@media print {
+  .scroll-progress, .back-to-top, .recent-drawer, .drawer-backdrop { display: none; }
+}
+
+/* ---- recently viewed drawer ---- */
+.recent-trigger { position: relative; }
+.recent-dot {
+  position: absolute; top: 7px; inset-inline-end: 7px; width: 7px; height: 7px;
+  border-radius: 999px; background: #16a34a; border: 1.5px solid var(--bg);
+}
+.drawer-backdrop {
+  position: fixed; inset: 0; z-index: 160;
+  background: rgba(10, 12, 16, 0.38);
+  -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px);
+}
+.recent-drawer {
+  position: absolute; top: 0; bottom: 0; inset-inline-end: 0;
+  width: min(360px, calc(100vw - 40px)); overflow-y: auto;
+  padding: 18px; background: var(--surface-solid);
+  border-inline-start: 1px solid var(--line-strong);
+  box-shadow: var(--shadow-float);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .recent-drawer { animation: drawer-in 0.22s var(--ease); }
+  @keyframes drawer-in {
+    from { transform: translateX(24px); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+  }
+  [dir="rtl"] .recent-drawer { animation-name: drawer-in-rtl; }
+  @keyframes drawer-in-rtl {
+    from { transform: translateX(-24px); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+  }
+}
+.recent-list { margin-top: 8px; }
+.recent-item {
+  display: flex; align-items: center; gap: 11px; padding: 9px 10px;
+  border-radius: var(--radius); border: 1px solid transparent;
+  transition: background var(--motion), border-color var(--motion);
+}
+.recent-item:hover { background: var(--bg-muted); border-color: var(--line); }
+.recent-item-main { min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.recent-item .dl-title, .recent-item .dl-sub {
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+
+/* ---- price rows (itch.io / FreeToGame / CheapShark deals) ---- */
+.price-row {
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  font-size: 13px;
+}
+.price-now { font-weight: 700; font-variant-numeric: tabular-nums; color: var(--text); }
+.price-was {
+  color: var(--text-faint); text-decoration: line-through;
+  font-variant-numeric: tabular-nums;
+}
+.price-store { color: var(--text-muted); font-size: 12px; }
+
+/* ---- collections + sources pages ---- */
+.collection-tile { text-align: start; cursor: pointer; font: inherit; color: inherit; width: 100%; }
+.collection-tile[aria-pressed="true"] {
+  border-color: color-mix(in srgb, #16a34a 45%, var(--line-strong));
+  background: var(--glass-strong);
+  box-shadow: 0 0 0 1px color-mix(in srgb, #16a34a 35%, transparent);
+}
+.collection-rule { font-size: 11px; color: var(--text-faint); margin-top: 2px; }
+.source-facts { display: flex; flex-direction: column; gap: 8px; margin: 0; }
+.source-facts dt {
+  font-size: 11px; font-weight: 700; letter-spacing: 0.06em;
+  text-transform: uppercase; color: var(--text-faint);
+}
+.source-facts dd { margin: 2px 0 0; font-size: 13px; color: var(--text-muted); line-height: 1.55; }
+
+/* ---- Christmas tree in the homepage hero ---- */
+.hero-with-tree {
+  display: grid; grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 28px; align-items: center; text-align: start;
+}
+.hero-with-tree .display { margin-inline: 0; }
+.hero-with-tree .lede { text-align: start; margin-inline: 0; }
+.hero-with-tree .hero-search-wrap { margin-inline: 0; }
+.hero-with-tree .hero-hints { justify-content: flex-start; }
+.xmas-tree { line-height: 0; }
+.xmas-tree svg { width: 100%; height: auto; display: block; }
+.hero-tree { width: 300px; max-width: 100%; justify-self: center; filter: drop-shadow(0 18px 28px rgba(10, 46, 25, 0.22)); }
+@media (max-width: 860px) {
+  .hero-with-tree { grid-template-columns: minmax(0, 1fr); text-align: center; }
+  .hero-with-tree .display, .hero-with-tree .lede, .hero-with-tree .hero-search-wrap { margin-inline: auto; }
+  .hero-with-tree .lede { text-align: center; }
+  .hero-with-tree .hero-hints { justify-content: center; }
+  .hero-tree { width: 220px; margin-top: 6px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .xmas-tree-light {
+    animation: xmas-twinkle 1.9s ease-in-out infinite alternate;
+    transform-box: fill-box; transform-origin: center;
+  }
+  @keyframes xmas-twinkle {
+    0% { opacity: 0.45; transform: scale(0.86); }
+    100% { opacity: 1; transform: scale(1.12); }
+  }
+  .xmas-tree-halo { animation: xmas-halo 3.2s ease-in-out infinite alternate; }
+  @keyframes xmas-halo {
+    0% { opacity: 0.55; }
+    100% { opacity: 1; }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .xmas-tree-light, .xmas-tree-halo, .recent-drawer { animation: none; }
+}
+@media print {
+  .xmas-tree { display: none; }
 }
