@@ -95,6 +95,15 @@ export const categories: Category[] = [
     kindLabel: "Hub resource",
   },
   {
+    id: "ps4",
+    path: "/ps4",
+    title: "PS4 Homebrew",
+    short: "PS4",
+    blurb: "Legitimate PS4 homebrew: exploits and hosts, payloads, homebrew apps and tools. No pirated games.",
+    file: "ps4.json",
+    kindLabel: "PS4 homebrew",
+  },
+  {
     id: "developers",
     path: "/developers",
     title: "Developer Resources",
