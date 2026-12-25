@@ -103,6 +103,9 @@ export const SOURCE_LABELS: Record<string, string> = {
   homebrew: "Homebrew",
   steam: "Steam",
   ps4: "PS4 Homebrew",
+  playstation: "PlayStation Store",
+  gog: "GOG",
+  apple: "App Store",
 };
 
 const SOURCE_META: Record<string, { label: string; icon: LucideIcon; className: string }> = {
@@ -118,6 +121,9 @@ const SOURCE_META: Record<string, { label: string; icon: LucideIcon; className: 
   homebrew: { label: "Homebrew", icon: Terminal, className: "badge-curated" },
   steam: { label: "Steam", icon: Gamepad2, className: "badge-curated" },
   ps4: { label: "PS4", icon: Joystick, className: "badge-curated" },
+  playstation: { label: "PS4", icon: Joystick, className: "badge-curated" },
+  gog: { label: "GOG", icon: Gamepad2, className: "badge-curated" },
+  apple: { label: "iOS", icon: Gamepad2, className: "badge-curated" },
 };
 
 export const KIND_META: Record<string, { label: string; icon: LucideIcon }> = {
