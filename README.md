@@ -67,10 +67,10 @@ Real screenshots of the published app (Christmas edition, live on Vercel) — no
 
 | | Area | What it does |
 | :---: | --- | --- |
-| <img src="docs/icons/search.svg" width="22" alt="" /> | **Global search** | Fuse.js fuzzy search over 1,034 local records (weighted title / owner / description / tags), instant suggestions, Arabic-aware folding, recent queries, plus explicit live GitHub and Hugging Face search. |
+| <img src="docs/icons/search.svg" width="22" alt="" /> | **Global search** | Fuse.js fuzzy search over 1,285 local records (weighted title / owner / description / tags), instant suggestions, Arabic-aware folding, recent queries, plus explicit live GitHub and Hugging Face search. |
 | <img src="docs/icons/sparkles.svg" width="22" alt="" /> | **AI Discovery** | 12 capability areas computed from the index, a model explorer with pipeline filters, and agent / MCP listings. |
 | <img src="docs/icons/store.svg" width="22" alt="" /> | **App Store** | 36 curated open-source apps with category and platform filters, licence metadata, and live releases on the detail page. |
-| <img src="docs/icons/gamepad.svg" width="22" alt="" /> | **Games** | 105 open-source games from Flathub and F-Droid, with search, a source filter, and install counts where the source publishes them. |
+| <img src="docs/icons/gamepad.svg" width="22" alt="" /> | **Games** | 245 games: open-source titles from Flathub and F-Droid, indie games from itch.io, free-to-play picks from FreeToGame, and store deals via CheapShark — with source and price filters. Apps add winget (Windows) and Homebrew Cask (macOS) catalogues. |
 | <img src="docs/icons/vault.svg" width="22" alt="" /> | **Personal Vault** | Bookmarks, collections, private notes, personal tags, download and search history, JSON export and validating merge import — all in `localStorage`. |
 | <img src="docs/icons/trending.svg" width="22" alt="" /> | **Trending radar** | Daily / weekly / monthly star growth, shown only when two committed snapshots overlap; otherwise honestly labelled popularity. |
 | <img src="docs/icons/scale.svg" width="22" alt="" /> | **Compare & Alternatives** | Compare two or three resources on collected fields only, with shareable links; 19 curated proprietary → open-source alternative groups (30 alternatives). |
@@ -100,7 +100,9 @@ independently indexable by search engines.
 | `/trending` | Star growth (from `history.json`), popularity, rising repos |
 | `/ai` | AI discovery: 12 capability areas + model explorer + agent stack |
 | `/store` | App Store: 36 curated apps, category and platform filters |
-| `/games` | Games: 105 open-source games from Flathub and F-Droid |
+| `/games` | Games: 245 titles from Flathub, F-Droid, itch.io and FreeToGame, plus CheapShark deals |
+| `/collections` | Editorial collections as filters over the catalog, plus your own |
+| `/sources` | Every data source, its method, limits and attribution |
 | `/prompts` | Prompt & agent workspace: library + local playground |
 | `/toolkit` | Twelve local utilities |
 | `/downloads` | Source ZIP, releases, clone commands, honest download history |
@@ -364,7 +366,7 @@ BASE_PATH=/openvault/ npm run build
 
 **Shipped (V3):** discovery, search, live source explorers, AI hub, store, downloads, compare,
 alternatives, prompts, toolkit, vault, health, trending growth, detail intelligence, command palette,
-i18n with RTL, theme, PWA shell, three workflows, strict validation, games catalogue (105 records),
+i18n with RTL, theme, PWA shell, three workflows, strict validation, games catalogue (245 records), itch.io / FreeToGame / CheapShark / winget / Homebrew sources, Collections and Sources pages, Christmas tree on the homepage,
 and a seasonal Christmas layer (1 December – 6 January, toggleable).
 
 **Next:**
