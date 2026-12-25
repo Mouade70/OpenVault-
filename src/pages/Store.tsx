@@ -1,7 +1,7 @@
 import { ArrowRight, Search, ShieldCheck, Store } from "lucide-react";
 import { useMemo, useState } from "react";
 import { AppIcon } from "../components/AppIcon";
-import { priced, SOURCE_LABELS } from "../components/ResourceCard";
+import { DownloadRow, priced, SOURCE_LABELS } from "../components/ResourceCard";
 import { EmptyState } from "../components/States";
 import { useData } from "../data/DataContext";
 import { useI18n } from "../i18n";
@@ -54,6 +54,7 @@ function StoreCard({ resource }: { resource: Resource }) {
         </div>
       </div>
       <p className="card-desc">{resource.description}</p>
+      <DownloadRow resource={resource} />
       <div className="platform-chips">
         <span className="platform-chip">{SOURCE_LABELS[resource.source as string] ?? resource.source}</span>
         {priced(resource).genre && <span className="platform-chip">{priced(resource).genre}</span>}
