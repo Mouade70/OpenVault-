@@ -20,9 +20,24 @@ export const LOCAL_FILES = [
   "huggingface-models.json",
   "huggingface-datasets.json",
   "huggingface-spaces.json",
+  "games-itch.json",
+  "games-freetogame.json",
+  "games-deals.json",
+  "apps-winget.json",
+  "apps-homebrew.json",
 ] as const;
 
-export const GITHUB_FILES = LOCAL_FILES.filter((file) => !file.startsWith("huggingface-"));
+const NON_GITHUB_FILES = new Set<string>([
+  "games-itch.json",
+  "games-freetogame.json",
+  "games-deals.json",
+  "apps-winget.json",
+  "apps-homebrew.json",
+]);
+
+export const GITHUB_FILES = LOCAL_FILES.filter(
+  (file) => !file.startsWith("huggingface-") && !NON_GITHUB_FILES.has(file),
+);
 
 export interface LocalIndex {
   items: Resource[];
