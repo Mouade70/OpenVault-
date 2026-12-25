@@ -1870,7 +1870,6 @@ kbd {
 }
 .festive-toggle-row:hover:not(:disabled) { border-color: var(--line-strong); background: var(--bg-muted); }
 .festive-toggle-row:disabled { opacity: 0.45; cursor: not-allowed; }
-.festive-density { display: flex; align-items: center; justify-content: space-between; padding: 4px 2px 6px; }
 .pill-state {
   font-size: 0.66rem; font-weight: 700; letter-spacing: 0.06em; padding: 2px 8px;
   border-radius: 999px; border: 1px solid var(--line-strong); color: var(--text-faint, #8a8f98);
@@ -1917,33 +1916,11 @@ kbd {
   background: transparent; border: none; color: #fde68a; font-size: 1.25rem;
   line-height: 1; cursor: pointer; padding: 0 4px;
 }
-.christmas-snow {
-  position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-  pointer-events: none; z-index: 90; overflow: hidden;
-}
-.christmas-snow .snowflake {
-  position: absolute; color: #38bdf8; opacity: var(--snow-opacity, 0.55);
-  filter: drop-shadow(0 1px 2px rgba(2, 132, 199, 0.25));
-}
-[data-theme="dark"] .christmas-snow .snowflake {
-  color: #f0f9ff; filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.55));
-}
-@media (prefers-reduced-motion: no-preference) {
-  .christmas-snow .snowflake { animation: xmas-fall var(--snow-duration, 10s) linear infinite; }
-  @keyframes xmas-fall {
-    0% { transform: translateY(0) translateX(0) rotate(0deg); opacity: 0; }
-    10% { opacity: var(--snow-opacity, 0.55); }
-    50% { transform: translateY(52vh) translateX(var(--snow-sway, 22px)) rotate(180deg); }
-    90% { opacity: var(--snow-opacity, 0.55); }
-    100% { transform: translateY(108vh) translateX(calc(var(--snow-sway, 22px) * -0.6)) rotate(360deg); opacity: 0; }
-  }
-}
 @media (prefers-reduced-motion: reduce) {
   .xmas-ornament, .xmas-bulb-svg { animation: none; }
-  .christmas-snow .snowflake { top: 12%; }
 }
 @media print {
-  .xmas-garland-wrap, .xmas-corner, .christmas-snow, .xmas-banner, .festive-menu { display: none; }
+  .xmas-garland-wrap, .xmas-corner, .xmas-banner, .festive-menu { display: none; }
 }
 
 /* ---- scroll progress + back to top (live edition extras) ---- */
@@ -2083,113 +2060,13 @@ kbd {
   .xmas-tree { display: none; }
 }
 
-/* ---- accumulating snow ground + snowman ---- */
-.snow-ground {
-  position: fixed; left: 0; right: 0; bottom: 0; height: 168px;
-  z-index: 65; pointer-events: none;
-}
-.snow-ground-canvas-wrap {
-  position: absolute; left: 0; right: 0; bottom: 0; height: 96px;
-}
-.snow-ground-canvas {
-  width: 100%; height: 100%; display: block;
-  pointer-events: auto; touch-action: none; cursor: grab;
-}
-.snow-ground-canvas:active { cursor: grabbing; }
-.snowman {
-  position: absolute; width: 92px; margin-left: -46px; line-height: 0;
-  pointer-events: auto; touch-action: none; cursor: grab; z-index: 75;
-  filter: drop-shadow(0 6px 10px rgba(2, 90, 140, 0.28));
-  outline: none;
-}
-.snowman:active { cursor: grabbing; }
-.snowman:focus-visible { filter: drop-shadow(0 0 6px rgba(56, 189, 248, 0.9)); }
-.snowman svg { width: 100%; height: auto; display: block; }
-@media (prefers-reduced-motion: no-preference) {
-  .snowman { transition: bottom 0.5s ease; animation: snowman-in 0.45s var(--ease); }
-  @keyframes snowman-in {
-    from { transform: translateY(10px) scale(0.92); opacity: 0.4; }
-    to { transform: translateY(0) scale(1); opacity: 1; }
-  }
-}
-.snow-ground-controls {
-  position: absolute; inset-inline-end: 14px; bottom: calc(78px + env(safe-area-inset-bottom, 0px));
-  display: flex; align-items: center; gap: 6px; pointer-events: auto; z-index: 3;
-  padding: 5px; border-radius: 999px;
-  background: var(--glass-strong); border: 1px solid var(--line-glass);
-  box-shadow: var(--shadow-float);
-  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
-}
-.snow-meter {
-  width: 44px; height: 6px; border-radius: 999px; overflow: hidden;
-  background: color-mix(in srgb, #38bdf8 22%, transparent); margin-inline-start: 6px;
-}
-.snow-meter span {
-  display: block; height: 100%; border-radius: inherit;
-  background: linear-gradient(90deg, #7dd3fc, #e0f2fe);
-  transition: width 0.6s ease;
-}
-.snow-ground-btn {
-  display: inline-flex; align-items: center; gap: 6px;
-  border: 1px solid transparent; background: transparent; color: var(--text);
-  font: inherit; font-size: 12.5px; font-weight: 600;
-  padding: 6px 11px; border-radius: 999px; cursor: pointer;
-  transition: background var(--motion), transform var(--motion);
-}
-.snow-ground-btn:hover:not(:disabled) { background: var(--bg-muted); }
-.snow-ground-btn:active:not(:disabled) { transform: scale(0.96); }
-.snow-ground-btn:disabled { opacity: 0.55; cursor: default; }
-.snow-ground-btn-build { background: #166534; color: #f0fdf4; }
-.snow-ground-btn-build:hover:not(:disabled) { background: #15803d; }
-.snow-ground-hint {
-  position: absolute; inset-inline-start: 14px;
-  bottom: calc(82px + env(safe-area-inset-bottom, 0px));
-  display: flex; align-items: center; gap: 7px; z-index: 3;
-  max-width: min(430px, calc(100vw - 28px));
-  padding: 8px 13px; border-radius: 14px; font-size: 12.5px; font-weight: 550;
-  color: #0c4a6e; background: rgba(240, 249, 255, 0.88);
-  border: 1px solid rgba(125, 211, 252, 0.65);
-  box-shadow: 0 10px 26px -14px rgba(2, 90, 140, 0.55);
-  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
-  pointer-events: none;
-}
-[data-theme="dark"] .snow-ground-hint {
-  color: #e0f2fe; background: rgba(8, 47, 73, 0.82);
-  border-color: rgba(56, 189, 248, 0.45);
-}
-.snow-ground-hint-warn { border-color: rgba(248, 113, 113, 0.7); }
-@media (prefers-reduced-motion: no-preference) {
-  .snow-ground-hint { animation: snow-hint-in 0.4s var(--ease); }
-  @keyframes snow-hint-in {
-    from { transform: translateY(8px); opacity: 0; }
-    to { transform: translateY(0); opacity: 1; }
-  }
-}
-/* reserve space so the snow bar never covers footer content / controls */
-.has-snow-ground .site-footer { padding-bottom: calc(128px + env(safe-area-inset-bottom, 0px)); }
-.has-snow-ground .back-to-top { bottom: calc(132px + env(safe-area-inset-bottom, 0px)); }
-/* At <=1040px the fixed bottom tab bar (z-index 70, ~73px tall incl. its
-   10px offset) sits over the snow ground (z-index 65), burying the drifts
-   and the snowman and swallowing every drag/tap. Lift the whole snow layer
-   so the drifts pile up behind/above the tab bar instead: the canvas base
-   tucks 3px under the tabs, the surface, snowman and controls stay fully
-   visible and touchable, and the tabs remain clickable. */
-@media (max-width: 1040px) {
-  .snow-ground { bottom: calc(70px + env(safe-area-inset-bottom, 0px)); }
-  .has-snow-ground .site-footer { padding-bottom: calc(200px + env(safe-area-inset-bottom, 0px)); }
-  .has-snow-ground .back-to-top { bottom: calc(202px + env(safe-area-inset-bottom, 0px)); }
-}
-@media (max-width: 720px) {
-  .snow-ground { height: 150px; }
-  .snow-ground-canvas-wrap { height: 82px; }
-  .snowman { width: 74px; margin-left: -37px; }
-  /* offsets are relative to the lifted snow layer (see <=1040px rule above) */
-  .snow-ground-controls { bottom: 72px; inset-inline-end: 10px; }
-  .snow-ground-hint { bottom: 122px; inset-inline-start: 10px; }
-  .snow-meter { display: none; }
-  .has-snow-ground .site-footer { padding-bottom: calc(210px + env(safe-area-inset-bottom, 0px)); }
-  .has-snow-ground .back-to-top { bottom: calc(196px + env(safe-area-inset-bottom, 0px)); }
-}
-@media print {
-  .snow-ground { display: none; }
-}
+/* Game cover cards (Games + PS4) */
+.game-card { overflow: hidden; }
+.game-cover { width: calc(100% + 34px); margin: -16px -17px 4px; height: 150px; object-fit: cover; display: block; background: var(--surface-2, #111827); }
+.game-cover-wrap { position: relative; }
+.game-cover-wrap .game-cover { margin-bottom: 4px; }
+.ps4-cover { height: 190px; object-fit: cover; }
+.ps4-hb-cover { height: 110px; object-fit: cover; }
+.ps4-price-badge { position: absolute; top: -6px; right: 2px; display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px; border-radius: 999px; background: rgba(10,14,24,.82); color: #fff; font-weight: 700; font-size: 13px; backdrop-filter: blur(6px); }
+.ps4-price-badge.is-free { background: #15803d; }
+.ps4-rating-badge { position: absolute; top: -6px; left: 2px; display: inline-flex; align-items: center; gap: 4px; padding: 4px 9px; border-radius: 999px; background: rgba(10,14,24,.82); color: #fbbf24; font-weight: 700; font-size: 12px; backdrop-filter: blur(6px); }
