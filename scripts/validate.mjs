@@ -28,6 +28,7 @@ const SOURCES = new Set([
   "gog",
   "apple",
   "ps4",
+  "ps5",
 ]);
 const CATEGORIES = new Set([
   "prompts",
@@ -42,6 +43,7 @@ const CATEGORIES = new Set([
   "developers",
   "games",
   "ps4",
+  "ps5",
 ]);
 const KINDS = new Set([
   "repo",
@@ -58,7 +60,8 @@ const KINDS = new Set([
   "script",
   "resource",
 ]);
-const PLATFORMS = new Set(["windows", "macos", "linux", "android", "ios", "web", "self-hosted", "ps4"]);
+const PLATFORMS = new Set(["windows", "macos", "linux", "android", "ios", "web", "self-hosted", "ps4", "ps5"]);
+const CONSOLE_CATEGORIES = new Set(["exploits-hosts", "payloads", "homebrew-apps", "tools", "homebrew-games"]);
 
 const problems = [];
 let total = 0;
@@ -74,6 +77,15 @@ function checkResource(item, where, seen) {
   if (item.kind && !KINDS.has(item.kind)) problems.push(`${where}: unknown kind "${item.kind}"`);
   for (const platform of item.platforms ?? []) {
     if (!PLATFORMS.has(platform)) problems.push(`${where}: unknown platform "${platform}"`);
+  }
+  // PS4/PS5 homebrew grouping + firmware note, when present.
+  for (const key of ["ps4Category", "ps5Category"]) {
+    if (item[key] !== undefined && !CONSOLE_CATEGORIES.has(item[key])) {
+      problems.push(`${where}: unknown ${key} "${item[key]}"`);
+    }
+  }
+  if (item.firmware !== undefined && !(typeof item.firmware === "string" && item.firmware.length > 0)) {
+    problems.push(`${where}: firmware must be a non-empty string`);
   }
   // Optional numeric fields from the games/deals sources: when present they
   // must be real numbers in range, never strings or estimates.

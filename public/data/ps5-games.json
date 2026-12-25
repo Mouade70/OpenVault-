@@ -1,0 +1,2769 @@
+{
+  "__label": "official PS5 games (PlayStation Store)",
+  "generatedAt": "2026-12-25T22:41:43.128Z",
+  "source": "https://store.playstation.com/store/api/chihiro/00_09_000 (tumbler search + container detail, US store)",
+  "note": "Official PS5 games from the PlayStation Store US storefront (en-US, USD) via Sony's public chihiro API: a curated list of well-known titles, each verified as an exact-name Full Game/Bundle playable on PS5 (cross-gen PS4 & PS5 products included and tagged ps4-ps5). Cover art, genre, publisher, release date and the store star rating (rating, out of 5; ratingCount is the number of store ratings) are Sony's. price is the current USD price of the game's own SKU at collection time and may be a sale price; chihiro publishes no pre-sale price, so none is shown. PS5-only standard editions that chihiro lists without a SKU take their USD price and rating from the product page's JSON-LD block, matched by product id. Price 0 means free to download/play on the US store, not free of in-game purchases. Links go to each game's PlayStation Store page. This snapshot: 22 free, 56 paid.",
+  "items": [
+    {
+      "id": "UP1477-PPSA01922_00-FNBRBNDL00000000",
+      "source": "playstation",
+      "kind": "game",
+      "category": "ps5",
+      "title": "Fortnite Battle Royale",
+      "owner": "Epic Games",
+      "description": "The next era of Battle Royale is here. Win a Battle Royale, then become an Infinite: drop straight into the middle of a live match with your winning loadout from the last one. Landing in a new match sends a shockwave across the new Barrier Bay map, transforming locations, drawing out rare Sprites,…",
+      "story": "The next era of Battle Royale is here. Win a Battle Royale, then become an Infinite: drop straight into the middle of a live match with your winning loadout from the last one. Landing in a new match sends a shockwave across the new Barrier Bay map, transforming locations, drawing out rare Sprites, and unlocking new Infinite Rarity weapons, the most powerful gear in the game, for everyone. Win again, and it’s onto the next. Be the last player standing in Battle Royale and Zero Build, solo or with up to three squadmates. Compete for Leaderboard positions in Ranked play, or experience large scale team battles with Team Rumble. Getting the bundle/add-on is not necessary to access this content. PS5 Pro Enhanced Optional In-game purchases Online multiplayer (2-99 players). Online features require an account and are subject to our terms of service (playstationnetwork.com/terms-of-service), our privacy policy (playstationnetwork.com/privacy-policy), and the game publisher’s privacy policy. Online play required Online features require an account for PlayStation and are subject to terms of service and applicable privacy policy (playstation.com/Terms and…",
+      "url": "https://store.playstation.com/en-us/product/UP1477-PPSA01922_00-FNBRBNDL00000000",
+      "tags": [
+        "ps5",
+        "free-to-play",
+        "ps4-ps5",
+        "action",
+        "adventure"
+      ],
+      "genre": "Action",
+      "store": [
+        "action",
+        "adventure"
+      ],
+      "price": 0,
+      "rating": 4.31,
+      "ratingText": "4.31/5 on PlayStation Store",
+      "ratingCount": 8203925,
+      "platforms": [
+        "ps4",
+        "ps5"
+      ],
+      "icon": "https://vulcan.dl.playstation.net/ap/rnd/202612/1707/c33a525642b7ca518e5730d60a6102ee2192992c82c6f3d9.png",
+      "screenshots": [
+        "https://vulcan.dl.playstation.net/ap/rnd/202612/1707/ec01e0ffa98bc3be85c98e3a500e4dfbcbdb67aaaa6f4fce.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202612/1707/7ac668f94c6b93b305380202123d20370205f5d66f5a87a7.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202612/1707/52199e8327570f539811b47530641ed6e9813f8abccc0ca2.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202612/1707/5073c7ae85405f161d57a48ce147c58758ac5f7795cb4690.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202612/1707/c6f102baa514581114ceb6921622a541b0bbf919d6aafdd4.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202612/1707/31a6cf838ebe6f7a2dc753c28db2cb455b8e4874dbe14c9a.jpg"
+      ],
+      "created": "2017-09-26T00:00:00.000Z"
+    },
+    {
+      "id": "UP0006-PPSA04873_00-APEXLEGENDRSPWN1",
+      "source": "playstation",
+      "kind": "game",
+      "category": "ps5",
+      "title": "Apex Legends",
+      "owner": "Electronic Arts Inc",
+      "description": "*Conditions & restrictions apply. See http://x.ea.com/76001 Contains in-game purchases. Conquer with character in Apex Legends, a free-to-play* Hero shooter where legendary characters with powerful abilities team up to battle for fame & fortune on the fringes of the Frontier. Master an ever-growing…",
+      "story": "*Conditions & restrictions apply. See http://x.ea.com/76001 Contains in-game purchases. Conquer with character in Apex Legends, a free-to-play* Hero shooter where legendary characters with powerful abilities team up to battle for fame & fortune on the fringes of the Frontier. Master an ever-growing roster of diverse legends, deep tactical squad play, and bold new innovations that go beyond the Battle Royale experience—all within a rugged world where anything goes. Welcome to the next evolution of Hero Shooter. This game includes optional in-game purchases of virtual currency that can be used to acquire virtual in-game items, including a random selection of virtual in-game items. Starting on August 6, 2024, Battle Pass Premium will be sold directly through the PlayStation™Store and will no longer be purchasable with Apex Coins. Please refer to https://www.ea.com/games/apex-legends/news/battle-pass-update for detailed information. PS5 Pro Enhanced Optional In-game purchases Online multiplayer (2-60 players). Online features require an account and are subject to our terms of service (playstationnetwork.com/terms-of-service), our privacy policy (playstationnetwork.com/privacy-policy),…",
+      "url": "https://store.playstation.com/en-us/product/UP0006-PPSA04873_00-APEXLEGENDRSPWN1",
+      "tags": [
+        "ps5",
+        "free-to-play",
+        "action",
+        "shooter"
+      ],
+      "genre": "Action",
+      "store": [
+        "action",
+        "shooter"
+      ],
+      "price": 0,
+      "rating": 4.07,
+      "ratingText": "4.07/5 on PlayStation Store",
+      "ratingCount": 857210,
+      "platforms": [
+        "ps5"
+      ],
+      "icon": "https://vulcan.dl.playstation.net/ap/rnd/202610/2617/51e9baa93fd454bc44df38597be72b7b83ab84cc37f82e12.png",
+      "screenshots": [
+        "https://vulcan.dl.playstation.net/ap/rnd/202610/3016/a5cf14a0c79c1a9cbe833d66563217308525a7c64adcf88d.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202610/3016/c816a29622213c50900bc95a86c0a676911c78d1ee4db554.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202610/3016/2f25801b6667e13cd2552565df5b9fc366b34bcbe4bd6f87.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202610/3016/0e4034d3fa621289166c08a6fe60d3c1110f9071efdb7290.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202610/3016/52c9747eeeb889a088b6a5d8f8c1e58b11c2f9fb587206e9.jpg"
+      ],
+      "created": "2022-02-08T13:00:00.000Z"
+    },
+    {
+      "id": "UP1477-PPSA04476_00-FALLGUYS00000000",
+      "source": "playstation",
+      "kind": "game",
+      "category": "ps5",
+      "title": "Fall Guys",
+      "owner": "Epic Games",
+      "description": "You’re invited to dive and dodge your way to victory in the pantheon of clumsy. Rookie or pro? Solo or partied up? Fall Guys delivers ever-evolving, high-concentrated hilarity and fun. Prefer to be the maverick behind the mayhem? Build your very own obstacle course to share with friends or the…",
+      "story": "You’re invited to dive and dodge your way to victory in the pantheon of clumsy. Rookie or pro? Solo or partied up? Fall Guys delivers ever-evolving, high-concentrated hilarity and fun. Prefer to be the maverick behind the mayhem? Build your very own obstacle course to share with friends or the wider community. Create your own Course: Fall Guys Creative is a level editor that allows you to create fiendish custom Rounds and share them with the wider community. Competitive & Cooperative: Tumble between competitive free-for-alls and cooperative challenges—or take on the Blunderdome with up to 3 friends! Ranked Knockout: Compete in Ranked Knockout to prove your skills, earn badges, and rise to Superstar status. Unlock unique cosmetic rewards and show the Blunderdome who’s top bean! Play with Friends: Fall Guys supports cross-play, cross-platform parties and cross-progression via your Epic Games Account. Gloriously Customizable: Choose from a multitude of Colors, Patterns, Costumes and Nameplates. Relish wins with extravagant Celebrations and share your flair with Emotes! Items shown may require separate purchase from the in-game store and are subject to availability. Contains in-game…",
+      "url": "https://store.playstation.com/en-us/product/UP1477-PPSA04476_00-FALLGUYS00000000",
+      "tags": [
+        "ps5",
+        "free-to-play",
+        "ps4-ps5",
+        "family"
+      ],
+      "genre": "Family",
+      "store": [
+        "family"
+      ],
+      "price": 0,
+      "rating": 4.05,
+      "ratingText": "4.05/5 on PlayStation Store",
+      "ratingCount": 452158,
+      "platforms": [
+        "ps4",
+        "ps5"
+      ],
+      "icon": "https://vulcan.dl.playstation.net/ap/rnd/202408/0721/00dd43384a1ed60cd7453428dd5c6897b35b013d4b98965d.png",
+      "screenshots": [
+        "https://vulcan.dl.playstation.net/ap/rnd/202305/0916/06d584bf28012de43f0801c47c4d89bcfb9d18fa060e2c91.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202305/0916/3bce6c915b46e602b5f785671f0833c8b725935557a74524.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202305/0916/f104b81ba4258d40081c4257250832713434371bfc7f1558.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202305/0916/b7abe40103063f315b6804edd92cfa2bf26fa0500e831454.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202305/0916/3f5e2911273465c7184f49804dbba8088d77800f94cd5091.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202305/0916/45ddbdf132ceefbe8f067ed2094e36f93368e8587c9679c6.jpg"
+      ],
+      "created": "2022-06-21T04:00:00.000Z"
+    },
+    {
+      "id": "UP0002-PPSA02409_00-DESTINYTHEGAME02",
+      "source": "playstation",
+      "kind": "game",
+      "category": "ps5",
+      "title": "Destiny 2",
+      "owner": "Bungie",
+      "description": "Explore the mysteries of Sol and experience exhilirating first-person shooter combat in Destiny 2. Unlock powerful elemental abilities and collect unique gear to customize your Guardian's look and playstyle. Dive into Destiny 2's cinematic story, challenging missions, and a variety of PvP modes…",
+      "story": "Explore the mysteries of Sol and experience exhilirating first-person shooter combat in Destiny 2. Unlock powerful elemental abilities and collect unique gear to customize your Guardian's look and playstyle. Dive into Destiny 2's cinematic story, challenging missions, and a variety of PvP modes solo or together with friends. Download for free today and write your legend in the stars. An Immersive Story You are a Guardian, defender of the Last City of humanity in a solar system under siege. Look to the stars and stand against the Darkness. Your legend begins now. Guardian Classes Choose from the armored Titan, mystic Warlock, or swift Hunter. Titan Disciplined and proud, Titans are capable of both aggressive assaults and stalwart defenses. Set your hammer ablaze, crack the sky with lightning, and go toe-to-toe with any opponent. Your team will stand tall behind the strength of your shield. Warlock Warlocks weaponize the mysteries of the universe to sustain themselves and destroy their foes. Rain devastation on the battlefield and clear hordes of enemies in the blink of an eye. Those who stand with you will know the true power of the Light. Hunter Agile and daring, Hunters are quick…",
+      "url": "https://store.playstation.com/en-us/product/UP0002-PPSA02409_00-DESTINYTHEGAME02",
+      "tags": [
+        "ps5",
+        "free-to-play",
+        "ps4-ps5",
+        "adventure",
+        "action",
+        "shooter"
+      ],
+      "genre": "Adventure",
+      "store": [
+        "adventure",
+        "action",
+        "shooter"
+      ],
+      "price": 0,
+      "rating": 4.23,
+      "ratingText": "4.23/5 on PlayStation Store",
+      "ratingCount": 330644,
+      "platforms": [
+        "ps4",
+        "ps5"
+      ],
+      "icon": "https://vulcan.dl.playstation.net/ap/rnd/202605/2700/67e26ca577583cd8189696baa2181bfc51820ecab1709869.png",
+      "screenshots": [
+        "https://vulcan.dl.playstation.net/ap/rnd/202605/2919/e7e06bacda3a65e3e2cf9a50b2c1cac840f34a071f97fa1a.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202605/2919/e847e37dd3b4255d17310c657e93c3719a1484265e07e572.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202605/2919/b70a576e02247a740eaf2af26e8314c1f1c24d2cd7bdf448.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202605/2919/cc0d4ceaad57c01a69cb578e07750b18cf862e5454b4dd3a.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202605/2919/da1eafd8d6a0dab0f0d33dd72456c2cf0958f0e2230159ac.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202605/2919/0501b571525ae956ce81df8a57d79e9c0aff0629b8d17bb3.jpg"
+      ],
+      "created": "2020-12-08T12:00:00.000Z"
+    },
+    {
+      "id": "UP2097-PPSA01737_00-WARFRAMEPS500000",
+      "source": "playstation",
+      "kind": "game",
+      "category": "ps5",
+      "title": "Warframe",
+      "owner": "Digital Extremes",
+      "description": "Warring factions have brought the Origin System to the brink of destruction. Join the Tenno and defend an ever-expanding universe. Wield your Warframe's tactical abilities, craft a loadout of devastating weaponry and define your playstyle to become an unstoppable force in this genre-defining…",
+      "story": "Warring factions have brought the Origin System to the brink of destruction. Join the Tenno and defend an ever-expanding universe. Wield your Warframe's tactical abilities, craft a loadout of devastating weaponry and define your playstyle to become an unstoppable force in this genre-defining looter-shooter. Your Warframe is waiting, Tenno. Uses DUALSHOCK 4 vibration function PS5 Pro Enhanced Optional In-game purchases Online multiplayer (2-8 players). Online features require an account and are subject to our terms of service (playstationnetwork.com/terms-of-service), our privacy policy (playstationnetwork.com/privacy-policy), and the game publisher’s privacy policy. Online play required Enhanced game play on PS4 Pro console Remote Play allows users to connect to and play games on their PlayStation®4 or PlayStation®5 using a mobile device, PC, or another PlayStation®4 or PlayStation®5. Online features require an account for PlayStation and are subject to terms of service and applicable privacy policy (playstation.com/Terms and playstation.com/legal/privacy-policy). Software subject to license (us.playstation.com/softwarelicense). You can download and play this content on the main…",
+      "url": "https://store.playstation.com/en-us/product/UP2097-PPSA01737_00-WARFRAMEPS500000",
+      "tags": [
+        "ps5",
+        "free-to-play",
+        "unique",
+        "action",
+        "shooter"
+      ],
+      "genre": "Unique",
+      "store": [
+        "unique",
+        "action",
+        "shooter"
+      ],
+      "price": 0,
+      "rating": 4.35,
+      "ratingText": "4.35/5 on PlayStation Store",
+      "ratingCount": 699542,
+      "platforms": [
+        "ps5"
+      ],
+      "icon": "https://vulcan.dl.playstation.net/ap/rnd/202612/0916/2d499a76786ef3592173982b237dbb0621ccb968d76caa85.png",
+      "screenshots": [
+        "https://vulcan.dl.playstation.net/ap/rnd/202011/2519/HyVhLlrM7JgOkmIg4D7eg5yY.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202011/2519/E0itYGowMzkOqwHpj3xezRL0.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202011/2519/XIBUbGrKou7jZg8yVCeRKYWf.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202011/2519/hnYuH0V3Yl2dPlosJLFH8N4k.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202011/2519/Yi2jcOpgwR8ttuPndq9UrOdr.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202011/2519/cBiJ38MaQijgfeIDF0kXEJhD.jpg"
+      ],
+      "created": "2020-11-26T11:00:00.000Z"
+    },
+    {
+      "id": "UP6262-PPSA02562_00-OSRELSIEAGENSHIN",
+      "source": "playstation",
+      "kind": "game",
+      "category": "ps5",
+      "title": "Genshin Impact",
+      "owner": "COGNOSPHERE PTE. LTD.",
+      "description": "Explore a World of Adventure",
+      "url": "https://store.playstation.com/en-us/product/UP6262-PPSA02562_00-OSRELSIEAGENSHIN",
+      "tags": [
+        "ps5",
+        "free-to-play",
+        "role-playing",
+        "action",
+        "adventure"
+      ],
+      "genre": "Role-playing",
+      "store": [
+        "role-playing",
+        "action",
+        "adventure"
+      ],
+      "price": 0,
+      "rating": 4.34,
+      "ratingText": "4.34/5 on PlayStation Store",
+      "ratingCount": 428752,
+      "platforms": [
+        "ps5"
+      ],
+      "icon": "https://vulcan.dl.playstation.net/ap/rnd/202608/0109/4d4f67a277b41db5d4f78d7827784e80188086ee6c526161.png",
+      "screenshots": [
+        "https://vulcan.dl.playstation.net/ap/rnd/202608/0109/4d4f67a277b41db5d4f78d7827784e80188086ee6c526161.png"
+      ],
+      "created": "2021-04-27T18:00:00.000Z"
+    },
+    {
+      "id": "UP7478-PPSA08459_00-OSSIEASTARRAIL00",
+      "source": "playstation",
+      "kind": "game",
+      "category": "ps5",
+      "title": "Honkai: Star Rail",
+      "owner": "COGNOSPHERE PTE. LTD.",
+      "description": "A Space Fantasy RPG",
+      "url": "https://store.playstation.com/en-us/product/UP7478-PPSA08459_00-OSSIEASTARRAIL00",
+      "tags": [
+        "ps5",
+        "free-to-play",
+        "role-playing",
+        "adventure"
+      ],
+      "genre": "Role-playing",
+      "store": [
+        "role-playing",
+        "adventure"
+      ],
+      "price": 0,
+      "rating": 4.42,
+      "ratingText": "4.42/5 on PlayStation Store",
+      "ratingCount": 43765,
+      "platforms": [
+        "ps5"
+      ],
+      "icon": "https://vulcan.dl.playstation.net/ap/rnd/202308/1103/8c3ce3611a4bb187418bb5e24924a055ba33d3046a7aaacb.png",
+      "screenshots": [
+        "https://vulcan.dl.playstation.net/ap/rnd/202308/1103/8c3ce3611a4bb187418bb5e24924a055ba33d3046a7aaacb.png"
+      ],
+      "created": "2023-10-10T18:00:00.000Z"
+    },
+    {
+      "id": "UP7713-PPSA20549_00-OSSIEAZENLESS000",
+      "source": "playstation",
+      "kind": "game",
+      "category": "ps5",
+      "title": "Zenless Zone Zero",
+      "owner": "COGNOSPHERE PTE. LTD.",
+      "description": "Welcome to New Eridu — Where Humanity Rises Anew",
+      "url": "https://store.playstation.com/en-us/product/UP7713-PPSA20549_00-OSSIEAZENLESS000",
+      "tags": [
+        "ps5",
+        "free-to-play",
+        "role-playing",
+        "action"
+      ],
+      "genre": "Role-playing",
+      "store": [
+        "role-playing",
+        "action"
+      ],
+      "price": 0,
+      "rating": 4.38,
+      "ratingText": "4.38/5 on PlayStation Store",
+      "ratingCount": 68660,
+      "platforms": [
+        "ps5"
+      ],
+      "icon": "https://vulcan.dl.playstation.net/ap/rnd/202611/2508/12fdd5933639cedaab9b7045fa3d4bcf811354e7cac90501.png",
+      "screenshots": [
+        "https://vulcan.dl.playstation.net/ap/rnd/202611/2508/12fdd5933639cedaab9b7045fa3d4bcf811354e7cac90501.png"
+      ],
+      "created": "2024-07-03T22:00:00.000Z"
+    },
+    {
+      "id": "UB0335-PPSA21669_00-0320312678245089",
+      "source": "playstation",
+      "kind": "game",
+      "category": "ps5",
+      "title": "Marvel Rivals",
+      "owner": "UK Netease Interactive Entertainment Limited",
+      "description": "Marvel Rivals is a Super Hero Team-Based PVP Shooter Assemble an all-star Marvel squad, devise countless strategies by combining powers to form unique Team-Up skills and fight in destructible, ever-changing battlefields across the continually evolving Marvel universe A Deep and Varied Marvel Roster…",
+      "url": "https://store.playstation.com/en-us/product/UB0335-PPSA21669_00-0320312678245089",
+      "tags": [
+        "ps5",
+        "free-to-play",
+        "fighting",
+        "shooter",
+        "action"
+      ],
+      "genre": "Fighting",
+      "store": [
+        "fighting",
+        "shooter",
+        "action"
+      ],
+      "price": 0,
+      "rating": 4.11,
+      "ratingText": "4.11/5 on PlayStation Store",
+      "ratingCount": 199353,
+      "platforms": [
+        "ps5"
+      ],
+      "icon": "https://vulcan.dl.playstation.net/ap/rnd/202612/1107/fe2a6951bfabac304f81728775e93d520da5f5eb8355d685.png",
+      "screenshots": [
+        "https://vulcan.dl.playstation.net/ap/rnd/202612/1107/fe2a6951bfabac304f81728775e93d520da5f5eb8355d685.png"
+      ],
+      "created": "2024-12-05T19:00:00.000Z"
+    },
+    {
+      "id": "UP3685-PPSA13465_00-0404969663258693",
+      "source": "playstation",
+      "kind": "game",
+      "category": "ps5",
+      "title": "The First Descendant",
+      "owner": "NEXON",
+      "description": "A free-to-play, cross-platform, next-gen, third-person looter shooter powered",
+      "url": "https://store.playstation.com/en-us/product/UP3685-PPSA13465_00-0404969663258693",
+      "tags": [
+        "ps5",
+        "free-to-play",
+        "shooter"
+      ],
+      "genre": "Shooter",
+      "store": [
+        "shooter"
+      ],
+      "price": 0,
+      "rating": 3.96,
+      "ratingText": "3.96/5 on PlayStation Store",
+      "ratingCount": 62769,
+      "platforms": [
+        "ps5"
+      ],
+      "icon": "https://vulcan.dl.playstation.net/ap/rnd/202611/1705/e6438f5442f65647a46c2840f7503aabf4400bf41cdb3549.png",
+      "screenshots": [
+        "https://vulcan.dl.playstation.net/ap/rnd/202611/1705/e6438f5442f65647a46c2840f7503aabf4400bf41cdb3549.png"
+      ],
+      "created": "2024-06-30T03:00:00.000Z"
+    },
+    {
+      "id": "EB1238-PPSA24686_00-0625573803756286",
+      "source": "playstation",
+      "kind": "game",
+      "category": "ps5",
+      "title": "Wuthering Waves",
+      "owner": "HK KURO GAMES LIMITED",
+      "description": "Dawns fade, but embers never die.",
+      "url": "https://store.playstation.com/en-us/product/EB1238-PPSA24686_00-0625573803756286",
+      "tags": [
+        "ps5",
+        "free-to-play",
+        "adventure",
+        "action",
+        "role-playing"
+      ],
+      "genre": "Adventure",
+      "store": [
+        "adventure",
+        "action",
+        "role-playing"
+      ],
+      "price": 0,
+      "rating": 4.3,
+      "ratingText": "4.3/5 on PlayStation Store",
+      "ratingCount": 40704,
+      "platforms": [
+        "ps5"
+      ],
+      "icon": "https://vulcan.dl.playstation.net/ap/rnd/202612/0809/91320387057386e1499206d4dd11a346bb277d1bd578aed9.png",
+      "screenshots": [
+        "https://vulcan.dl.playstation.net/ap/rnd/202612/0809/91320387057386e1499206d4dd11a346bb277d1bd578aed9.png"
+      ],
+      "created": "2025-01-01T17:00:00.000Z"
+    },
+    {
+      "id": "HB0901-PPSA26357_00-PRODUCTIONGLOBAL",
+      "source": "playstation",
+      "kind": "game",
+      "category": "ps5",
+      "title": "Infinity Nikki",
+      "owner": "INFOLD PTE. LTD.",
+      "description": "126 Draws 18 New Sets of Clothes",
+      "url": "https://store.playstation.com/en-us/product/HB0901-PPSA26357_00-PRODUCTIONGLOBAL",
+      "tags": [
+        "ps5",
+        "free-to-play",
+        "role-playing",
+        "simulation",
+        "adventure"
+      ],
+      "genre": "Role-playing",
+      "store": [
+        "role-playing",
+        "simulation",
+        "adventure"
+      ],
+      "price": 0,
+      "rating": 3.69,
+      "ratingText": "3.69/5 on PlayStation Store",
+      "ratingCount": 20423,
+      "platforms": [
+        "ps5"
+      ],
+      "icon": "https://vulcan.dl.playstation.net/ap/rnd/202611/2715/bbfd64ba4804d984946d765abd0bea4deceb817c7dad18a7.png",
+      "screenshots": [
+        "https://vulcan.dl.playstation.net/ap/rnd/202611/2715/bbfd64ba4804d984946d765abd0bea4deceb817c7dad18a7.png"
+      ],
+      "created": "2024-12-04T21:00:00.000Z"
+    },
+    {
+      "id": "UP6851-PPSA17310_00-0774956844716625",
+      "source": "playstation",
+      "kind": "game",
+      "category": "ps5",
+      "title": "THE FINALS",
+      "owner": "Embark Studios AB",
+      "description": "Can You Reach THE FINALS",
+      "url": "https://store.playstation.com/en-us/product/UP6851-PPSA17310_00-0774956844716625",
+      "tags": [
+        "ps5",
+        "free-to-play",
+        "shooter"
+      ],
+      "genre": "Shooter",
+      "store": [
+        "shooter"
+      ],
+      "price": 0,
+      "rating": 4.14,
+      "ratingText": "4.14/5 on PlayStation Store",
+      "ratingCount": 60418,
+      "platforms": [
+        "ps5"
+      ],
+      "icon": "https://vulcan.dl.playstation.net/ap/rnd/202610/1612/321c715c18980aac97cbfeecf83f5be8696779c09413f096.png",
+      "screenshots": [
+        "https://vulcan.dl.playstation.net/ap/rnd/202610/1612/321c715c18980aac97cbfeecf83f5be8696779c09413f096.png"
+      ],
+      "created": "2023-12-07T22:30:00.000Z"
+    },
+    {
+      "id": "UP1821-PPSA10990_00-1887411884729257",
+      "source": "playstation",
+      "kind": "game",
+      "category": "ps5",
+      "title": "Roblox",
+      "owner": "ROBLOX Corporation",
+      "description": "Explore a growing library of games of every genre. Play instantly anywhere.",
+      "url": "https://store.playstation.com/en-us/product/UP1821-PPSA10990_00-1887411884729257",
+      "tags": [
+        "ps5",
+        "free-to-play",
+        "unique"
+      ],
+      "genre": "Unique",
+      "store": [
+        "unique"
+      ],
+      "price": 0,
+      "rating": 3.99,
+      "ratingText": "3.99/5 on PlayStation Store",
+      "ratingCount": 1429934,
+      "platforms": [
+        "ps5"
+      ],
+      "icon": "https://vulcan.dl.playstation.net/ap/rnd/202604/0801/f2bdf0b6807d0e43c432e4de00f444df6c97732065904006.png",
+      "screenshots": [
+        "https://vulcan.dl.playstation.net/ap/rnd/202604/0801/f2bdf0b6807d0e43c432e4de00f444df6c97732065904006.png"
+      ],
+      "created": "2026-04-14T17:00:00.000Z"
+    },
+    {
+      "id": "UP7377-PPSA15178_00-STUMBLE0GUYSXXXX",
+      "source": "playstation",
+      "kind": "game",
+      "category": "ps5",
+      "title": "Stumble Guys",
+      "owner": "Scopely, Inc.",
+      "description": "Play Stumble Guys, the fast-paced multiplayer party royale, for endless fun",
+      "url": "https://store.playstation.com/en-us/product/UP7377-PPSA15178_00-STUMBLE0GUYSXXXX",
+      "tags": [
+        "ps5",
+        "free-to-play",
+        "party",
+        "action"
+      ],
+      "genre": "Party",
+      "store": [
+        "party",
+        "action"
+      ],
+      "price": 0,
+      "rating": 3.96,
+      "ratingText": "3.96/5 on PlayStation Store",
+      "ratingCount": 147568,
+      "platforms": [
+        "ps5"
+      ],
+      "icon": "https://vulcan.dl.playstation.net/ap/rnd/202606/0309/0e85b56c0f3cc3c1c14038d7ac4732ae04341b3848000dc3.png",
+      "screenshots": [
+        "https://vulcan.dl.playstation.net/ap/rnd/202606/0309/0e85b56c0f3cc3c1c14038d7ac4732ae04341b3848000dc3.png"
+      ],
+      "created": "2024-04-09T04:00:00.000Z"
+    },
+    {
+      "id": "UP7564-PPSA15226_00-0384294780456823",
+      "source": "playstation",
+      "kind": "game",
+      "category": "ps5",
+      "title": "NARAKA: BLADEPOINT",
+      "owner": "NETEASE INTERACTIVE ENTERTAINMENT PTE.LTD",
+      "description": "Melee-Focused Battle Royale",
+      "url": "https://store.playstation.com/en-us/product/UP7564-PPSA15226_00-0384294780456823",
+      "tags": [
+        "ps5",
+        "free-to-play",
+        "action"
+      ],
+      "genre": "Action",
+      "store": [
+        "action"
+      ],
+      "price": 0,
+      "rating": 3.35,
+      "ratingText": "3.35/5 on PlayStation Store",
+      "ratingCount": 10100,
+      "platforms": [
+        "ps5"
+      ],
+      "icon": "https://vulcan.dl.playstation.net/ap/rnd/202609/2007/3177b3c153fa76a32a6ca375bfaec4294a55b8f75d4469ad.png",
+      "screenshots": [
+        "https://vulcan.dl.playstation.net/ap/rnd/202609/2007/3177b3c153fa76a32a6ca375bfaec4294a55b8f75d4469ad.png"
+      ],
+      "created": "2023-07-13T17:00:00.000Z"
+    },
+    {
+      "id": "HP7588-PPSA23355_00-0871010185341048",
+      "source": "playstation",
+      "kind": "game",
+      "category": "ps5",
+      "title": "Where Winds Meet",
+      "owner": "NETEASE INTERACTIVE ENTERTAINMENT PTE.LTD",
+      "description": "1st Anniversary is live Claim massive rewards",
+      "url": "https://store.playstation.com/en-us/product/HP7588-PPSA23355_00-0871010185341048",
+      "tags": [
+        "ps5",
+        "free-to-play",
+        "role-playing",
+        "adventure",
+        "action"
+      ],
+      "genre": "Role-playing",
+      "store": [
+        "role-playing",
+        "adventure",
+        "action"
+      ],
+      "price": 0,
+      "rating": 3.74,
+      "ratingText": "3.74/5 on PlayStation Store",
+      "ratingCount": 53536,
+      "platforms": [
+        "ps5"
+      ],
+      "icon": "https://vulcan.dl.playstation.net/ap/rnd/202612/2513/7144ac16b1d7fb2114185bb3a7450d7ecafd8c51863d8ad4.png",
+      "screenshots": [
+        "https://vulcan.dl.playstation.net/ap/rnd/202612/2513/7144ac16b1d7fb2114185bb3a7450d7ecafd8c51863d8ad4.png"
+      ],
+      "created": "2025-11-14T17:00:00.000Z"
+    },
+    {
+      "id": "UP5104-PPSA28881_00-0555800169353087",
+      "source": "playstation",
+      "kind": "game",
+      "category": "ps5",
+      "title": "Delta Force",
+      "owner": "PROXIMA BETA PTE. LIMITED",
+      "description": "Competitive Operator-Based Extraction Shooter",
+      "url": "https://store.playstation.com/en-us/product/UP5104-PPSA28881_00-0555800169353087",
+      "tags": [
+        "ps5",
+        "free-to-play",
+        "shooter"
+      ],
+      "genre": "Shooter",
+      "store": [
+        "shooter"
+      ],
+      "price": 0,
+      "rating": 3.27,
+      "ratingText": "3.27/5 on PlayStation Store",
+      "ratingCount": 61398,
+      "platforms": [
+        "ps5"
+      ],
+      "icon": "https://vulcan.dl.playstation.net/ap/rnd/202611/0207/66a3273d65f22064c09f94063eb38a4b92f08f0fc0530cd1.png",
+      "screenshots": [
+        "https://vulcan.dl.playstation.net/ap/rnd/202611/0207/66a3273d65f22064c09f94063eb38a4b92f08f0fc0530cd1.png"
+      ],
+      "created": "2025-08-18T22:00:00.000Z"
+    },
+    {
+      "id": "HP7588-PPSA26492_00-FRAGPUNKBGNE0000",
+      "source": "playstation",
+      "kind": "game",
+      "category": "ps5",
+      "title": "FragPunk",
+      "owner": "NetEase Information Technology Corporation",
+      "description": "5v5 Rule-Breaking Hero Shooter",
+      "url": "https://store.playstation.com/en-us/product/HP7588-PPSA26492_00-FRAGPUNKBGNE0000",
+      "tags": [
+        "ps5",
+        "free-to-play",
+        "shooter"
+      ],
+      "genre": "Shooter",
+      "store": [
+        "shooter"
+      ],
+      "price": 0,
+      "rating": 3.97,
+      "ratingText": "3.97/5 on PlayStation Store",
+      "ratingCount": 12310,
+      "platforms": [
+        "ps5"
+      ],
+      "icon": "https://vulcan.dl.playstation.net/ap/rnd/202611/0208/b7419a6de58e24b150ff94fbb54ed73ec1d426d507772ba4.png",
+      "screenshots": [
+        "https://vulcan.dl.playstation.net/ap/rnd/202611/0208/b7419a6de58e24b150ff94fbb54ed73ec1d426d507772ba4.png"
+      ],
+      "created": "2025-04-29T06:00:00.000Z"
+    },
+    {
+      "id": "UP0002-PPSA07805_00-OWORIGINS0000000",
+      "source": "playstation",
+      "kind": "game",
+      "category": "ps5",
+      "title": "Overwatch",
+      "owner": "Blizzard Entertainment, Inc.",
+      "description": "Case Not Closed",
+      "url": "https://store.playstation.com/en-us/product/UP0002-PPSA07805_00-OWORIGINS0000000",
+      "tags": [
+        "ps5",
+        "free-to-play",
+        "action",
+        "shooter"
+      ],
+      "genre": "Action",
+      "store": [
+        "action",
+        "shooter"
+      ],
+      "price": 0,
+      "rating": 4.08,
+      "ratingText": "4.08/5 on PlayStation Store",
+      "ratingCount": 258411,
+      "platforms": [
+        "ps5"
+      ],
+      "icon": "https://vulcan.dl.playstation.net/ap/rnd/202611/0623/5ae18e3158f6cc3adbb736c83064261136b95741fe70a4d8.png",
+      "screenshots": [
+        "https://vulcan.dl.playstation.net/ap/rnd/202611/0623/5ae18e3158f6cc3adbb736c83064261136b95741fe70a4d8.png"
+      ],
+      "created": "2022-10-04T14:00:00.000Z"
+    },
+    {
+      "id": "UP0101-PPSA03074_00-EFOOTBALL0000000",
+      "source": "playstation",
+      "kind": "game",
+      "category": "ps5",
+      "title": "eFootball",
+      "owner": "KONAMI",
+      "description": "Play eFootball™ with users around the world",
+      "url": "https://store.playstation.com/en-us/product/UP0101-PPSA03074_00-EFOOTBALL0000000",
+      "tags": [
+        "ps5",
+        "free-to-play",
+        "sports"
+      ],
+      "genre": "Sports",
+      "store": [
+        "sports"
+      ],
+      "price": 0,
+      "rating": 3.8,
+      "ratingText": "3.8/5 on PlayStation Store",
+      "ratingCount": 644322,
+      "platforms": [
+        "ps5"
+      ],
+      "icon": "https://vulcan.dl.playstation.net/ap/rnd/202608/1804/51aba58072e55f50d98061563deb9610226e0f18ba149787.png",
+      "screenshots": [
+        "https://vulcan.dl.playstation.net/ap/rnd/202608/1804/51aba58072e55f50d98061563deb9610226e0f18ba149787.png"
+      ],
+      "created": "2021-09-29T20:00:00.000Z"
+    },
+    {
+      "id": "UP4781-PPSA21416_00-GGGPS5GAMEFULL01",
+      "source": "playstation",
+      "kind": "game",
+      "category": "ps5",
+      "title": "Path of Exile",
+      "owner": "GRINDING GEAR GAMES LIMITED",
+      "description": "Earn devastating skills and valuable items as you fight your way through the dark continent of Wraeclast. With unrivaled character customization, Path of Exile is an award-winning online Action RPG created by hardcore gamers, for hardcore gamers. In-game purchases optional 1 player Network Players…",
+      "url": "https://store.playstation.com/en-us/product/UP4781-PPSA21416_00-GGGPS5GAMEFULL01",
+      "tags": [
+        "ps5",
+        "free-to-play",
+        "role-playing",
+        "action"
+      ],
+      "genre": "Role-playing",
+      "store": [
+        "role-playing",
+        "action"
+      ],
+      "price": 0,
+      "rating": 4.13,
+      "ratingText": "4.13/5 on PlayStation Store",
+      "ratingCount": 39493,
+      "platforms": [
+        "ps5"
+      ],
+      "icon": "https://vulcan.dl.playstation.net/ap/rnd/202611/1200/0329d79f8102c2c7fd69cf384776011489aed18399f0b8ea.png",
+      "screenshots": [
+        "https://vulcan.dl.playstation.net/ap/rnd/202611/1200/0329d79f8102c2c7fd69cf384776011489aed18399f0b8ea.png"
+      ],
+      "created": "2024-09-05T23:00:32.000Z"
+    },
+    {
+      "id": "UP9000-PPSA21564_00-0000000000000000",
+      "source": "playstation",
+      "kind": "game",
+      "category": "ps5",
+      "title": "ASTRO BOT",
+      "owner": "Sony Interactive Entertainment",
+      "description": "JOIN ASTRO ON A SUPERSIZED SPACE ADVENTURE",
+      "url": "https://store.playstation.com/en-us/product/UP9000-PPSA21564_00-0000000000000000",
+      "tags": [
+        "ps5",
+        "action"
+      ],
+      "genre": "Action",
+      "store": [
+        "action"
+      ],
+      "price": 59.99,
+      "rating": 4.76,
+      "ratingText": "4.76/5 on PlayStation Store",
+      "ratingCount": 83816,
+      "platforms": [
+        "ps5"
+      ],
+      "icon": "https://vulcan.dl.playstation.net/ap/rnd/202406/0500/8f15268257b878597757fcc5f2c9545840867bc71fc863b1.png",
+      "screenshots": [
+        "https://vulcan.dl.playstation.net/ap/rnd/202406/0500/8f15268257b878597757fcc5f2c9545840867bc71fc863b1.png"
+      ],
+      "created": "2024-09-06T00:00:00.000Z"
+    },
+    {
+      "id": "UP9000-PPSA01411_00-MARVELSSMMORALES",
+      "source": "playstation",
+      "kind": "game",
+      "category": "ps5",
+      "title": "Marvel's Spider-Man: Miles Morales",
+      "owner": "Sony Interactive Entertainment",
+      "description": "In the latest adventure in the Marvel’s Spider-Man universe, teenager Miles Morales is adjusting to his new home while following in the footsteps of his mentor, Peter Parker, as a new Spider-Man. But when a fierce power struggle threatens to destroy his new home, the aspiring hero realizes that…",
+      "story": "In the latest adventure in the Marvel’s Spider-Man universe, teenager Miles Morales is adjusting to his new home while following in the footsteps of his mentor, Peter Parker, as a new Spider-Man. But when a fierce power struggle threatens to destroy his new home, the aspiring hero realizes that with great power, there must also come great responsibility. To save all of Marvel’s New York, Miles must take up the mantle of Spider-Man and own it. If you already own the PS4™ version of this game, you can get the PS5™ digital version at no extra cost and you do not need to purchase this product. Owners of a PS4™ disc copy must insert it into the PS5™ every time they want to download or play the PS5™ digital version. PS4™ game disc owners who buy the PS5™ Digital Edition disc-free console will not be able to get the PS5™ version at no extra cost. Players can enjoy game improvements with enhanced graphics Offline single player Offline play enabled Online features require an account for PlayStation and are subject to terms of service and applicable privacy policy (playstation.com/Terms and playstation.com/legal/privacy-policy). Software subject to license…",
+      "url": "https://store.playstation.com/en-us/product/UP9000-PPSA01411_00-MARVELSSMMORALES",
+      "tags": [
+        "ps5",
+        "ps4-ps5",
+        "action"
+      ],
+      "genre": "Action",
+      "store": [
+        "action"
+      ],
+      "price": 49.99,
+      "rating": 4.52,
+      "ratingText": "4.52/5 on PlayStation Store",
+      "ratingCount": 193179,
+      "platforms": [
+        "ps4",
+        "ps5"
+      ],
+      "icon": "https://vulcan.dl.playstation.net/ap/rnd/202008/1020/T45iRN1bhiWcJUzST6UFGBvO.png",
+      "screenshots": [
+        "https://vulcan.dl.playstation.net/img/rnd/202011/0910/kI12M8DO8TMEoGWgJ88JzzGO.jpg",
+        "https://vulcan.dl.playstation.net/img/rnd/202011/0910/CjY47LXQ9XrtJolJNVGwc29D.jpg",
+        "https://vulcan.dl.playstation.net/img/rnd/202011/0910/J0M3ymBoBlj0vXpkJWTw0It1.jpg",
+        "https://vulcan.dl.playstation.net/img/rnd/202011/0910/4SmGbPTBppnYGLOb1tyMqJ2N.jpg",
+        "https://vulcan.dl.playstation.net/img/rnd/202011/0919/r5uKVnglBV4RocvAqAUfrRpx.jpg",
+        "https://vulcan.dl.playstation.net/img/rnd/202011/0910/WctFsGRofyO9QqmNrpdgpM49.jpg"
+      ],
+      "created": "2020-11-12T00:00:00.000Z"
+    },
+    {
+      "id": "UP9000-PPSA08329_00-GOWRAGNAROK00000",
+      "source": "playstation",
+      "kind": "game",
+      "category": "ps5",
+      "title": "God of War Ragnarök",
+      "owner": "Sony Interactive Entertainment",
+      "description": "From Santa Monica Studio comes the sequel to the critically acclaimed God of War (2018). Join Kratos and Atreus on a mythic journey for answers before Ragnarök arrives. Together, father and son must put everything on the line as they journey to each of the Nine Realms. Throughout stunning…",
+      "story": "From Santa Monica Studio comes the sequel to the critically acclaimed God of War (2018). Join Kratos and Atreus on a mythic journey for answers before Ragnarök arrives. Together, father and son must put everything on the line as they journey to each of the Nine Realms. Throughout stunning mythological landscapes, they’ll face fearsome enemies – from Norse gods to wild beasts – as they prepare for the showdown of their lives. Armed with his trusty weapons of war – including the Leviathan Axe and the Blades of Chaos – Kratos’ deadly skills will be tested like never before as he fights to protect his family. A host of new abilities for him and Atreus also await, leaving room for fluid, expressive and customizable combat in this epic and unflinching tale. All the while, Asgardian forces assemble… - Feel your journey through the Norse realms, made possible by immersive haptic feedback and adaptive trigger functionality. - Bask in the beautiful worlds you travel through, brought to life by stunning art direction and arresting attention to detail. - Take advantage of multidirectional 3D Audio; hear enemies approaching from any direction.¹ ¹ 3D Audio with stereo headphones (analog or…",
+      "url": "https://store.playstation.com/en-us/product/UP9000-PPSA08329_00-GOWRAGNAROK00000",
+      "tags": [
+        "ps5",
+        "ps4-ps5",
+        "action"
+      ],
+      "genre": "Action",
+      "store": [
+        "action"
+      ],
+      "price": 69.99,
+      "rating": 4.78,
+      "ratingText": "4.78/5 on PlayStation Store",
+      "ratingCount": 216113,
+      "platforms": [
+        "ps4",
+        "ps5"
+      ],
+      "icon": "https://vulcan.dl.playstation.net/ap/rnd/202503/2016/b69c06fb108299866057126b0d3a0530bdf96a39d2ce1cb9.png",
+      "screenshots": [
+        "https://vulcan.dl.playstation.net/ap/rnd/202207/1117/mcqbWrEm1FqWa0781iB5GSu4.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202207/1117/A2klBXeZkBhZ5Kr40Ij8pHAB.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202207/1117/GTxIpl87L343zDQqFbCcqQMa.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202207/1117/NbH8trRlNM7tXO8cPm4Bfkew.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202207/1117/WERD9QwOeuJ257snQnLhOob8.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202207/1117/WIpVteinrQUXuQUcrMHjOArk.jpg"
+      ],
+      "created": "2022-11-09T00:00:00.000Z"
+    },
+    {
+      "id": "UP9000-PPSA04072_00-FORBIDDENWESTPS5",
+      "source": "playstation",
+      "kind": "game",
+      "category": "ps5",
+      "title": "Horizon Forbidden West",
+      "owner": "Sony Interactive Entertainment",
+      "description": "Buy the Horizon Forbidden West™ digital version for PS4™ from PlayStation™Store to get the Horizon Forbidden West digital version for PS5™ at no extra cost. Edition includes: - Full game (PS5 and PS4). Join Aloy as she braves the Forbidden West, a deadly frontier that conceals mysterious new…",
+      "story": "Buy the Horizon Forbidden West™ digital version for PS4™ from PlayStation™Store to get the Horizon Forbidden West digital version for PS5™ at no extra cost. Edition includes: - Full game (PS5 and PS4). Join Aloy as she braves the Forbidden West, a deadly frontier that conceals mysterious new threats. PlayStation®5 features: - Fast-travel and get back into the game almost instantly with the PS5 console’s ultra-high-speed SSD and fast load times. - Play in stunning 4K, HDR and with a Performance Mode targeting 60FPS.* - Feel impact from attacks with the DualSense™ wireless controller’s haptic feedback and feel the resistance of your bow, grappling tool and other weapons with the DualSense wireless controller’s adaptive triggers. - Hear sounds from all around you with the PS5 console’s Tempest 3D AudioTech with stereo headphones (analogue or USB). *4K and HDR require a 4K and HDR compatible TV or display. If you already own the PS4 version of this game, you can get the PS5 digital version at no extra cost and you do not need to purchase this product. Owners of a PS4 disc copy must insert it into the PS5 every time they want to download or play the PS5 digital version. PS4 game disc…",
+      "url": "https://store.playstation.com/en-us/product/UP9000-PPSA04072_00-FORBIDDENWESTPS5",
+      "tags": [
+        "ps5",
+        "ps4-ps5",
+        "action"
+      ],
+      "genre": "Action",
+      "store": [
+        "action"
+      ],
+      "price": 49.99,
+      "rating": 4.62,
+      "ratingText": "4.62/5 on PlayStation Store",
+      "ratingCount": 69149,
+      "platforms": [
+        "ps4",
+        "ps5"
+      ],
+      "icon": "https://vulcan.dl.playstation.net/ap/rnd/202107/3100/HO8vkO9pfXhwbHi5WHECQJdN.png",
+      "screenshots": [
+        "https://vulcan.dl.playstation.net/ap/rnd/202109/0114/cGMjVMO5g2yPS9bjwL5CGyGE.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202109/0114/kXEgAf30B5dTotpZ5WV7feIS.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202109/0114/VYOttvPGju7LvJKD65OGeT41.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202109/0114/JEpfvm4xHpYTmXyz12vWRCR5.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202109/0114/paxX30u6PJZWTIywCzTjQ8XQ.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202109/0114/S6OtFMhSYw0m1GYRTykhGDs6.jpg"
+      ],
+      "created": "2022-02-18T00:00:00.000Z"
+    },
+    {
+      "id": "UP9000-PPSA13428_00-HORIZONREMASTER1",
+      "source": "playstation",
+      "kind": "game",
+      "category": "ps5",
+      "title": "Horizon Zero Dawn Remastered",
+      "owner": "Sony Interactive Entertainment",
+      "description": "Edition includes: Horizon Zero Dawn™ Remastered Earth is ours no more. Experience the critically acclaimed Horizon Zero Dawn™ with stunning new visuals and upgraded features. In a far future where colossal machines roam and rule the Earth, pockets of humanity survive in unique tribes among the…",
+      "story": "Edition includes: Horizon Zero Dawn™ Remastered Earth is ours no more. Experience the critically acclaimed Horizon Zero Dawn™ with stunning new visuals and upgraded features. In a far future where colossal machines roam and rule the Earth, pockets of humanity survive in unique tribes among the lush, overgrown ruins of our long-lost civilization. Take up bow and spear as Aloy, a young machine hunter and outcast of her tribe, as she discovers her origins, the truth of this mysterious world, and her own destiny to save it from impending doom. On her journey, Aloy will come across unique tribes, lively settlements, and compelling characters and companions. But this open world is also teeming with wildlife and danger. Awe-inspiring yet deadly hostile machines patrol the majestic landscape, corrupted by an unknown force. In combat, you will unleash devastating, tactical attacks utilizing an exciting arsenal of weapons against fearsome machines and nefarious rival factions. Horizon Zero Dawn™ is a multi-award-winning action role-playing game and this Remastered Edition brings to life the beloved wilds of Aloy’s world in even higher fidelity with the power and potential of the…",
+      "url": "https://store.playstation.com/en-us/product/UP9000-PPSA13428_00-HORIZONREMASTER1",
+      "tags": [
+        "ps5",
+        "action",
+        "role-playing-games-rpg"
+      ],
+      "genre": "Action",
+      "store": [
+        "action",
+        "role-playing-games-rpg"
+      ],
+      "price": 49.99,
+      "rating": 4.74,
+      "ratingText": "4.74/5 on PlayStation Store",
+      "ratingCount": 218988,
+      "platforms": [
+        "ps5"
+      ],
+      "icon": "https://vulcan.dl.playstation.net/ap/rnd/202409/2716/16b33fa9a5c7285ba86a035b4a1c5f8eb430b407eae35ffd.png",
+      "screenshots": [
+        "https://vulcan.dl.playstation.net/ap/rnd/202409/2717/a9764b0243f0fbc96c3241758efd130aafcdf595f75f0e00.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202409/2717/13dca635e20b92c8bf8494d1ce99ab1e232867a09a3fb4db.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202409/2717/ac0e838c3a74ff3e534bfe9abe38e209a7020ceb99698cbc.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202409/2717/7241c91248d210ee40fdb6acd8cd74c1efea1eafe3924c74.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202409/2717/1c5b265f98af5041d4625b0b0ccef076e7b3bce3c48b052f.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202409/2717/3302da3e95e7eefe3697732391b6675690f5aa9db8fe0608.jpg"
+      ],
+      "created": "2024-10-31T00:00:00.000Z"
+    },
+    {
+      "id": "UP9000-PPSA02225_00-GHOSTDIRECTORPS5",
+      "source": "playstation",
+      "kind": "game",
+      "category": "ps5",
+      "title": "Ghost of Tsushima DIRECTOR’S CUT",
+      "owner": "Sony Interactive Entertainment",
+      "description": "If you already own Ghost of Tsushima on PS4™, you can upgrade to the Ghost of Tsushima DIRECTOR’S CUT on PS5™ for $29.99 from 20 August 2021. If you already own the Ghost of Tsushima DIRECTOR’S CUT on PS4, you can upgrade to the PS5 Ghost of Tsushima DIRECTOR’S CUT for $10.00 from 20 August 2021.…",
+      "story": "If you already own Ghost of Tsushima on PS4™, you can upgrade to the Ghost of Tsushima DIRECTOR’S CUT on PS5™ for $29.99 from 20 August 2021. If you already own the Ghost of Tsushima DIRECTOR’S CUT on PS4, you can upgrade to the PS5 Ghost of Tsushima DIRECTOR’S CUT for $10.00 from 20 August 2021. Edition includes: - Iki Island expansion.* - Legends online co-op mode.** - Digital mini art book. - Director’s commentary. - One Technique Point.* - Charm of Hachiman’s Favour.* - Hero of Tsushima Skin Set.* PS5 features: - Dynamic 4K resolution targeting 60fps (requires compatible 4K TV or display). - DualSense™ wireless controller haptic feedback and adaptive trigger resistance. - 3D Audio with stereo headphones (analogue or USB). - Lip sync for Japanese voiceover. - Ability to transfer PS4 saved progress to PS5 game. Owners of a PS4 disc copy must insert it into the PS5 every time they want to download or play the PS5 digital version. PS4 game disc owners who buy the PS5 Digital Edition disc-free console will not be able to get the PS5 version for the discounted price. Online multiplayer (2-4 players). A paid-for PlayStation Plus membership is required. Online features require an…",
+      "url": "https://store.playstation.com/en-us/product/UP9000-PPSA02225_00-GHOSTDIRECTORPS5",
+      "tags": [
+        "ps5",
+        "ps4-ps5",
+        "role-playing-games-rpg"
+      ],
+      "genre": "Role-Playing Games (Rpg)",
+      "store": [
+        "role-playing-games-rpg"
+      ],
+      "price": 69.99,
+      "rating": 4.6,
+      "ratingText": "4.6/5 on PlayStation Store",
+      "ratingCount": 337879,
+      "platforms": [
+        "ps4",
+        "ps5"
+      ],
+      "icon": "https://vulcan.dl.playstation.net/ap/rnd/202106/2322/c16gs6a7lbAYzPf7ZTikbH1c.png",
+      "screenshots": [
+        "https://vulcan.dl.playstation.net/ap/rnd/202106/2421/9aEkJHtCUpzrb2Q0AnCVIcnP.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202106/2421/l5YvmKvdOEQWtZhG8OvzuUZ3.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202106/2421/PwmZsqd06reQh2PeKCAcsTP6.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202106/2421/X3sBXPnfS1siCnwBuH3MbZgJ.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202106/2421/Xx08FFrFWxL8cXVxmGMaMRe1.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202106/2421/QrheFgIhKj2VW7FrQgpDOdcD.jpg"
+      ],
+      "created": "2021-08-20T00:00:00.000Z"
+    },
+    {
+      "id": "UP9000-PPSA26344_00-GHOST2CE00000000",
+      "source": "playstation",
+      "kind": "game",
+      "category": "ps5",
+      "title": "Ghost of Yōtei Complete Edition",
+      "owner": "Sony Interactive Entertainment",
+      "description": "Edition includes • Ghost of Yōtei™ Complete Edition • Echoes of Sekigahara¹, a new story expansion • Most Wanted¹, a combat survival mode • In-game Mask • Charm of Hokkyokusei • The Snake Armor • Digital Deluxe Armor Dye • Digital Deluxe Horse Saddle • Sword Kit • Traveler’s Maps Early Unlock •…",
+      "url": "https://store.playstation.com/en-us/product/UP9000-PPSA26344_00-GHOST2CE00000000",
+      "tags": [
+        "ps5",
+        "action"
+      ],
+      "genre": "Action",
+      "store": [
+        "action"
+      ],
+      "price": 49.69,
+      "rating": 4.78,
+      "ratingText": "4.78/5 on PlayStation Store",
+      "ratingCount": 100223,
+      "platforms": [
+        "ps5"
+      ],
+      "icon": "https://vulcan.dl.playstation.net/ap/rnd/202607/2723/890df32c227f619c5bd80e9f34ba2be53d0fea4b1615adee.png",
+      "screenshots": [
+        "https://vulcan.dl.playstation.net/ap/rnd/202607/2723/890df32c227f619c5bd80e9f34ba2be53d0fea4b1615adee.png"
+      ],
+      "created": "2026-08-12T10:00:00.000Z"
+    },
+    {
+      "id": "UP9000-PPSA03396_00-THELASTOFUSPART1",
+      "source": "playstation",
+      "kind": "game",
+      "category": "ps5",
+      "title": "The Last of Us Part I",
+      "owner": "Sony Interactive Entertainment",
+      "description": "Edition includes: - Complete The Last of Us™ single-player story (PS5™). - Celebrated prequel chapter, Left Behind, which explores the events that changed the lives of Ellie and her best friend Riley forever. Experience the emotional storytelling and unforgettable characters in The Last of Us,…",
+      "story": "Edition includes: - Complete The Last of Us™ single-player story (PS5™). - Celebrated prequel chapter, Left Behind, which explores the events that changed the lives of Ellie and her best friend Riley forever. Experience the emotional storytelling and unforgettable characters in The Last of Us, winner of over 200 Game of the Year awards, now rebuilt from the ground up for the PlayStation®5 console. In a ravaged civilization, where infected and hardened survivors run rampant, Joel, a weary protagonist, is hired to smuggle 14-year-old Ellie out of a military quarantine zone. However, what starts as a small job soon transforms into a brutal cross-country journey. - Completely rebuilt using Naughty Dog’s latest PS5 engine technology with advanced visual fidelity, fully integrated DualSense™ wireless controller features and more. - A total overhaul of the original experience, faithfully reproduced but incorporating modernized gameplay mechanics, improved controls and expanded accessibility options. - Feel immersed in improved environmental storytelling, effects, facial animations and enhanced exploration and combat. Players can enjoy game improvements with enhanced graphics Offline…",
+      "url": "https://store.playstation.com/en-us/product/UP9000-PPSA03396_00-THELASTOFUSPART1",
+      "tags": [
+        "ps5",
+        "action"
+      ],
+      "genre": "Action",
+      "store": [
+        "action"
+      ],
+      "price": 69.99,
+      "rating": 4.88,
+      "ratingText": "4.88/5 on PlayStation Store",
+      "ratingCount": 152698,
+      "platforms": [
+        "ps5"
+      ],
+      "icon": "https://vulcan.dl.playstation.net/ap/rnd/202206/0720/eEczyEMDd2BLa3dtkGJVE9Id.png",
+      "screenshots": [
+        "https://vulcan.dl.playstation.net/ap/rnd/202206/0719/8qNEBMsYiPgIfmGmmi49jdO9.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202206/0719/ETNxL6Q3oHcXGuTM7lKNmEPC.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202206/0719/6nNniLbi1lIxtrkVhsR6RBU9.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202206/0719/mfCn8HhUv1cBfh6m6HkjG0tN.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202206/0719/qpAUFYXSVRlSN0Z1MSKXPu92.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202206/0719/XrinjHHmA699ahvDroE7Mmoa.jpg"
+      ],
+      "created": "2022-09-02T00:00:00.000Z"
+    },
+    {
+      "id": "UP9000-PPSA10662_00-THELASTOFUSPART2",
+      "source": "playstation",
+      "kind": "game",
+      "category": "ps5",
+      "title": "The Last of Us Part II Remastered",
+      "owner": "Sony Interactive Entertainment",
+      "description": "Edition includes The Last of Us™ Part II Remastered full game for the PS5® console Experience the winner of over 300 Game of the Year awards now with an array of technical enhancements that make The Last of Us Part II Remastered the definitive way to play Ellie and Abby’s critically acclaimed…",
+      "url": "https://store.playstation.com/en-us/product/UP9000-PPSA10662_00-THELASTOFUSPART2",
+      "tags": [
+        "ps5",
+        "action",
+        "adventure"
+      ],
+      "genre": "Action",
+      "store": [
+        "action",
+        "adventure"
+      ],
+      "price": 49.99,
+      "rating": 4.53,
+      "ratingText": "4.53/5 on PlayStation Store",
+      "ratingCount": 319098,
+      "platforms": [
+        "ps5"
+      ],
+      "icon": "https://vulcan.dl.playstation.net/ap/rnd/202312/0117/315718bce7eed62e3cf3fb02d61b81ff1782d6b6cf850fa4.png",
+      "screenshots": [
+        "https://vulcan.dl.playstation.net/ap/rnd/202312/0117/315718bce7eed62e3cf3fb02d61b81ff1782d6b6cf850fa4.png"
+      ],
+      "created": "2024-01-19T00:00:00.000Z"
+    },
+    {
+      "id": "UP9000-PPSA01317_00-GT7STD0000000PS5",
+      "source": "playstation",
+      "kind": "game",
+      "category": "ps5",
+      "title": "Gran Turismo 7",
+      "owner": "Sony Interactive Entertainment",
+      "description": "Edition includes: - Full Game - PS4® & PS5® entitlement - 750,000 Credits CR (in-game credit)¹ Experience the complete Real Driving simulator… 25 years in the making. Get behind the wheel of over 400 cars from day one – with each classic motor and bleeding-edge supercar recreated with unparalleled…",
+      "story": "Edition includes: - Full Game - PS4® & PS5® entitlement - 750,000 Credits CR (in-game credit)¹ Experience the complete Real Driving simulator… 25 years in the making. Get behind the wheel of over 400 cars from day one – with each classic motor and bleeding-edge supercar recreated with unparalleled detail – and navigate over 90 track routes in dynamic weather conditions. With the reintroduction of the legendary GT Simulation Mode, you can buy, tune, race and sell your way through a solo campaign as you unlock new cars and challenges. And if you love going head-to-head with others, hone your skills and compete in GT Sport Mode.² PlayStation®5 features: - Catch sight of the driver in your rear-view mirror and watch the sun glint against the curves of your car’s body, with support for 4K and HDR at a targeted 60fps framerate.³ You can also take stunningly realistic photos with the power of ray tracing on PS5™. - Feel the vibration from the anti-lock brake system and wheel spins, and variation in the braking resistance of each different car, all through the adaptive triggers of your DualSense™ wireless controller. - From the subtle bumps of the tarmac to the grooves of the kerb, feel…",
+      "url": "https://store.playstation.com/en-us/product/UP9000-PPSA01317_00-GT7STD0000000PS5",
+      "tags": [
+        "ps5",
+        "ps4-ps5",
+        "racing"
+      ],
+      "genre": "Racing",
+      "store": [
+        "racing"
+      ],
+      "price": 69.99,
+      "rating": 4.37,
+      "ratingText": "4.37/5 on PlayStation Store",
+      "ratingCount": 46171,
+      "platforms": [
+        "ps4",
+        "ps5"
+      ],
+      "icon": "https://vulcan.dl.playstation.net/ap/rnd/202511/0707/303f5701426596a09891f9f33fa93e49ae522d5295b26dce.png",
+      "screenshots": [
+        "https://vulcan.dl.playstation.net/ap/rnd/202109/1322/zRgS2r8KKbbpMpVAwgVIiSGB.jpeg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202109/1322/12q4Li8WOeubgGLEt7TUwDTL.jpeg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202109/1322/CnjALeMIJ1ZyotqVr7uuzlM2.jpeg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202109/1322/FJ0yY9r7pP5HtdolN5Uxa628.jpeg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202109/1322/2E3peJmepuYHYfCy19reuNry.jpeg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202109/1322/YJb3HfYIejLj8LHzRDsa0Z4u.jpeg"
+      ],
+      "created": "2022-03-04T00:00:00.000Z"
+    },
+    {
+      "id": "UP9000-PPSA01342_00-DEMONSSOULS00000",
+      "source": "playstation",
+      "kind": "game",
+      "category": "ps5",
+      "title": "Demon's Souls",
+      "owner": "Sony Interactive Entertainment",
+      "description": "From PlayStation Studios and Bluepoint Games comes a remake of the PlayStation classic, Demon’s Souls. Entirely rebuilt from the ground up and masterfully enhanced, this remake introduces the horrors of a fog-laden, dark fantasy land to a whole new generation of gamers. Those who’ve faced its…",
+      "story": "From PlayStation Studios and Bluepoint Games comes a remake of the PlayStation classic, Demon’s Souls. Entirely rebuilt from the ground up and masterfully enhanced, this remake introduces the horrors of a fog-laden, dark fantasy land to a whole new generation of gamers. Those who’ve faced its trials and tribulations before, can once again challenge the darkness in stunning visual quality and incredible performance. In his quest for power, the 12th King of Boletaria, King Allant channelled the ancient Soul Arts, awakening a demon from the dawn of time itself, The Old One. With the summoning of The Old One, a colorless fog swept across the land, unleashing nightmarish creatures that hungered for human souls. Those whose souls were stripped from them, lost their minds – left only with the desire to attack the sane that remained. Now, Boletaria is cut off from the outside world, and the knights who dare penetrate the deep fog to free the land from its plight, are never seen again. As a lone warrior who has braved the baneful fog, you must face the hardest of challenges to earn the title “Slayer of Demons” and send The Old One back to its slumber. Players can enjoy game improvements…",
+      "url": "https://store.playstation.com/en-us/product/UP9000-PPSA01342_00-DEMONSSOULS00000",
+      "tags": [
+        "ps5",
+        "action"
+      ],
+      "genre": "Action",
+      "store": [
+        "action"
+      ],
+      "price": 69.99,
+      "rating": 4.3,
+      "ratingText": "4.3/5 on PlayStation Store",
+      "ratingCount": 38506,
+      "platforms": [
+        "ps5"
+      ],
+      "icon": "https://vulcan.dl.playstation.net/img/rnd/202011/1717/GemRaOZaCMhGxQ9dRhnQQyT5.png",
+      "screenshots": [
+        "https://vulcan.dl.playstation.net/ap/rnd/202010/0821/OtTU8V9BfVqiy4jp0QhHp8ad.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202010/0821/NE92EYZjGR8hU8ZcNDgEYEX1.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202010/0821/lK4tpxDNLfOxHly1yE5ceKNt.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202010/0821/s1gIFpXqw8t18gzshEHkv8r2.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202010/0821/qZUNNzWOxkdhay3pp6HzRSQ3.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202010/0821/p3BNVCDOeLpb3bWAptk2Hi2t.jpg"
+      ],
+      "created": "2020-11-12T00:00:00.000Z"
+    },
+    {
+      "id": "UP9000-PPSA01284_00-RETURNALGAME0001",
+      "source": "playstation",
+      "kind": "game",
+      "category": "ps5",
+      "title": "Returnal",
+      "owner": "Sony Interactive Entertainment",
+      "description": "BREAK THE CYCLE After crash-landing on a shape-shifting alien planet, Selene finds herself fighting tooth and nail for survival. Again and again she’s defeated, forced to restart her journey every time she dies. In this roguelike shooter, both the planet and your equipment change with every cycle,…",
+      "story": "BREAK THE CYCLE After crash-landing on a shape-shifting alien planet, Selene finds herself fighting tooth and nail for survival. Again and again she’s defeated, forced to restart her journey every time she dies. In this roguelike shooter, both the planet and your equipment change with every cycle, forcing you to adapt your play style and take on evolving challenges. Choose to go solo through the shifting labyrinth of Atropos, or share your entire journey with another player in online Co-op Mode.¹ Then, when you’re ready, take on the Tower of Sisyphus – an ascending gauntlet of increasingly dangerous phases focused on putting your combat skills to the test.² Engage enemies in bullet hell-fuelled clashes. Scavenge alien tech for upgrades to your abilities. Forge a personal connection with the planet and piece together Selene’s story. PS5™ IN-GAME FEATURES: - Fast loading: near-instant loading speeds of the PS5 console get you rapidly back into the action. - Tempest 3D AudioTech: hear multidirectional 3D Audio – bullets flying past you, enemies circling overhead, or unseen foes creeping up behind you. - Adaptive triggers: switch between firing modes with a single adaptive trigger –…",
+      "url": "https://store.playstation.com/en-us/product/UP9000-PPSA01284_00-RETURNALGAME0001",
+      "tags": [
+        "ps5",
+        "shooter"
+      ],
+      "genre": "Shooter",
+      "store": [
+        "shooter"
+      ],
+      "price": 69.99,
+      "rating": 4.36,
+      "ratingText": "4.36/5 on PlayStation Store",
+      "ratingCount": 27886,
+      "platforms": [
+        "ps5"
+      ],
+      "icon": "https://vulcan.dl.playstation.net/ap/rnd/202011/1621/fYZQHZ42eXXUt7c6D5YjLrq5.png",
+      "screenshots": [
+        "https://vulcan.dl.playstation.net/ap/rnd/202006/1218/eEACljs1JuVv8hlNJ85Whwhm.jpg",
+        "https://vulcan.dl.playstation.net/img/rnd/202104/1314/prtwcbqxp4C9heF8ocG1n2VT.jpg",
+        "https://vulcan.dl.playstation.net/img/rnd/202104/1210/4otJ9EBu1EAkZCzyDvCikFSE.jpg",
+        "https://vulcan.dl.playstation.net/img/rnd/202104/1210/HLSCld96fbtaJAtqnhDbM1eA.jpg",
+        "https://vulcan.dl.playstation.net/img/rnd/202104/3012/axwLhzHWST2d5joCSrpWFTJW.jpg",
+        "https://vulcan.dl.playstation.net/img/rnd/202104/3012/LRXB5NhSReYY4WGrggrRrfHu.jpg"
+      ],
+      "created": "2021-04-30T00:00:00.000Z"
+    },
+    {
+      "id": "UP9000-PPSA01473_00-RATCHETCLANKRIFT",
+      "source": "playstation",
+      "kind": "game",
+      "category": "ps5",
+      "title": "Ratchet & Clank: Rift Apart",
+      "owner": "Sony Interactive Entertainment",
+      "description": "BLAST YOUR WAY THROUGH AN INTERDIMENSIONAL ADVENTURE Ratchet and Clank are back! Help them stop a robotic emperor intent on conquering cross-dimensional worlds, with their own universe next in the firing line. Witness the evolution of the dream team as they’re joined by Rivet – a Lombax resistance…",
+      "story": "BLAST YOUR WAY THROUGH AN INTERDIMENSIONAL ADVENTURE Ratchet and Clank are back! Help them stop a robotic emperor intent on conquering cross-dimensional worlds, with their own universe next in the firing line. Witness the evolution of the dream team as they’re joined by Rivet – a Lombax resistance fighter from another dimension. - Blast your way home with an arsenal of outrageous weaponry. - Experience the shuffle of dimensional rifts and dynamic gameplay. - Explore never-before-seen planets and alternate dimension versions of old favorites. PS5™ FEATURES: - Feel in-game actions through the haptic feedback of the DualSense™ wireless controller. - Take full control of advanced weapon mechanics, made possible by adaptive triggers. - Planet-hop at hyper-speed via the near-instant loading of the PS5™ console’s SSD. - Immerse your ears with Tempest 3D AudioTech* as you work to save the universe. - Enhanced lighting and ray tracing render dazzling in-game worlds – displayed in crisp, dynamic 4K and HDR**. - Choose Performance Mode to enjoy targeted 60 frames per second gameplay***. Celebrate 20 years of Ratchet & Clank with five brand-new armor sets inspired by games of the past.…",
+      "url": "https://store.playstation.com/en-us/product/UP9000-PPSA01473_00-RATCHETCLANKRIFT",
+      "tags": [
+        "ps5",
+        "action"
+      ],
+      "genre": "Action",
+      "store": [
+        "action"
+      ],
+      "price": 69.99,
+      "rating": 4.72,
+      "ratingText": "4.72/5 on PlayStation Store",
+      "ratingCount": 48076,
+      "platforms": [
+        "ps5"
+      ],
+      "icon": "https://vulcan.dl.playstation.net/ap/rnd/202101/2921/DwVjpbKOsFOyPdNzmSTSWuxG.png",
+      "screenshots": [
+        "https://vulcan.dl.playstation.net/ap/rnd/202006/1217/ClnHKlWvqhcJvHd3OsiXHuRc.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202006/1217/uhyIltavTLwMyE42Ge3ZAJci.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202006/1217/nQp80lBnu7ahcwCiz2sHUh9n.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202006/1217/w6kvRtcc2994kgRrUq4QAcrz.jpg",
+        "https://vulcan.dl.playstation.net/img/rnd/202106/1103/WBdPT11quxcV5HfttcyM1MO7.jpg",
+        "https://vulcan.dl.playstation.net/img/rnd/202106/1103/8slnxYfSABeBgcPBjzlvnojN.jpg"
+      ],
+      "created": "2021-06-11T00:00:00.000Z"
+    },
+    {
+      "id": "UP9000-PPSA01289_00-SACKBOYADVENTURE",
+      "source": "playstation",
+      "kind": "game",
+      "category": "ps5",
+      "title": "Sackboy: A Big Adventure",
+      "owner": "Sony Interactive Entertainment",
+      "description": "Face thrilling, unpredictable challenges as you explore distinctive hand-crafted lands through deeply immersive and expressive controls. Go solo in an epic race against time stuffed with danger and peril — or create teams of two to four adventurers for fun-packed party play as you work together to…",
+      "story": "Face thrilling, unpredictable challenges as you explore distinctive hand-crafted lands through deeply immersive and expressive controls. Go solo in an epic race against time stuffed with danger and peril — or create teams of two to four adventurers for fun-packed party play as you work together to overcome nefarious tasks however you can imagine. Can you save Craftworld from the dastardly Vex and his nightmarish Topsy Turver device... and become the Knitted Knight of legend? • PERILOUS PLATFORMING EXPERIENCE Explore here, there and everywhere as you utilize Sackboy's cool, diverse moveset to face a huge variety of thrilling challenges, fierce enemies and startling surprises. • COLLABORATIVE, CHAOTIC AND JOYFUL MULTIPLAYER Take on side-splitting challenges in local and online party play. Parties can play through the whole game — including unmissable co-op-only levels. • RE-STUFFED. RE-STITCHED. RE-ZIPPED. Sackboy returns to the big time, stuffed with fresh moves and game-changing gadgets in an awe-inspiring and downright fun 3D adventure in this new but familiar world. If you already own the PS4™ version of this game, you can get the PS5™ digital version at no extra cost and you do…",
+      "url": "https://store.playstation.com/en-us/product/UP9000-PPSA01289_00-SACKBOYADVENTURE",
+      "tags": [
+        "ps5",
+        "ps4-ps5",
+        "action"
+      ],
+      "genre": "Action",
+      "store": [
+        "action"
+      ],
+      "price": 59.99,
+      "rating": 4.32,
+      "ratingText": "4.32/5 on PlayStation Store",
+      "ratingCount": 30957,
+      "platforms": [
+        "ps4",
+        "ps5"
+      ],
+      "icon": "https://vulcan.dl.playstation.net/img/rnd/202010/1614/TJiBEQMJ9qa93lWBu4sKScY9.png",
+      "screenshots": [
+        "https://vulcan.dl.playstation.net/ap/rnd/202006/1221/o866uzc8gGnkGAvuSNYnLZC4.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202006/1221/0xMQ4MUO7aJGI1wwjsa5Fty4.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202006/1221/HxonDO4Scu6usNRrq3oLNrQy.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202006/1221/g63hKPsKKbcCXHqIlhKlLv7b.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202006/1221/xEHEvZ8DSjmY8K4LH6XDnyit.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202006/1221/Oe8ukIIPIgBtygCZAICQGTKy.jpg"
+      ],
+      "created": "2020-11-12T00:00:00.000Z"
+    },
+    {
+      "id": "UP9000-PPSA01413_00-HELLDIVERS200000",
+      "source": "playstation",
+      "kind": "game",
+      "category": "ps5",
+      "title": "HELLDIVERS 2",
+      "owner": "Sony Interactive Entertainment",
+      "description": "The Galaxy’s Last Line of Offence",
+      "url": "https://store.playstation.com/en-us/product/UP9000-PPSA01413_00-HELLDIVERS200000",
+      "tags": [
+        "ps5",
+        "action"
+      ],
+      "genre": "Action",
+      "store": [
+        "action"
+      ],
+      "price": 39.99,
+      "rating": 4.41,
+      "ratingText": "4.41/5 on PlayStation Store",
+      "ratingCount": 161618,
+      "platforms": [
+        "ps5"
+      ],
+      "icon": "https://vulcan.dl.playstation.net/ap/rnd/202612/0721/0048990f2ccb2e6f6ee1dd45212e12dd4556422214243247.png",
+      "screenshots": [
+        "https://vulcan.dl.playstation.net/ap/rnd/202612/0721/0048990f2ccb2e6f6ee1dd45212e12dd4556422214243247.png"
+      ],
+      "created": "2024-02-08T04:00:00.000Z"
+    },
+    {
+      "id": "UP9000-PPSA13196_00-STELLARBLADE0000",
+      "source": "playstation",
+      "kind": "game",
+      "category": "ps5",
+      "title": "Stellar Blade",
+      "owner": "Sony Interactive Entertainment",
+      "description": "Edition includes**: • Stellar Blade™ full game for PS5®. The future of humanity is balanced on the edge of a blade. Ravaged by strange, powerful creatures, Earth has been abandoned, and what is left of the decimated human race has fled to a Colony in outer space. After travelling from the Colony,…",
+      "story": "Edition includes**: • Stellar Blade™ full game for PS5®. The future of humanity is balanced on the edge of a blade. Ravaged by strange, powerful creatures, Earth has been abandoned, and what is left of the decimated human race has fled to a Colony in outer space. After travelling from the Colony, EVE arrives on the desolate remains of our planet with a clear-cut mission: to save humankind by reclaiming Earth from the Naytiba – the malevolent force that has devastated it. But as EVE tackles the Naytiba one-by-one, piecing together the mysteries of the past in the ruins of human civilization, she realizes that her mission is far from straightforward. In fact, almost nothing is as it seems… A thrilling slice of razor-sharp action Engage in blisteringly fast combat as you slash a path through the remnants of Earth in an all-new action adventure on PS5®. Unleash graceful yet brutal attacking combos, unlock new moves and weapon upgrades, and face epic boss encounters that will challenge both brain and brawn in equal measure. An incredible visual experience Become immersed in a highly detailed post-apocalyptic world that blends beauty and horror to spectacular effect. Explore…",
+      "url": "https://store.playstation.com/en-us/product/UP9000-PPSA13196_00-STELLARBLADE0000",
+      "tags": [
+        "ps5",
+        "action",
+        "adventure"
+      ],
+      "genre": "Action",
+      "store": [
+        "action",
+        "adventure"
+      ],
+      "price": 29.39,
+      "rating": 4.81,
+      "ratingText": "4.81/5 on PlayStation Store",
+      "ratingCount": 94808,
+      "platforms": [
+        "ps5"
+      ],
+      "icon": "https://vulcan.dl.playstation.net/ap/rnd/202401/2211/40e7cfd126a11fe5118310ebce6d9b3a23e7cabaca717217.png",
+      "screenshots": [
+        "https://vulcan.dl.playstation.net/ap/rnd/202212/2003/AECvU37IqmA6Qkf6NPzm4OY4.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202212/2003/NoWDLe9mWia035NJ969Hp0uW.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202212/2003/VuirvfPTTize0bFqoyHDuExa.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202212/2003/t33zqusjeFKPjf9aDQICwUpz.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202212/2003/jqJLov5SxaaQ7REJcJY6VDOp.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202212/2003/rseWwGQohM7CIeyslKdHwXVK.jpg"
+      ],
+      "created": "2024-04-26T00:00:00.000Z"
+    },
+    {
+      "id": "UP9000-PPSA04539_00-RONINFULLGAME001",
+      "source": "playstation",
+      "kind": "game",
+      "category": "ps5",
+      "title": "Rise of the Ronin",
+      "owner": "Sony Interactive Entertainment",
+      "description": "FORGE YOUR FATE",
+      "url": "https://store.playstation.com/en-us/product/UP9000-PPSA04539_00-RONINFULLGAME001",
+      "tags": [
+        "ps5",
+        "action",
+        "adventure"
+      ],
+      "genre": "Action",
+      "store": [
+        "action",
+        "adventure"
+      ],
+      "price": 69.99,
+      "rating": 4.04,
+      "ratingText": "4.04/5 on PlayStation Store",
+      "ratingCount": 33955,
+      "platforms": [
+        "ps5"
+      ],
+      "icon": "https://vulcan.dl.playstation.net/ap/rnd/202312/0606/c7af83ff86dd8668568ad6583341ddb1d0c142535b491383.png",
+      "screenshots": [
+        "https://vulcan.dl.playstation.net/ap/rnd/202312/0606/c7af83ff86dd8668568ad6583341ddb1d0c142535b491383.png"
+      ],
+      "created": "2024-03-22T00:00:00.000Z"
+    },
+    {
+      "id": "UP3526-PPSA14001_00-0507384846053057",
+      "source": "playstation",
+      "kind": "game",
+      "category": "ps5",
+      "title": "Baldur's Gate 3",
+      "owner": "Larian Studios Games Ltd",
+      "description": "Abducted, infected, lost. You are turning into a monster, but as the corruption inside you grows, so does your power. Forge a tale of fellowship and betrayal, sacrifice and survival, and the lure of absolute power. Caught in a conflict between devils, deities, and sinister otherworldly forces, you…",
+      "story": "Abducted, infected, lost. You are turning into a monster, but as the corruption inside you grows, so does your power. Forge a tale of fellowship and betrayal, sacrifice and survival, and the lure of absolute power. Caught in a conflict between devils, deities, and sinister otherworldly forces, you and your party will determine the fate of the Forgotten Realms. THE ULTIMATE D&D EXPERIENCE Choose from a wide selection of D&D races and classes, or play as an origin character with a hand-crafted background. Adventure, loot, battle, and romance as you journey through the Forgotten Realms and beyond. Play alone or as a party of up to four in multiplayer – and select your companions carefully. SEAMLESSLY SWITCH BETWEEN SINGLE AND MULTIPLAYER Each character weaves their own story, alone or in a party. Combine your forces in combat and split your party to follow your own quests and agendas. Concoct the perfect plan together… or introduce an element of chaos when your friends least expect it. With split-screen co-op for up to two players on one PlayStation®5, or as up to four players online, Baldur's Gate 3 is an adventure made to be played alone, or shared with friends. NO ADVENTURE WILL…",
+      "url": "https://store.playstation.com/en-us/product/UP3526-PPSA14001_00-0507384846053057",
+      "tags": [
+        "ps5",
+        "role-playing-games-rpg"
+      ],
+      "genre": "Role-Playing Games (Rpg)",
+      "store": [
+        "role-playing-games-rpg"
+      ],
+      "price": 69.99,
+      "rating": 4.78,
+      "ratingText": "4.78/5 on PlayStation Store",
+      "ratingCount": 114686,
+      "platforms": [
+        "ps5"
+      ],
+      "icon": "https://vulcan.dl.playstation.net/ap/rnd/202302/2321/ba706e54d68d10a0eb6ab7c36cdad9178c58b7fb7bb03d28.png",
+      "screenshots": [
+        "https://vulcan.dl.playstation.net/ap/rnd/202302/2321/cf4d6784b45e8821ece8399d310738a386052aba91098a7c.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202302/2321/560cfc1d960830ff98de6015f961cab01ab881985c7bb541.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202302/2321/00aefaa26d66be74b423016d951d558fa6b2fa7dce2263f1.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202302/2321/09e502a2ce6e26469b1f4c5bf332f2006340f92c51c969f5.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202302/2321/584d8b976353368193aeba4362dcf67c5d710656e1a26a42.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202302/2321/5370c71dc10127345d99c8e59b4b568458fa0147f660368b.jpg"
+      ],
+      "created": "2023-09-06T12:00:00.000Z"
+    },
+    {
+      "id": "UP0700-PPSA04610_00-ELDENRING0000000",
+      "source": "playstation",
+      "kind": "game",
+      "category": "ps5",
+      "title": "ELDEN RING",
+      "owner": "Bandai Namco Entertainment America Inc.",
+      "description": "THE NEW FANTASY ACTION RPG. Rise, Tarnished, and be guided by grace to brandish the power of the Elden Ring and become an Elden Lord in the Lands Between. • A Vast World Full of Excitement A vast world where open fields with a variety of situations and huge dungeons with complex and…",
+      "story": "THE NEW FANTASY ACTION RPG. Rise, Tarnished, and be guided by grace to brandish the power of the Elden Ring and become an Elden Lord in the Lands Between. • A Vast World Full of Excitement A vast world where open fields with a variety of situations and huge dungeons with complex and three-dimensional designs are seamlessly connected. As you explore, the joy of discovering unknown and overwhelming threats await you, leading to a high sense of accomplishment. • Create your Own Character In addition to customizing the appearance of your character, you can freely combine the weapons, armor, and magic that you equip. You can develop your character according to your play style, such as increasing your muscle strength to become a strong warrior, or mastering magic. • An Epic Drama Born from a Myth A multilayered story told in fragments. An epic drama in which the various thoughts of the characters intersect in the Lands Between. • Unique Online Play that Loosely Connects You to Others In addition to multiplayer, where you can directly connect with other players and travel together, the game supports a unique asynchronous online element that allows you to feel the presence of others. If…",
+      "url": "https://store.playstation.com/en-us/product/UP0700-PPSA04610_00-ELDENRING0000000",
+      "tags": [
+        "ps5",
+        "ps4-ps5",
+        "role-playing-games-rpg"
+      ],
+      "genre": "Role-Playing Games (Rpg)",
+      "store": [
+        "role-playing-games-rpg"
+      ],
+      "price": 59.99,
+      "rating": 4.71,
+      "ratingText": "4.71/5 on PlayStation Store",
+      "ratingCount": 188613,
+      "platforms": [
+        "ps4",
+        "ps5"
+      ],
+      "icon": "https://vulcan.dl.playstation.net/ap/rnd/202110/2000/phvVT0qZfcRms5qDAk0SI3CM.png",
+      "screenshots": [
+        "https://vulcan.dl.playstation.net/ap/rnd/202406/2519/5c4a4ddd38c9db0fb0a0cf7c3cddee592c83bc7b180f9267.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202406/2519/1fdf69c57c1ef3af7e137bf260510354b59870e71f7a6e8b.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202406/2519/a7a3c819e53f1427fa90f3062217bb6268696a0ebde47539.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202406/2519/8dcbe67db4fe71d7cb71d0855ec2e5864fdeae7f177b884c.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202406/2519/fe7053cb00f45f480737a5cc170fc3f1e9ec47aca48c2475.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202406/2519/621d598da03399e9788e3028aed34b9df33115e2156102fe.jpg"
+      ],
+      "created": "2022-02-25T00:00:00.000Z"
+    },
+    {
+      "id": "UP0700-PPSA25380_00-ERSL000000000000",
+      "source": "playstation",
+      "kind": "game",
+      "category": "ps5",
+      "title": "ELDEN RING NIGHTREIGN",
+      "owner": "Bandai Namco Entertainment America Inc.",
+      "description": "ELDEN RING NIGHTREIGN is a standalone adventure within the ELDEN RING universe, crafted to offer players a new gaming experience by reimagining the game’s core design. RISE TOGETHER Join forces with other players to take on the creeping night and the dangers within featuring 3-player co-op. BECOME…",
+      "story": "ELDEN RING NIGHTREIGN is a standalone adventure within the ELDEN RING universe, crafted to offer players a new gaming experience by reimagining the game’s core design. RISE TOGETHER Join forces with other players to take on the creeping night and the dangers within featuring 3-player co-op. BECOME A HERO Take command of uniquely skilled heroes, each possessing their own abilities and distinct flair. While individually formidable, their skills create powerful synergies when they unite as a team. TAKE ON THE NIGHT Overcome a relentless environmental threat that sweeps through a land that changes between each game session and defeat the magnificent boss of that night! *There is also a Deluxe Edition product available. Please be careful not to purchase the same content twice. If you already own the PS4® version of this game, you can get the PS5® digital version at no extra cost and you do not need to purchase this product. Online multiplayer (2-3 players). A paid-for PlayStation Plus membership is required. Online features require an account and are subject to our terms of service (playstationnetwork.com/terms-of-service), our privacy policy (playstationnetwork.com/privacy-policy),…",
+      "url": "https://store.playstation.com/en-us/product/UP0700-PPSA25380_00-ERSL000000000000",
+      "tags": [
+        "ps5",
+        "ps4-ps5",
+        "action"
+      ],
+      "genre": "Action",
+      "store": [
+        "action"
+      ],
+      "price": 39.99,
+      "rating": 4.19,
+      "ratingText": "4.19/5 on PlayStation Store",
+      "ratingCount": 42166,
+      "platforms": [
+        "ps4",
+        "ps5"
+      ],
+      "icon": "https://vulcan.dl.playstation.net/ap/rnd/202501/2901/9ff4b9fde2b7dce20fa282961454b7a81695d598eb5c7404.png",
+      "screenshots": [
+        "https://vulcan.dl.playstation.net/ap/rnd/202412/1301/1d7f60c58f6efbe48079d1ff8773c49c32c341c9ae992e0f.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202412/1301/7a8b663566237f74b48758e7faba85ff9e3f565178e82253.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202412/1301/3f7a14ea16c9a1d4a0a1c7da885d47976d059560fe56f877.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202412/1301/45e68fda0fcfe7fe3523b5012ab9af14e88db2a1387388af.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202412/1301/658245f7af1d510de58fe7a184285337edd27d86c3f76f5a.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202412/1301/75caece2da1c88c118907670406d83b6d29a73869f9426fe.jpg"
+      ],
+      "created": "2025-05-30T00:00:00.000Z"
+    },
+    {
+      "id": "UP4497-PPSA03974_00-0000000000000CP1",
+      "source": "playstation",
+      "kind": "game",
+      "category": "ps5",
+      "title": "Cyberpunk 2077",
+      "owner": "CD PROJEKT RED S.A.",
+      "description": "EDGERUNNERS 2 UPDATE — WELCOME BACK TO NIGHT CITY The free Edgerunners 2 Update (2.5) features fresh content tied directly to the new anime, alongside more ways to customize and show off your style. Take on a new quest set before Edgerunners 2 and unlock new gear from the anime itself. Change…",
+      "story": "EDGERUNNERS 2 UPDATE — WELCOME BACK TO NIGHT CITY The free Edgerunners 2 Update (2.5) features fresh content tied directly to the new anime, alongside more ways to customize and show off your style. Take on a new quest set before Edgerunners 2 and unlock new gear from the anime itself. Change things up with the introduction of cross-platform mods, visit the city’s new Glamdocs to stylize your cyberware, discover the Dual Wielding playstyle, and much more! Cyberpunk 2077 is an open-world, action-adventure RPG set in the megalopolis of Night City, where you play as a cyberpunk mercenary wrapped up in a do-or-die fight for survival. Upgraded with next-gen in mind and featuring free additional content, customize your character and playstyle as you take on jobs, build a reputation, and unlock upgrades. The relationships you forge and the choices you make will shape the story and the world around you. Legends are made here. What will yours be? DISCOVER PLAYSTATION®5 PRO ENHANCEMENTS All PS5®Pro owners can now access a free update for their consoles and experience optimized performance, enhanced visual fidelity with PlayStation Spectral Super Resolution (PSSR), advanced ray tracing…",
+      "url": "https://store.playstation.com/en-us/product/UP4497-PPSA03974_00-0000000000000CP1",
+      "tags": [
+        "ps5",
+        "ps4-ps5",
+        "unique"
+      ],
+      "genre": "Unique",
+      "store": [
+        "unique"
+      ],
+      "price": 49.99,
+      "rating": 4.55,
+      "ratingText": "4.55/5 on PlayStation Store",
+      "ratingCount": 237882,
+      "platforms": [
+        "ps4",
+        "ps5"
+      ],
+      "icon": "https://vulcan.dl.playstation.net/ap/rnd/202111/3013/cKZ4tKNFj9C00giTzYtH8PF1.png",
+      "screenshots": [
+        "https://vulcan.dl.playstation.net/ap/rnd/202202/1514/To8WFTjfrMQtrX63D0GoCNRj.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202610/2714/c1f53dcd296f92469a8dc70b91e52a4e545e28a8e231a053.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202202/1514/SWnz126faKV0CbPOVzCk2R3M.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202202/1514/M3epuOiFxwBW8g3p8JQzUgwr.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202202/1514/cEaFSSbQCTgZsNJf0ckbN2fG.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202202/1514/PT2qWfNzcGncIlTB0SlzFYY9.jpg"
+      ],
+      "created": "2022-02-15T11:00:00.000Z"
+    },
+    {
+      "id": "UP4497-PPSA03972_00-00000000000GOTY7",
+      "source": "playstation",
+      "kind": "game",
+      "category": "ps5",
+      "title": "The Witcher 3: Wild Hunt — Remastered",
+      "owner": "CD PROJEKT RED S.A.",
+      "description": "The Witcher 3: Wild Hunt — Remastered modernizes the generation-defining RPG with a range of upgrades and enhancements to visuals, performance, gameplay, and more. Become monster slayer for hire Geralt of Rivia and journey across the war-torn Northern Kingdoms to find your adopted daughter, Ciri,…",
+      "story": "The Witcher 3: Wild Hunt — Remastered modernizes the generation-defining RPG with a range of upgrades and enhancements to visuals, performance, gameplay, and more. Become monster slayer for hire Geralt of Rivia and journey across the war-torn Northern Kingdoms to find your adopted daughter, Ciri, before the spectral forces of the Wild Hunt take her incredible power for their own. Included in Remastered are two critically acclaimed expansions — Hearts of Stone and Blood and Wine — to expand the legendary story even further. Explore a Dark Fantasy World — Journey through the war-torn Northern Kingdoms and explore richly detailed regions, from bustling cities to forgotten ancient ruins and superstitious villages. Experience an Unforgettable Story — Traverse the Continent in search of Geralt’s adopted daughter Ciri, the Child of Prophecy, who is being ruthlessly hunted by the spectral Wild Hunt. Master a Witcher’s Arsenal — Embody the White Wolf and show your foes what it means to be a witcher with a variety of swords, potions, bombs, combat magic, and more. Modernized and Upgraded — Refined with an upgraded skill system, revamped combat, improved visuals, and more, Remastered is the…",
+      "url": "https://store.playstation.com/en-us/product/UP4497-PPSA03972_00-00000000000GOTY7",
+      "tags": [
+        "ps5",
+        "ps4-ps5",
+        "action",
+        "role-playing-games-rpg"
+      ],
+      "genre": "Action",
+      "store": [
+        "action",
+        "role-playing-games-rpg"
+      ],
+      "price": 49.99,
+      "rating": 4.83,
+      "ratingText": "4.83/5 on PlayStation Store",
+      "ratingCount": 306248,
+      "platforms": [
+        "ps4",
+        "ps5"
+      ],
+      "icon": "https://vulcan.dl.playstation.net/ap/rnd/202610/2811/b90d784e5209849626de940fb3ce896b8a42f436ea4efda6.png",
+      "screenshots": [
+        "https://vulcan.dl.playstation.net/ap/rnd/202609/1711/33d170b635c31e3bb81547ce12a5407f38827516060da441.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202609/1711/b26d940a98e2490865c7700971ce6794f6cfc5c48ca6a647.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202609/1711/c571ded593fa913d1be77a6e6f9a14bb4d08f114ccf44227.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202609/1711/24ac5956f4cd30142b53a4008ddb8214f44be1a17eb18676.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202609/1711/99d5f1104073a388e1773bd200503bd279a1ed604a7ee8fe.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202609/1711/03dbf7ab7f1b56515c2b76ed1e5dae20cdfba348a27c6f38.jpg"
+      ],
+      "created": "2022-12-14T00:00:00.000Z"
+    },
+    {
+      "id": "UP1004-PPSA03420_00-GTAVCROSSGENBUND",
+      "source": "playstation",
+      "kind": "game",
+      "category": "ps5",
+      "title": "Grand Theft Auto V",
+      "owner": "Rockstar Games",
+      "description": "When a young street hustler, a retired bank robber, and a terrifying psychopath find themselves entangled with some of the most frightening and deranged elements of the criminal underworld, the U.S. government, and the entertainment industry, they must pull off a series of dangerous heists to…",
+      "story": "When a young street hustler, a retired bank robber, and a terrifying psychopath find themselves entangled with some of the most frightening and deranged elements of the criminal underworld, the U.S. government, and the entertainment industry, they must pull off a series of dangerous heists to survive in a ruthless city in which they can trust nobody — least of all each other. Experience GTA Online, a dynamic and ever-evolving online universe for up to 30 players, where you can rise from street-level hustler to become a kingpin of your own criminal empire. Optional In-game purchases Online multiplayer (2-30 players). A paid-for PlayStation Plus membership is required. Online features require an account and are subject to our terms of service (playstationnetwork.com/terms-of-service), our privacy policy (playstationnetwork.com/privacy-policy), and the game publisher’s privacy policy. Offline single player Online features require an account and are subject to terms of service (playstationnetwork.com/terms-of-service), privacy policy (playstationnetwork.com/privacy-policy), and the game publisher’s privacy policy. Remote Play allows users to connect to and play games on their…",
+      "url": "https://store.playstation.com/en-us/product/UP1004-PPSA03420_00-GTAVCROSSGENBUND",
+      "tags": [
+        "ps5",
+        "ps4-ps5",
+        "action",
+        "adventure"
+      ],
+      "genre": "Action",
+      "store": [
+        "action",
+        "adventure"
+      ],
+      "price": 39.99,
+      "rating": 4.46,
+      "ratingText": "4.46/5 on PlayStation Store",
+      "ratingCount": 1051429,
+      "platforms": [
+        "ps4",
+        "ps5"
+      ],
+      "icon": "https://vulcan.dl.playstation.net/ap/rnd/202203/1409/oltI7Zc96usbdvhVVXcV1EAi.png",
+      "screenshots": [
+        "https://vulcan.dl.playstation.net/ap/rnd/202203/1409/oltI7Zc96usbdvhVVXcV1EAi.png"
+      ],
+      "created": "2022-06-15T20:00:00.000Z"
+    },
+    {
+      "id": "UP1018-PPSA01593_00-HOGWARTSLEGACY01",
+      "source": "playstation",
+      "kind": "game",
+      "category": "ps5",
+      "title": "Hogwarts Legacy",
+      "owner": "Warner Bros. Interactive",
+      "description": "Your legacy is what you make of it. Live the Unwritten.",
+      "url": "https://store.playstation.com/en-us/product/UP1018-PPSA01593_00-HOGWARTSLEGACY01",
+      "tags": [
+        "ps5",
+        "unique"
+      ],
+      "genre": "Unique",
+      "store": [
+        "unique"
+      ],
+      "price": 6.99,
+      "rating": 4.41,
+      "ratingText": "4.41/5 on PlayStation Store",
+      "ratingCount": 125256,
+      "platforms": [
+        "ps5"
+      ],
+      "icon": "https://vulcan.dl.playstation.net/ap/rnd/202208/0921/dR9KJAKDW2izPbptHQbh3rnj.png",
+      "screenshots": [
+        "https://vulcan.dl.playstation.net/ap/rnd/202208/0921/dR9KJAKDW2izPbptHQbh3rnj.png"
+      ],
+      "created": "2023-02-10T00:00:00.000Z"
+    },
+    {
+      "id": "UP0006-PPSA07783_00-APPLEJACKGAME000",
+      "source": "playstation",
+      "kind": "game",
+      "category": "ps5",
+      "title": "STAR WARS Jedi: Survivor",
+      "owner": "Electronic Arts Inc",
+      "description": "The story of Cal Kestis continues in Star Wars Jedi: Survivor™, a third person galaxy-spanning action-adventure game from Respawn Entertainment, developed in collaboration with Lucasfilm Games. This narratively-driven, single player title picks up five years after the events of Star Wars Jedi:…",
+      "story": "The story of Cal Kestis continues in Star Wars Jedi: Survivor™, a third person galaxy-spanning action-adventure game from Respawn Entertainment, developed in collaboration with Lucasfilm Games. This narratively-driven, single player title picks up five years after the events of Star Wars Jedi: Fallen Order™ and follows Cal’s increasingly desperate fight as the galaxy descends further into darkness. Pushed to the edges of the galaxy by the Empire, Cal will find himself surrounded by threats new and familiar. As one of the last surviving Jedi Knights, Cal is driven to make a stand during the galaxy’s darkest times - but how far is he willing to go to protect himself, his crew, and the legacy of the Jedi Order? • Continue Cal’s Journey – No longer a Padawan, Cal has come into his own and grown into a powerful Jedi Knight. Carrying the memories and expectations of the Jedi Order with him, his crusade against the Empire has only become more perilous. The Dark Times are closing in - with enemies new and familiar surrounding him, Cal will need to decide how far he’s willing to go to save those closest to him. • Go Beyond Your Training – The cinematic combat system returns with additional…",
+      "url": "https://store.playstation.com/en-us/product/UP0006-PPSA07783_00-APPLEJACKGAME000",
+      "tags": [
+        "ps5",
+        "action"
+      ],
+      "genre": "Action",
+      "store": [
+        "action"
+      ],
+      "price": 69.99,
+      "rating": 4.26,
+      "ratingText": "4.26/5 on PlayStation Store",
+      "ratingCount": 61169,
+      "platforms": [
+        "ps5"
+      ],
+      "icon": "https://vulcan.dl.playstation.net/ap/rnd/202304/1016/47becbe467e18575f71429abbaec9af707865744b825f34d.png",
+      "screenshots": [
+        "https://vulcan.dl.playstation.net/ap/rnd/202305/1518/c941df6a4f60695fe894ef4ae687ee574e49a5431f5a13d8.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202305/1518/05dac8381a71b47b7dd250d65a4cec62f440f062e116c1fb.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202305/1518/99dc649f3871bc658fbb088e82568ab6a0beb090d95ba318.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202305/1518/d6ecfd5cdbf27b573c003eb4e35c844baa49f34893e43a40.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202305/1518/81f6725c7d1fce4e3d2ab728fee944a94f6f66b74b0ca60b.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202305/1518/4aeec80b0d0f96b3695a73c75056422c2d51a3162ead7ceb.jpg"
+      ],
+      "created": "2023-04-28T00:00:00.000Z"
+    },
+    {
+      "id": "UP0006-PPSA03845_00-BEYONDPS5GAME000",
+      "source": "playstation",
+      "kind": "game",
+      "category": "ps5",
+      "title": "Dead Space",
+      "owner": "Electronic Arts Inc",
+      "description": "Isaac Clarke is an everyman engineer on a mission to repair a vast mining ship, the USG Ishimura, only to discover something has gone horribly wrong. The ship's crew has been slaughtered and Isaac’s beloved partner, Nicole, is lost somewhere on board. Now alone and armed with only his engineering…",
+      "story": "Isaac Clarke is an everyman engineer on a mission to repair a vast mining ship, the USG Ishimura, only to discover something has gone horribly wrong. The ship's crew has been slaughtered and Isaac’s beloved partner, Nicole, is lost somewhere on board. Now alone and armed with only his engineering tools and skills, Isaac races to find Nicole as the nightmarish mystery of what happened aboard the Ishimura unravels around him. Trapped with hostile creatures called Necromorphs, Isaac faces a battle for survival, not only against the escalating terrors of the ship but his own crumbling sanity. Offline single player Offline play enabled Remote Play allows users to connect to and play games on their PlayStation®4 or PlayStation®5 using a mobile device, PC, or another PlayStation®4 or PlayStation®5. Online features require an account for PlayStation and are subject to terms of service and applicable privacy policy (playstation.com/Terms and playstation.com/legal/privacy-policy). Software subject to license (us.playstation.com/softwarelicense). You can download and play this content on the main PS5 console associated with your account (through the “Console Sharing and Offline Play”…",
+      "url": "https://store.playstation.com/en-us/product/UP0006-PPSA03845_00-BEYONDPS5GAME000",
+      "tags": [
+        "ps5",
+        "horror"
+      ],
+      "genre": "Horror",
+      "store": [
+        "horror"
+      ],
+      "price": 69.99,
+      "rating": 4.71,
+      "ratingText": "4.71/5 on PlayStation Store",
+      "ratingCount": 47163,
+      "platforms": [
+        "ps5"
+      ],
+      "icon": "https://vulcan.dl.playstation.net/ap/rnd/202209/1918/MP0I6Folca9wOgs9A39wwvj1.png",
+      "screenshots": [
+        "https://vulcan.dl.playstation.net/ap/rnd/202209/2914/eO9do9ad5VmYk61W8t2fKDgH.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202209/2914/rMVDNfe0pSTt61yb6LC54lWF.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202209/2914/9uesOizqw4t4haMQbQY2w5vY.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202209/2914/RIsYwCaWouIdJm8uQuH9HBY0.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202209/2914/gvRLwMT4uwXZSs05Q3FNFosE.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202212/1309/PB5Qri1ITlutPLKkyCrbsetJ.jpg"
+      ],
+      "created": "2023-01-27T11:00:00.000Z"
+    },
+    {
+      "id": "UP0101-PPSA08710_00-MAINGAME00000000",
+      "source": "playstation",
+      "kind": "game",
+      "category": "ps5",
+      "title": "SILENT HILL 2",
+      "owner": "KONAMI",
+      "description": "My name...is Maria, the woman smiles, just like my late wife.",
+      "url": "https://store.playstation.com/en-us/product/UP0101-PPSA08710_00-MAINGAME00000000",
+      "tags": [
+        "ps5",
+        "horror"
+      ],
+      "genre": "Horror",
+      "store": [
+        "horror"
+      ],
+      "price": 19.59,
+      "rating": 4.75,
+      "ratingText": "4.75/5 on PlayStation Store",
+      "ratingCount": 70026,
+      "platforms": [
+        "ps5"
+      ],
+      "icon": "https://vulcan.dl.playstation.net/ap/rnd/202210/2000/IgwsFz9BiBrFvyV7pIWpoVgd.png",
+      "screenshots": [
+        "https://vulcan.dl.playstation.net/ap/rnd/202210/2000/IgwsFz9BiBrFvyV7pIWpoVgd.png"
+      ],
+      "created": "2024-10-08T00:00:00.000Z"
+    },
+    {
+      "id": "UP1477-PPSA02571_00-ALANWAKE20000000",
+      "source": "playstation",
+      "kind": "game",
+      "category": "ps5",
+      "title": "Alan Wake 2",
+      "owner": "Epic Games",
+      "description": "A string of ritualistic murders threatens Bright Falls, a small-town community surrounded by Pacific Northwest wilderness. Saga Anderson, an accomplished FBI agent with a reputation for solving impossible cases arrives to investigate the murders. Anderson’s case spirals into a nightmare when she…",
+      "story": "A string of ritualistic murders threatens Bright Falls, a small-town community surrounded by Pacific Northwest wilderness. Saga Anderson, an accomplished FBI agent with a reputation for solving impossible cases arrives to investigate the murders. Anderson’s case spirals into a nightmare when she discovers pages of a horror story that starts to come true around her. Alan Wake, a lost writer trapped in a nightmare beyond our world, writes a dark story in an attempt to shape the reality around him and escape his prison. With a dark horror hunting him, Wake is trying to retain his sanity and beat the devil at his own game. Anderson and Wake are two heroes on two desperate journeys in two separate realities, connected at heart in ways neither of them can understand: reflecting each other, echoing each other, and affecting the worlds around them. Fueled by the horror story, supernatural darkness invades Bright Falls, corrupting the locals and threatening the loved ones of both Anderson and Wake. Light is their weapon—and their safe haven — against the darkness they face. Trapped in a sinister horror story where there are only victims and monsters, can they break out to be the heroes…",
+      "url": "https://store.playstation.com/en-us/product/UP1477-PPSA02571_00-ALANWAKE20000000",
+      "tags": [
+        "ps5",
+        "horror"
+      ],
+      "genre": "Horror",
+      "store": [
+        "horror"
+      ],
+      "price": 59.99,
+      "rating": 4.62,
+      "ratingText": "4.62/5 on PlayStation Store",
+      "ratingCount": 70072,
+      "platforms": [
+        "ps5"
+      ],
+      "icon": "https://vulcan.dl.playstation.net/ap/rnd/202305/2420/c3daf3037feb797d9e71b81618e3b5ff3ff1f9609db5a4a2.png",
+      "screenshots": [
+        "https://vulcan.dl.playstation.net/ap/rnd/202310/2703/2a33358df3bb88ad0ad64b909ebbadd83606357e95d5ad2c.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202310/2703/5b1101cf2452895fbd304a9547e8abe2f8d211dd6aeb7257.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202310/2703/3afa8e091cbad5c6386a4e0d758561b27737b5e4c2563ee6.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202310/2703/0c4dd6f90512a7b1c9a644ed6cafe47a7eba1a866b01f5c5.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202310/2703/7a869be5403a0333f746c9776fcaafe212f37b466890c935.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202310/2703/483ec81149fa147384c683b9c09f8e42fe11cd211a657f4f.jpg"
+      ],
+      "created": "2023-10-27T00:00:00.000Z"
+    },
+    {
+      "id": "HP6545-PPSA23226_00-GAME000000000000",
+      "source": "playstation",
+      "kind": "game",
+      "category": "ps5",
+      "title": "Black Myth: Wukong",
+      "owner": "Game Science Interactive Technology Co., Ltd.",
+      "description": "Included in the edition: Black Myth: Wukong full game for PS5®. Black Myth: Wukong is an action RPG rooted in Chinese mythology. The story is based on Journey to the West, one of the Four Great Classical Novels of Chinese literature. You shall set out as the Destined One to venture into the…",
+      "story": "Included in the edition: Black Myth: Wukong full game for PS5®. Black Myth: Wukong is an action RPG rooted in Chinese mythology. The story is based on Journey to the West, one of the Four Great Classical Novels of Chinese literature. You shall set out as the Destined One to venture into the challenges and marvels ahead, to uncover the obscured truth beneath the veil of a glorious legend from the past. • Explore a Land of Vast Wonders \"A world unseen, where wonders gleam, And with each stride, a new scene streams.\" Enter a fascinating realm filled with the wonders and discoveries of ancient Chinese mythology! As the Destined One, you shall traverse an array of breathtaking and distinctive landscapes from the classic tale, composing an epic of adventure that is seen anew. • Confront Mighty Foes, Old and New \"Heroic Monkey, might and fame, Adversaries rise, to test his name. \" One of the major highlights of Journey to the West is its diverse cast of adversaries, each with their unique strengths. As the Destined One, you will encounter powerful foes and worthy rivals throughout your journey. Fearlessly engage them in epic battles where surrender is not an option. • Temper Your Mastery…",
+      "url": "https://store.playstation.com/en-us/product/HP6545-PPSA23226_00-GAME000000000000",
+      "tags": [
+        "ps5",
+        "adventure",
+        "action",
+        "role-playing-games-rpg"
+      ],
+      "genre": "Adventure",
+      "store": [
+        "adventure",
+        "action",
+        "role-playing-games-rpg"
+      ],
+      "price": 41.99,
+      "rating": 4.51,
+      "ratingText": "4.51/5 on PlayStation Store",
+      "ratingCount": 222915,
+      "platforms": [
+        "ps5"
+      ],
+      "icon": "https://vulcan.dl.playstation.net/ap/rnd/202405/2117/bd406f42e9352fdb398efcf21a4ffe575b2306ac40089d21.png",
+      "screenshots": [
+        "https://vulcan.dl.playstation.net/ap/rnd/202405/2117/7c266515f0ccb240233ec44dcfa71f4c2c913993d2e6f452.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202405/2117/b9211ae73d799e018b9a8431491a004fa66eb180c43e0e41.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202405/2117/eb0546353e816b6e95a52319057d5b1da901055e95e1dd53.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202405/2117/a1dbdd528e7707c32febbaab1eb158f582dff364a4163fdb.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202405/2117/69040064be43c67daf7cc8b9546fc857ee1a6be44714246c.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202405/2117/b3b2c35883d4e886158adca4664b228779290ea39b165f6e.jpg"
+      ],
+      "created": "2024-08-19T22:00:00.000Z"
+    },
+    {
+      "id": "EP7579-PPSA17599_00-EXP33000000PS5EU",
+      "source": "playstation",
+      "kind": "game",
+      "category": "ps5",
+      "title": "Clair Obscur: Expedition 33",
+      "owner": "Kepler Interactive Limited",
+      "description": "“Year by year, She erases us.” Once a year, the Paintress wakes and paints upon her monolith. Paints her cursed number. And everyone past that age turns to smoke and fades away. Year by year, that number ticks down and more of us are erased. Tomorrow she’ll wake and paint “33.” And tomorrow we…",
+      "story": "“Year by year, She erases us.” Once a year, the Paintress wakes and paints upon her monolith. Paints her cursed number. And everyone past that age turns to smoke and fades away. Year by year, that number ticks down and more of us are erased. Tomorrow she’ll wake and paint “33.” And tomorrow we depart on our final mission - Destroy the Paintress, so she can never paint death again. We are Expedition 33. Clair Obscur: Expedition 33 is a ground-breaking turn-based RPG with unique real-time mechanics, making battles more immersive and addictive than ever. Explore a fantasy world inspired by Belle Époque France in which you battle devastating enemies. Reactive Turn-based Combat In this evolution of JRPGs, real-time actions enhance the heart of turn-based combat. Craft unique builds for your Expeditioners that fit your playstyle via gear, stats, skills, and character synergies. Open an active dimension in combat - dodge, parry, and counter in real time, chain combos by mastering attack rhythms, and target enemy weak points using a free aim system. “Tomorrow Comes” With only one year left to live, join Gustave, Maelle, and their fellow Expeditioners as they embark upon a desperate quest…",
+      "url": "https://store.playstation.com/en-us/product/EP7579-PPSA17599_00-EXP33000000PS5EU",
+      "tags": [
+        "ps5",
+        "role-playing-games-rpg"
+      ],
+      "genre": "Role-Playing Games (Rpg)",
+      "store": [
+        "role-playing-games-rpg"
+      ],
+      "price": 34.99,
+      "rating": 4.83,
+      "ratingText": "4.83/5 on PlayStation Store",
+      "ratingCount": 110242,
+      "platforms": [
+        "ps5"
+      ],
+      "icon": "https://vulcan.dl.playstation.net/ap/rnd/202501/2217/e5833a53529ff9879e87689f1e8b04d45ba7e6c97fa791e2.png",
+      "screenshots": [
+        "https://vulcan.dl.playstation.net/ap/rnd/202406/0917/579b7631b1c274b411a82acdd7610148530da6a3bef83c78.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202406/0917/fb1a6de55863df9c72d8da7325ce9785bb6d5623b3333655.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202406/0917/0e395a5f6712b9fd791c26d527f79efb4ca316c9dc0bc00a.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202406/0917/7642cecbaccc8d0691044d0154c2fd83de3bfca3b46bd655.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202412/1111/f6ad4a9b7cfb58261f8b697421245bd4dfea7f319d42a2c3.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202406/0917/3d895465543bcb89f8e859ec04dbf7f4f500763e45651398.jpg"
+      ],
+      "created": "2025-04-24T03:00:00.000Z"
+    },
+    {
+      "id": "UP0006-PPSA08560_00-SPLITSTANDARDED0",
+      "source": "playstation",
+      "kind": "game",
+      "category": "ps5",
+      "title": "Split Fiction",
+      "owner": "Electronic Arts Inc",
+      "description": "Experience a mind-blowing co-op adventure in Split Fiction",
+      "url": "https://store.playstation.com/en-us/product/UP0006-PPSA08560_00-SPLITSTANDARDED0",
+      "tags": [
+        "ps5",
+        "adventure"
+      ],
+      "genre": "Adventure",
+      "store": [
+        "adventure"
+      ],
+      "price": 29.99,
+      "rating": 4.83,
+      "ratingText": "4.83/5 on PlayStation Store",
+      "ratingCount": 46277,
+      "platforms": [
+        "ps5"
+      ],
+      "icon": "https://vulcan.dl.playstation.net/ap/rnd/202502/2109/0c582584b280e3bf8872316fd4626ec084efaeb9ba436c65.png",
+      "screenshots": [
+        "https://vulcan.dl.playstation.net/ap/rnd/202502/2109/0c582584b280e3bf8872316fd4626ec084efaeb9ba436c65.png"
+      ],
+      "created": "2025-03-06T11:00:00.000Z"
+    },
+    {
+      "id": "UP1003-PPSA26786_00-INDIANAJONESATGC",
+      "source": "playstation",
+      "kind": "game",
+      "category": "ps5",
+      "title": "Indiana Jones and the Great Circle",
+      "owner": "Bethesda Softworks",
+      "description": "Uncover one of history’s greatest mysteries in Indiana Jones and the Great Circle™, a first-person, single-player adventure set between the events of Raiders of the Lost Ark™ and The Last Crusade™. The year is 1937, sinister forces are scouring the globe for the secret to an ancient power connected…",
+      "story": "Uncover one of history’s greatest mysteries in Indiana Jones and the Great Circle™, a first-person, single-player adventure set between the events of Raiders of the Lost Ark™ and The Last Crusade™. The year is 1937, sinister forces are scouring the globe for the secret to an ancient power connected to the Great Circle, and only one person can stop them - Indiana Jones™. You’ll become the legendary archaeologist in this cinematic action-adventure game from MachineGames, the award-winning studio behind the recent Wolfenstein series, and executive produced by Hall of Fame game designer Todd Howard. YOU ARE INDIANA JONES Live the adventure as Indy in a thrilling story full of exploration, immersive action, and intriguing puzzles. As the brilliant archaeologist – famed for his keen intellect, cunning resourcefulness, and trademark humor – you will travel the world in a race against enemy forces to discover the secrets to one of the greatest mysteries of all time. A WORLD OF MYSTERY AWAITS Travel from the halls of Marshall College to the heart of the Vatican, the pyramids of Egypt, the sunken temples of Sukhothai, and beyond. When a break-in in the dead of night ends in a confrontation…",
+      "url": "https://store.playstation.com/en-us/product/UP1003-PPSA26786_00-INDIANAJONESATGC",
+      "tags": [
+        "ps5",
+        "adventure"
+      ],
+      "genre": "Adventure",
+      "store": [
+        "adventure"
+      ],
+      "price": 41.99,
+      "rating": 4.53,
+      "ratingText": "4.53/5 on PlayStation Store",
+      "ratingCount": 14946,
+      "platforms": [
+        "ps5"
+      ],
+      "icon": "https://vulcan.dl.playstation.net/ap/rnd/202502/1203/bac7ed51767fc46855424b4fbe42427cb6aee1bd06cab09b.png",
+      "screenshots": [
+        "https://vulcan.dl.playstation.net/ap/rnd/202408/1520/4011b3b2b419b9e7f56aca88bbd76f9e35a699bf55885002.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202408/1520/f89153c9bb46ff88548a052bca4d545bb29c91fb3fa97261.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202408/1520/90bfb371de3c3ca7eac1a8941c7a9ca25e4dd63f9c2af1e4.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202408/1520/4ccb3c027b89461edcf9e70780421e96f0b45daa9df7a55c.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202408/1520/cb2925b00cc52bd0370ae37666686735eaba25217706d69c.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202408/1520/9ea72b53c5300ed3cfde3b8b6365f0d23f562ca9e2b1b158.jpg"
+      ],
+      "created": "2025-04-16T20:00:00.000Z"
+    },
+    {
+      "id": "UP1003-PPSA20560_00-DTITAN0000000000",
+      "source": "playstation",
+      "kind": "game",
+      "category": "ps5",
+      "title": "DOOM: The Dark Ages",
+      "owner": "Bethesda Softworks",
+      "description": "BECOME THE SLAYER IN A MEDIEVAL WAR AGAINST HELL DOOM: The Dark Ages is the prequel to the critically acclaimed DOOM (2016) and DOOM Eternal that tells an epic cinematic story worthy of the DOOM Slayer’s legend. In this third installment of the modern DOOM series, players will step into the…",
+      "story": "BECOME THE SLAYER IN A MEDIEVAL WAR AGAINST HELL DOOM: The Dark Ages is the prequel to the critically acclaimed DOOM (2016) and DOOM Eternal that tells an epic cinematic story worthy of the DOOM Slayer’s legend. In this third installment of the modern DOOM series, players will step into the blood-stained boots of the DOOM Slayer, in this never-before-seen dark and sinister medieval war against Hell. DOOM: The Dark Ages is a dark fantasy/sci-fi single-player experience that delivers the searing combat and over-the-top visuals of the incomparable DOOM franchise, powered by the latest idTech engine. STAND AND FIGHT As the super weapon of gods and kings, shred enemies with devastating favorites like the Super Shotgun while also wielding a variety of new bone-chewing weapons, including the versatile Shield Saw. Players will stand and fight on the demon-infested battlefields in the vicious, grounded combat the original DOOM is famous for. Take flight atop the new fierce Mecha Dragon, stand tall in a massive Atlan mech, and beat demons to a pulp with the newly enhanced glory kill system. Only the Slayer has the power to wield these devastating tools of mayhem. REIGN IN HELL Bound to…",
+      "url": "https://store.playstation.com/en-us/product/UP1003-PPSA20560_00-DTITAN0000000000",
+      "tags": [
+        "ps5",
+        "shooter"
+      ],
+      "genre": "Shooter",
+      "store": [
+        "shooter"
+      ],
+      "price": 49.99,
+      "rating": 4.66,
+      "ratingText": "4.66/5 on PlayStation Store",
+      "ratingCount": 17469,
+      "platforms": [
+        "ps5"
+      ],
+      "icon": "https://vulcan.dl.playstation.net/ap/rnd/202501/1405/346673e154a94c7d1dba15de4040b8f148dd3aafda800100.png",
+      "screenshots": [
+        "https://vulcan.dl.playstation.net/ap/rnd/202501/1405/78ee91a3dc2ac0f05e2eabaab691eab94e8546be8e860747.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202501/1405/6e2b6c98d0288a93def5d186504a68efc2860c7a8262ed20.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202501/1405/b2f73f8185e0deda697df52f80091ae99199fb19fdcbbf46.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202501/1405/5ba37b7c0954394dad1584b6bacce62526e6b18db8ce6136.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202501/1405/e109978f3223acdeea7c35a63b84b668f5bf3c7e5155315b.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202501/1405/f9e3a76981a9c464f4d2e860e48c4d5c33f39b35257c253c.jpg"
+      ],
+      "created": "2025-05-14T20:00:00.000Z"
+    },
+    {
+      "id": "UP0177-PPSA20800_00-METAPHORNA000001",
+      "source": "playstation",
+      "kind": "game",
+      "category": "ps5",
+      "title": "Metaphor: ReFantazio",
+      "owner": "SEGA of America, Inc.",
+      "description": "From the creative minds behind Persona 3, 4, and 5 comes Metaphor: ReFantazio, a unique fantasy world, where your protagonist will journey alongside his fairy companion, Gallica, to lift the curse from the kingdom’s lost prince. Control your destiny, face your fears and awaken magical \"Archetype\"…",
+      "story": "From the creative minds behind Persona 3, 4, and 5 comes Metaphor: ReFantazio, a unique fantasy world, where your protagonist will journey alongside his fairy companion, Gallica, to lift the curse from the kingdom’s lost prince. Control your destiny, face your fears and awaken magical \"Archetype\" powers that lie dormant in your heart. By awakening to an “Archetype,” you will unlock the power to channel and combine the abilities of unique job classes. Strengthen your bonds and build your party to take down powerful foes and discover the kingdom’s true nature. Key Features: -Go on quests, dungeon dive, & hunt for treasures by day. Strengthen relationships, build bonds, & increase virtues by night. Choose your actions wisely, time management is key to achieving your goal. -Ride your “gauntlet runner” to faraway dungeons & towns across an expansive world. Discover beautiful landscapes accompanied by captivating music, immersive UI, & anime cutscenes. -A unique battle system combining turn based & real time action grants strategy & exhilaration at every turn. Party customization through “Archetypes” provides freedom to personalize your adventure. -A mysterious & exciting story unfolds…",
+      "url": "https://store.playstation.com/en-us/product/UP0177-PPSA20800_00-METAPHORNA000001",
+      "tags": [
+        "ps5",
+        "ps4-ps5",
+        "role-playing-games-rpg"
+      ],
+      "genre": "Role-Playing Games (Rpg)",
+      "store": [
+        "role-playing-games-rpg"
+      ],
+      "price": 39.99,
+      "rating": 4.71,
+      "ratingText": "4.71/5 on PlayStation Store",
+      "ratingCount": 23621,
+      "platforms": [
+        "ps4",
+        "ps5"
+      ],
+      "icon": "https://vulcan.dl.playstation.net/ap/rnd/202405/2406/672cc5f97e84c564649093d4f6a3726f328e0de1814ab2e0.png",
+      "screenshots": [
+        "https://vulcan.dl.playstation.net/ap/rnd/202402/2202/034cfbdc4161a13801ec62120839fcdd3ab68cd53ec81f98.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202402/2202/74a0b89d0a47917c4341797ca2c325183f119a58cbcf1345.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202402/2202/21065536379fa5326648d656b8ac2fb14423afab1336966c.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202402/2202/f7d2c5972181d7d3c74d6f5ef8c10ef6308721c2122523da.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202402/2202/3fd80ad46785aa75579a6fc4eaea2c6850c36cce011938bf.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202402/2202/9dd5792019a23735739b2c5b807e0c2d23285b8d1abd98db.jpg"
+      ],
+      "created": "2024-10-11T00:00:00.000Z"
+    },
+    {
+      "id": "UP1018-PPSA07570_00-MKONE00000000000",
+      "source": "playstation",
+      "kind": "game",
+      "category": "ps5",
+      "title": "Mortal Kombat 1",
+      "owner": "Warner Bros. Interactive",
+      "description": "Discover a Reborn Mortal Kombat™ Universe",
+      "url": "https://store.playstation.com/en-us/product/UP1018-PPSA07570_00-MKONE00000000000",
+      "tags": [
+        "ps5",
+        "fighting"
+      ],
+      "genre": "Fighting",
+      "store": [
+        "fighting"
+      ],
+      "price": 7.49,
+      "rating": 4.16,
+      "ratingText": "4.16/5 on PlayStation Store",
+      "ratingCount": 63797,
+      "platforms": [
+        "ps5"
+      ],
+      "icon": "https://vulcan.dl.playstation.net/ap/rnd/202305/1515/1cc63f4f4b2c9a9852fabefba4ca7eea936b1ef7867811a5.png",
+      "screenshots": [
+        "https://vulcan.dl.playstation.net/ap/rnd/202305/1515/1cc63f4f4b2c9a9852fabefba4ca7eea936b1ef7867811a5.png"
+      ],
+      "created": "2023-09-19T00:00:00.000Z"
+    },
+    {
+      "id": "UP0700-PPSA10595_00-TEKKEN8000000000",
+      "source": "playstation",
+      "kind": "game",
+      "category": "ps5",
+      "title": "TEKKEN 8",
+      "owner": "Bandai Namco Entertainment America Inc.",
+      "description": "FIST MEETS FATE",
+      "url": "https://store.playstation.com/en-us/product/UP0700-PPSA10595_00-TEKKEN8000000000",
+      "tags": [
+        "ps5",
+        "action",
+        "fighting"
+      ],
+      "genre": "Action",
+      "store": [
+        "action",
+        "fighting"
+      ],
+      "price": 23.99,
+      "rating": 4.25,
+      "ratingText": "4.25/5 on PlayStation Store",
+      "ratingCount": 26647,
+      "platforms": [
+        "ps5"
+      ],
+      "icon": "https://vulcan.dl.playstation.net/ap/rnd/202308/0312/aff71a0ced271048f5079b1fcf715bcb45110efc13e9704a.png",
+      "screenshots": [
+        "https://vulcan.dl.playstation.net/ap/rnd/202308/0312/aff71a0ced271048f5079b1fcf715bcb45110efc13e9704a.png"
+      ],
+      "created": "2024-01-25T18:00:00.000Z"
+    },
+    {
+      "id": "UP0102-PPSA02632_00-SF600000STANDARD",
+      "source": "playstation",
+      "kind": "game",
+      "category": "ps5",
+      "title": "Street Fighter 6",
+      "owner": "Capcom U.S.A., Inc.",
+      "description": "Here comes Capcom’s newest challenger! Street Fighter™ 6 launches worldwide on June 2nd, 2023 and represents the next evolution of the series. Powered by Capcom’s proprietary RE ENGINE, the Street Fighter 6 experience spans across three distinct game modes featuring World Tour, Fighting Ground and…",
+      "story": "Here comes Capcom’s newest challenger! Street Fighter™ 6 launches worldwide on June 2nd, 2023 and represents the next evolution of the series. Powered by Capcom’s proprietary RE ENGINE, the Street Fighter 6 experience spans across three distinct game modes featuring World Tour, Fighting Ground and Battle Hub. Diverse Roster of 18 Fighters Play legendary masters and new fan favorites like Ryu, Chun-Li, Luke, Jamie, Kimberly and more in this latest edition with each character featuring striking new redesigns and exhilarating cinematic specials. Dominate the Fighting Ground Street Fighter 6 offers a highly evolved combat system with three control types - Classic, Modern and Dynamic - allowing you to quickly play to your skill level. The new Real Time Commentary Feature adds all the hype of a competitive match as well as easy-to-understand explanations about your gameplay. The Drive Gauge is a new system to manage your resources. Use it wisely in order to claim victory. Explore the Streets in World Tour Discover the meaning of strength in World Tour, an immersive, single-player story mode. Take your avatar and explore Metro City and beyond. Meet Masters who will take you under their…",
+      "url": "https://store.playstation.com/en-us/product/UP0102-PPSA02632_00-SF600000STANDARD",
+      "tags": [
+        "ps5",
+        "ps4-ps5",
+        "fighting"
+      ],
+      "genre": "Fighting",
+      "store": [
+        "fighting"
+      ],
+      "price": 39.99,
+      "rating": 4.22,
+      "ratingText": "4.22/5 on PlayStation Store",
+      "ratingCount": 32969,
+      "platforms": [
+        "ps4",
+        "ps5"
+      ],
+      "icon": "https://vulcan.dl.playstation.net/ap/rnd/202211/1407/XFU0aPBvtm3W2od1ZvhByAOv.png",
+      "screenshots": [
+        "https://vulcan.dl.playstation.net/ap/rnd/202211/1709/qF1zmnuy7cJk74n6Z3YTbAnV.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202211/1709/lZFFgcdqPzq4isDcWbNDGpjW.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202211/1709/2QI3N870lEFQYJ5NiCGttQcq.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202211/1709/GjkOce4QgqWWIn29Nr7nSsht.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202211/1709/TWc62A6TGB3Pekq9h26cOeJ1.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202211/1709/kmgs1BoTWrkAQN84tdFxoDsQ.jpg"
+      ],
+      "created": "2023-06-02T00:00:00.000Z"
+    },
+    {
+      "id": "UP0006-PPSA27360_00-26STANDARDBUNDLE",
+      "source": "playstation",
+      "kind": "game",
+      "category": "ps5",
+      "title": "EA SPORTS FC 26 Standard Edition",
+      "owner": "Electronic Arts Inc",
+      "description": "EA SPORTS FC™ 26 Standard Edition includes PS4 & PS5 games†. The Club is Yours in EA SPORTS FC™ 26. Experience The World’s Game like never before in EA SPORTS FC™ 26. The latest update introduces a brand-new international tournament mode featuring 48 national teams, alongside new authentic stadiums…",
+      "story": "EA SPORTS FC™ 26 Standard Edition includes PS4 & PS5 games†. The Club is Yours in EA SPORTS FC™ 26. Experience The World’s Game like never before in EA SPORTS FC™ 26. The latest update introduces a brand-new international tournament mode featuring 48 national teams, alongside new authentic stadiums to play in. Take on international-themed Manager Live Challenges, and step into Player Career with new international ICONs and Heroes. Play your way with an overhauled gameplay experience shaped by community feedback, Manager Live Challenges that deliver fresh scenarios throughout the season, and new Archetypes inspired by greats of the game. Put your dream squad to the test in Football Ultimate Team™ with new Live Events and Tournament modes, as well as a refreshed Rivals and Champs experience. Experience The World’s Game like never before in EA SPORTS FC™ 26, with match data from the world’s top leagues powering 20,000+ authentic players. This game includes optional in-game purchases of virtual currency that can be used to acquire virtual in-game items, including a random selection of virtual in-game items. PS5 Pro Enhanced Optional In-game purchases Online multiplayer (2-22 players).…",
+      "url": "https://store.playstation.com/en-us/product/UP0006-PPSA27360_00-26STANDARDBUNDLE",
+      "tags": [
+        "ps5",
+        "ps4-ps5",
+        "sports"
+      ],
+      "genre": "Sports",
+      "store": [
+        "sports"
+      ],
+      "price": 69.99,
+      "rating": 3.43,
+      "ratingText": "3.43/5 on PlayStation Store",
+      "ratingCount": 209092,
+      "platforms": [
+        "ps4",
+        "ps5"
+      ],
+      "icon": "https://vulcan.dl.playstation.net/ap/rnd/202608/0314/d0cc38456ebe67005ebea2709f52a3d2f6780985b6403219.png",
+      "screenshots": [
+        "https://vulcan.dl.playstation.net/ap/rnd/202605/2211/2a398c2007b799bf31e985c71864191ba0fc7db8d9de27b6.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202606/0119/b958ba27eb2628fb50c9ce542c653c4222cd29d20ba94021.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202605/2211/8706a2a0d3fcd29eb036de9362a63ceb83537af0f341309e.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202605/2211/14480ecb9515fcc6405c51de5ab6d5d75fa57224404168df.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202507/1617/c0de16eeac11db63d8bc70226d53f746cd36845995551211.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202507/1617/1f0aaf6f6b0417956b84a57a6096f2325060b7283b63326f.jpg"
+      ],
+      "created": "2025-09-26T00:00:00.000Z"
+    },
+    {
+      "id": "UP1001-PPSA28420_00-NBA2K26000000000",
+      "source": "playstation",
+      "kind": "game",
+      "category": "ps5",
+      "title": "NBA 2K26",
+      "owner": "2K",
+      "description": "This edition includes a digital copy of NBA 2K26 for PS5® and PS4®. Bragging rights are on the line in NBA 2K26. Build your legend in MyCAREER, collect and compete with stars in MyTEAM, and make executive decisions in MyNBA on PS5® or MyLEAGUE on PS4®. POWERED BY ProPLAY™ Dominate every possession…",
+      "story": "This edition includes a digital copy of NBA 2K26 for PS5® and PS4®. Bragging rights are on the line in NBA 2K26. Build your legend in MyCAREER, collect and compete with stars in MyTEAM, and make executive decisions in MyNBA on PS5® or MyLEAGUE on PS4®. POWERED BY ProPLAY™ Dominate every possession with immersive technology that directly translates NBA footage into realistic gameplay on PS5®. Feel more connected to every dribble and crossover, and move with freedom as you unleash dynamic playmaking using all-new features. SQUAD UP AND WIN Build a MyPLAYER that transcends the game in MyCAREER and rise from a budding prospect to a global superstar. Take over stunning environments where you can team up with friends and challenge rival squads for bragging rights. UNITE STARS IN MyTEAM Collect and compete with NBA and WNBA superstars in MyTEAM. Assemble a star-studded roster, test your dream team in single-player and multiplayer modes, and acquire new cards to make your MyTEAM fantasy a reality. YOUR TEAM, YOUR STORY Write the next chapter of an NBA franchise as a General Manager in MyNBA on PS5®, or MyLEAGUE on PS4®. Influence the future of the sport and leave an indelible mark on the…",
+      "url": "https://store.playstation.com/en-us/product/UP1001-PPSA28420_00-NBA2K26000000000",
+      "tags": [
+        "ps5",
+        "ps4-ps5",
+        "sports"
+      ],
+      "genre": "Sports",
+      "store": [
+        "sports"
+      ],
+      "price": 69.99,
+      "rating": 3.64,
+      "ratingText": "3.64/5 on PlayStation Store",
+      "ratingCount": 31756,
+      "platforms": [
+        "ps4",
+        "ps5"
+      ],
+      "icon": "https://vulcan.dl.playstation.net/ap/rnd/202506/2509/ec1eec85d9130210701491db769cb9874cc09f6512ebca20.png",
+      "screenshots": [
+        "https://vulcan.dl.playstation.net/ap/rnd/202506/2715/c94d467929e203da934b3205d964d4722ad8db477aaa9521.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202506/2715/36ab21b9851271ca3519c1a1cae25d969b1ab930636f4d11.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202506/2715/36edb297d7312353fddd48494a48915cc4f5bf7cdd2b4091.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202506/3010/4edec1313dbafc00b81dbba318f0af2f82196f90800589e4.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202507/0209/830e75bc7c63c3f7dd329643ddaf97ce386b9fe0cda8ba5d.jpg"
+      ],
+      "created": "2025-09-05T00:00:00.000Z"
+    },
+    {
+      "id": "UP0006-PPSA24662_00-F12025PS5GAME000",
+      "source": "playstation",
+      "kind": "game",
+      "category": "ps5",
+      "title": "F1 25",
+      "owner": "Electronic Arts Inc",
+      "description": "This Story is Yours",
+      "url": "https://store.playstation.com/en-us/product/UP0006-PPSA24662_00-F12025PS5GAME000",
+      "tags": [
+        "ps5",
+        "racing"
+      ],
+      "genre": "Racing",
+      "store": [
+        "racing"
+      ],
+      "price": 69.99,
+      "rating": 4.28,
+      "ratingText": "4.28/5 on PlayStation Store",
+      "ratingCount": 19885,
+      "platforms": [
+        "ps5"
+      ],
+      "icon": "https://vulcan.dl.playstation.net/ap/rnd/202505/1521/44c15449fbe9485987e27e2fa2c86008a7b4a89d9ab7e0a8.png",
+      "screenshots": [
+        "https://vulcan.dl.playstation.net/ap/rnd/202505/1521/44c15449fbe9485987e27e2fa2c86008a7b4a89d9ab7e0a8.png"
+      ],
+      "created": "2025-05-30T11:00:00.000Z"
+    },
+    {
+      "id": "UP4133-PPSA04452_00-SPACEMARINESII00",
+      "source": "playstation",
+      "kind": "game",
+      "category": "ps5",
+      "title": "Warhammer 40,000: Space Marine 2",
+      "owner": "Focus Entertainment",
+      "description": "Your Craft is Death. Embody the superhuman skill and brutality of a Space Marine, the greatest of the Emperor’s warriors. Hold at bay the horrors of the galaxy in epic battles on far-flung planets with your deadly abilities and devastating weaponry. Uncover dark secrets to drive back the…",
+      "story": "Your Craft is Death. Embody the superhuman skill and brutality of a Space Marine, the greatest of the Emperor’s warriors. Hold at bay the horrors of the galaxy in epic battles on far-flung planets with your deadly abilities and devastating weaponry. Uncover dark secrets to drive back the everlasting night and prove your ultimate loyalty to humanity. Crush the Tyranid swarms. Defend humanity. ● Purge the relentless Tyranid swarms as legendary Space Marine Titus in a spectacular new campaign. Play solo or with up to 2 friends in 3 player co-op. ● Enjoy intense, gory and fast-paced third-person action with hundreds of enemies on screen, from the creators of blockbuster co-op shooter World War Z. ● Defend the Imperium as your own Space Marine in an endlessly brutal and replayable PvE missions up to 3 players featuring 7 classes, unlocking new skills and cosmetics. ● Wage eternal war on your enemies in ferocious 6v6 PvP matches and bring glory to your faction! PS5 Pro Enhanced Online multiplayer (2-12 players). A paid-for PlayStation Plus membership is required. Online features require an account and are subject to our terms of service (playstationnetwork.com/terms-of-service), our…",
+      "url": "https://store.playstation.com/en-us/product/UP4133-PPSA04452_00-SPACEMARINESII00",
+      "tags": [
+        "ps5",
+        "action"
+      ],
+      "genre": "Action",
+      "store": [
+        "action"
+      ],
+      "price": 63.29,
+      "rating": 4.38,
+      "ratingText": "4.38/5 on PlayStation Store",
+      "ratingCount": 41352,
+      "platforms": [
+        "ps5"
+      ],
+      "icon": "https://vulcan.dl.playstation.net/ap/rnd/202212/0711/MKweDX2LQpXiPcU6Jitg9KAg.png",
+      "screenshots": [
+        "https://vulcan.dl.playstation.net/ap/rnd/202405/2316/b4a5344ddcdce71ce2653e45e4bd3604b5154d6e421f9969.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202405/2316/62b5d2d5a8538097392419461491ccf0153fb6015e994bd8.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202405/2316/03871ab5c0934bfa0bf051b1127be206c193ed9488467880.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202212/0711/SAzEqJM64T0rWIexUULLzIEb.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202212/0711/EfRwIfxrtZZt904q47EH3ZRj.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202212/0711/znkV2fucFkkuInwP5LFVp3Ah.jpg"
+      ],
+      "created": "2024-09-09T12:00:00.000Z"
+    },
+    {
+      "id": "JP9000-PPSA02015_00-DS2OTB0000000001",
+      "source": "playstation",
+      "kind": "game",
+      "category": "ps5",
+      "title": "DEATH STRANDING 2: ON THE BEACH",
+      "owner": "Sony Interactive Entertainment",
+      "description": "Edition includes: DEATH STRANDING 2: ON THE BEACH full game for PS5®. Embark on an inspiring mission of human connection beyond the UCA. Sam—with companions by his side—sets out on a new journey to save humanity from extinction. Join them as they traverse a world beset by otherworldly enemies,…",
+      "story": "Edition includes: DEATH STRANDING 2: ON THE BEACH full game for PS5®. Embark on an inspiring mission of human connection beyond the UCA. Sam—with companions by his side—sets out on a new journey to save humanity from extinction. Join them as they traverse a world beset by otherworldly enemies, obstacles and a haunting question: should we have connected? Step by step, legendary game creator Hideo Kojima changes the world once again. PS5 Pro Enhanced Offline single player Remote Play allows users to connect to and play games on their PlayStation®4 or PlayStation®5 using a mobile device, PC, or another PlayStation®4 or PlayStation®5. Power saver supported Online features require an account for PlayStation and are subject to terms of service and applicable privacy policy (playstation.com/Terms and playstation.com/legal/privacy-policy). Software subject to license (us.playstation.com/softwarelicense). You can download and play this content on the main PS5 console associated with your account (through the “Console Sharing and Offline Play” setting) and on any other PS5 consoles when you login with your same account.",
+      "url": "https://store.playstation.com/en-us/product/JP9000-PPSA02015_00-DS2OTB0000000001",
+      "tags": [
+        "ps5",
+        "action"
+      ],
+      "genre": "Action",
+      "store": [
+        "action"
+      ],
+      "price": 63.09,
+      "rating": 4.84,
+      "ratingText": "4.84/5 on PlayStation Store",
+      "ratingCount": 58214,
+      "platforms": [
+        "ps5"
+      ],
+      "icon": "https://vulcan.dl.playstation.net/ap/rnd/202502/2711/cbc6c3135660ec68eacc766959a766b36d7ce3fa6010ca88.png",
+      "screenshots": [
+        "https://vulcan.dl.playstation.net/ap/rnd/202503/1410/8215d0fe14e6b6c32bfdbeb5fd8230706fe9ad7d66738e3f.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202503/1410/3d3a2e91ca5efa8538a0bbdc393b7122d0f74ee55f5edcc3.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202503/1410/562fedabab3fa6f71d6f38436dbe8c23bb5872a26c87001c.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202503/1410/bdd9c17589208d2713df3244db2a5662ddb1b35dae0bc70d.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202503/1410/0ea8c05bf9bfdd1c2b4bb0844a6d2fdb529cc78e85f6483d.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202503/1410/7afe353c1fd31601db5564ca48608a1de52be5760b90898b.jpg"
+      ],
+      "created": "2025-06-26T00:00:00.000Z"
+    },
+    {
+      "id": "UP1685-PPSA10261_00-4396566144501976",
+      "source": "playstation",
+      "kind": "game",
+      "category": "ps5",
+      "title": "Lies of P",
+      "owner": "NEOWIZ",
+      "description": "Lies of P Standard Edition includes - Lies of P PS4™ and PS5® Lies of P is a thrilling soulslike that takes the story of Pinocchio, turns it on its head, and sets it against the darkly elegant backdrop of the Belle Epoque. You are a puppet created by Geppetto who’s caught in a web of lies with…",
+      "story": "Lies of P Standard Edition includes - Lies of P PS4™ and PS5® Lies of P is a thrilling soulslike that takes the story of Pinocchio, turns it on its head, and sets it against the darkly elegant backdrop of the Belle Epoque. You are a puppet created by Geppetto who’s caught in a web of lies with unimaginable monsters and untrustworthy figures standing between you and the events that have befallen the world of Lies of P. You are awakened by a mysterious voice that guides you through the plagued city of Krat - a once lively place that has been poisoned by madness and bloodlust. In our soulslike, you must adapt yourself and your weapons to face untold horrors, untangle the unfathomable secrets of the city’s elites and choose whether to confront predicaments with the truth or weave lies to overcome them on the journey to find yourself. Confront the people who manipulate the strings of treachery that doomed Krat. Customers with this product can own both the game’s PS4™ digital version and the PS5® digital version. PS5 Pro Enhanced Offline single player Offline play enabled Remote Play allows users to connect to and play games on their PlayStation®4 or PlayStation®5 using a mobile device,…",
+      "url": "https://store.playstation.com/en-us/product/UP1685-PPSA10261_00-4396566144501976",
+      "tags": [
+        "ps5",
+        "ps4-ps5",
+        "action",
+        "role-playing-games-rpg"
+      ],
+      "genre": "Action",
+      "store": [
+        "action",
+        "role-playing-games-rpg"
+      ],
+      "price": 59.99,
+      "rating": 4.54,
+      "ratingText": "4.54/5 on PlayStation Store",
+      "ratingCount": 52772,
+      "platforms": [
+        "ps4",
+        "ps5"
+      ],
+      "icon": "https://vulcan.dl.playstation.net/ap/rnd/202305/2308/06b354c8015b3c71e54f43aa883aab4641285d4a91734681.png",
+      "screenshots": [
+        "https://vulcan.dl.playstation.net/ap/rnd/202305/2509/41062b13f415daf986d4164533285f0ec0cd6793d33b15b8.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202305/2509/c974844868bc0a1c17c835398e608924632be143703e18ed.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202305/2509/acbac7d2eff20b187294b75c39f67d07234d1d0b45c1f4c7.jpeg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202305/2509/18064e5b1c692b66dca7e4986022cf055c0644ddfb391fed.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202305/2509/a7d1cc003f3943baa93f52b20fb3786a993e1d8c11a31d34.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202305/2509/75f896ccf05bfe15772de9da4178646c7898e15ddfe717db.jpg"
+      ],
+      "created": "2023-09-19T00:00:00.000Z"
+    },
+    {
+      "id": "UP0177-PPSA06435_00-LIKEADRAGON80000",
+      "source": "playstation",
+      "kind": "game",
+      "category": "ps5",
+      "title": "Like a Dragon: Infinite Wealth",
+      "owner": "SEGA of America, Inc.",
+      "description": "EPIC EMOTIONAL DRAMA Two larger-than-life heroes brought together by the hand of fate, or perhaps something more sinister… Ichiban Kasuga, an unstoppable underdog who’s no stranger to crawling up from rock bottom, and Kazuma Kiryu, a broken man facing down his last days. BEST-IN-CLASS RPG ACTION…",
+      "story": "EPIC EMOTIONAL DRAMA Two larger-than-life heroes brought together by the hand of fate, or perhaps something more sinister… Ichiban Kasuga, an unstoppable underdog who’s no stranger to crawling up from rock bottom, and Kazuma Kiryu, a broken man facing down his last days. BEST-IN-CLASS RPG ACTION Experience one-of-a-kind combat with dynamic, fast-paced RPG battles where the battlefield becomes your weapon, and anything goes. Adapt your party’s skills to the situation with outlandish jobs and customizations to strategically subdue enemies with over-the-top moves. INFINITE ADVENTURE Live it up in Japan and explore all that Hawaii has to offer in an adventure so big it spans the Pacific. Unforgettable moments await at every step of the journey with a unique mix of quests and activities to enjoy at your leisure. If you already own the PS4® version of this game, you can get the PS5® digital version at no extra cost and you do not need to purchase this product. Owners of a PS4® disc copy must insert it into the PS5® every time they want to download or play the PS5® digital version. PS4® game disc owners who buy the PS5® Digital Edition disc-free console will not be able to get the PS5®…",
+      "url": "https://store.playstation.com/en-us/product/UP0177-PPSA06435_00-LIKEADRAGON80000",
+      "tags": [
+        "ps5",
+        "ps4-ps5",
+        "role-playing-games-rpg"
+      ],
+      "genre": "Role-Playing Games (Rpg)",
+      "store": [
+        "role-playing-games-rpg"
+      ],
+      "price": 69.99,
+      "rating": 4.71,
+      "ratingText": "4.71/5 on PlayStation Store",
+      "ratingCount": 17258,
+      "platforms": [
+        "ps4",
+        "ps5"
+      ],
+      "icon": "https://vulcan.dl.playstation.net/ap/rnd/202308/2906/6f49857e453aaebe72a7b32f07d2ae999be69fac5bbda1ea.png",
+      "screenshots": [
+        "https://vulcan.dl.playstation.net/ap/rnd/202309/0412/c7b2de4a44bda3c9697ac3c518d3b81dd6e4b34d8b2e9d7d.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202309/0412/f196205d5ad833f0c880feb5c50d86fa6ff964a3c2642197.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202309/0412/0dfd270174eb1e6423b05c81a677624ab0e986d91e6c4232.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202309/0412/f3e27e4ba6a594a002228f70ec67d301f728014dc59a6cb5.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202309/0412/d28301fe9c013e4e7e9bbabf0ec92c3028096e486afe103a.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202309/0412/fe60c6f228ecfdc85bc3b413b4abaa80d2fddaa609664f71.jpg"
+      ],
+      "created": "2024-01-26T00:00:00.000Z"
+    },
+    {
+      "id": "UP0177-PPSA10872_00-APPLICATION00000",
+      "source": "playstation",
+      "kind": "game",
+      "category": "ps5",
+      "title": "Persona 3 Reload",
+      "owner": "SEGA of America, Inc.",
+      "description": "Step into the shoes of a transfer student thrust into an unexpected fate when entering the hour \"hidden\" between one day and the next. Awaken an incredible power and chase the mysteries of the Dark Hour, fight for your friends, and leave a mark on their memories forever. Persona 3 Reload is a…",
+      "story": "Step into the shoes of a transfer student thrust into an unexpected fate when entering the hour \"hidden\" between one day and the next. Awaken an incredible power and chase the mysteries of the Dark Hour, fight for your friends, and leave a mark on their memories forever. Persona 3 Reload is a captivating reimagining of the genre-defining RPG, reborn for the modern era. Key Features: - Experience the pivotal game of the Persona series faithfully remade with cutting-edge graphics, modernized quality-of-life features, and signature stylish UI. -Fully immerse yourself in an emotional, gripping journey with new scenes, character interactions, and additional voiceover. - Choose how to meaningfully spend each day through various activities from exploring the Port Island to forging genuine bonds with beloved characters. - Build and command your optimal team to take down otherworldly Shadows and climb closer to the truth. If you already own the PS4™ version of this game, you can get the PS5™ digital version at no extra cost and you do not need to purchase this product. Owners of a PS4™ disc copy must insert it into the PS5™ every time they want to download or play the PS5™ digital version.…",
+      "url": "https://store.playstation.com/en-us/product/UP0177-PPSA10872_00-APPLICATION00000",
+      "tags": [
+        "ps5",
+        "ps4-ps5",
+        "role-playing-games-rpg"
+      ],
+      "genre": "Role-Playing Games (Rpg)",
+      "store": [
+        "role-playing-games-rpg"
+      ],
+      "price": 59.99,
+      "rating": 4.86,
+      "ratingText": "4.86/5 on PlayStation Store",
+      "ratingCount": 25048,
+      "platforms": [
+        "ps4",
+        "ps5"
+      ],
+      "icon": "https://vulcan.dl.playstation.net/ap/rnd/202307/2601/85487475426de191c3c100b47ddc61f77c515b513948272e.png",
+      "screenshots": [
+        "https://vulcan.dl.playstation.net/ap/rnd/202307/2605/49a5206692fb82a463a3495344749df372ca4a3348874729.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202307/2605/8148f8ca0c781735ff9f9a706e1eef6b0fb86870f21c7005.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202307/2605/12c52aff2b402f42389999ec287083475dd2552cc1356a67.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202307/2605/bc61fe4b1b5618dfe42ae148a04c09f264efd70970d5c9be.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202307/2605/a13b4f3ab90965fb763b136b5c6162a9d7f42b91a38ddf04.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202307/2605/9f0a17ca27ab3a1e57429c9b2ba7633a58ab85c6b06d1b0d.jpg"
+      ],
+      "created": "2024-02-02T00:00:00.000Z"
+    },
+    {
+      "id": "UP0177-PPSA05109_00-P5RGAME000000000",
+      "source": "playstation",
+      "kind": "game",
+      "category": "ps5",
+      "title": "Persona 5 Royal",
+      "owner": "SEGA of America, Inc.",
+      "description": "Prepare for the award-winning RPG experience in this definitive edition of Persona 5 Royal, featuring a treasure trove of downloadable content included! Forced to transfer to a high school in Tokyo, the protagonist has a strange dream. “You truly are a prisoner of fate. In the near future, ruin…",
+      "story": "Prepare for the award-winning RPG experience in this definitive edition of Persona 5 Royal, featuring a treasure trove of downloadable content included! Forced to transfer to a high school in Tokyo, the protagonist has a strange dream. “You truly are a prisoner of fate. In the near future, ruin awaits you.” With the goal of “rehabilitation” looming overhead, he must save others from distorted desires by donning the mask of a Phantom Thief. Key Features include: -Explore Tokyo, unlock Personas, customize your own personal Thieves Den, experience alternate endings, and more -Become the ultimate Phantom Thief and defy conventions, discover the power within, and fight for justice in the definitive version of Persona 5 Royal -Includes over 40 items of previously released downloadable content -Choose between Japanese and English VO Offline single player Online single player. Online features require an account and are subject to our terms of service (playstationnetwork.com/terms-of-service), our privacy policy (playstationnetwork.com/privacy-policy), and the game publisher’s privacy policy. Remote Play allows users to connect to and play games on their PlayStation®4 or PlayStation®5…",
+      "url": "https://store.playstation.com/en-us/product/UP0177-PPSA05109_00-P5RGAME000000000",
+      "tags": [
+        "ps5",
+        "role-playing-games-rpg"
+      ],
+      "genre": "Role-Playing Games (Rpg)",
+      "store": [
+        "role-playing-games-rpg"
+      ],
+      "price": 59.99,
+      "rating": 4.88,
+      "ratingText": "4.88/5 on PlayStation Store",
+      "ratingCount": 22704,
+      "platforms": [
+        "ps5"
+      ],
+      "icon": "https://vulcan.dl.playstation.net/ap/rnd/202209/0202/OjPcc6QP2W8kImOhWSnzojn3.png",
+      "screenshots": [
+        "https://vulcan.dl.playstation.net/ap/rnd/202209/0202/oAyxg9w4rLSSbIK91wzvaby6.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202209/0202/F4rgmdmQH5Wvj9cA0sLHOKxj.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202209/0202/rKJ656smMK3g3cAwIVFeAdgS.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202209/0202/QZuvnoBy0DhHj8CH5znQLIpL.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202209/0202/ytk6nel0bXibtK8Bcm8mBgZl.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202209/0202/CKIWUxnh85P9sLV1vRfXCqMj.jpg"
+      ],
+      "created": "2022-10-21T00:00:00.000Z"
+    },
+    {
+      "id": "UP0006-PPSA01390_00-DRAGON4STANDBUND",
+      "source": "playstation",
+      "kind": "game",
+      "category": "ps5",
+      "title": "Dragon Age: The Veilguard",
+      "owner": "Electronic Arts Inc",
+      "description": "Unite the Veilguard and defy the gods.",
+      "url": "https://store.playstation.com/en-us/product/UP0006-PPSA01390_00-DRAGON4STANDBUND",
+      "tags": [
+        "ps5",
+        "role-playing"
+      ],
+      "genre": "Role-playing",
+      "store": [
+        "role-playing"
+      ],
+      "price": 17.49,
+      "rating": 3.18,
+      "ratingText": "3.18/5 on PlayStation Store",
+      "ratingCount": 53595,
+      "platforms": [
+        "ps5"
+      ],
+      "icon": "https://vulcan.dl.playstation.net/ap/rnd/202407/2418/3b0eb3c72b64514dab70aee3e3865c1519803d22210642a1.png",
+      "screenshots": [
+        "https://vulcan.dl.playstation.net/ap/rnd/202407/2418/3b0eb3c72b64514dab70aee3e3865c1519803d22210642a1.png"
+      ],
+      "created": "2024-10-31T12:00:00.000Z"
+    },
+    {
+      "id": "UP0001-PPSA08261_00-GAME000000000000",
+      "source": "playstation",
+      "kind": "game",
+      "category": "ps5",
+      "title": "Star Wars Outlaws",
+      "owner": "Ubisoft",
+      "description": "If you’re willing to take the risk, the galaxy is full of opportunity.",
+      "url": "https://store.playstation.com/en-us/product/UP0001-PPSA08261_00-GAME000000000000",
+      "tags": [
+        "ps5",
+        "adventure"
+      ],
+      "genre": "Adventure",
+      "store": [
+        "adventure"
+      ],
+      "price": 13.99,
+      "rating": 3.71,
+      "ratingText": "3.71/5 on PlayStation Store",
+      "ratingCount": 37792,
+      "platforms": [
+        "ps5"
+      ],
+      "icon": "https://vulcan.dl.playstation.net/ap/rnd/202306/3020/bca42b94af09b7a7ffd27fcb76a7bb1e46b60ed0c5f99322.png",
+      "screenshots": [
+        "https://vulcan.dl.playstation.net/ap/rnd/202306/3020/bca42b94af09b7a7ffd27fcb76a7bb1e46b60ed0c5f99322.png"
+      ],
+      "created": "2024-08-30T00:00:00.000Z"
+    },
+    {
+      "id": "UP3639-PPSA21401_00-0767712965312971",
+      "source": "playstation",
+      "kind": "game",
+      "category": "ps5",
+      "title": "Balatro",
+      "owner": "Playstack Limited",
+      "description": "Balatro is a poker-inspired roguelike deck builder all about creating powerful synergies and winning big. The poker roguelike. Balatro is a hypnotically satisfying deckbuilder where you play illegal poker hands, discover game-changing jokers, and trigger adrenaline-pumping, outrageous combos.…",
+      "story": "Balatro is a poker-inspired roguelike deck builder all about creating powerful synergies and winning big. The poker roguelike. Balatro is a hypnotically satisfying deckbuilder where you play illegal poker hands, discover game-changing jokers, and trigger adrenaline-pumping, outrageous combos. Combine valid poker hands with unique Joker cards in order to create varied synergies and builds. Earn enough chips to beat devious blinds, all while uncovering hidden bonus hands and decks as you progress. You’re going to need every edge you can get in order to reach the boss blind, beat the final ante and secure victory. Online features require an account for PlayStation and are subject to terms of service and applicable privacy policy (playstation.com/Terms and playstation.com/legal/privacy-policy). Software subject to license (us.playstation.com/softwarelicense). You can download and play this content on the main PS5 console associated with your account (through the “Console Sharing and Offline Play” setting) and on any other PS5 consoles when you login with your same account.",
+      "url": "https://store.playstation.com/en-us/product/UP3639-PPSA21401_00-0767712965312971",
+      "tags": [
+        "ps5",
+        "ps4-ps5",
+        "strategy"
+      ],
+      "genre": "Strategy",
+      "store": [
+        "strategy"
+      ],
+      "price": 14.99,
+      "rating": 4.58,
+      "ratingText": "4.58/5 on PlayStation Store",
+      "ratingCount": 21605,
+      "platforms": [
+        "ps4",
+        "ps5"
+      ],
+      "icon": "https://vulcan.dl.playstation.net/ap/rnd/202401/2218/d8c5d5861249cd80a300efb723450f56d0347e4345e2eb80.png",
+      "screenshots": [
+        "https://vulcan.dl.playstation.net/ap/rnd/202401/2218/f0947984f49a73c68bdba41daddb5d840bb68d632f1e7102.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202401/2218/ee0d242be247f194dcca71ec10e3d56062e050a5810852c2.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202401/2218/cfcab270bfea9a1b7a7b4ca4584bed9dbcc64826788d2734.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202401/2218/d1c26641cee5c229db76b4fa860b50facca01c0e048859a6.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202401/2218/3713655078a6b8e85a52c51e592064a941e3d03baa0e0f56.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202401/2218/7711f433aa0bde5d6afddcd11bf908533a9b9740a2c5512a.jpg"
+      ],
+      "created": "2024-02-20T11:00:00.000Z"
+    },
+    {
+      "id": "UP8236-PPSA19115_00-0015587721224151",
+      "source": "playstation",
+      "kind": "game",
+      "category": "ps5",
+      "title": "DAVE THE DIVER",
+      "owner": "Mintrocket",
+      "description": "DAVE THE DIVER is a casual, singleplayer adventure RPG featuring deep-sea exploration and fishing during the day and sushi restaurant management at night. Join Dave and his quirky friends as they seek to uncover the secrets of the mysterious Blue Hole. Uses DUALSHOCK 4 vibration function Offline…",
+      "story": "DAVE THE DIVER is a casual, singleplayer adventure RPG featuring deep-sea exploration and fishing during the day and sushi restaurant management at night. Join Dave and his quirky friends as they seek to uncover the secrets of the mysterious Blue Hole. Uses DUALSHOCK 4 vibration function Offline single player Enhanced game play on PS4 Pro console Remote Play allows users to connect to and play games on their PlayStation®4 or PlayStation®5 using a mobile device, PC, or another PlayStation®4 or PlayStation®5. Online features require an account for PlayStation and are subject to terms of service and applicable privacy policy (playstation.com/Terms and playstation.com/legal/privacy-policy). Software subject to license (us.playstation.com/softwarelicense). You can download and play this content on the main PS5 console associated with your account (through the “Console Sharing and Offline Play” setting) and on any other PS5 consoles when you login with your same account.",
+      "url": "https://store.playstation.com/en-us/product/UP8236-PPSA19115_00-0015587721224151",
+      "tags": [
+        "ps5",
+        "ps4-ps5",
+        "adventure"
+      ],
+      "genre": "Adventure",
+      "store": [
+        "adventure"
+      ],
+      "price": 19.99,
+      "rating": 4.79,
+      "ratingText": "4.79/5 on PlayStation Store",
+      "ratingCount": 33632,
+      "platforms": [
+        "ps4",
+        "ps5"
+      ],
+      "icon": "https://vulcan.dl.playstation.net/ap/rnd/202401/2508/f194dc023adef481689d90db93f343b73f5b4c5741925556.png",
+      "screenshots": [
+        "https://vulcan.dl.playstation.net/ap/rnd/202403/2806/17c2084963dfdf436d5c407c8fafcb24354eba56512bf88b.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202403/2806/d1cd5d7caf97f11e3ee5d072cbfb997839b1559ed76b36e2.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202403/2806/024e0017899b4430a553226ff93f8054b7d04dd2fbc9bdc9.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202403/2806/0e53d0ef0063a6128bf2c1852bc01024fa18f2a45ed5901a.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202403/2806/32f15aeba9fd2b273fcba5856e9162811ea3c2841d7110f9.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202403/2806/ac3cf6b6b23c70cae5ef1a3d6d27d64f084a28c0881a6312.jpg"
+      ],
+      "created": "2024-04-16T11:00:00.000Z"
+    },
+    {
+      "id": "UP2125-PPSA03355_00-3466019145463410",
+      "source": "playstation",
+      "kind": "game",
+      "category": "ps5",
+      "title": "Hades",
+      "owner": "Supergiant Games, LLC",
+      "description": "Defy the god of the dead as you hack and slash out of the Underworld in this rogue-like dungeon crawler from the creators of Bastion, Transistor, and Pyre. BATTLE OUT OF HELL As the immortal Prince of the Underworld, you'll wield the powers and mythic weapons of Olympus to break free from the…",
+      "story": "Defy the god of the dead as you hack and slash out of the Underworld in this rogue-like dungeon crawler from the creators of Bastion, Transistor, and Pyre. BATTLE OUT OF HELL As the immortal Prince of the Underworld, you'll wield the powers and mythic weapons of Olympus to break free from the clutches of the god of the dead himself, while growing stronger and unraveling more of the story with each unique escape attempt. UNLEASH THE FURY OF OLYMPUS The Olympians have your back! Meet Zeus, Athena, Poseidon, and many more, and choose from their dozens of powerful Boons that enhance your abilities. There are thousands of viable character builds to discover as you go. BEFRIEND GODS, GHOSTS, AND MONSTERS A fully-voiced cast of colorful, larger-than-life characters is waiting to meet you! Grow your relationships with them, and experience thousands of unique story events as you learn about what's really at stake for this big, dysfunctional family. BUILT FOR REPLAYABILITY New surprises await each time you delve into the ever-shifting Underworld, whose guardian bosses will remember you. Use the powerful Mirror of Night to grow permanently stronger, and give yourself a leg up the next time…",
+      "url": "https://store.playstation.com/en-us/product/UP2125-PPSA03355_00-3466019145463410",
+      "tags": [
+        "ps5",
+        "ps4-ps5",
+        "action"
+      ],
+      "genre": "Action",
+      "store": [
+        "action"
+      ],
+      "price": 24.99,
+      "rating": 4.83,
+      "ratingText": "4.83/5 on PlayStation Store",
+      "ratingCount": 19941,
+      "platforms": [
+        "ps4",
+        "ps5"
+      ],
+      "icon": "https://vulcan.dl.playstation.net/ap/rnd/202104/0517/9AcM3vy5t77zPiJyKHwRfnNT.png",
+      "screenshots": [
+        "https://vulcan.dl.playstation.net/img/rnd/202107/3019/CWACHJZ2R8OoZp52SH1UqlXl.jpg",
+        "https://vulcan.dl.playstation.net/img/rnd/202107/3019/raGBM82s7S5GfCR1Kjh9eSop.jpg",
+        "https://vulcan.dl.playstation.net/img/rnd/202107/3019/h1Tmq8oRqHn1Hiyh8OozLpTi.jpg",
+        "https://vulcan.dl.playstation.net/img/rnd/202107/3019/htIpeQrsndcAUvsQFcUnwlxQ.jpg",
+        "https://vulcan.dl.playstation.net/img/rnd/202107/3019/nFLj8gGhCcJnSnUeK06Ns8qe.jpg",
+        "https://vulcan.dl.playstation.net/img/rnd/202107/3019/M1MWWPh0rgUfwajy8E8Z7cUs.jpg"
+      ],
+      "created": "2021-08-13T00:00:00.000Z"
+    },
+    {
+      "id": "UP2703-PPSA05132_00-4856299050197748",
+      "source": "playstation",
+      "kind": "game",
+      "category": "ps5",
+      "title": "Sifu",
+      "owner": "SLOCLAP S.A.S",
+      "description": "Itching for some more good ol' Kung Fu action? The Arenas Expansion, features 15 dynamic locations packed with enemies, 5 game modes and 120 challenges in an explosive mix of film action. Face ever more intense combat moments, engage with the environment in an advanced way and push your Kung Fu…",
+      "story": "Itching for some more good ol' Kung Fu action? The Arenas Expansion, features 15 dynamic locations packed with enemies, 5 game modes and 120 challenges in an explosive mix of film action. Face ever more intense combat moments, engage with the environment in an advanced way and push your Kung Fu training to its limits. Is one life enough to have Kung Fu? Whether you choose to play as a male or a female character, in Sifu, you will ponder that question on your path for revenge, hunting down your family’s assassins. One against all, you have no allies, countless enemies, and a mysterious amulet to bring you back to life every time you die. Yet, be warned! Your secret weapon comes with a hefty price to pay: aging and its consequences. Learning by fire Your enemies don’t wait their turn, and they don’t broadcast their intent. Dodge, parry, strike, use combos and be like water making its way through captivating environments. Learn how to master your art, whether by fighting through the underbelly of a nightclub, scrambling through a refined gallery to avoid getting surrounded, or vertically navigating a towering office building. Adaptation is survival Careful positioning and clever use…",
+      "url": "https://store.playstation.com/en-us/product/UP2703-PPSA05132_00-4856299050197748",
+      "tags": [
+        "ps5",
+        "ps4-ps5",
+        "action"
+      ],
+      "genre": "Action",
+      "store": [
+        "action"
+      ],
+      "price": 39.99,
+      "rating": 4.23,
+      "ratingText": "4.23/5 on PlayStation Store",
+      "ratingCount": 25767,
+      "platforms": [
+        "ps4",
+        "ps5"
+      ],
+      "icon": "https://vulcan.dl.playstation.net/img/rnd/202201/1616/THJbARAq2YiRVUv5abCQ8GYQ.png",
+      "screenshots": [
+        "https://vulcan.dl.playstation.net/ap/rnd/202202/2313/p9WHv0VlQtTSor208ncQN1av.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202303/2211/e3ac28d9bce68e8e6a2f64e9e701a5db5517a4350e1cc20a.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202303/2211/312ded8c8ab0162367416e116d410522d96dafc3d350519d.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202202/2313/H8YJXbTxqULhwdDI6MVlHiTL.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202202/2314/bm8k9id6a0NLSve2scM9igSq.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202303/2211/289a98a4a9be85c4426a57af7e355078e8caa105adaddbb5.jpg"
+      ],
+      "created": "2022-02-06T07:00:00.000Z"
+    },
+    {
+      "id": "UP0177-PPSA17597_00-SONICXSHADOWGENE",
+      "source": "playstation",
+      "kind": "game",
+      "category": "ps5",
+      "title": "SONIC X SHADOW GENERATIONS",
+      "owner": "SEGA of America, Inc.",
+      "description": "Shadow the Hedgehog is back with Classic and Modern Sonic in SONIC X SHADOW GENERATIONS, an all-new collection featuring two unique experiences! Play as Shadow in a brand-new story campaign featuring never-before-seen abilities that prove why he’s known as the Ultimate Life Form! Speed through…",
+      "story": "Shadow the Hedgehog is back with Classic and Modern Sonic in SONIC X SHADOW GENERATIONS, an all-new collection featuring two unique experiences! Play as Shadow in a brand-new story campaign featuring never-before-seen abilities that prove why he’s known as the Ultimate Life Form! Speed through iconic stages from Shadow’s history, discover hidden secrets in an expansive hub world, and unlock new powers to take on Black Doom and save the world. SONIC X SHADOW GENERATIONS also includes a complete remaster of the highly acclaimed SONIC GENERATIONS, a time-traveling adventure featuring a greatest-hits collection of 3D and 2D Sonic stages, now with upgraded visuals and new bonus content. Join Shadow as he embarks on a mission of discovery with bonus Playstation-exclusive extended prologue animations, featuring never-before-seen deleted scenes. The Return of Shadow In this new standalone campaign, Shadow’s nemesis, Black Doom, has reemerged and threatens to take over the world once again. Shadow must journey into his past, confront his painful memories, and unlock new dark powers to save the world. Shadow Evolved Harness Shadow’s new Doom Powers to battle hordes of enemies and tackle…",
+      "url": "https://store.playstation.com/en-us/product/UP0177-PPSA17597_00-SONICXSHADOWGENE",
+      "tags": [
+        "ps5",
+        "ps4-ps5",
+        "action"
+      ],
+      "genre": "Action",
+      "store": [
+        "action"
+      ],
+      "price": 49.99,
+      "rating": 4.57,
+      "ratingText": "4.57/5 on PlayStation Store",
+      "ratingCount": 13519,
+      "platforms": [
+        "ps4",
+        "ps5"
+      ],
+      "icon": "https://vulcan.dl.playstation.net/ap/rnd/202405/2308/1efd5c197776d8dd5d5c79261559cd5947b0d52fc23e1174.png",
+      "screenshots": [
+        "https://vulcan.dl.playstation.net/ap/rnd/202405/2308/0b3addbcd027c7250a0d7097ec7cde6049d85a86bafcd7b5.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202405/2308/47e1cbe7b6d0ff037700f94afe657a3b27add144c994e8b0.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202405/2308/35a0e4786ca6c658c2ecdab01e8ca471a091faa7718fc9e1.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202405/3001/15c78e46d9e530b8ba3c64d3589ee3965ef475e7b0c5178a.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202405/2308/9f1d34059f5b861630fc19a2e2de06720511f96714ee824a.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202405/2308/4695961d0a84bf0bfb074db3eae0e7f39ccadbf32af27787.jpg"
+      ],
+      "created": "2024-10-25T00:00:00.000Z"
+    },
+    {
+      "id": "UP0700-PPSA15211_00-DRAGONBALLSPARK0",
+      "source": "playstation",
+      "kind": "game",
+      "category": "ps5",
+      "title": "DRAGON BALL: Sparking! ZERO",
+      "owner": "Bandai Namco Entertainment America Inc.",
+      "description": "BREAK THE HEAVENS",
+      "url": "https://store.playstation.com/en-us/product/UP0700-PPSA15211_00-DRAGONBALLSPARK0",
+      "tags": [
+        "ps5",
+        "action"
+      ],
+      "genre": "Action",
+      "store": [
+        "action"
+      ],
+      "price": 29.99,
+      "rating": 4.49,
+      "ratingText": "4.49/5 on PlayStation Store",
+      "ratingCount": 70803,
+      "platforms": [
+        "ps5"
+      ],
+      "icon": "https://vulcan.dl.playstation.net/ap/rnd/202405/2216/cbb03393f0ab1149f2b89a8194ce19e596a24fa5bec6526a.png",
+      "screenshots": [
+        "https://vulcan.dl.playstation.net/ap/rnd/202405/2216/cbb03393f0ab1149f2b89a8194ce19e596a24fa5bec6526a.png"
+      ],
+      "created": "2024-10-10T18:00:00.000Z"
+    },
+    {
+      "id": "UP5460-PPSA06954_00-GBRELINKDGTLSTD1",
+      "source": "playstation",
+      "kind": "game",
+      "category": "ps5",
+      "title": "Granblue Fantasy: Relink Standard Edition",
+      "owner": "Cygames, Inc.",
+      "description": "Granblue Fantasy: Relink Standard Edition Content • Granblue Fantasy: Relink Game • Granblue Special Item Set: Relink Pack* *The Granblue Special Item Set: Relink Pack contains the following items that can be used in the browser/mobile game, Granblue Fantasy: 1. Main Character Outfit: Rebelwear x 1…",
+      "story": "Granblue Fantasy: Relink Standard Edition Content • Granblue Fantasy: Relink Game • Granblue Special Item Set: Relink Pack* *The Granblue Special Item Set: Relink Pack contains the following items that can be used in the browser/mobile game, Granblue Fantasy: 1. Main Character Outfit: Rebelwear x 1 2. Eternals' Transcendence Set or Evokers' Domain Set To receive the items from the Granblue Special Item Set: Relink Pack, it must be purchased by 11:59 p.m., May 31, 2024 (Local). This pack originally had a redemption deadline of 6:59 a.m. on December 31, 2024 (PT), but it has since been extended to be redeemable after 2025. A Granblue Fantasy account is required to receive these items. For more information, please refer to the Granblue Fantasy: Relink official site (https://relink.granbluefantasy.jp/en/products/?download-ps). (Updated Dec 20, 2024) The disc PS4™ game can be upgraded to the digital PS5™ version at no additional cost. You will need to keep the PS4™ disc inserted in order to play the digital PS5™ version of the game. A PlayStation®5 Console is required to upgrade the PS4™ game on disc to the digital PS5™ version. Additionally, the digital PS4™ version of the game can be…",
+      "url": "https://store.playstation.com/en-us/product/UP5460-PPSA06954_00-GBRELINKDGTLSTD1",
+      "tags": [
+        "ps5",
+        "ps4-ps5",
+        "action",
+        "role-playing-games-rpg"
+      ],
+      "genre": "Action",
+      "store": [
+        "action",
+        "role-playing-games-rpg"
+      ],
+      "price": 39.99,
+      "rating": 4.59,
+      "ratingText": "4.59/5 on PlayStation Store",
+      "ratingCount": 22169,
+      "platforms": [
+        "ps4",
+        "ps5"
+      ],
+      "icon": "https://vulcan.dl.playstation.net/ap/rnd/202308/0711/bd65ba90dac453a151a9a6fc0fd4b0744c414d38cdccb900.png",
+      "screenshots": [
+        "https://vulcan.dl.playstation.net/ap/rnd/202308/0811/4bdf1ca51cedbd0c0b04c40b30bf90c872c922ab0154c899.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202308/0811/9f554cd928bf764ab3e6aee3bc7f1e5083e5abf86ce15bec.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202308/0811/5cf70d0a05a345a4aa8b73b9116ae687f9d1ceeb258794a5.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202308/0811/0656d998c5b729f50d2d3c32de0d9acc0bfe053609d178b6.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202308/0811/27045a591c36f541dd89e3ada1abdb4481a6c000905100a6.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202308/0811/0c2838bd993497b229cfdf3c8e3639a8b29551291d750e8f.jpg"
+      ],
+      "created": "2024-01-29T00:00:00.000Z"
+    },
+    {
+      "id": "UP0102-PPSA07411_00-RE4RMAINGAME0000",
+      "source": "playstation",
+      "kind": "game",
+      "category": "ps5",
+      "title": "Resident Evil 4",
+      "owner": "Capcom U.S.A., Inc.",
+      "description": "Note: This product is also available as part of a bundle. Please take care to avoid duplicate purchases. Survival is just the beginning. Six years have passed since the biological disaster in Raccoon City. Agent Leon S. Kennedy, one of the survivors of the incident, has been sent to rescue the…",
+      "story": "Note: This product is also available as part of a bundle. Please take care to avoid duplicate purchases. Survival is just the beginning. Six years have passed since the biological disaster in Raccoon City. Agent Leon S. Kennedy, one of the survivors of the incident, has been sent to rescue the president's kidnapped daughter. He tracks her to a secluded European village, where there is something terribly wrong with the locals. And the curtain rises on this story of daring rescue and grueling horror where life and death, terror and catharsis intersect. Featuring modernized gameplay, a reimagined storyline, and vividly detailed graphics, Resident Evil 4 marks the rebirth of an industry juggernaut. Relive the nightmare that revolutionized survival horror. VR Controller trigger effect and vibration optional VR Headset and VR Controller optional VR Headset vibration and VR Controller vibration optional PS5 Pro Enhanced Offline single player Offline play enabled Player modes: sitting, standing Online features require an account for PlayStation and are subject to terms of service and applicable privacy policy (playstation.com/Terms and playstation.com/legal/privacy-policy). Software…",
+      "url": "https://store.playstation.com/en-us/product/UP0102-PPSA07411_00-RE4RMAINGAME0000",
+      "tags": [
+        "ps5",
+        "ps4-ps5",
+        "adventure",
+        "action",
+        "horror"
+      ],
+      "genre": "Adventure",
+      "store": [
+        "adventure",
+        "action",
+        "horror"
+      ],
+      "price": 39.99,
+      "rating": 4.74,
+      "ratingText": "4.74/5 on PlayStation Store",
+      "ratingCount": 167574,
+      "platforms": [
+        "ps4",
+        "ps5"
+      ],
+      "icon": "https://vulcan.dl.playstation.net/ap/rnd/202210/0706/EVWyZD63pahuh95eKloFaJuC.png",
+      "screenshots": [
+        "https://vulcan.dl.playstation.net/ap/rnd/202210/2104/qv6AsSCT8cemAD138eKidL51.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202210/2104/Zxh8NsrqsVzvQblfe4uIZCCg.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202210/2104/6j5JaZ3n5k8JDUBRlh8p8YwX.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202210/2104/D6Xht9lPH4hB4lR2Yqnk35eK.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202210/2104/wTIsr5Lm6xZA2PuTyaREAIX3.jpg",
+        "https://vulcan.dl.playstation.net/ap/rnd/202210/2104/BUPJRjE7S3qXn5hF0uCHuSe0.jpg"
+      ],
+      "created": "2023-03-24T00:00:00.000Z"
+    }
+  ]
+}

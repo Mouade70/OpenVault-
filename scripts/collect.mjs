@@ -4,7 +4,7 @@
  *
  * Pulls public metadata from the GitHub REST API, the Hugging Face Hub API,
  * itch.io RSS feeds, the FreeToGame catalog, CheapShark deals, the Steam
- * storefront, the PlayStation Store (PS4), the F-Droid index (Android),
+ * storefront, the PlayStation Store (PS4 + PS5), the F-Droid index (Android),
  * Apple's iTunes charts/lookup (iOS), the GOG catalog, winget-pkgs
  * manifests and the Homebrew Cask API; validates +
  * normalizes every record,
@@ -13,7 +13,7 @@
  *
  * Usage:
  *   GITHUB_TOKEN=... node scripts/collect.mjs
- *   node scripts/collect.mjs --only=itch,freetogame,cheapshark,steam,playstation,android,ios,gog,winget,homebrew
+ *   node scripts/collect.mjs --only=itch,freetogame,cheapshark,steam,playstation,playstation-ps5,android,ios,gog,winget,homebrew
  *
  * A source that fails (or returns far fewer records than the committed
  * snapshot) never overwrites good data: the previous snapshot is kept and
@@ -733,17 +733,21 @@ async function collectSteam() {
   };
 }
 
-/* PlayStation Store (PS4) — Sony's public chihiro storefront API, no key.
- * The ALLGAMES container sorted by name/price is mostly obscure titles,
- * demos and PS Plus catalogue entries priced "Free", so this collector
- * instead searches a curated list of well-known PS4 games (tumbler search,
- * US store, English) and keeps only exact-name Full Game/Bundle products
- * that are playable on PS4 — either listed for PS4 or carrying a PS4
- * (CUSA) entitlement, which is how cross-gen "PS4 & PS5" products appear.
- * A detail pass per game reads the real "Game" SKU price (the default SKU
- * is sometimes a free demo), the store star rating and the long
- * description. Prices are USD at collection time and may be sale prices;
- * chihiro does not publish the pre-sale price, so none is shown. */
+/* PlayStation Store (PS4 + PS5) — Sony's public chihiro storefront API,
+ * no key. The ALLGAMES container sorted by name/price is mostly obscure
+ * titles, demos and PS Plus catalogue entries priced "Free", so this
+ * collector instead searches a curated list of well-known games per
+ * console (tumbler search, US store, English) and keeps only exact-name
+ * Full Game/Bundle products playable on that console — either listed for
+ * it or carrying its entitlement (CUSA for PS4, PPSA for PS5), which is
+ * how cross-gen "PS4 & PS5" products appear. A detail pass per game reads
+ * the real "Game" SKU price (the default SKU is sometimes a free demo),
+ * the store star rating and the long description. Many PS5-only standard
+ * editions have no chihiro SKU at all (the container endpoint answers
+ * 204), so for those the price/rating fall back to the product page's
+ * JSON-LD block, accepted only when its sku matches the product id.
+ * Prices are USD at collection time and may be sale prices; neither
+ * source publishes the pre-sale price, so none is shown. */
 
 // Entries are search terms, or [search term, exact store name] when the
 // store sells the game under an edition name (Director's Cut, Complete
@@ -787,12 +791,72 @@ const PS4_TITLES = [
   "Dead Cells", "Slay the Spire",
 ];
 
+
+// Same entry format as PS4_TITLES. Search terms avoid apostrophes and
+// other punctuation the tumbler search chokes on; the exact store name
+// is given whenever it differs from the search term.
+const PS5_TITLES = [
+  // Free-to-play / free on the US store.
+  "Fortnite Battle Royale", "Apex Legends", "Fall Guys", "Destiny 2",
+  "Warframe", "Genshin Impact", ["Honkai Star Rail", "Honkai: Star Rail"],
+  "Zenless Zone Zero", "Marvel Rivals", "The First Descendant",
+  "Wuthering Waves", "Infinity Nikki", ["The Finals", "THE FINALS"],
+  "Roblox", "Stumble Guys", ["Naraka Bladepoint", "NARAKA: BLADEPOINT"],
+  "Where Winds Meet", "Delta Force", "FragPunk", "Overwatch", "eFootball",
+  "Path of Exile", "Rocket League", "Brawlhalla",
+  // Paid PS5 staples.
+  ["Astro Bot", "ASTRO BOT"],
+  ["Miles Morales", "Marvel's Spider-Man: Miles Morales"],
+  ["Marvel Spider-Man 2", "Marvel's Spider-Man 2"],
+  "God of War Ragnarök", "Horizon Forbidden West",
+  "Horizon Zero Dawn Remastered",
+  ["Ghost of Tsushima", "Ghost of Tsushima DIRECTOR'S CUT"],
+  ["Ghost of Yotei", "Ghost of Yōtei Complete Edition"],
+  ["Last of Us Part I", "The Last of Us Part I"],
+  ["Last of Us Part II Remastered", "The Last of Us Part II Remastered"],
+  "Gran Turismo 7", ["Demons Souls", "Demon's Souls"], "Returnal",
+  ["Ratchet and Clank Rift Apart", "Ratchet & Clank: Rift Apart"],
+  ["Sackboy", "Sackboy: A Big Adventure"],
+  ["Helldivers 2", "HELLDIVERS 2"], "Stellar Blade", "Rise of the Ronin",
+  ["Baldurs Gate 3", "Baldur's Gate 3"], "ELDEN RING", "ELDEN RING NIGHTREIGN",
+  "Cyberpunk 2077",
+  ["The Witcher 3: Wild Hunt", "The Witcher 3: Wild Hunt — Remastered"],
+  ["Grand Theft Auto V", "Grand Theft Auto V (PS4 & PS5)"],
+  ["Hogwarts Legacy", "Hogwarts Legacy PS5 Version"],
+  "Diablo IV", ["Star Wars Jedi Survivor", "STAR WARS Jedi: Survivor"],
+  "Dead Space", "SILENT HILL 2", "Alan Wake 2",
+  ["Black Myth Wukong", "Black Myth: Wukong"],
+  ["Clair Obscur", "Clair Obscur: Expedition 33"], "Split Fiction",
+  ["Indiana Jones", "Indiana Jones and the Great Circle"],
+  ["DOOM The Dark Ages", "DOOM: The Dark Ages"],
+  ["Metaphor ReFantazio", "Metaphor: ReFantazio"],
+  "Mortal Kombat 1", ["Tekken 8", "TEKKEN 8"], "Street Fighter 6",
+  ["EA Sports FC 26", "EA SPORTS FC 26 Standard Edition"],
+  "NBA 2K26", "F1 25",
+  ["Space Marine 2", "Warhammer 40,000: Space Marine 2"],
+  ["Death Stranding 2", "DEATH STRANDING 2: ON THE BEACH"],
+  "Lies of P",
+  ["Like a Dragon Infinite Wealth", "Like a Dragon: Infinite Wealth"],
+  "Persona 3 Reload", "Persona 5 Royal",
+  ["Dragon Age The Veilguard", "Dragon Age: The Veilguard"],
+  "Star Wars Outlaws", "Balatro", ["Dave the Diver", "DAVE THE DIVER"],
+  "Hades", ["Kena Bridge of Spirits", "Kena: Bridge of Spirits"], "Sifu",
+  ["Sonic x Shadow Generations", "SONIC X SHADOW GENERATIONS"],
+  ["Dragon Ball Sparking Zero", "DRAGON BALL: Sparking! ZERO"],
+  ["Granblue Fantasy Relink", "Granblue Fantasy: Relink Standard Edition"],
+  "Final Fantasy VII Rebirth",
+  ["Assassins Creed Shadows", "Assassin's Creed Shadows"],
+  "Resident Evil 4", ["Armored Core VI", "ARMORED CORE VI FIRES OF RUBICON"],
+];
+
 function normalizePsName(value) {
   return cleanText(value, 160)
     .replace(/[™®©]/g, "")
     .replace(/[’‘]/g, "'")
     .replace(/[–—]/g, "-")
     .replace(/\s*\(?-?\s*PS4\s*&\s*PS5\)?$/i, "")
+    .replace(/\s+for\s+PS[45]$/i, "")
+    .replace(/\s*\(F2P\)$/i, "")
     .replace(/\s+PS[45]$/i, "")
     .replace(/\s+/g, " ")
     .trim()
@@ -823,11 +887,50 @@ function psDescription(longDesc, maxLength) {
   return text ? cleanText(text, maxLength) : "";
 }
 
-async function collectPlayStation() {
+/**
+ * Fallback for PS5-only products chihiro has no SKU for: read the store
+ * product page's JSON-LD block (accepted only when its sku is exactly
+ * this product) plus the star rating embedded in the page. A product
+ * with no JSON-LD price and a "Free" discounted price is free to play;
+ * a paid product always carries its USD price in JSON-LD, even when
+ * PlayStation Plus lists it as "Included".
+ */
+async function psProductPage(productId) {
+  const html = await fetchExternalText(`https://store.playstation.com/en-us/product/${productId}`);
+  const block = html.match(/<script id="mfe-jsonld-tags"[^>]*>([\s\S]*?)<\/script>/)?.[1];
+  let jsonld = null;
+  try {
+    jsonld = block ? JSON.parse(block) : null;
+  } catch {
+    jsonld = null;
+  }
+  if (!jsonld || jsonld.sku !== productId) return null;
+  const ratingMatch = html.match(/"averageRating":([\d.]+),"totalRatingsCount":(\d+)/);
+  const price = jsonld.offers?.price;
+  return {
+    price:
+      typeof price === "number" && Number.isFinite(price)
+        ? price
+        : html.match(/"discountedPrice":"([^"]+)"/)?.[1] === "Free"
+          ? 0
+          : undefined,
+    description: cleanText(jsonld.description, 300),
+    image: httpsOrUndefined(jsonld.image),
+    rating: ratingMatch ? Number.parseFloat(ratingMatch[1]) : undefined,
+    ratingCount: ratingMatch ? Number.parseInt(ratingMatch[2], 10) : undefined,
+  };
+}
+
+async function collectPlayStation(consoleId = "ps4") {
+  const isPs5 = consoleId === "ps5";
+  const label = isPs5 ? "PS5" : "PS4";
+  const titles = isPs5 ? PS5_TITLES : PS4_TITLES;
+  const platformPattern = isPs5 ? /^ps5/i : /^ps4/i;
+  const entitlementPattern = isPs5 ? /-PPSA\d+_/ : /-CUSA\d+_/;
   const items = [];
   const seen = new Set();
   let skipped = 0;
-  for (const entry of PS4_TITLES) {
+  for (const entry of titles) {
     const [title, expectedName] = Array.isArray(entry) ? entry : [entry, entry];
     try {
       const searchUrl =
@@ -839,83 +942,117 @@ async function collectPlayStation() {
         if (normalizePsName(link.name) !== wanted) return false;
         if (!["Full Game", "Bundle"].includes(link.game_contentType)) return false;
         const platforms = (link.playable_platform ?? []).map((platform) => cleanText(platform, 20));
-        const onPs4 = platforms.some((platform) => /^ps4/i.test(platform));
-        const ps4Entitlement = (link.default_sku?.entitlements ?? []).some((entitlement) =>
-          /-CUSA\d+_/.test(entitlement?.id ?? ""),
+        const onConsole = platforms.some((platform) => platformPattern.test(platform));
+        const entitlement = (link.default_sku?.entitlements ?? []).some((entry) =>
+          entitlementPattern.test(entry?.id ?? ""),
         );
-        return (onPs4 || ps4Entitlement) && Number.isFinite(link.default_sku?.price);
+        if (!onConsole && !entitlement) return false;
+        // PS5-only standard editions often carry no default SKU in
+        // search results; their price comes from the detail pass or
+        // the product page, so a missing price is not a rejection.
+        return Number.isFinite(link.default_sku?.price) || isPs5;
       });
       // Prefer a product anyone can buy over an entitlement-only one
       // (e.g. Cyberpunk 2077's PS4 listing is free only with the PS5
       // bundle entitlement; the cross-gen product carries the real
-      // price), then a plain PS4 Full Game over a cross-gen bundle.
+      // price), then a plain Full Game over a bundle, then a product
+      // listed for this console, then one that already shows a price.
       candidates.sort((a, b) => {
         const score = (link) =>
           ((link.default_sku?.eligibilities ?? []).length > 0 ? 4 : 0) +
           (link.game_contentType === "Full Game" ? 0 : 2) +
-          ((link.playable_platform ?? []).some((platform) => /^ps4/i.test(cleanText(platform, 20))) ? 0 : 1);
+          ((link.playable_platform ?? []).some((platform) => platformPattern.test(cleanText(platform, 20))) ? 0 : 1) +
+          (Number.isFinite(link.default_sku?.price) ? 0 : 1);
         return score(a) - score(b);
       });
       const pick = candidates[0];
       if (!pick || seen.has(pick.id)) {
         skipped++;
-        console.warn(`    playstation "${title}" skipped: no exact PS4 Full Game/Bundle product`);
+        console.warn(`    playstation-${consoleId} "${title}" skipped: no exact ${label} Full Game/Bundle product`);
         continue;
       }
 
-      const detail = await fetchExternalJson(
-        `https://store.playstation.com/store/api/chihiro/00_09_000/container/US/en/999/${encodeURIComponent(pick.id)}`,
-      );
+      // The container endpoint answers 204 (empty) for many PS5-only
+      // products; that is a missing detail pass, not a failure.
+      let detail = {};
+      try {
+        detail = await fetchExternalJson(
+          `https://store.playstation.com/store/api/chihiro/00_09_000/container/US/en/999/${encodeURIComponent(pick.id)}`,
+        );
+      } catch {
+        detail = {};
+      }
       const skus = Array.isArray(detail.skus) ? detail.skus : [];
       // Some products list a free upgrade/entitlement "Game" SKU next to
       // the purchasable one (Horizon Zero Dawn: Complete Edition); the
       // highest-priced Game SKU is the purchase price. True free-to-play
       // games only have free Game SKUs, so they stay 0.
+      // A zero-priced "Game" SKU gated by eligibilities is a game trial
+      // or PlayStation Plus claim, not a free game (Stellar Blade, Alan
+      // Wake 2); ignoring it lets the product-page price take over.
+      const purchasable = (entry) =>
+        Number.isFinite(entry?.price) && !(entry.price === 0 && (entry.eligibilities ?? []).length > 0);
       const gameSkus = skus
-        .filter((entry) => /^game$/i.test(cleanText(entry.name, 40)) && Number.isFinite(entry.price))
+        .filter((entry) => /^game$/i.test(cleanText(entry.name, 40)) && purchasable(entry))
         .sort((a, b) => b.price - a.price);
       const sku =
         gameSkus[0] ??
-        (detail.default_sku && !/demo|trial/i.test(cleanText(detail.default_sku.name, 40))
+        (detail.default_sku &&
+        purchasable(detail.default_sku) &&
+        !/demo|trial/i.test(cleanText(detail.default_sku.name, 40))
           ? detail.default_sku
           : undefined);
-      if (!sku || !Number.isFinite(sku.price)) {
+      let price = sku && Number.isFinite(sku.price) ? sku.price / 100 : undefined;
+      let page = null;
+      if (price === undefined) {
+        page = await psProductPage(pick.id).catch(() => null);
+        price = page?.price;
+      }
+      if (price === undefined) {
         skipped++;
-        console.warn(`    playstation "${title}" skipped: no purchasable Game SKU (demo/trial only)`);
+        console.warn(`    playstation-${consoleId} "${title}" skipped: no purchasable Game SKU (demo/trial only)`);
         continue;
       }
       seen.add(pick.id);
 
-      const price = sku.price / 100;
       const displayTitle = cleanText(detail.name ?? pick.name, 140)
         .replace(/[™®©]/g, "")
         .replace(/\s*\(?-?\s*PS4\s*&\s*PS5\)?$/i, "")
+        .replace(/\s+for\s+PS[45]$/i, "")
+        .replace(/\s*\(F2P\)$/i, "")
+        .replace(/\s+PS5 Version$/i, "")
         .replace(/\s+PS[45]$/i, "")
         .trim();
-      const crossGen = /PS4\s*&\s*PS5/i.test(detail.name ?? pick.name ?? "");
+      const entitlementIds = (pick.default_sku?.entitlements ?? []).map((entry) => entry?.id ?? "");
+      const crossGen =
+        /PS4\s*&\s*PS5/i.test(detail.name ?? pick.name ?? "") ||
+        (entitlementIds.some((id) => /-CUSA\d+_/.test(id)) &&
+          entitlementIds.some((id) => /-PPSA\d+_/.test(id)));
       const genres = (detail.metadata?.genre?.values ?? pick.metadata?.genre?.values ?? [])
         .map(psGenreLabel)
         .filter(Boolean);
       const story = psDescription(detail.long_desc, 1200) || undefined;
       const description =
         psDescription(detail.long_desc, 300) ||
-        `${genres[0] ?? "PS4"} game on the PlayStation Store${cleanText(detail.provider_name, 80) ? ` by ${cleanText(detail.provider_name, 80)}` : ""}.`;
+        page?.description ||
+        `${genres[0] ?? label} game on the PlayStation Store${cleanText(detail.provider_name ?? pick.provider_name, 80) ? ` by ${cleanText(detail.provider_name ?? pick.provider_name, 80)}` : ""}.`;
       const images = Array.isArray(detail.images) ? detail.images : pick.images ?? [];
       const cover =
         httpsOrUndefined(images.find((image) => image.type === 10)?.url) ??
-        httpsOrUndefined(images[0]?.url);
+        httpsOrUndefined(images[0]?.url) ??
+        page?.image;
       const screenshots = (Array.isArray(detail.mediaList?.screenshots) ? detail.mediaList.screenshots : [])
         .map((shot) => httpsOrUndefined(shot?.url))
         .filter(Boolean)
         .slice(0, 6);
-      const rating = Number.parseFloat(detail.star_rating?.score);
-      const ratingCount = Number.parseInt(detail.star_rating?.total, 10);
+      const rating = Number.parseFloat(detail.star_rating?.score) || page?.rating;
+      const ratingCount = Number.parseInt(detail.star_rating?.total, 10) || page?.ratingCount;
 
       items.push({
         id: pick.id,
         source: "playstation",
         kind: "game",
-        category: "ps4",
+        category: consoleId,
         title: displayTitle || title,
         ...(cleanText(detail.provider_name ?? pick.provider_name, 80)
           ? { owner: cleanText(detail.provider_name ?? pick.provider_name, 80) }
@@ -926,7 +1063,7 @@ async function collectPlayStation() {
         tags: [
           ...new Set(
             [
-              "ps4",
+              consoleId,
               price === 0 ? "free-to-play" : null,
               crossGen ? "ps4-ps5" : null,
               ...genres.map((genre) => slugify(genre)),
@@ -939,7 +1076,7 @@ async function collectPlayStation() {
           ? { rating, ratingText: `${rating}/5 on PlayStation Store` }
           : {}),
         ...(Number.isFinite(ratingCount) && ratingCount > 0 ? { ratingCount } : {}),
-        platforms: ["ps4"],
+        platforms: crossGen ? ["ps4", "ps5"] : [consoleId],
         ...(cover ? { icon: cover } : {}),
         ...(screenshots.length ? { screenshots } : cover ? { screenshots: [cover] } : {}),
         ...(isoOrUndefined(detail.release_date ?? pick.release_date)
@@ -948,21 +1085,20 @@ async function collectPlayStation() {
       });
     } catch (error) {
       skipped++;
-      console.warn(`    playstation "${title}" skipped: ${error.message}`);
+      console.warn(`    playstation-${consoleId} "${title}" skipped: ${error.message}`);
     }
     await sleep(250);
   }
   const free = items.filter((item) => item.price === 0).length;
-  process.stdout.write(`  playstation: ${items.length} PS4 games (${free} free, ${items.length - free} paid, ${skipped} skipped)\n`);
-  if (items.length === 0) throw new Error("PlayStation Store collection produced no games");
+  process.stdout.write(`  playstation-${consoleId}: ${items.length} ${label} games (${free} free, ${items.length - free} paid, ${skipped} skipped)\n`);
+  if (items.length === 0) throw new Error(`PlayStation Store ${label} collection produced no games`);
   return {
     items,
-    label: "official PS4 games (PlayStation Store)",
+    label: `official ${label} games (PlayStation Store)`,
     source: "https://store.playstation.com/store/api/chihiro/00_09_000 (tumbler search + container detail, US store)",
-    note: `Official PS4 games from the PlayStation Store US storefront (en-US, USD) via Sony's public chihiro API: a curated list of well-known titles, each verified as an exact-name Full Game/Bundle playable on PS4 (cross-gen PS4 & PS5 products included and tagged ps4-ps5). Cover art, genre, publisher, release date and the store star rating (rating, out of 5; ratingCount is the number of store ratings) are Sony's. price is the current USD price of the game's own SKU at collection time and may be a sale price; chihiro publishes no pre-sale price, so none is shown. Price 0 means free to download/play on the US store, not free of in-game purchases. Links go to each game's PlayStation Store page. This snapshot: ${free} free, ${items.length - free} paid.`,
+    note: `Official ${label} games from the PlayStation Store US storefront (en-US, USD) via Sony's public chihiro API: a curated list of well-known titles, each verified as an exact-name Full Game/Bundle playable on ${label} (cross-gen PS4 & PS5 products included and tagged ps4-ps5). Cover art, genre, publisher, release date and the store star rating (rating, out of 5; ratingCount is the number of store ratings) are Sony's. price is the current USD price of the game's own SKU at collection time and may be a sale price; chihiro publishes no pre-sale price, so none is shown.${isPs5 ? " PS5-only standard editions that chihiro lists without a SKU take their USD price and rating from the product page's JSON-LD block, matched by product id." : ""} Price 0 means free to download/play on the US store, not free of in-game purchases. Links go to each game's PlayStation Store page. This snapshot: ${free} free, ${items.length - free} paid.`,
   };
 }
-
 /* Android games — F-Droid's public repo index, no key. The index is a bulk
  * file (~80MB with every app's metadata); it is filtered down to game
  * categories here and never committed. A curated set of well-known open
@@ -1699,7 +1835,8 @@ const EXTERNAL_SOURCES = [
     }),
   },
   { key: "steam", file: "games-steam.json", collect: collectSteam },
-  { key: "playstation", file: "ps4-games.json", collect: collectPlayStation },
+  { key: "playstation", file: "ps4-games.json", collect: () => collectPlayStation("ps4") },
+  { key: "playstation-ps5", file: "ps5-games.json", collect: () => collectPlayStation("ps5") },
   { key: "android", file: "games-android.json", collect: collectAndroid },
   { key: "ios", file: "games-ios.json", collect: collectIos },
   { key: "gog", file: "games-gog.json", collect: collectGog },
