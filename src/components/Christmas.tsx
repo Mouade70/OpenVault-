@@ -17,6 +17,15 @@ export type SnowLevel = "light" | "medium" | "heavy";
 
 export interface ChristmasPrefs {
   enabled: boolean;
+  /**
+   * True only when the visitor explicitly toggled Decorations in the
+   * snowflake menu. Without it, `enabled` is just the seasonal default
+   * that got persisted on an earlier visit (the shell saves prefs on
+   * mount), so it must follow the season instead of locking decorations
+   * off all December because of a November visit — or on all February
+   * because of a December one.
+   */
+  enabledByUser?: boolean;
   garland: boolean;
   lights: boolean;
   snow: boolean;
@@ -53,7 +62,15 @@ const DEFAULTS: ChristmasPrefs = {
 export function loadChristmasPrefs(): ChristmasPrefs {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
-    if (raw) return { ...DEFAULTS, ...(JSON.parse(raw) as Partial<ChristmasPrefs>) };
+    if (raw) {
+      const prefs = { ...DEFAULTS, ...(JSON.parse(raw) as Partial<ChristmasPrefs>) };
+      // Stored prefs from before the marker existed (including the old live
+      // build) have no enabledByUser: their `enabled` may be an auto-saved
+      // out-of-season default rather than a choice, so re-derive it from
+      // the season. An explicit toggle sets the marker and is respected.
+      if (!prefs.enabledByUser) prefs.enabled = inSeason();
+      return prefs;
+    }
   } catch {
     /* ignore */
   }
@@ -665,7 +682,14 @@ export function FestiveMenu({
     };
   }, [open]);
 
-  const update = (patch: Partial<ChristmasPrefs>) => onChange({ ...prefs, ...patch });
+  const update = (patch: Partial<ChristmasPrefs>) =>
+    onChange({
+      ...prefs,
+      ...patch,
+      // Only an explicit Decorations toggle counts as a user choice that
+      // overrides the seasonal default (see loadChristmasPrefs).
+      ...("enabled" in patch ? { enabledByUser: true } : null),
+    });
 
   return (
     <div className="festive-menu" ref={ref}>
@@ -777,7 +801,10 @@ export function FestiveMenu({
 const SNOW_GROUND_KEY = "openvault:snow-ground";
 const SNOW_COLS = 72;
 const SNOWMAN_MAX_STAGE = 5;
-const SNOWMAN_COST = 0.16;
+// Low enough that a fresh visitor (starting level 0.4) can roll the first
+// three stages straight away; at 0.16 the second Build tap always failed
+// with "not enough snow", which read as the button being broken.
+const SNOWMAN_COST = 0.11;
 
 interface SnowGroundState {
   /** 0..1 — how full the ground bar is (1 = height limit reached). */
@@ -804,7 +831,7 @@ function defaultDrifts(): number[] {
 
 function loadSnowGround(): SnowGroundState {
   const fallback: SnowGroundState = {
-    level: 0.3,
+    level: 0.4,
     drifts: defaultDrifts(),
     stage: 0,
     x: 0.14,
@@ -1043,7 +1070,7 @@ function SnowGround({ level }: { level: SnowLevel }) {
   };
 
   const melt = () =>
-    setState((s) => ({ ...s, stage: 0, level: 0.34, drifts: defaultDrifts(), hintSeen: true }));
+    setState((s) => ({ ...s, stage: 0, level: 0.4, drifts: defaultDrifts(), hintSeen: true }));
 
   /* Dragging across the snow piles it up; pushing down flattens it. */
   const dragRef = useRef<{ id: number; lastX: number; lastY: number; moved: boolean } | null>(null);
