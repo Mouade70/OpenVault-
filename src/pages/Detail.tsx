@@ -26,7 +26,7 @@ import {
 } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { ErrorState, LoadingGrid } from "../components/States";
-import { formatPrice, KIND_META, PriceRow, priced, ResourceCard, savingsPercent, sourceLabel, SourceBadge } from "../components/ResourceCard";
+import { formatPrice, KIND_META, DownloadRow, PriceRow, priced, ResourceCard, savingsPercent, sourceLabel, SourceBadge } from "../components/ResourceCard";
 import { AppIcon } from "../components/AppIcon";
 import { categoryById } from "../data/categories";
 import { useData } from "../data/DataContext";
@@ -152,6 +152,11 @@ export function DetailPage({ source, id }: { source: string; id: string }) {
   if (resource.license) stats.push({ label: "License", value: resource.license });
   if (resource.updated) stats.push({ label: "Last updated", value: relativeTime(resource.updated) });
   if (resource.created) stats.push({ label: "Created", value: relativeTime(resource.created) });
+  if (resource.ratingText) stats.push({ label: "Rating", value: resource.ratingText });
+  else if (typeof resource.rating === "number") stats.push({ label: "Rating", value: String(resource.rating) });
+  if (typeof resource.metacritic === "number") stats.push({ label: "Metacritic", value: String(resource.metacritic) });
+  if (resource.version) stats.push({ label: "Version", value: resource.version });
+  if (resource.firmware) stats.push({ label: "Firmware", value: resource.firmware });
 
   return (
     <div className="container page">
@@ -202,7 +207,29 @@ export function DetailPage({ source, id }: { source: string; id: string }) {
 
           <div style={{ marginTop: 12 }}>
             <PriceRow resource={resource} showRating />
+            <DownloadRow resource={resource} />
           </div>
+
+          {resource.story && resource.story !== resource.description && (
+            <section style={{ marginTop: 20 }}>
+              <h2 className="aside-title">Story / overview</h2>
+              <p className="detail-desc">{resource.story}</p>
+            </section>
+          )}
+
+          {resource.requirements && (
+            <section style={{ marginTop: 16 }}>
+              <h2 className="aside-title">System requirements</h2>
+              <p className="small muted" style={{ whiteSpace: "pre-line" }}>
+                {typeof resource.requirements === "string"
+                  ? resource.requirements
+                  : Object.entries(resource.requirements)
+                      .filter(([, v]) => v)
+                      .map(([k, v]) => `${k}: ${v}`)
+                      .join("\n")}
+              </p>
+            </section>
+          )}
 
           {resource.tags.length > 0 && (
             <div className="row" style={{ marginTop: 16 }}>
