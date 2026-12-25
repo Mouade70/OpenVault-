@@ -1,40 +1,80 @@
-# OpenVault V3
+<div align="center">
 
-An open-source discovery platform for developers, AI builders, researchers and security learners. One
-search box for GitHub repositories, Hugging Face models, datasets and Spaces, prompts, agent skills,
-developer tools, scripts, apps and ethical security projects.
+<img src="docs/banner.svg" alt="OpenVault — Discover. Explore. Build." width="100%" />
 
-Static site. No database, no server runtime, no accounts, no paid services, no API secrets in the
-browser.
+# OpenVault
 
-- **Frontend:** React 19 + TypeScript + Vite 7, Fuse.js fuzzy search, Framer Motion, Lucide icons, one
-  hand-written CSS design system (iOS-inspired liquid glass, light-first, dark theme, RTL).
-- **Data:** JSON snapshots in `public/data/`, refreshed by GitHub Actions from public APIs.
-- **Hosting:** GitHub Pages with hash routing. PWA offline shell via `public/sw.js`.
+**One search box for GitHub repositories, Hugging Face models, prompts, agent skills, apps and tools.**
+
+An open-source discovery platform for developers, AI builders, researchers and security learners.
+Static site. No database, no server runtime, no accounts, no paid services, no API secrets in the browser.
+
+[![License: MIT](https://img.shields.io/badge/license-MIT-0d9488.svg)](LICENSE)
+[![React 19](https://img.shields.io/badge/React-19-0b1220.svg?logo=react&logoColor=61dafb)](https://react.dev)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.9-0b1220.svg?logo=typescript&logoColor=3178c6)](https://www.typescriptlang.org)
+[![Vite 7](https://img.shields.io/badge/Vite-7-0b1220.svg?logo=vite&logoColor=646cff)](https://vite.dev)
+[![PWA](https://img.shields.io/badge/PWA-offline--ready-0d9488.svg)](#pwa)
+[![i18n](https://img.shields.io/badge/i18n-EN%20%C2%B7%20FR%20%C2%B7%20Arabic-0b1220.svg)](#features)
+[![Open Source](https://img.shields.io/badge/open-source-0d9488.svg)](#contributing)
+
+[Features](#features) · [Screenshots](#screenshots) · [How it works](#how-it-works) · [Quick start](#quick-start) · [Data pipeline](#data-pipeline) · [Roadmap](#roadmap) · [Contributing](#contributing)
+
+</div>
 
 ---
 
-## Quick start
+## Why OpenVault?
 
-```bash
-npm install
-npm run dev          # http://localhost:5173
-```
+Useful open-source work is scattered: repositories on GitHub, models and Spaces on Hugging Face,
+prompts in gists, agent skills in READMEs, apps across stores. OpenVault puts a single, fast,
+privacy-respecting search surface over all of it — and keeps working offline.
 
-```bash
-npm run typecheck    # tsc --noEmit
-npm run build        # typecheck + production build into dist/
-npm run preview      # serve the production build
-npm run validate     # validate every committed JSON snapshot
-npm run collect      # refresh snapshots (needs GITHUB_TOKEN for a useful rate limit)
-npm run linkcheck    # write public/data/health.json (reachability only)
-```
+- **Discover** — fuzzy local search over a curated index, plus explicit live GitHub / Hugging Face search.
+- **Explore** — AI capability areas, an app store of curated open-source apps, trending radar, alternatives to proprietary tools.
+- **Build** — save resources to a private local vault, compare candidates, copy prompts, and use twelve local utilities.
 
-Requires Node 20+ (developed on Node 26).
+No account is required, nothing you save leaves your browser, and every number shown is labelled
+with where it came from.
+
+---
+
+## Screenshots
+
+UI previews (illustrations of the shipped interface, liquid-glass design system):
+
+| Home / Search | AI Discovery | App Store | Personal Vault |
+| :---: | :---: | :---: | :---: |
+| <img src="docs/screenshots/home-search.svg" alt="OpenVault home and search UI preview" width="200" /> | <img src="docs/screenshots/ai-discovery.svg" alt="OpenVault AI discovery UI preview" width="200" /> | <img src="docs/screenshots/app-store.svg" alt="OpenVault app store UI preview" width="200" /> | <img src="docs/screenshots/vault.svg" alt="OpenVault personal vault UI preview" width="200" /> |
+
+---
+
+## Features
+
+| | Area | What it does |
+| :---: | --- | --- |
+| <img src="docs/icons/search.svg" width="22" alt="" /> | **Global search** | Fuse.js fuzzy search over 929 local records (weighted title / owner / description / tags), instant suggestions, Arabic-aware folding, recent queries, plus explicit live GitHub and Hugging Face search. |
+| <img src="docs/icons/sparkles.svg" width="22" alt="" /> | **AI Discovery** | 12 capability areas computed from the index, a model explorer with pipeline filters, and agent / MCP listings. |
+| <img src="docs/icons/store.svg" width="22" alt="" /> | **App Store** | 36 curated open-source apps with category and platform filters, licence metadata, and live releases on the detail page. |
+| <img src="docs/icons/vault.svg" width="22" alt="" /> | **Personal Vault** | Bookmarks, collections, private notes, personal tags, download and search history, JSON export and validating merge import — all in `localStorage`. |
+| <img src="docs/icons/trending.svg" width="22" alt="" /> | **Trending radar** | Daily / weekly / monthly star growth, shown only when two committed snapshots overlap; otherwise honestly labelled popularity. |
+| <img src="docs/icons/scale.svg" width="22" alt="" /> | **Compare & Alternatives** | Compare two or three resources on collected fields only, with shareable links; 19 curated proprietary → open-source alternative groups (30 alternatives). |
+| <img src="docs/icons/message.svg" width="22" alt="" /> | **Prompt workspace** | 14 original prompts with copy, private edited copies saved to the vault, and character / word / token estimates. No model is called. |
+| <img src="docs/icons/wrench.svg" width="22" alt="" /> | **Toolkit** | Twelve local utilities: hash (Web Crypto), Base64, URL, JSON, JWT decode, timestamps, UUID v4, line diff, case, slug, regex, colour. Everything runs locally. |
+| <img src="docs/icons/heart-pulse.svg" width="22" alt="" /> | **Health** | Link checks, archived flags, missing-licence list and duplicate-title review. Clearly not a safety audit. |
+| <img src="docs/icons/languages.svg" width="22" alt="" /> | **i18n + RTL** | English, French and Arabic with right-to-left layout and a persisted language choice. |
+| <img src="docs/icons/offline.svg" width="22" alt="" /> | **PWA offline** | Installable shell, offline badge, update notice, and cached data snapshots. |
+| <img src="docs/icons/shield.svg" width="22" alt="" /> | **Honest by design** | Metrics labelled with snapshot dates, missing values shown as `—`, growth and similarity labelled as calculated or curated. |
+
+Plus: a `Ctrl/⌘ K` command palette, download center with real release sizes (no fake progress bars),
+project intelligence with similar projects and plain-text README previews, light/dark themes, and
+accessibility built in (skip link, focus-visible rings, dialog focus trap, reduced-motion support).
 
 ---
 
 ## Routes
+
+Hash routing is used so the static site works on GitHub Pages without rewrites. Only `/` is
+independently indexable by search engines.
 
 | Route | Page |
 | --- | --- |
@@ -56,49 +96,176 @@ Requires Node 20+ (developed on Node 26).
 | `/r/:source/:id` | Detail: metadata, releases, README preview, note, tags, similar |
 | `/about`, `/submit`, `/privacy`, `/terms` | Static pages (English) |
 
-`/prompts` and `/ai` are the V3 workspaces; the older category listings for those two ids remain
-reachable through search. Hash routing means only `/` is independently indexable by search engines.
+---
+
+## How it works
+
+OpenVault is a **static site with a data pipeline**, not a server application:
+
+1. **Collect.** Scheduled GitHub Actions run Node scripts that query the public GitHub REST and
+   Hugging Face Hub APIs and normalise the results into JSON snapshots under `public/data/`.
+2. **Validate.** Every snapshot is shape-checked before it is committed. A failed or empty upstream
+   response never overwrites a valid file.
+3. **Serve.** The React app loads those committed snapshots — no database, no runtime API keys,
+   nothing to leak from the browser.
+4. **Search locally.** Fuse.js indexes the records in the browser for instant fuzzy search with
+   Arabic-aware text folding. Live GitHub / Hugging Face search is an explicit, separate action and
+   is anonymous and rate-limited; results fall back to the labelled snapshots.
+5. **Keep it personal, locally.** Bookmarks, collections, notes, tags and history live in
+   `localStorage` in your browser only. Export/import is a validated JSON file you control.
+6. **Stay available offline.** A service worker caches the app shell and data snapshots, so the
+   installed PWA opens and searches without a connection. Cross-origin API calls are never cached.
+
+### Architecture
+
+```mermaid
+flowchart LR
+    subgraph Sources["Public sources"]
+        GH["GitHub REST API"]
+        HF["Hugging Face Hub API"]
+    end
+    subgraph CI["GitHub Actions"]
+        COL["scripts/collect.mjs"]
+        VAL["scripts/validate.mjs"]
+        LNK["scripts/linkcheck.mjs"]
+    end
+    subgraph Repo["Repository"]
+        DATA["public/data/*.json snapshots"]
+    end
+    subgraph Browser["Browser (PWA)"]
+        APP["React 19 + TypeScript app"]
+        FUSE["Fuse.js local index"]
+        VAULT["Personal Vault (localStorage)"]
+        SW["Service worker cache"]
+    end
+    GH --> COL
+    HF --> COL
+    COL --> VAL --> DATA
+    LNK --> DATA
+    DATA --> APP
+    APP --> FUSE
+    APP --> VAULT
+    SW --- APP
+    APP -. "explicit live search (anonymous)" .-> GH
+    APP -. "explicit live search (anonymous)" .-> HF
+```
+
+### Diagnosis of a search, end to end
+
+```mermaid
+sequenceDiagram
+    participant U as User
+    participant App as OpenVault app
+    participant Snap as Committed snapshots
+    participant Live as GitHub / HF APIs
+    U->>App: Type a query
+    App->>Snap: Fuzzy match (Fuse.js, weighted fields)
+    Snap-->>App: Ranked local records + snapshot date
+    App-->>U: Instant results, labelled by source
+    U->>App: Request live results
+    App->>Live: Anonymous API search
+    alt Rate limited or offline
+        Live-->>App: Error / no response
+        App-->>U: Snapshot results with honest date label
+    else OK
+        Live-->>App: Fresh records
+        App-->>U: Live results, clearly marked
+    end
+```
 
 ---
 
-## Implemented features
+## Tech stack
 
-| Area | What actually works |
+| Layer | Choice |
 | --- | --- |
-| Global search | Fuse.js over 929 local records (weighted title/owner/description/tags), instant suggestions, Arabic-aware folding, recent queries, plus explicit live GitHub/HF search |
-| Command palette | `Ctrl/⌘ K` or `/`: fuzzy resources, page jumps, theme switch, recent searches, full search fallback |
-| AI Discovery | 12 capability tiles computed from the index, model explorer with pipeline filter, agent/MCP listings |
-| App Store | Platform and category filters, GitHub avatar icons with monogram fallback, licence and platform metadata, detail page with live releases |
-| Download Center | GitHub source ZIP, release assets with real sizes and counts, clone command copy, browser-only history (no fake progress bar) |
-| Project Intelligence | Similar projects from shared tags/category, plain-text README preview, archived and health signals |
-| Compare Center | Two or three records, only collected fields, differing values highlighted, shareable `?ids=` link |
-| Personal Vault | Bookmarks, collections (create/rename/delete), private notes, personal tags, download and search history, JSON export, validating merge import |
-| Alternatives | 19 curated groups / 30 alternatives, hand-checked, linked to the original project |
-| Toolkit | Hash (Web Crypto), Base64, URL, JSON, JWT decode, timestamps, UUID v4, line diff, case, slug, regex, colour. Everything local |
-| Prompt workspace | 14 original prompts, copy, private edited copy saved to the vault, character/word/token estimate. No model is called |
-| Trending radar | Daily/weekly/monthly growth **only** when two committed snapshots overlap; otherwise labelled popularity |
-| Health | CI link checker, archived flags, missing licence list, duplicate-title review table. Clearly not a safety audit |
-| i18n | English / French / Arabic with RTL, persisted choice, translated shell, home, actions and states |
-| Theme + PWA | Light/dark persistence, install prompt, offline badge, update notice, offline shell and data cache |
-| Accessibility | Skip link, focus-visible rings, labelled controls, dialog focus trap, keyboard palette, reduced-motion support |
+| Frontend | React 19, TypeScript, Vite 7 |
+| Search | Fuse.js (client-side fuzzy index) |
+| Motion / icons | Framer Motion, Lucide |
+| Design system | One hand-written CSS system: iOS-inspired liquid glass, light-first, dark theme, RTL |
+| Data | Committed JSON snapshots in `public/data/`, refreshed by GitHub Actions |
+| Hosting | GitHub Pages, hash routing, PWA offline shell |
+| Tooling | Node 20+ (developed on Node 26), `tsc --noEmit` typecheck |
+
+---
+
+## Quick start
+
+Clone the repository and install dependencies:
+
+```bash
+git clone https://github.com/Mouade70/OpenVault-.git
+cd OpenVault-
+```
+
+```bash
+npm install
+npm run dev          # http://localhost:5173
+```
+
+### Scripts
+
+| Script | What it does |
+| --- | --- |
+| `npm run dev` | Start the Vite dev server |
+| `npm run build` | Typecheck, then production build into `dist/` |
+| `npm run preview` | Serve the production build locally |
+| `npm run typecheck` | `tsc --noEmit` |
+| `npm run validate` | Validate every committed JSON snapshot |
+| `npm run collect` | Refresh snapshots (needs `GITHUB_TOKEN` for a useful rate limit) |
+| `npm run linkcheck` | Write `public/data/health.json` (reachability only) |
+
+Requires Node 20+.
+
+---
+
+## Project structure
+
+Layout of the application:
+
+```text
+openvault/
+├── .github/workflows/     # collect, health and deploy automation
+├── docs/                  # README banner, icons and UI previews
+├── public/
+│   ├── data/              # committed JSON snapshots (the index)
+│   ├── manifest.webmanifest
+│   └── sw.js              # PWA service worker
+├── scripts/
+│   ├── collect.mjs        # GitHub + Hugging Face → snapshots
+│   ├── validate.mjs       # snapshot contract validation
+│   └── linkcheck.mjs      # link reachability → health.json
+├── src/
+│   ├── components/        # cards, palette, layout, states
+│   ├── data/              # categories, site config, data context
+│   ├── i18n/              # EN / FR / AR + RTL
+│   ├── lib/               # search, providers, store, router, health
+│   ├── pages/             # one component per route
+│   ├── App.tsx
+│   └── main.tsx
+├── index.html
+├── package.json
+├── tsconfig.json
+└── vite.config.ts
+```
 
 ---
 
 ## Data pipeline
 
-`public/data/` holds the committed snapshots. Three scripts, all Node built-ins:
+Three scripts, all Node built-ins:
 
-1. **`scripts/collect.mjs`** — GitHub REST + Hugging Face Hub → normalized records.
-   - Never overwrites a valid file with an empty or invalid response (`validate()` filters first).
-   - Writes `starsDelta` only between two snapshots of the same repository.
-   - Appends one **`history.json`** star snapshot per day, capped at 90 days. No history is invented.
-2. **`scripts/validate.mjs`** — validates `items[]`, `groups[]`, `entries[]` and `snapshots[]` shapes,
-   URLs, kinds, sources, categories and platforms. Run in CI before committing.
-3. **`scripts/linkcheck.mjs`** — HEAD/GET each unique `https` URL, writes `health.json`. A run with
-   more than 50% failures keeps the previous file.
+1. **`scripts/collect.mjs`** — GitHub REST + Hugging Face Hub → normalized records. Never overwrites
+   a valid file with an empty or invalid response; writes `starsDelta` only between two snapshots of
+   the same repository; appends one `history.json` star snapshot per day, capped at 90 days. No
+   history is invented.
+2. **`scripts/validate.mjs`** — validates `items[]`, `groups[]`, `entries[]` and `snapshots[]`
+   shapes, URLs, kinds, sources, categories and platforms. Run in CI before committing.
+3. **`scripts/linkcheck.mjs`** — HEAD/GET each unique `https` URL and writes `health.json`. A run
+   with more than 50% failures keeps the previous file.
 
-Aux files (`alternatives.json`, `health.json`, `history.json`) are **not** part of the main resource
-index; they load through `loadAux()`.
+Auxiliary files (`alternatives.json`, `health.json`, `history.json`) are not part of the main
+resource index; they load through `loadAux()`.
 
 ### Workflows
 
@@ -108,49 +275,54 @@ index; they load through `loadAux()`.
 | `.github/workflows/health.yml` | weekly, manual | link check → validate → commit `health.json` |
 | `.github/workflows/deploy.yml` | push to `main`, manual | build with resolved base path → GitHub Pages |
 
-Secrets (Actions only, never in the bundle): `OPENVAULT_GITHUB_TOKEN`, `OPENVAULT_HF_TOKEN`.
+---
 
-> **Security note:** tokens pasted into a chat during development must be rotated. Commits made by the
-> built-in `GITHUB_TOKEN` do not trigger `deploy.yml`, so data changes appear on the next deploy run or
-> a manual dispatch.
+## Configuration
+
+| Setting | Where | Notes |
+| --- | --- | --- |
+| `OPENVAULT_GITHUB_TOKEN` | Actions secret | Collection rate limit. Never in the bundle. |
+| `OPENVAULT_HF_TOKEN` | Actions secret | Hugging Face collection. Never in the bundle. |
+| `BASE_PATH` | Build env | `/` for `<user>.github.io`, `/<repo>/` otherwise; resolved by `deploy.yml`. |
+| Canonical / OG domain | `index.html`, `public/sitemap.xml`, `public/robots.txt`, `src/data/site.ts` | Set before public launch; `repo` in `site.ts` enables the issue-based submit flow. |
+
+> **Security note:** tokens pasted into a chat during development must be rotated. Commits made by
+> the built-in `GITHUB_TOKEN` do not trigger `deploy.yml`, so data changes appear on the next deploy
+> run or a manual dispatch.
 
 ---
 
 ## PWA
 
-- `public/manifest.webmanifest` — standalone display, scope and start URL relative to the deploy base.
+- `public/manifest.webmanifest` — standalone display; scope and start URL relative to the deploy base.
 - `public/sw.js` — navigation network-first with cached shell, same-origin assets cache-first, data
   network-first with snapshot fallback. Cross-origin API calls are never cached.
-- Registration happens **only in production builds** (`main.tsx`); the dev server is never shadowed by
-  a stale worker.
+- Registration happens only in production builds; the dev server is never shadowed by a stale worker.
 - Icons are SVG (`any maskable`). Raster 192/512 PNGs are deferred; some older installers prefer them.
 
 ---
 
-## Security and honesty rules enforced in code
+## Privacy and security
 
-- All external links use `rel="noopener noreferrer"`.
-- README and prompt content is decoded to **plain text** and rendered in `<pre>` — never injected as HTML.
-- Downloads are ordinary links/windows started by the user; nothing auto-executes, nothing is mirrored.
-- Checksums are shown only when a publisher provides them; OpenVault does not compute or vouch for them.
-- Metrics come from committed API snapshots and are labelled with their date. Missing values render as
-  `—`, never as zero.
-- Growth, similarity, alternatives and duplicate grouping are labelled as calculated or curated rather
-  than upstream facts.
+- **No accounts, no tracking backend, no secrets in the browser.** Collection tokens exist only as
+  GitHub Actions secrets.
 - Vault data stays in `localStorage`. Import validates the `app: "openvault"` marker and sanitises URLs.
+- All external links use `rel="noopener noreferrer"`.
+- README and prompt content is decoded to plain text and rendered in `<pre>` — never injected as HTML.
+- Downloads are ordinary user-started links; nothing auto-executes and nothing is mirrored.
+- Checksums are shown only when a publisher provides them; OpenVault does not vouch for them.
+- Health data is reachability at one moment, not a safety audit or endorsement.
 
 ---
 
 ## Deployment
 
-1. Push the repository to GitHub. `deploy.yml` resolves `BASE_PATH` automatically: `/` for
-   `<user>.github.io`, `/<repo>/` otherwise.
+1. Push the repository to GitHub. `deploy.yml` resolves `BASE_PATH` automatically.
 2. Settings → Pages → Source: **GitHub Actions**.
 3. Add `OPENVAULT_GITHUB_TOKEN` and `OPENVAULT_HF_TOKEN` repository secrets.
-4. Set your domain in `index.html` (canonical/OG), `public/sitemap.xml`, `public/robots.txt` and
-   `src/data/site.ts` (`repo` enables the issue-based submit flow).
-5. Optional: run **Collect resource data** and **Check resource links** once manually to populate
-   `history.json` (needs two days for growth) and `health.json`.
+4. Set your domain in `index.html`, `public/sitemap.xml`, `public/robots.txt` and `src/data/site.ts`.
+5. Optionally run **Collect resource data** and **Check resource links** once manually to populate
+   `history.json` (growth needs two days) and `health.json`.
 
 Local subpath check:
 
@@ -160,21 +332,22 @@ BASE_PATH=/openvault/ npm run build
 
 ---
 
-## Implemented vs deferred
+## Roadmap
 
-**Implemented:** discovery, search, live source explorers, AI hub, store, downloads, compare,
+**Shipped (V3):** discovery, search, live source explorers, AI hub, store, downloads, compare,
 alternatives, prompts, toolkit, vault, health, trending growth, detail intelligence, command palette,
 i18n with RTL, theme, PWA shell, three workflows, strict validation.
 
-**Deferred (deliberately):**
+**Next:**
 
-- Locale-prefixed routes (`/fr/…`); language is a stored preference, not a URL.
 - Raster PWA icons (192/512 PNG) and a maskable safe-zone asset.
-- Media/asset download progress — the browser owns transfers; showing a percentage would be fabricated.
-- Per-app release prefetch on the Store grid (detail pages fetch releases on demand to respect rate limits).
-- Server-side full-text search; hash routing also caps SEO to the root document.
-- A UI end-to-end test suite; `validate` covers the data contract, `tsc` covers types.
-- Full content management for static prose; those pages remain English by design.
+- Route-level code splitting (bundle is ~600 kB raw, ~190 kB gzip, mostly React + Framer Motion).
+- Locale-prefixed routes (`/fr/…`) instead of a stored preference only.
+- Per-app release prefetch on the Store grid, within rate limits.
+- A UI end-to-end test suite alongside `validate` and `tsc`.
+
+**Deliberately not planned:** fabricated download progress, server-side accounts, or presenting
+calculated metrics as upstream facts.
 
 ---
 
@@ -183,12 +356,34 @@ i18n with RTL, theme, PWA shell, three workflows, strict validation.
 - Live GitHub/HF calls are anonymous and rate-limited; the UI falls back to committed snapshots and
   labels older numbers with the snapshot date.
 - `history.json` only becomes meaningful after two daily collection runs.
-- `health.json` records reachability at one moment. Redirects, bot walls and transient 5xx responses can
-  mark a healthy page as failed; the page says so.
-- The JS bundle is ~600 kB raw (~190 kB gzip), dominated by React and Framer Motion. Route-level code
-  splitting is a reasonable next step.
+- `health.json` records reachability at one moment; redirects, bot walls and transient 5xx responses
+  can mark a healthy page as failed, and the page says so.
+- Hash routing caps SEO to the root document.
 
 ---
 
+## Contributing
+
+Contributions are welcome — curated resources, translations, accessibility fixes and data-quality
+improvements especially.
+
+1. Fork the repository and create a feature branch.
+2. Keep changes honest: label calculated or curated data, never invent metrics or history.
+3. Run `npm run typecheck` and `npm run validate` before opening a pull request.
+4. Describe what changed and how you verified it.
+
+Please do not commit tokens, personal data, or binaries of third-party projects.
+
+---
+
+## Author
+
+Built by **[Mouade70](https://github.com/Mouade70)** — a student developer building real, working,
+open-source products.
+
+## License
+
+[MIT](LICENSE) © 2026 OpenVault contributors.
+
 Metadata belongs to the original authors and projects. OpenVault does not host or redistribute
-binaries, and nothing here is a security endorsement. See `LICENSE`.
+binaries, and nothing here is a security endorsement.
