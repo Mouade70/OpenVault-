@@ -17,6 +17,7 @@ import {
   HeartPulse,
   History,
   Home,
+  Joystick,
   Languages,
   Layers,
   LibraryBig,
@@ -87,6 +88,7 @@ const SIDEBAR: { title: string; items: NavItem[] }[] = [
     items: [
       { to: "/store", key: "nav.store", icon: Store },
       { to: "/games", key: "nav.games", icon: Gamepad2 },
+      { to: "/ps4", key: "nav.ps4", icon: Joystick },
       { to: "/prompts", key: "nav.prompts", icon: FileText },
       { to: "/skills", key: "nav.categories", icon: Layers },
       { to: "/alternatives", key: "nav.alternatives", icon: Repeat },
