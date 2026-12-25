@@ -34,7 +34,7 @@ const SOURCES = [
   { id: "steam", label: "Steam" },
   { id: "gog", label: "GOG" },
   { id: "apple", label: "iOS App Store" },
-  { id: "playstation", label: "PS4" },
+  { id: "playstation", label: "PlayStation" },
 ] as const;
 
 const PLATFORMS = [
@@ -43,14 +43,20 @@ const PLATFORMS = [
   { id: "android", label: "Android" },
   { id: "ios", label: "iOS" },
   { id: "ps4", label: "PS4" },
+  { id: "ps5", label: "PS5" },
 ] as const;
 type PlatformFilter = (typeof PLATFORMS)[number]["id"];
-function gamePlatform(g: Resource): PlatformFilter {
+function matchesPlatform(g: Resource, platform: PlatformFilter): boolean {
   const pl = (g.platforms ?? []) as string[];
-  if (pl.includes("ps4")) return "ps4";
-  if (pl.includes("ios")) return "ios";
-  if (pl.includes("android")) return "android";
-  return "pc";
+  switch (platform) {
+    case "all":
+      return true;
+    case "pc":
+      return !pl.some((entry) => ["ps4", "ps5", "ios", "android"].includes(entry));
+    default:
+      // Cross-gen PlayStation titles carry both ps4 and ps5.
+      return pl.includes(platform);
+  }
 }
 
 type SourceFilter = (typeof SOURCES)[number]["id"];
@@ -154,7 +160,7 @@ export function GamesPage() {
   const filtered = useMemo(() => {
     let list = query.trim() ? searchWithin(games, query, 400) : [...games];
     if (source !== "all") list = list.filter((game) => (game.source as string) === source);
-    if (platform !== "all") list = list.filter((game) => gamePlatform(game) === platform);
+    if (platform !== "all") list = list.filter((game) => matchesPlatform(game, platform));
     if (price === "free") list = list.filter(isFreeResource);
     if (price === "sale") list = list.filter(isOnSale);
     const priceOf = (game: Resource) => priced(game).price ?? Number.POSITIVE_INFINITY;
@@ -197,8 +203,19 @@ export function GamesPage() {
         <h1 className="h1">{t("nav.games")}</h1>
         <p className="lede">
           {games.length} games: open-source titles from Flathub and F-Droid, indie games from itch.io,
-          free-to-play picks from FreeToGame, Steam and GOG titles with ratings and story, official PS4 games with prices, Android games from F-Droid, iOS chart games from the App Store, and current store deals via CheapShark. OpenVault links to the
+          free-to-play picks from FreeToGame, Steam and GOG titles with ratings and story, official PS4 and PS5 games with prices, Android games from F-Droid, iOS chart games from the App Store, and current store deals via CheapShark. OpenVault links to the
           source; it never redistributes packages or sells games.
+        </p>
+        <p className="small">
+          Console hubs:{" "}
+          <a href={href("/ps4")} style={{ textDecoration: "underline" }}>
+            PS4
+          </a>{" "}
+          ·{" "}
+          <a href={href("/ps5")} style={{ textDecoration: "underline" }}>
+            PS5
+          </a>{" "}
+          — official games, free-to-play picks and legitimate homebrew.
         </p>
       </div>
 
