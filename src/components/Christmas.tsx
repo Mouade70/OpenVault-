@@ -21,9 +21,14 @@ export interface ChristmasPrefs {
   snow: boolean;
   snowLevel: SnowLevel;
   banner: boolean;
+  /** Decorated tree in the homepage hero. */
+  tree: boolean;
 }
 
 const STORAGE_KEY = "openvault:christmas-decor";
+
+/** Fired on window whenever prefs are saved, so other components (Home) can react live. */
+export const CHRISTMAS_PREFS_EVENT = "openvault:christmas-prefs";
 
 function inSeason(date = new Date()): boolean {
   const month = date.getMonth(); // 0-based
@@ -38,6 +43,7 @@ const DEFAULTS: ChristmasPrefs = {
   snow: true,
   snowLevel: "medium",
   banner: true,
+  tree: true,
 };
 
 export function loadChristmasPrefs(): ChristmasPrefs {
@@ -56,6 +62,27 @@ export function saveChristmasPrefs(prefs: ChristmasPrefs): void {
   } catch {
     /* ignore */
   }
+  window.dispatchEvent(new CustomEvent(CHRISTMAS_PREFS_EVENT, { detail: prefs }));
+}
+
+/** Read prefs and stay in sync with the header FestiveMenu (same tab) and other tabs. */
+export function useChristmasPrefs(): ChristmasPrefs {
+  const [prefs, setPrefs] = useState<ChristmasPrefs>(() => loadChristmasPrefs());
+  useEffect(() => {
+    const reload = () => setPrefs(loadChristmasPrefs());
+    const onCustom = (event: Event) => {
+      const detail = (event as CustomEvent<ChristmasPrefs>).detail;
+      if (detail) setPrefs({ ...loadChristmasPrefs(), ...detail });
+      else reload();
+    };
+    window.addEventListener(CHRISTMAS_PREFS_EVENT, onCustom);
+    window.addEventListener("storage", reload);
+    return () => {
+      window.removeEventListener(CHRISTMAS_PREFS_EVENT, onCustom);
+      window.removeEventListener("storage", reload);
+    };
+  }, []);
+  return prefs;
 }
 
 function SnowflakeGlyph({ size }: { size: number }) {
@@ -211,6 +238,16 @@ function Garland({ showLights }: { showLights: boolean }) {
                 strokeDasharray="3 9"
                 opacity="0.45"
               />
+              {/* snow dusting settled on top of the swag */}
+              <path
+                d={`M ${start + 14} 1 Q ${mid} 19 ${end - 14} 1`}
+                fill="none"
+                stroke="#f8fafc"
+                strokeWidth="2.4"
+                strokeLinecap="round"
+                strokeDasharray="1 14"
+                opacity="0.75"
+              />
             </g>
           );
         })}
@@ -281,6 +318,7 @@ function Snowfall({ level }: { level: SnowLevel }) {
         duration: 9 + (index % 7) * 2.1,
         delay: -((index * 1.45) % 14),
         opacity: 0.35 + (index % 5) * 0.11,
+        sway: 14 + (index % 4) * 9,
       })),
     [count],
   );
@@ -299,12 +337,227 @@ function Snowfall({ level }: { level: SnowLevel }) {
               "--snow-size": `${flake.size}px`,
               "--snow-duration": `${flake.duration}s`,
               "--snow-opacity": String(flake.opacity),
+              "--snow-sway": `${flake.sway}px`,
             } as CSSProperties
           }
         >
           <SnowflakeGlyph size={flake.size} />
         </span>
       ))}
+    </div>
+  );
+}
+
+const TREE_ORNAMENTS: { x: number; y: number; r: number; fill: string; delay: number }[] = [
+  { x: 150, y: 96, r: 7, fill: "url(#treeBallRed)", delay: 0 },
+  { x: 196, y: 108, r: 6, fill: "url(#treeBallGold)", delay: 0.6 },
+  { x: 170, y: 128, r: 5.5, fill: "url(#treeBallBlue)", delay: 1.1 },
+  { x: 122, y: 158, r: 7.5, fill: "url(#treeBallGold)", delay: 0.3 },
+  { x: 176, y: 166, r: 6.5, fill: "url(#treeBallRed)", delay: 0.9 },
+  { x: 222, y: 156, r: 7, fill: "url(#treeBallBlue)", delay: 1.5 },
+  { x: 98, y: 222, r: 8, fill: "url(#treeBallRed)", delay: 0.5 },
+  { x: 152, y: 232, r: 7, fill: "url(#treeBallGold)", delay: 1.2 },
+  { x: 206, y: 226, r: 8, fill: "url(#treeBallRed)", delay: 0.1 },
+  { x: 244, y: 216, r: 6.5, fill: "url(#treeBallGold)", delay: 1.7 },
+  { x: 76, y: 286, r: 8.5, fill: "url(#treeBallGold)", delay: 0.8 },
+  { x: 132, y: 296, r: 7.5, fill: "url(#treeBallBlue)", delay: 1.4 },
+  { x: 190, y: 292, r: 8.5, fill: "url(#treeBallRed)", delay: 0.4 },
+  { x: 248, y: 284, r: 7.5, fill: "url(#treeBallBlue)", delay: 1.0 },
+];
+
+const TREE_LIGHTS: { x: number; y: number; fill: string; delay: number }[] = [
+  { x: 138, y: 112, fill: "#ffd166", delay: 0 },
+  { x: 170, y: 104, fill: "#ff5c5c", delay: 0.5 },
+  { x: 204, y: 124, fill: "#38d9a9", delay: 1 },
+  { x: 112, y: 178, fill: "#74c0fc", delay: 0.3 },
+  { x: 150, y: 188, fill: "#ffd166", delay: 1.3 },
+  { x: 196, y: 186, fill: "#ff5c5c", delay: 0.8 },
+  { x: 236, y: 172, fill: "#ffd166", delay: 1.6 },
+  { x: 84, y: 246, fill: "#38d9a9", delay: 0.6 },
+  { x: 128, y: 256, fill: "#ff5c5c", delay: 1.1 },
+  { x: 176, y: 254, fill: "#74c0fc", delay: 0.2 },
+  { x: 224, y: 248, fill: "#ffd166", delay: 1.5 },
+  { x: 262, y: 234, fill: "#ff5c5c", delay: 0.9 },
+  { x: 62, y: 306, fill: "#ffd166", delay: 1.2 },
+  { x: 108, y: 314, fill: "#74c0fc", delay: 0.4 },
+  { x: 162, y: 316, fill: "#38d9a9", delay: 1.7 },
+  { x: 218, y: 310, fill: "#ff5c5c", delay: 0.7 },
+  { x: 270, y: 300, fill: "#ffd166", delay: 1.4 },
+];
+
+/**
+ * Refined SVG Christmas tree for the homepage hero: four layered pine
+ * tiers with scalloped branch edges, snow caps, gold garland swags,
+ * baubles, twinkling string lights, a gold star, gifts and snow ground.
+ * Purely decorative; animation is disabled under prefers-reduced-motion
+ * in styles.css.
+ */
+export function ChristmasTree({ className = "" }: { className?: string }) {
+  return (
+    <div className={`xmas-tree ${className}`.trim()} role="img" aria-label="Decorated Christmas tree">
+      <svg viewBox="0 0 340 400" aria-hidden="true" focusable="false">
+        <defs>
+          <linearGradient id="treePineTop" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="#1f7a44" />
+            <stop offset="100%" stopColor="#14532d" />
+          </linearGradient>
+          <linearGradient id="treePineMid" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="#1a6b3c" />
+            <stop offset="100%" stopColor="#0f3d21" />
+          </linearGradient>
+          <linearGradient id="treePineLow" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="#166534" />
+            <stop offset="100%" stopColor="#0a2e19" />
+          </linearGradient>
+          <linearGradient id="treeTrunk" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stopColor="#5b3a1e" />
+            <stop offset="50%" stopColor="#7c4a24" />
+            <stop offset="100%" stopColor="#4a2d16" />
+          </linearGradient>
+          <linearGradient id="treeGold" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="#fef08a" />
+            <stop offset="55%" stopColor="#eab308" />
+            <stop offset="100%" stopColor="#a16207" />
+          </linearGradient>
+          <radialGradient id="treeStarHalo" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stopColor="#fde68a" stopOpacity="0.55" />
+            <stop offset="100%" stopColor="#fde68a" stopOpacity="0" />
+          </radialGradient>
+          <radialGradient id="treeBallRed" cx="35%" cy="30%" r="72%">
+            <stop offset="0%" stopColor="#ff6b6b" />
+            <stop offset="55%" stopColor="#dc2626" />
+            <stop offset="100%" stopColor="#7f1d1d" />
+          </radialGradient>
+          <radialGradient id="treeBallGold" cx="35%" cy="30%" r="72%">
+            <stop offset="0%" stopColor="#fef08a" />
+            <stop offset="55%" stopColor="#eab308" />
+            <stop offset="100%" stopColor="#854d0e" />
+          </radialGradient>
+          <radialGradient id="treeBallBlue" cx="35%" cy="30%" r="72%">
+            <stop offset="0%" stopColor="#7dd3fc" />
+            <stop offset="55%" stopColor="#0284c7" />
+            <stop offset="100%" stopColor="#0c4a6e" />
+          </radialGradient>
+          <linearGradient id="treeSnow" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="#ffffff" />
+            <stop offset="100%" stopColor="#dbeafe" />
+          </linearGradient>
+        </defs>
+
+        {/* snow ground */}
+        <ellipse cx="170" cy="364" rx="152" ry="24" fill="url(#treeSnow)" opacity="0.95" />
+        <ellipse cx="96" cy="356" rx="58" ry="13" fill="#ffffff" opacity="0.85" />
+        <ellipse cx="248" cy="358" rx="64" ry="14" fill="#ffffff" opacity="0.8" />
+
+        {/* trunk */}
+        <rect x="157" y="306" width="26" height="42" rx="5" fill="url(#treeTrunk)" />
+        <path d="M164 312v30M176 312v30" stroke="#3f2812" strokeWidth="2" strokeLinecap="round" opacity="0.55" />
+
+        {/* layered pine tiers, widest first */}
+        <path
+          d="M170 204 C126 250 84 282 38 310 Q66 298 88 316 Q110 300 132 318 Q152 302 170 320 Q188 302 208 318 Q230 300 252 316 Q274 298 302 310 C256 282 214 250 170 204 Z"
+          fill="url(#treePineLow)"
+        />
+        <path
+          d="M170 148 C134 190 100 220 62 248 Q86 238 104 254 Q122 240 140 256 Q156 242 170 258 Q184 242 200 256 Q218 240 236 254 Q254 238 278 248 C240 220 206 190 170 148 Z"
+          fill="url(#treePineMid)"
+        />
+        <path
+          d="M170 96 C142 132 116 158 88 182 Q108 174 122 188 Q136 176 150 190 Q162 178 170 192 Q180 178 192 190 Q206 176 220 188 Q234 174 252 182 C224 158 198 132 170 96 Z"
+          fill="url(#treePineMid)"
+        />
+        <path
+          d="M170 48 C150 78 132 102 112 124 Q128 118 138 128 Q150 118 160 130 Q170 120 180 130 Q192 118 202 128 Q214 118 228 124 C208 102 190 78 170 48 Z"
+          fill="url(#treePineTop)"
+        />
+
+        {/* branch needle texture */}
+        <g stroke="#22c55e" strokeWidth="2" strokeLinecap="round" opacity="0.28" fill="none">
+          <path d="M146 92l-12 12M194 92l12 12M128 142l-14 13M214 142l14 13" />
+          <path d="M106 204l-16 14M236 204l16 14M82 268l-18 15M260 268l18 15" />
+          <path d="M150 272l-13 13M194 272l13 13M150 210l-12 12M192 210l12 12" />
+        </g>
+        <g stroke="#052e16" strokeWidth="2" strokeLinecap="round" opacity="0.35" fill="none">
+          <path d="M158 118l-10 10M184 118l10 10M138 176l-12 11M204 176l12 11" />
+          <path d="M116 240l-14 12M226 240l14 12M104 300l-15 12M238 300l15 12" />
+        </g>
+
+        {/* snow caps on branch edges */}
+        <g stroke="#f8fafc" strokeWidth="3" strokeLinecap="round" fill="none" opacity="0.5">
+          <path d="M124 116 Q146 96 166 66" />
+          <path d="M216 116 Q196 94 178 68" />
+          <path d="M100 172 Q128 146 156 112" />
+          <path d="M242 172 Q214 146 186 114" />
+          <path d="M76 238 Q112 208 146 168" />
+          <path d="M266 238 Q230 208 196 170" />
+          <path d="M54 300 Q96 268 134 228" />
+          <path d="M288 300 Q246 268 208 230" />
+        </g>
+
+        {/* gold garland swags */}
+        <g stroke="#d4af37" strokeWidth="2.2" fill="none" opacity="0.85" strokeLinecap="round">
+          <path d="M126 110 Q170 138 214 110" />
+          <path d="M102 168 Q170 204 238 168" />
+          <path d="M74 234 Q170 276 266 234" />
+          <path d="M50 296 Q170 342 290 296" />
+        </g>
+
+        {/* baubles */}
+        {TREE_ORNAMENTS.map((ornament) => (
+          <g key={`${ornament.x}-${ornament.y}`}>
+            <rect x={ornament.x - 2.4} y={ornament.y - ornament.r - 3.4} width="4.8" height="3.6" rx="1" fill="url(#treeGold)" />
+            <circle cx={ornament.x} cy={ornament.y} r={ornament.r} fill={ornament.fill} stroke="rgba(0,0,0,0.22)" strokeWidth="0.6" />
+            <ellipse
+              cx={ornament.x - ornament.r * 0.34}
+              cy={ornament.y - ornament.r * 0.38}
+              rx={ornament.r * 0.3}
+              ry={ornament.r * 0.18}
+              transform={`rotate(-28 ${ornament.x - ornament.r * 0.34} ${ornament.y - ornament.r * 0.38})`}
+              fill="#ffffff"
+              opacity="0.7"
+            />
+          </g>
+        ))}
+
+        {/* twinkling string lights */}
+        {TREE_LIGHTS.map((light) => (
+          <g key={`${light.x}-${light.y}`} className="xmas-tree-light" style={{ animationDelay: `${light.delay}s` }}>
+            <circle cx={light.x} cy={light.y} r="6.5" fill={light.fill} opacity="0.22" />
+            <circle cx={light.x} cy={light.y} r="3" fill={light.fill} />
+            <circle cx={light.x - 1} cy={light.y - 1} r="1" fill="#ffffff" opacity="0.85" />
+          </g>
+        ))}
+
+        {/* gold star */}
+        <circle cx="170" cy="36" r="34" fill="url(#treeStarHalo)" className="xmas-tree-halo" />
+        <polygon
+          points="170,13 175.5,28.5 191.5,29 178.5,38.5 183,54 170,45 157,54 161.5,38.5 148.5,29 164.5,28.5"
+          fill="url(#treeGold)"
+          stroke="#92400e"
+          strokeWidth="1"
+          strokeLinejoin="round"
+        />
+        <circle cx="170" cy="36" r="3.2" fill="#fffbeb" opacity="0.9" />
+
+        {/* gifts at the base */}
+        <g>
+          <rect x="62" y="336" width="46" height="30" rx="3" fill="#b91c1c" />
+          <rect x="58" y="330" width="54" height="10" rx="3" fill="#dc2626" />
+          <rect x="81" y="330" width="8" height="36" fill="#fde68a" />
+          <path d="M85 330c-10-9-20-2-14 4 4 4 10 1 14-4zm0 0c10-9 20-2 14 4-4 4-10 1-14-4z" fill="#f59e0b" />
+        </g>
+        <g>
+          <rect x="232" y="340" width="42" height="27" rx="3" fill="#166534" />
+          <rect x="228" y="334" width="50" height="10" rx="3" fill="#15803d" />
+          <rect x="249" y="334" width="8" height="33" fill="#fde68a" />
+          <path d="M253 334c-9-8-18-2-12 4 4 3 9 0 12-4zm0 0c9-8 18-2 12 4-4 3-9 0-12-4z" fill="#dc2626" />
+        </g>
+        <g>
+          <rect x="150" y="348" width="36" height="22" rx="3" fill="#1d4ed8" />
+          <rect x="146" y="343" width="44" height="9" rx="3" fill="#2563eb" />
+          <rect x="164" y="343" width="8" height="27" fill="#fde68a" />
+        </g>
+      </svg>
     </div>
   );
 }
@@ -444,6 +697,13 @@ export function FestiveMenu({
             on={prefs.garland}
             disabled={!prefs.enabled}
             onToggle={() => update({ garland: !prefs.garland })}
+          />
+          <ToggleRow
+            label="Christmas Tree (home)"
+            icon={<TreePine size={14} />}
+            on={prefs.tree}
+            disabled={!prefs.enabled}
+            onToggle={() => update({ tree: !prefs.tree })}
           />
           <ToggleRow
             label="String Lights"
