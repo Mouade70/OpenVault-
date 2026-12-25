@@ -1,7 +1,7 @@
-import { ArrowUpRight, Cpu, Gamepad2, Gift, Search, ShieldCheck, Star } from "lucide-react";
-import { useMemo, useState } from "react";
-import { formatPrice, PriceRow } from "../components/ResourceCard";
-import { EmptyState, ErrorState, LoadingGrid } from "../components/States";
+import { Search, ShieldCheck } from "lucide-react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { AppRow, chunk, CoverCard, FeaturedHero, Shelf, ShowMore, StoreSkeleton } from "../components/StoreUI";
+import { EmptyState, ErrorState } from "../components/States";
 import { useI18n } from "../i18n";
 import { useAsync, useSeo } from "../lib/hooks";
 import { loadSnapshot } from "../lib/providers/local";
@@ -141,105 +141,37 @@ function matchesQuery(item: Resource, needle: string): boolean {
   return needle.split(/\s+/).every((word) => haystack.includes(word));
 }
 
-function OfficialGameCard({ item, consoleId }: { item: Resource; consoleId: ConsoleId }) {
-  const free = item.price === 0;
-  return (
-    <article className={`card store-card game-card ps4-game-card ${consoleId}-game-card`}>
-      <div className="game-cover-wrap">
-        {item.icon && (
-          <img className={`game-cover ps4-cover ${consoleId}-cover`} src={item.icon} alt="" loading="lazy" />
-        )}
-        <span className={`ps4-price-badge ${free ? "is-free" : ""}`}>
-          {free ? (
-            <>
-              <Gift size={12} /> Free
-            </>
-          ) : (
-            formatPrice(item.price ?? 0)
-          )}
-        </span>
-        {typeof item.rating === "number" && (
-          <span className="ps4-rating-badge" title={item.ratingText}>
-            <Star size={12} /> {item.rating.toFixed(2)}
-          </span>
-        )}
-      </div>
-      <div className="store-head-text">
-        <h3 className="store-name">
-          <a href={item.url} target="_blank" rel="noreferrer">
-            {item.title}
-          </a>
-        </h3>
-        <p className="store-dev">{item.owner ?? "PlayStation Store"}</p>
-      </div>
-      <p className="card-desc">{item.description}</p>
-      <PriceRow resource={item} showRating />
-      <div className="platform-chips">
-        <span className="platform-chip">{CONSOLES[consoleId].label}</span>
-        {item.genre && <span className="platform-chip">{item.genre}</span>}
-        {free && <span className="platform-chip">Free to play</span>}
-        {(item.tags ?? []).includes("ps4-ps5") && <span className="platform-chip">PS4 &amp; PS5</span>}
-      </div>
-      <div className="card-meta">
-        <span className="spacer" />
-        <a className="btn btn-sm" href={item.url} target="_blank" rel="noreferrer">
-          PlayStation Store <ArrowUpRight size={13} />
-        </a>
-      </div>
-    </article>
-  );
+function OfficialGameCard({ item }: { item: Resource; consoleId: ConsoleId }) {
+  return <CoverCard resource={item} external showDesc />;
 }
 
 function HomebrewCard({ item, consoleId }: { item: ConsoleResource; consoleId: ConsoleId }) {
   const config = CONSOLES[consoleId];
   const category = homebrewCategory(item);
   const confirmed = supportsFirmware(item, config.targetFirmware);
+  const firmwareLabel =
+    item.firmware === "any"
+      ? "Any firmware"
+      : item.firmware === "varies"
+        ? "FW varies"
+        : `FW ${item.firmware}`;
   return (
-    <article className="card store-card game-card">
-      {item.icon && <img className="game-cover ps4-hb-cover" src={item.icon} alt="" loading="lazy" />}
-      <div className="store-head">
-        <span className="app-icon" aria-hidden="true">
-          {category === "homebrew-games" ? <Gamepad2 size={20} /> : <Cpu size={20} />}
-        </span>
-        <div className="store-head-text">
-          <h3 className="store-name">
-            <a href={item.url} target="_blank" rel="noreferrer">
-              {item.title}
-            </a>
-          </h3>
-          <p className="store-dev">{item.owner ?? `${config.label} homebrew`}</p>
-        </div>
-        <span className={`badge ${confirmed ? "badge-good" : item.firmware === "varies" ? "badge-warn" : ""}`}>
-          {item.firmware === "any" ? "Any firmware" : item.firmware === "varies" ? "FW varies" : `FW ${item.firmware}`}
-        </span>
-      </div>
-      <p className="card-desc">{item.description}</p>
-      <div className="platform-chips">
-        <span className="platform-chip">{CATEGORY_LABELS[category]}</span>
-        {confirmed && item.firmware !== "any" && (
-          <span className="platform-chip">Works on {config.targetLabel}</span>
-        )}
-        {(item.tags ?? [])
-          .filter((tag) => tag !== "ps4" && tag !== "ps5" && tag !== "homebrew")
-          .slice(0, 3)
-          .map((tag) => (
-            <span className="platform-chip" key={tag}>
-              {tag}
-            </span>
-          ))}
-      </div>
-      <div className="card-meta">
-        {item.license && (
-          <span className="metric" title="License">
-            <ShieldCheck /> {item.license}
+    <AppRow
+      resource={item}
+      external
+      card
+      badge={
+        <>
+          <span className={`badge ${confirmed ? "badge-good" : item.firmware === "varies" ? "badge-warn" : ""}`}>
+            {firmwareLabel}
           </span>
-        )}
-        <span className="spacer" />
-        <a className="btn btn-sm" href={item.url} target="_blank" rel="noreferrer">
-          Official page <ArrowUpRight size={13} />
-        </a>
-      </div>
-    </article>
+          <span className="platform-chip">{CATEGORY_LABELS[category]}</span>
+          {confirmed && item.firmware !== "any" && (
+            <span className="platform-chip">Works on {config.targetLabel}</span>
+          )}
+        </>
+      }
+    />
   );
 }
 
@@ -255,6 +187,7 @@ export function PlayStationPage({ consoleId }: { consoleId: ConsoleId }) {
   const [category, setCategory] = useState<ConsoleCategory | "all">("all");
   const [firmware, setFirmware] = useState<FirmwareFilter>("all");
   const [sort, setSort] = useState<GameSort>("rating");
+  const [visible, setVisible] = useState(60);
 
   const { data, loading, error, reload } = useAsync(async () => {
     const [official, homebrew] = await Promise.all([
@@ -299,6 +232,31 @@ export function PlayStationPage({ consoleId }: { consoleId: ConsoleId }) {
     }
     return map;
   }, [homebrew]);
+
+  useEffect(() => setVisible(60), [tab, query, category, firmware, sort, consoleId]);
+  const catalogueRef = useRef<HTMLDivElement>(null);
+  const goCatalogue = (apply: () => void) => () => {
+    apply();
+    requestAnimationFrame(() =>
+      catalogueRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }),
+    );
+  };
+  const byRating = useMemo(
+    () => [...official].sort((a, b) => (b.rating ?? -1) - (a.rating ?? -1) || (b.ratingCount ?? 0) - (a.ratingCount ?? 0)),
+    [official],
+  );
+  const hero = byRating.find((game) => game.screenshots?.length || game.icon) ?? byRating[0];
+  const under20 = useMemo(
+    () =>
+      official
+        .filter((game) => typeof game.price === "number" && game.price > 0 && game.price < 20)
+        .sort((a, b) => (b.rating ?? -1) - (a.rating ?? -1))
+        .slice(0, 12),
+    [official],
+  );
+  const showOfficialShelves = tab === "official" && !needle && !loading && !error;
+  const showHomebrewShelves =
+    tab === "homebrew" && !needle && category === "all" && firmware === "all" && !loading && !error;
 
   const tabs: { id: Tab; label: string; count: number }[] = [
     { id: "official", label: t("ps.official"), count: official.length },
@@ -414,28 +372,120 @@ export function PlayStationPage({ consoleId }: { consoleId: ConsoleId }) {
         </div>
       )}
 
+      {showOfficialShelves && hero && (
+        <>
+          <FeaturedHero resource={hero} eyebrow={`Featured on ${config.label}`} external />
+          <Shelf
+            title="Top rated"
+            subtitle={`Highest PlayStation Store ratings on ${config.label}`}
+            seeAll={{ onClick: goCatalogue(() => setSort("rating")) }}
+          >
+            {byRating.slice(0, 12).map((item) => (
+              <div className="shelf-card-cover" key={item.id}>
+                <CoverCard resource={item} external />
+              </div>
+            ))}
+          </Shelf>
+          {freeGames.length >= 4 && (
+            <Shelf
+              title="Free to play"
+              subtitle="Free on the PlayStation Store (may offer in-game purchases)"
+              seeAll={{ onClick: goCatalogue(() => setTab("free")) }}
+            >
+              {[...freeGames]
+                .sort((a, b) => (b.rating ?? -1) - (a.rating ?? -1))
+                .slice(0, 12)
+                .map((item) => (
+                  <div className="shelf-card-cover" key={item.id}>
+                    <CoverCard resource={item} external />
+                  </div>
+                ))}
+            </Shelf>
+          )}
+          {under20.length >= 4 && (
+            <Shelf
+              title="Great games under $20"
+              subtitle="US store prices, top rated first"
+              seeAll={{ onClick: goCatalogue(() => setSort("price")) }}
+            >
+              {under20.map((item) => (
+                <div className="shelf-card-cover" key={item.id}>
+                  <CoverCard resource={item} external />
+                </div>
+              ))}
+            </Shelf>
+          )}
+        </>
+      )}
+
+      {showHomebrewShelves &&
+        CATEGORIES.filter((entry) => entry.id !== "all" && (hbCounts.get(entry.id) ?? 0) >= 3).map((entry) => (
+          <Shelf
+            key={entry.id}
+            title={entry.label}
+            subtitle={`${config.label} homebrew — firmware noted on every card`}
+            seeAll={{ onClick: goCatalogue(() => setCategory(entry.id as ConsoleCategory)) }}
+          >
+            {chunk(
+              homebrew.filter((item) => homebrewCategory(item) === entry.id).slice(0, 12),
+              3,
+            ).map((column, index) => (
+              <div className="shelf-rows" key={index}>
+                {column.map((item) => (
+                  <AppRow
+                    key={item.id}
+                    resource={item}
+                    external
+                    badge={
+                      <span className="platform-chip">
+                        {item.firmware === "any" ? "Any FW" : item.firmware === "varies" ? "FW varies" : `FW ${item.firmware}`}
+                      </span>
+                    }
+                  />
+                ))}
+              </div>
+            ))}
+          </Shelf>
+        ))}
+
+      <div ref={catalogueRef} className="catalogue-head">
+        <h2 className="shelf-title">
+          {tab === "homebrew"
+            ? `${config.label} homebrew`
+            : tab === "free"
+              ? "Free to play"
+              : `All ${config.label} games`}
+        </h2>
+      </div>
+
       {loading ? (
-        <LoadingGrid />
+        <StoreSkeleton variant="cover" count={6} />
       ) : error ? (
         <ErrorState message={error} onRetry={reload} />
       ) : tab === "homebrew" ? (
         shownHomebrew.length === 0 ? (
           <EmptyState title={t("state.noResults")} message={t("state.noResultsBody")} />
         ) : (
-          <div className="grid">
-            {shownHomebrew.map((item) => (
-              <HomebrewCard key={item.id} item={item} consoleId={consoleId} />
-            ))}
-          </div>
+          <>
+            <div className="app-grid">
+              {shownHomebrew.slice(0, visible).map((item) => (
+                <HomebrewCard key={item.id} item={item} consoleId={consoleId} />
+              ))}
+            </div>
+            <ShowMore shown={Math.min(visible, shownHomebrew.length)} total={shownHomebrew.length} noun="projects" onMore={() => setVisible((v) => v + 60)} />
+          </>
         )
       ) : shownGames.length === 0 ? (
         <EmptyState title={t("state.noResults")} message={t("state.noResultsBody")} />
       ) : (
-        <div className="grid">
-          {shownGames.map((item) => (
-            <OfficialGameCard key={item.id} item={item} consoleId={consoleId} />
-          ))}
-        </div>
+        <>
+          <div className="store-grid">
+            {shownGames.slice(0, visible).map((item) => (
+              <OfficialGameCard key={item.id} item={item} consoleId={consoleId} />
+            ))}
+          </div>
+          <ShowMore shown={Math.min(visible, shownGames.length)} total={shownGames.length} noun="games" onMore={() => setVisible((v) => v + 60)} />
+        </>
       )}
 
       <div className="notice" style={{ marginTop: 26 }}>
