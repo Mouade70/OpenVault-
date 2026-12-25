@@ -28,6 +28,8 @@ export const LOCAL_FILES = [
   "games-steam.json",
   "ps4.json",
   "ps4-games.json",
+  "ps5.json",
+  "ps5-games.json",
   "games-android.json",
   "games-ios.json",
   "games-gog.json",
@@ -42,6 +44,8 @@ const NON_GITHUB_FILES = new Set<string>([
   "games-steam.json",
   "ps4.json",
   "ps4-games.json",
+  "ps5.json",
+  "ps5-games.json",
   "games-android.json",
   "games-ios.json",
   "games-gog.json",
@@ -112,20 +116,32 @@ export function loadLocal(): Promise<LocalIndex> {
   if (cache) return cache;
   cache = (async () => {
     const files: Record<string, DataFile> = {};
-    const seen = new Set<string>();
     const items: Resource[] = [];
     let demo = false;
     let generatedAt = "";
 
     const loaded = await Promise.all(LOCAL_FILES.map(async (file) => [file, await readFile(file)] as const));
+    const indexByKey = new Map<string, number>();
     for (const [file, data] of loaded) {
       files[file] = data;
       if (data.demo) demo = true;
       if (data.generatedAt > generatedAt) generatedAt = data.generatedAt;
       for (const item of data.items) {
         const key = `${item.source}:${item.id}`;
-        if (seen.has(key)) continue;
-        seen.add(key);
+        const existingIndex = indexByKey.get(key);
+        if (existingIndex !== undefined) {
+          // The same cross-gen PlayStation product is listed in both the
+          // PS4 and PS5 snapshots: keep one card, union its platforms
+          // and tags so both platform filters find it.
+          const existing = items[existingIndex];
+          items[existingIndex] = {
+            ...existing,
+            platforms: [...new Set([...(existing.platforms ?? []), ...(item.platforms ?? [])])],
+            tags: [...new Set([...(existing.tags ?? []), ...(item.tags ?? [])])],
+          };
+          continue;
+        }
+        indexByKey.set(key, items.length);
         items.push(item);
       }
     }
