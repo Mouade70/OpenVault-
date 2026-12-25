@@ -8,7 +8,9 @@ export type Source =
   | "freetogame"
   | "cheapshark"
   | "winget"
-  | "homebrew";
+  | "homebrew"
+  | "steam"
+  | "ps4";
 
 export type Kind =
   | "repo"
@@ -36,7 +38,8 @@ export type CategoryId =
   | "opensource"
   | "huggingface"
   | "developers"
-  | "games";
+  | "games"
+  | "ps4";
 
 export type Platform = "windows" | "macos" | "linux" | "android" | "ios" | "web" | "self-hosted";
 
@@ -103,6 +106,26 @@ export interface Resource {
   storeName?: string;
   /** Games: genre as labelled by the source (itch.io / FreeToGame). */
   genre?: string;
+  /** Install command published by the package source (brew / winget). */
+  install?: string;
+  /** Package version as reported by the source. */
+  version?: string;
+  /** Games: story / overview text published by the source. */
+  story?: string;
+  /** Games: system requirements text published by the source. */
+  requirements?: string | { os?: string; processor?: string; memory?: string; graphics?: string; storage?: string };
+  /** Games: rating score as reported by the source (scale in ratingText). */
+  rating?: number;
+  /** Games: human rating label, e.g. "Very Positive" or "Metacritic 89". */
+  ratingText?: string;
+  /** Games: number of ratings/recommendations behind the score. */
+  ratingCount?: number;
+  /** Games: Metascore when the source reports one. */
+  metacritic?: number;
+  /** PS4: supported firmware range, e.g. "9.00" or "5.05-11.00". */
+  firmware?: string;
+  /** PS4: section grouping. */
+  ps4Category?: string;
 }
 
 export interface DataFile {
