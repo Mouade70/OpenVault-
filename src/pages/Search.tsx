@@ -3,20 +3,40 @@ import { useEffect, useMemo, useState } from "react";
 import { categories } from "../data/categories";
 import { useData } from "../data/DataContext";
 import { EmptyState, ErrorState, LoadingGrid } from "../components/States";
-import { ResourceGrid } from "../components/ResourceCard";
+import { isFreeResource, isOnSale, ResourceGrid } from "../components/ResourceCard";
 import { useAsync, useDebounced, useSeo } from "../lib/hooks";
 import { searchRepos } from "../lib/providers/github";
 import { listHub } from "../lib/providers/huggingface";
 import { href, navigate, type Route } from "../lib/router";
 import { filterResources, searchLocal, sortResources, topTags, type SortKey } from "../lib/search";
-import type { Resource, Source } from "../lib/types";
+import type { Platform, Resource, Source } from "../lib/types";
 
-const SOURCE_OPTIONS: { value: Source | "all"; label: string }[] = [
+const SOURCE_OPTIONS: { value: string; label: string }[] = [
   { value: "all", label: "All sources" },
   { value: "github", label: "GitHub" },
   { value: "huggingface", label: "Hugging Face" },
   { value: "curated", label: "Curated" },
+  { value: "flathub", label: "Flathub" },
+  { value: "fdroid", label: "F-Droid" },
+  { value: "itch", label: "itch.io" },
+  { value: "freetogame", label: "FreeToGame" },
+  { value: "cheapshark", label: "Deals" },
+  { value: "winget", label: "winget" },
+  { value: "homebrew", label: "Homebrew" },
 ];
+
+const PLATFORM_OPTIONS = [
+  { value: "all", label: "All platforms" },
+  { value: "windows", label: "Windows" },
+  { value: "macos", label: "macOS" },
+  { value: "linux", label: "Linux" },
+  { value: "android", label: "Android" },
+  { value: "ios", label: "iOS" },
+  { value: "web", label: "Web" },
+  { value: "self-hosted", label: "Self-hosted" },
+] as const;
+
+type PriceFilter = "all" | "free" | "sale";
 
 const SORT_OPTIONS: { value: SortKey; label: string }[] = [
   { value: "relevance", label: "Best match" },
@@ -33,7 +53,9 @@ export function SearchPage({ route }: { route: Route }) {
   const { items, loading: indexLoading } = useData();
   const initial = route.query.get("q") ?? "";
   const [query, setQuery] = useState(initial);
-  const [source, setSource] = useState<Source | "all">("all");
+  const [source, setSource] = useState<string>("all");
+  const [platform, setPlatform] = useState<string>("all");
+  const [price, setPrice] = useState<PriceFilter>("all");
   const [category, setCategory] = useState("all");
   const [sort, setSort] = useState<SortKey>("relevance");
   const [tag, setTag] = useState<string | null>(null);
@@ -51,13 +73,19 @@ export function SearchPage({ route }: { route: Route }) {
 
   const local = useMemo(() => {
     if (!trimmed) return [];
-    const base = searchLocal(trimmed, 120);
+    const base = searchLocal(trimmed, 300);
     const filtered = filterResources(base, {
-      sources: source === "all" ? undefined : [source],
+      // String comparison at runtime; cast until lib/types.ts lists every source.
+      sources: source === "all" ? undefined : [source as Source],
       tags: tag ? [tag] : undefined,
-    }).filter((item) => category === "all" || item.category === category);
+    }).filter(
+      (item) =>
+        (category === "all" || item.category === category) &&
+        (platform === "all" || Boolean(item.platforms?.includes(platform as Platform))) &&
+        (price === "all" || (price === "free" ? isFreeResource(item) : isOnSale(item))),
+    );
     return sortResources(filtered, sort);
-  }, [trimmed, source, category, sort, tag, items]);
+  }, [trimmed, source, category, sort, tag, items, platform, price]);
 
   const remoteSources = (source === "all" ? ["github", "huggingface"] : [source]).filter(
     (value) => value === "github" || value === "huggingface",
@@ -162,6 +190,18 @@ export function SearchPage({ route }: { route: Route }) {
             </option>
           ))}
         </select>
+        <select className="select" value={platform} onChange={(event) => setPlatform(event.target.value)} aria-label="Platform">
+          {PLATFORM_OPTIONS.map((option) => (
+            <option key={option.value} value={option.value}>
+              {option.label}
+            </option>
+          ))}
+        </select>
+        <select className="select" value={price} onChange={(event) => setPrice(event.target.value as PriceFilter)} aria-label="Price filter">
+          <option value="all">All prices</option>
+          <option value="free">Free</option>
+          <option value="sale">On sale</option>
+        </select>
         <select className="select" value={sort} onChange={(event) => setSort(event.target.value as SortKey)} aria-label="Sort">
           {SORT_OPTIONS.map((option) => (
             <option key={option.value} value={option.value}>
@@ -210,6 +250,14 @@ export function SearchPage({ route }: { route: Route }) {
               <span className="category-tile-name">Hugging Face Hub</span>
               <span className="category-tile-meta">Models, datasets and Spaces</span>
             </a>
+            <a className="category-tile" href={href("/collections")}>
+              <span className="category-tile-name">Collections</span>
+              <span className="category-tile-meta">Editorial filters over the catalog, plus your own</span>
+            </a>
+            <a className="category-tile" href={href("/sources")}>
+              <span className="category-tile-name">Data sources</span>
+              <span className="category-tile-meta">Method, limits and attribution for every source</span>
+            </a>
           </div>
         </div>
       ) : (
@@ -249,7 +297,17 @@ export function SearchPage({ route }: { route: Route }) {
             </div>
           )}
 
-          {live && trimmed.length >= 3 && remoteSources.length > 0 && (
+          {live && trimmed.length >= 3 && remoteSources.length > 0 && (platform !== "all" || price !== "all") && (
+            <div className="notice">
+              <Sparkles size={14} />
+              <span>
+                Live GitHub and Hugging Face results carry no platform or price metadata, so they are hidden
+                while those filters are on. Clear them to see live results again.
+              </span>
+            </div>
+          )}
+
+          {live && trimmed.length >= 3 && remoteSources.length > 0 && platform === "all" && price === "all" && (
             <div>
               <div className="section-head" style={{ marginBottom: 12 }}>
                 <div className="row">
