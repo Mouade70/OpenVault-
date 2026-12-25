@@ -10,6 +10,9 @@ export type Source =
   | "winget"
   | "homebrew"
   | "steam"
+  | "playstation"
+  | "gog"
+  | "apple"
   | "ps4";
 
 export type Kind =
@@ -41,7 +44,7 @@ export type CategoryId =
   | "games"
   | "ps4";
 
-export type Platform = "windows" | "macos" | "linux" | "android" | "ios" | "web" | "self-hosted";
+export type Platform = "windows" | "macos" | "linux" | "android" | "ios" | "web" | "self-hosted" | "ps4";
 
 /** One normalized record. Every provider (JSON, GitHub, Hugging Face) produces this shape. */
 export interface Resource {
@@ -86,7 +89,7 @@ export interface Resource {
   store?: string[];
   /** App Store: "owner/name" when the project is hosted on GitHub. */
   repo?: string;
-  /** Games: icon URL published by Flathub / F-Droid. */
+  /** Games: icon/cover URL published by the source (Flathub, F-Droid, PlayStation Store, App Store, GOG, …). */
   icon?: string;
   /** Games: screenshot URLs published by the source. */
   screenshots?: string[];
@@ -94,7 +97,7 @@ export interface Resource {
   download?: string;
   /** Games: installs last month as reported by Flathub (never estimated). */
   installs?: number;
-  /** Games/deals: current price in USD as reported by the source (0 = free). */
+  /** Games/deals: current price in USD as reported by the source (0 = free). PS4 prices are US-store USD. */
   price?: number;
   /** Deals: regular (pre-sale) price in USD as reported by CheapShark. */
   normalPrice?: number;
