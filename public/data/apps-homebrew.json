@@ -1,8 +1,8 @@
 {
   "__label": "macOS apps (Homebrew Cask)",
-  "generatedAt": "2026-12-25T21:13:41.516Z",
+  "generatedAt": "2026-12-25T21:30:10.251Z",
   "source": "https://formulae.brew.sh/api/cask.json",
-  "note": "Curated popular macOS apps from Homebrew Cask (https://formulae.brew.sh), filtered from the bulk cask API at collection time. Names and descriptions are Homebrew's; links go to each cask's formulae.brew.sh page. Install with: brew install --cask <token>.",
+  "note": "Curated popular macOS apps from Homebrew Cask (https://formulae.brew.sh), filtered from the bulk cask API at collection time. Names, descriptions and versions are Homebrew's; links go to each cask's formulae.brew.sh page. download is the cask's direct https installer URL when Homebrew publishes one; install is the brew command for the cask.",
   "items": [
     {
       "id": "firefox",
@@ -13,6 +13,9 @@
       "description": "Web browser",
       "url": "https://formulae.brew.sh/cask/firefox",
       "homepage": "https://www.mozilla.org/firefox/",
+      "download": "https://download-installer.cdn.mozilla.net/pub/firefox/releases/162.0.2/mac/en-US/Firefox%20162.0.2.dmg",
+      "install": "brew install --cask firefox",
+      "version": "162.0.2",
       "tags": [
         "homebrew",
         "macos"
@@ -30,6 +33,9 @@
       "description": "Web browser",
       "url": "https://formulae.brew.sh/cask/google-chrome",
       "homepage": "https://www.google.com/chrome/",
+      "download": "https://dl.google.com/chrome/mac/universal/stable/GGRO/googlechrome.dmg",
+      "install": "brew install --cask google-chrome",
+      "version": "159.0.8154.113",
       "tags": [
         "homebrew",
         "macos"
@@ -47,6 +53,9 @@
       "description": "Web browser focusing on privacy",
       "url": "https://formulae.brew.sh/cask/brave-browser",
       "homepage": "https://brave.com/",
+      "download": "https://updates-cdn.bravesoftware.com/sparkle/Brave-Browser/stable-arm64/201.68/Brave-Browser-arm64.dmg",
+      "install": "brew install --cask brave-browser",
+      "version": "1.101.68.0,201.68",
       "tags": [
         "homebrew",
         "macos"
@@ -64,6 +73,9 @@
       "description": "Web browser focusing on security",
       "url": "https://formulae.brew.sh/cask/tor-browser",
       "homepage": "https://www.torproject.org/",
+      "download": "https://www.torproject.org/dist/torbrowser/16.0.4/tor-browser-macos-16.0.4.dmg",
+      "install": "brew install --cask tor-browser",
+      "version": "16.0.4",
       "tags": [
         "homebrew",
         "macos"
@@ -81,6 +93,9 @@
       "description": "Open-source code editor",
       "url": "https://formulae.brew.sh/cask/visual-studio-code",
       "homepage": "https://code.visualstudio.com/",
+      "download": "https://update.code.visualstudio.com/1.151.1/darwin-arm64/stable",
+      "install": "brew install --cask visual-studio-code",
+      "version": "1.151.1",
       "tags": [
         "homebrew",
         "macos"
@@ -98,6 +113,9 @@
       "description": "Multiplayer code editor",
       "url": "https://formulae.brew.sh/cask/zed",
       "homepage": "https://zed.dev/",
+      "download": "https://github.com/zed-industries/zed/releases/download/v1.33.0/Zed-aarch64.dmg",
+      "install": "brew install --cask zed",
+      "version": "1.33.0",
       "tags": [
         "homebrew",
         "macos"
@@ -115,6 +133,9 @@
       "description": "Text editor for code, markup and prose",
       "url": "https://formulae.brew.sh/cask/sublime-text",
       "homepage": "https://www.sublimetext.com/",
+      "download": "https://download.sublimetext.com/sublime_text_build_4215_mac.zip",
+      "install": "brew install --cask sublime-text",
+      "version": "4215",
       "tags": [
         "homebrew",
         "macos"
@@ -132,6 +153,9 @@
       "description": "JetBrains tools manager",
       "url": "https://formulae.brew.sh/cask/jetbrains-toolbox",
       "homepage": "https://www.jetbrains.com/toolbox-app/",
+      "download": "https://download.jetbrains.com/toolbox/jetbrains-toolbox-3.10.2.90612-arm64.dmg",
+      "install": "brew install --cask jetbrains-toolbox",
+      "version": "3.10.2,3.10.2.90612",
       "tags": [
         "homebrew",
         "macos"
@@ -149,6 +173,9 @@
       "description": "Desktop client for GitHub repositories",
       "url": "https://formulae.brew.sh/cask/github",
       "homepage": "https://desktop.github.com/",
+      "download": "https://desktop.githubusercontent.com/releases/4.0.1-53be01da/GitHubDesktop-arm64.zip",
+      "install": "brew install --cask github",
+      "version": "4.0.1-53be01da",
       "tags": [
         "homebrew",
         "macos"
@@ -166,6 +193,9 @@
       "description": "Terminal emulator as alternative to Apple's Terminal app",
       "url": "https://formulae.brew.sh/cask/iterm2",
       "homepage": "https://iterm2.com/",
+      "download": "https://iterm2.com/downloads/stable/iTerm2-3_7_10.zip",
+      "install": "brew install --cask iterm2",
+      "version": "3.7.10",
       "tags": [
         "homebrew",
         "macos"
@@ -183,6 +213,9 @@
       "description": "Rust-based terminal",
       "url": "https://formulae.brew.sh/cask/warp",
       "homepage": "https://www.warp.dev/terminal",
+      "download": "https://app.warp.dev/download/brew?version=v0.2026.12.16.08.18.stable_00&package=dmg",
+      "install": "brew install --cask warp",
+      "version": "0.2026.12.16.08.18.stable_00",
       "tags": [
         "homebrew",
         "macos"
@@ -200,6 +233,9 @@
       "description": "Terminal emulator that uses platform-native UI and GPU acceleration",
       "url": "https://formulae.brew.sh/cask/ghostty",
       "homepage": "https://ghostty.org/",
+      "download": "https://release.files.ghostty.org/1.4.0/Ghostty.dmg",
+      "install": "brew install --cask ghostty",
+      "version": "1.4.0",
       "tags": [
         "homebrew",
         "macos"
@@ -217,6 +253,9 @@
       "description": "App to build and share containerised applications and microservices",
       "url": "https://formulae.brew.sh/cask/docker-desktop",
       "homepage": "https://www.docker.com/products/docker-desktop",
+      "download": "https://desktop.docker.com/mac/main/arm64/249122/Docker.dmg",
+      "install": "brew install --cask docker-desktop",
+      "version": "4.103.0,249122",
       "tags": [
         "homebrew",
         "macos"
@@ -234,6 +273,9 @@
       "description": "Replacement for Docker Desktop",
       "url": "https://formulae.brew.sh/cask/orbstack",
       "homepage": "https://orbstack.dev/",
+      "download": "https://cdn-updates.orbstack.dev/arm64/OrbStack_v2.3.1_25406_arm64.dmg",
+      "install": "brew install --cask orbstack",
+      "version": "2.3.1,25406",
       "tags": [
         "homebrew",
         "macos"
@@ -251,6 +293,9 @@
       "description": "Collaboration platform for API development",
       "url": "https://formulae.brew.sh/cask/postman",
       "homepage": "https://www.postman.com/",
+      "download": "https://dl.pstmn.io/download/version/12.42.3/osx_arm64",
+      "install": "brew install --cask postman",
+      "version": "12.42.3",
       "tags": [
         "homebrew",
         "macos"
@@ -268,6 +313,9 @@
       "description": "HTTP and GraphQL Client",
       "url": "https://formulae.brew.sh/cask/insomnia",
       "homepage": "https://insomnia.rest/",
+      "download": "https://github.com/Kong/insomnia/releases/download/core%4013.5.0/Insomnia.Core-13.5.0.dmg",
+      "install": "brew install --cask insomnia",
+      "version": "13.5.0",
       "tags": [
         "homebrew",
         "macos"
@@ -285,6 +333,9 @@
       "description": "Native GUI tool for relational databases",
       "url": "https://formulae.brew.sh/cask/tableplus",
       "homepage": "https://tableplus.com/",
+      "download": "https://files.tableplus.com/macos/868/TablePlus.dmg",
+      "install": "brew install --cask tableplus",
+      "version": "27.6.0,868",
       "tags": [
         "homebrew",
         "macos"
@@ -302,6 +353,9 @@
       "description": "Universal database tool and SQL client",
       "url": "https://formulae.brew.sh/cask/dbeaver-community",
       "homepage": "https://dbeaver.io/",
+      "download": "https://dbeaver.io/files/26.3.1/dbeaver-ce-26.3.1-macos-aarch64.dmg",
+      "install": "brew install --cask dbeaver-community",
+      "version": "26.3.1",
       "tags": [
         "homebrew",
         "macos"
@@ -319,6 +373,9 @@
       "description": "Collaborative team software",
       "url": "https://formulae.brew.sh/cask/figma",
       "homepage": "https://www.figma.com/",
+      "download": "https://desktop.figma.com/mac-arm/Figma-126.13.7.zip",
+      "install": "brew install --cask figma",
+      "version": "126.13.7",
       "tags": [
         "homebrew",
         "macos"
@@ -336,6 +393,9 @@
       "description": "App to write, plan, collaborate, and get organised",
       "url": "https://formulae.brew.sh/cask/notion",
       "homepage": "https://www.notion.com/",
+      "download": "https://desktop-release.notion-static.com/Notion-7.48.0-arm64.dmg",
+      "install": "brew install --cask notion",
+      "version": "7.48.0",
       "tags": [
         "homebrew",
         "macos"
@@ -353,6 +413,9 @@
       "description": "Knowledge base that works on top of a local folder of plain text Markdown files",
       "url": "https://formulae.brew.sh/cask/obsidian",
       "homepage": "https://obsidian.md/",
+      "download": "https://github.com/obsidianmd/obsidian-releases/releases/download/v1.16.2/Obsidian-1.16.2.dmg",
+      "install": "brew install --cask obsidian",
+      "version": "1.16.2",
       "tags": [
         "homebrew",
         "macos"
@@ -370,6 +433,9 @@
       "description": "Team communication and collaboration software",
       "url": "https://formulae.brew.sh/cask/slack",
       "homepage": "https://slack.com/",
+      "download": "https://downloads.slack-edge.com/desktop-releases/mac/arm64/4.53.304/Slack-4.53.304-macOS.dmg",
+      "install": "brew install --cask slack",
+      "version": "4.53.304",
       "tags": [
         "homebrew",
         "macos"
@@ -387,6 +453,9 @@
       "description": "Voice and text chat software",
       "url": "https://formulae.brew.sh/cask/discord",
       "homepage": "https://discord.com/",
+      "download": "https://stable.dl2.discordapp.net/distro/app/stable/osx/universal/0.0.429/Discord.dmg",
+      "install": "brew install --cask discord",
+      "version": "0.0.429",
       "tags": [
         "homebrew",
         "macos"
@@ -404,6 +473,9 @@
       "description": "Messaging app with a focus on speed and security",
       "url": "https://formulae.brew.sh/cask/telegram",
       "homepage": "https://macos.telegram.org/",
+      "download": "https://osx.telegram.org/updates/Telegram-13.5.0.283726.app.zip",
+      "install": "brew install --cask telegram",
+      "version": "13.5.0,283726",
       "tags": [
         "homebrew",
         "macos"
@@ -421,6 +493,9 @@
       "description": "Native desktop client for WhatsApp",
       "url": "https://formulae.brew.sh/cask/whatsapp",
       "homepage": "https://www.whatsapp.com/",
+      "download": "https://web.whatsapp.com/desktop/mac_native/release/?version=2.27.1.19&extension=zip&configuration=Release&branch=master&is_buck=true",
+      "install": "brew install --cask whatsapp",
+      "version": "27.1.19",
       "tags": [
         "homebrew",
         "macos"
@@ -438,6 +513,9 @@
       "description": "Instant messaging application focusing on security",
       "url": "https://formulae.brew.sh/cask/signal",
       "homepage": "https://signal.org/",
+      "download": "https://updates.signal.org/desktop/signal-desktop-mac-arm64-8.39.3.zip",
+      "install": "brew install --cask signal",
+      "version": "8.39.3",
       "tags": [
         "homebrew",
         "macos"
@@ -455,6 +533,9 @@
       "description": "Video communication and virtual meeting platform",
       "url": "https://formulae.brew.sh/cask/zoom",
       "homepage": "https://www.zoom.us/",
+      "download": "https://cdn.zoom.us/prod/7.3.0.93366/arm64/zoomusInstallerFull.pkg",
+      "install": "brew install --cask zoom",
+      "version": "7.3.0.93366",
       "tags": [
         "homebrew",
         "macos"
@@ -472,6 +553,9 @@
       "description": "Meet, chat, call, and collaborate in just one place",
       "url": "https://formulae.brew.sh/cask/microsoft-teams",
       "homepage": "https://www.microsoft.com/en/microsoft-teams/group-chat-software/",
+      "download": "https://statics.teams.cdn.office.net/production-osx/26334.2006.5488.1498/MicrosoftTeams.pkg",
+      "install": "brew install --cask microsoft-teams",
+      "version": "26334.2006.5488.1498",
       "tags": [
         "homebrew",
         "macos"
@@ -489,6 +573,9 @@
       "description": "Music streaming service",
       "url": "https://formulae.brew.sh/cask/spotify",
       "homepage": "https://www.spotify.com/",
+      "download": "https://download.scdn.co/SpotifyARM64.dmg",
+      "install": "brew install --cask spotify",
+      "version": "1.3.14.3042",
       "tags": [
         "homebrew",
         "macos"
@@ -506,6 +593,9 @@
       "description": "Multimedia player",
       "url": "https://formulae.brew.sh/cask/vlc",
       "homepage": "https://www.videolan.org/vlc/",
+      "download": "https://get.videolan.org/vlc/3.0.24/macosx/vlc-3.0.24-arm64.dmg",
+      "install": "brew install --cask vlc",
+      "version": "3.0.24",
       "tags": [
         "homebrew",
         "macos"
@@ -523,6 +613,9 @@
       "description": "Free and open-source media player",
       "url": "https://formulae.brew.sh/cask/iina",
       "homepage": "https://iina.io/",
+      "download": "https://dl.iina.io/IINA.v1.5.2.dmg",
+      "install": "brew install --cask iina",
+      "version": "1.5.2",
       "tags": [
         "homebrew",
         "macos"
@@ -540,6 +633,9 @@
       "description": "Open-source software for live streaming and screen recording",
       "url": "https://formulae.brew.sh/cask/obs",
       "homepage": "https://obsproject.com/",
+      "download": "https://cdn-fastly.obsproject.com/downloads/obs-studio-33.0.3-macos-apple.dmg",
+      "install": "brew install --cask obs",
+      "version": "33.0.3",
       "tags": [
         "homebrew",
         "macos"
@@ -557,6 +653,9 @@
       "description": "Multi-track audio editor and recorder",
       "url": "https://formulae.brew.sh/cask/audacity",
       "homepage": "https://www.audacityteam.org/",
+      "download": "https://github.com/audacity/audacity/releases/download/Audacity-4.0.2/audacity-macOS-4.0.2-arm64.dmg",
+      "install": "brew install --cask audacity",
+      "version": "4.0.2",
       "tags": [
         "homebrew",
         "macos"
@@ -574,6 +673,9 @@
       "description": "Open-source video transcoder",
       "url": "https://formulae.brew.sh/cask/handbrake-app",
       "homepage": "https://handbrake.fr/",
+      "download": "https://handbrake.fr/rotation.php?file=HandBrake-1.12.0.dmg&update=true",
+      "install": "brew install --cask handbrake-app",
+      "version": "1.12.0",
       "tags": [
         "homebrew",
         "macos"
@@ -591,6 +693,9 @@
       "description": "3D creation suite",
       "url": "https://formulae.brew.sh/cask/blender",
       "homepage": "https://www.blender.org/",
+      "download": "https://download.blender.org/release/Blender5.3/blender-5.3.1-macos-arm64.dmg",
+      "install": "brew install --cask blender",
+      "version": "5.3.1",
       "tags": [
         "homebrew",
         "macos"
@@ -608,6 +713,9 @@
       "description": "Free and open-source image editor",
       "url": "https://formulae.brew.sh/cask/gimp",
       "homepage": "https://www.gimp.org/",
+      "download": "https://download.gimp.org/gimp/v3.2/macos/gimp-3.2.8-arm64.dmg",
+      "install": "brew install --cask gimp",
+      "version": "3.2.8",
       "tags": [
         "homebrew",
         "macos"
@@ -625,6 +733,9 @@
       "description": "Vector graphics editor",
       "url": "https://formulae.brew.sh/cask/inkscape",
       "homepage": "https://inkscape.org/",
+      "download": "https://media.inkscape.org/dl/resources/file/Inkscape-1.4.4_arm64.dmg",
+      "install": "brew install --cask inkscape",
+      "version": "1.4.4",
       "tags": [
         "homebrew",
         "macos"
@@ -642,6 +753,9 @@
       "description": "Free and open-source painting and sketching program",
       "url": "https://formulae.brew.sh/cask/krita",
       "homepage": "https://krita.org/",
+      "download": "https://download.kde.org/stable/krita/5.3.5/krita-5.3.5-signed.dmg",
+      "install": "brew install --cask krita",
+      "version": "5.3.5",
       "tags": [
         "homebrew",
         "macos"
@@ -659,6 +773,9 @@
       "description": "Free cross-platform office suite, fresh version",
       "url": "https://formulae.brew.sh/cask/libreoffice",
       "homepage": "https://www.libreoffice.org/",
+      "download": "https://download.documentfoundation.org/libreoffice/stable/26.8.4/mac/aarch64/LibreOffice_26.8.4_MacOS_aarch64.dmg",
+      "install": "brew install --cask libreoffice",
+      "version": "26.8.4",
       "tags": [
         "homebrew",
         "macos"
@@ -676,6 +793,9 @@
       "description": "Customizable email client",
       "url": "https://formulae.brew.sh/cask/thunderbird",
       "homepage": "https://www.thunderbird.net/en-US/",
+      "download": "https://download-installer.cdn.mozilla.net/pub/thunderbird/releases/162.0/mac/en-US/Thunderbird%20162.0.dmg",
+      "install": "brew install --cask thunderbird",
+      "version": "162.0",
       "tags": [
         "homebrew",
         "macos"
@@ -693,6 +813,9 @@
       "description": "Open source desktop password manager with encrypted vault and autofilling",
       "url": "https://formulae.brew.sh/cask/bitwarden",
       "homepage": "https://bitwarden.com/",
+      "download": "https://github.com/bitwarden/clients/releases/download/desktop-v2026.11.2/bit-Bitwarden-2026.11.2-universal.dmg",
+      "install": "brew install --cask bitwarden",
+      "version": "2026.11.2",
       "tags": [
         "homebrew",
         "macos"
@@ -710,6 +833,9 @@
       "description": "Password manager that keeps all passwords secure behind one password",
       "url": "https://formulae.brew.sh/cask/1password",
       "homepage": "https://1password.com/",
+      "download": "https://downloads.1password.com/mac/1Password-8.12.50-aarch64.zip",
+      "install": "brew install --cask 1password",
+      "version": "8.12.50",
       "tags": [
         "homebrew",
         "macos"
@@ -727,6 +853,9 @@
       "description": "Password manager app",
       "url": "https://formulae.brew.sh/cask/keepassxc",
       "homepage": "https://keepassxc.org/",
+      "download": "https://github.com/keepassxreboot/keepassxc/releases/download/2.8.0/KeePassXC-2.8.0-1-arm64.dmg",
+      "install": "brew install --cask keepassxc",
+      "version": "2.8.0,2.8.0-1",
       "tags": [
         "homebrew",
         "macos"
@@ -744,6 +873,9 @@
       "description": "Move and resize windows using keyboard shortcuts or snap areas",
       "url": "https://formulae.brew.sh/cask/rectangle",
       "homepage": "https://rectangleapp.com/",
+      "download": "https://github.com/rxhanson/Rectangle/releases/download/v2.0.7/Rectangle2.0.7.dmg",
+      "install": "brew install --cask rectangle",
+      "version": "2.0.7",
       "tags": [
         "homebrew",
         "macos"
@@ -761,6 +893,9 @@
       "description": "Control your tools with a few keystrokes",
       "url": "https://formulae.brew.sh/cask/raycast",
       "homepage": "https://raycast.com/",
+      "download": "https://x.raycast-releases.com/download?platform=macos&architecture=arm64&version=2.18.1.0",
+      "install": "brew install --cask raycast",
+      "version": "2.18.1.0",
       "tags": [
         "homebrew",
         "macos"
@@ -778,6 +913,9 @@
       "description": "Application launcher and productivity software",
       "url": "https://formulae.brew.sh/cask/alfred",
       "homepage": "https://www.alfredapp.com/",
+      "download": "https://cachefly.alfredapp.com/Alfred_6.0.6_3247.dmg",
+      "install": "brew install --cask alfred",
+      "version": "6.0.6,3247",
       "tags": [
         "homebrew",
         "macos"
@@ -795,6 +933,9 @@
       "description": "Screen capturing tool",
       "url": "https://formulae.brew.sh/cask/cleanshot",
       "homepage": "https://cleanshot.com/",
+      "download": "https://updates.getcleanshot.com/v3/CleanShot-X-5.0.5.dmg",
+      "install": "brew install --cask cleanshot",
+      "version": "5.0.5",
       "tags": [
         "homebrew",
         "macos"
@@ -812,6 +953,9 @@
       "description": "Host-based application firewall",
       "url": "https://formulae.brew.sh/cask/little-snitch",
       "homepage": "https://www.obdev.at/products/littlesnitch/index.html",
+      "download": "https://www.obdev.at/downloads/littlesnitch/LittleSnitch-7.0.dmg",
+      "install": "brew install --cask little-snitch",
+      "version": "7.0",
       "tags": [
         "homebrew",
         "macos"
@@ -829,6 +973,9 @@
       "description": "Mesh VPN based on WireGuard",
       "url": "https://formulae.brew.sh/cask/tailscale-app",
       "homepage": "https://tailscale.com/",
+      "download": "https://pkgs.tailscale.com/stable/Tailscale-1.106.7-macos.pkg",
+      "install": "brew install --cask tailscale-app",
+      "version": "1.106.7",
       "tags": [
         "homebrew",
         "macos"
@@ -846,6 +993,9 @@
       "description": "VPN client focusing on security",
       "url": "https://formulae.brew.sh/cask/protonvpn",
       "homepage": "https://protonvpn.com/",
+      "download": "https://vpn.protondownload.com/download/macos/6.5.2/ProtonVPN_mac_v6.5.2.dmg",
+      "install": "brew install --cask protonvpn",
+      "version": "6.5.2",
       "tags": [
         "homebrew",
         "macos"
@@ -863,6 +1013,9 @@
       "description": "VPN client for secure internet access and private browsing",
       "url": "https://formulae.brew.sh/cask/nordvpn",
       "homepage": "https://nordvpn.com/",
+      "download": "https://downloads.nordcdn.com/apps/macos/generic/NordVPN-OpenVPN/10.17.1/NordVPN.pkg",
+      "install": "brew install --cask nordvpn",
+      "version": "10.17.1",
       "tags": [
         "homebrew",
         "macos"
@@ -880,6 +1033,9 @@
       "description": "Client for the Google Drive storage service",
       "url": "https://formulae.brew.sh/cask/google-drive",
       "homepage": "https://www.google.com/drive/",
+      "download": "https://dl.google.com/drive-file-stream/5-percent/GoogleDrive.dmg",
+      "install": "brew install --cask google-drive",
+      "version": "135.0.1",
       "tags": [
         "homebrew",
         "macos"
@@ -897,6 +1053,9 @@
       "description": "Client for the Dropbox cloud storage service",
       "url": "https://formulae.brew.sh/cask/dropbox",
       "homepage": "https://www.dropbox.com/",
+      "download": "https://edge.dropboxstatic.com/dbx-releng/client/Dropbox%20283.4.6250.arm64.dmg",
+      "install": "brew install --cask dropbox",
+      "version": "283.4.6250",
       "tags": [
         "homebrew",
         "macos"
@@ -914,6 +1073,9 @@
       "description": "Real time file synchronisation software",
       "url": "https://formulae.brew.sh/cask/syncthing-app",
       "homepage": "https://syncthing.net/",
+      "download": "https://github.com/syncthing/syncthing-macos/releases/download/v2.2.0-1/Syncthing-2.2.0-1.dmg",
+      "install": "brew install --cask syncthing-app",
+      "version": "2.2.0-1",
       "tags": [
         "homebrew",
         "macos"
@@ -931,6 +1093,9 @@
       "description": "Open-source BitTorrent client",
       "url": "https://formulae.brew.sh/cask/transmission",
       "homepage": "https://transmissionbt.com/",
+      "download": "https://github.com/transmission/transmission/releases/download/4.1.5/Transmission-4.1.5.dmg",
+      "install": "brew install --cask transmission",
+      "version": "4.1.5",
       "tags": [
         "homebrew",
         "macos"
@@ -948,6 +1113,9 @@
       "description": "Open-source cross-platform alternative to AirDrop",
       "url": "https://formulae.brew.sh/cask/localsend",
       "homepage": "https://localsend.org/",
+      "download": "https://github.com/localsend/localsend/releases/download/v1.19.1/LocalSend-1.19.1.dmg",
+      "install": "brew install --cask localsend",
+      "version": "1.19.1",
       "tags": [
         "homebrew",
         "macos"
@@ -965,6 +1133,9 @@
       "description": "E-books management software",
       "url": "https://formulae.brew.sh/cask/calibre",
       "homepage": "https://calibre-ebook.com/",
+      "download": "https://download.calibre-ebook.com/9.21.0/calibre-9.21.0.dmg",
+      "install": "brew install --cask calibre",
+      "version": "9.21.0",
       "tags": [
         "homebrew",
         "macos"
@@ -982,6 +1153,9 @@
       "description": "Memory training application",
       "url": "https://formulae.brew.sh/cask/anki",
       "homepage": "https://apps.ankiweb.net/",
+      "download": "https://github.com/ankitects/anki/releases/download/26.11/anki-26.11-mac-apple.dmg",
+      "install": "brew install --cask anki",
+      "version": "26.11",
       "tags": [
         "homebrew",
         "macos"
@@ -999,6 +1173,9 @@
       "description": "Video game digital distribution service",
       "url": "https://formulae.brew.sh/cask/steam",
       "homepage": "https://store.steampowered.com/about/",
+      "download": "https://client-update.steamstatic.com/appdmg_osx.zip.984652b88a9737e3f4e77c656d9ffa67d5042c2c",
+      "install": "brew install --cask steam",
+      "version": "6.1,1791918634,984652b88a9737e3f4e77c656d9ffa67d5042c2c",
       "tags": [
         "homebrew",
         "macos"
@@ -1016,6 +1193,9 @@
       "description": "Launcher for *Epic Games* games",
       "url": "https://formulae.brew.sh/cask/epic-games",
       "homepage": "https://www.epicgames.com/",
+      "download": "https://epicgames-download1.akamaized.net/Builds/UnrealEngineLauncher/Installers/Mac/EpicInstaller-20.3.3.dmg",
+      "install": "brew install --cask epic-games",
+      "version": "20.3.3",
       "tags": [
         "homebrew",
         "macos"
@@ -1033,6 +1213,9 @@
       "description": "Game client",
       "url": "https://formulae.brew.sh/cask/gog-galaxy",
       "homepage": "https://www.gog.com/galaxy",
+      "download": "https://gog-cdn-fastly.gog.com/open/galaxy/client/galaxy_client_2.1.13.85.pkg",
+      "install": "brew install --cask gog-galaxy",
+      "version": "2.1.13.85",
       "tags": [
         "homebrew",
         "macos"
