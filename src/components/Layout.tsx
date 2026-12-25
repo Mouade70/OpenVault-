@@ -9,6 +9,7 @@ import {
   Download,
   FileCheck2,
   FileText,
+  Gamepad2,
   GitCompare,
   Github,
   HeartPulse,
@@ -35,6 +36,13 @@ import { useI18n, LANGS, formatDate, type Lang, type TranslationKey } from "../i
 import { href, useRoute } from "../lib/router";
 import { toast } from "./Toaster";
 import { CommandPalette } from "./CommandPalette";
+import {
+  ChristmasDecor,
+  FestiveMenu,
+  loadChristmasPrefs,
+  saveChristmasPrefs,
+  type ChristmasPrefs,
+} from "./Christmas";
 
 type Theme = "light" | "dark";
 
@@ -46,10 +54,10 @@ interface NavItem {
 
 const PRIMARY: NavItem[] = [
   { to: "/", key: "nav.home", icon: Home },
-  { to: "/explore", key: "nav.explore", icon: Compass },
-  { to: "/ai", key: "nav.ai", icon: Bot },
-  { to: "/store", key: "nav.store", icon: Store },
-  { to: "/prompts", key: "nav.prompts", icon: FileText },
+  { to: "/store", key: "nav.apps", icon: Store },
+  { to: "/games", key: "nav.games", icon: Gamepad2 },
+  { to: "/search", key: "nav.search", icon: Search },
+  { to: "/vault", key: "nav.library", icon: Bookmark },
 ];
 
 const SIDEBAR: { title: string; items: NavItem[] }[] = [
@@ -67,6 +75,7 @@ const SIDEBAR: { title: string; items: NavItem[] }[] = [
     title: "Ecosystem",
     items: [
       { to: "/store", key: "nav.store", icon: Store },
+      { to: "/games", key: "nav.games", icon: Gamepad2 },
       { to: "/prompts", key: "nav.prompts", icon: FileText },
       { to: "/skills", key: "nav.categories", icon: Layers },
       { to: "/alternatives", key: "nav.alternatives", icon: Repeat },
@@ -84,13 +93,13 @@ const SIDEBAR: { title: string; items: NavItem[] }[] = [
   {
     title: "Personal",
     items: [
-      { to: "/vault", key: "nav.vault", icon: Bookmark },
+      { to: "/vault", key: "nav.library", icon: Bookmark },
       { to: "/submit", key: "nav.submit", icon: FileCheck2 },
     ],
   },
 ];
 
-const BOTTOM = [PRIMARY[0], PRIMARY[1], SIDEBAR[0].items[2], SIDEBAR[3].items[0]];
+const BOTTOM = [PRIMARY[0], PRIMARY[1], PRIMARY[2], PRIMARY[4]];
 
 const FOOTER: { title: string; links: { to: string; label: string }[] }[] = [
   {
@@ -165,6 +174,7 @@ export function Layout({ children }: { children: ReactNode }) {
     }
   });
   const [install, setInstall] = useState<InstallPromptEvent | null>(null);
+  const [christmas, setChristmas] = useState<ChristmasPrefs>(() => loadChristmasPrefs());
   const [online, setOnline] = useState(() => navigator.onLine);
   const [updateReady, setUpdateReady] = useState(false);
   const langRef = useRef<HTMLDetailsElement>(null);
@@ -177,6 +187,10 @@ export function Layout({ children }: { children: ReactNode }) {
       /* ignore */
     }
   }, [theme]);
+
+  useEffect(() => {
+    saveChristmasPrefs(christmas);
+  }, [christmas]);
 
   useEffect(() => {
     try {
@@ -339,6 +353,8 @@ export function Layout({ children }: { children: ReactNode }) {
               </div>
             </details>
 
+            <FestiveMenu prefs={christmas} onChange={setChristmas} />
+
             <button
               className="icon-btn"
               onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
@@ -406,6 +422,10 @@ export function Layout({ children }: { children: ReactNode }) {
       </aside>
 
       <main id="main" className="app-main">
+        <ChristmasDecor
+          prefs={christmas}
+          onDismissBanner={() => setChristmas((prefs) => ({ ...prefs, banner: false }))}
+        />
         <AnimatePresence mode="wait" initial={false}>
           <motion.div
             key={route.path}
