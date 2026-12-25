@@ -15,7 +15,7 @@ export function SearchField({ value, onChange, placeholder, autoFocus, onSubmit,
 
   return (
     <div className="field">
-      <Search size={15} aria-hidden="true" />
+      <Search size={16} aria-hidden="true" className="field-icon" />
       <input
         ref={ref}
         type="search"
@@ -30,15 +30,17 @@ export function SearchField({ value, onChange, placeholder, autoFocus, onSubmit,
         }}
       />
       {busy && <span className="spinner" aria-hidden="true" />}
-      {value && (
+      {value && !busy && (
         <button
           type="button"
-          className="icon-btn"
-          style={{ width: 24, height: 24 }}
-          onClick={() => onChange("")}
+          className="field-clear"
+          onClick={() => {
+            onChange("");
+            ref.current?.focus();
+          }}
           aria-label="Clear search"
         >
-          <X size={13} />
+          <X size={14} />
         </button>
       )}
     </div>
