@@ -1,0 +1,3404 @@
+{
+  "generatedAt": "2026-12-12T11:50:48.397Z",
+  "source": "https://flathub.org/api/v2 + https://f-droid.org/repo/index-v1.json",
+  "note": "Open-source games. Metadata (including Flathub installs_last_month) comes from each source; packages stay on the source's own server.",
+  "items": [
+    {
+      "id": "com.play0ad.zeroad",
+      "source": "flathub",
+      "kind": "game",
+      "category": "games",
+      "title": "0 A.D.",
+      "owner": "Wildfire Games",
+      "description": "Real-time strategy game",
+      "url": "https://flathub.org/apps/com.play0ad.zeroad",
+      "homepage": "https://play0ad.com/",
+      "license": "GPL-2.0+ and CC-BY-SA",
+      "platforms": [
+        "linux"
+      ],
+      "store": [
+        "strategy"
+      ],
+      "tags": [
+        "RTS",
+        "0AD",
+        "History",
+        "game",
+        "linux",
+        "flatpak"
+      ],
+      "icon": "https://dl.flathub.org/media/com/play0ad/zeroad/fc68768a9464543510de651f0390401c/icons/128x128/com.play0ad.zeroad.png",
+      "screenshots": [
+        "https://dl.flathub.org/media/com/play0ad/zeroad/fc68768a9464543510de651f0390401c/screenshots/image-1_orig.png",
+        "https://dl.flathub.org/media/com/play0ad/zeroad/fc68768a9464543510de651f0390401c/screenshots/image-2_orig.png",
+        "https://dl.flathub.org/media/com/play0ad/zeroad/fc68768a9464543510de651f0390401c/screenshots/image-3_orig.png"
+      ],
+      "download": "https://dl.flathub.org/repo/appstream/com.play0ad.zeroad.flatpakref",
+      "installs": 5406,
+      "updated": "2026-10-30T18:07:23.000Z",
+      "curated": true
+    },
+    {
+      "id": "org.gnome.Aisleriot",
+      "source": "flathub",
+      "kind": "game",
+      "category": "games",
+      "title": "Aisleriot Solitaire",
+      "owner": "The GNOME Project",
+      "description": "Play many different solitaire games",
+      "url": "https://flathub.org/apps/org.gnome.Aisleriot",
+      "homepage": "https://wiki.gnome.org/Apps/Aisleriot",
+      "license": "GPL-3.0+",
+      "platforms": [
+        "linux"
+      ],
+      "store": [
+        "board"
+      ],
+      "tags": [
+        "solitaire",
+        "cards",
+        "klondike",
+        "game",
+        "linux",
+        "flatpak"
+      ],
+      "icon": "https://dl.flathub.org/media/org/gnome/Aisleriot/df1127e0cceaf8fe12bf84fc1c96063c/icons/128x128/org.gnome.Aisleriot.png",
+      "screenshots": [
+        "https://dl.flathub.org/media/org/gnome/Aisleriot/df1127e0cceaf8fe12bf84fc1c96063c/screenshots/image-1_orig.png"
+      ],
+      "download": "https://dl.flathub.org/repo/appstream/org.gnome.Aisleriot.flatpakref",
+      "installs": 4816,
+      "updated": "2026-04-10T22:50:29.000Z",
+      "curated": true
+    },
+    {
+      "id": "dev.ares.ares",
+      "source": "flathub",
+      "kind": "game",
+      "category": "games",
+      "title": "ares",
+      "owner": "ares team",
+      "description": "Multi-system console emulation suite",
+      "url": "https://flathub.org/apps/dev.ares.ares",
+      "homepage": "https://ares-emu.net",
+      "license": "ISC",
+      "platforms": [
+        "linux"
+      ],
+      "store": [
+        "emulator"
+      ],
+      "tags": [
+        "game",
+        "linux",
+        "flatpak"
+      ],
+      "icon": "https://dl.flathub.org/media/dev/ares/ares/eaa7b995d6830ec9e2a5384d5454a99b/icons/128x128/dev.ares.ares.png",
+      "screenshots": [
+        "https://dl.flathub.org/media/dev/ares/ares/eaa7b995d6830ec9e2a5384d5454a99b/screenshots/image-1_orig.png",
+        "https://dl.flathub.org/media/dev/ares/ares/eaa7b995d6830ec9e2a5384d5454a99b/screenshots/image-2_orig.png",
+        "https://dl.flathub.org/media/dev/ares/ares/eaa7b995d6830ec9e2a5384d5454a99b/screenshots/image-3_orig.png"
+      ],
+      "download": "https://dl.flathub.org/repo/appstream/dev.ares.ares.flatpakref",
+      "installs": 2128,
+      "updated": "2026-06-08T07:27:45.000Z",
+      "curated": true
+    },
+    {
+      "id": "com.sidhant.arrowescape",
+      "source": "fdroid",
+      "kind": "game",
+      "category": "games",
+      "title": "Arrow Escape: Infinite Puzzle",
+      "owner": "Sidhant",
+      "description": "Minimalist arrow puzzle game with infinite levels, zero ads, and total privacy",
+      "url": "https://f-droid.org/packages/com.sidhant.arrowescape/",
+      "license": "GPL-3.0-only",
+      "platforms": [
+        "android"
+      ],
+      "store": [
+        "casual",
+        "puzzle"
+      ],
+      "tags": [
+        "casual",
+        "puzzle",
+        "game",
+        "android",
+        "f-droid"
+      ],
+      "repo": "sidhant947/ArrowEscape",
+      "icon": "https://f-droid.org/repo/icons-640/com.sidhant.arrowescape.163.png",
+      "download": "https://f-droid.org/repo/com.sidhant.arrowescape_163.apk",
+      "updated": "2026-12-04T19:27:05.585Z",
+      "created": "2026-07-29T08:48:40.943Z",
+      "curated": true
+    },
+    {
+      "id": "org.azahar_emu.Azahar",
+      "source": "flathub",
+      "kind": "game",
+      "category": "games",
+      "title": "Azahar",
+      "owner": "Azahar Emulator Developers",
+      "description": "Open-source 3DS emulator project based on Citra.",
+      "url": "https://flathub.org/apps/org.azahar_emu.Azahar",
+      "homepage": "https://azahar-emu.org/",
+      "license": "GPL-3.0-or-later",
+      "platforms": [
+        "linux"
+      ],
+      "store": [
+        "emulator"
+      ],
+      "tags": [
+        "3DS",
+        "Nintendo",
+        "game",
+        "linux",
+        "flatpak"
+      ],
+      "repo": "azahar-emu/azahar",
+      "icon": "https://dl.flathub.org/media/org/azahar_emu/Azahar/4d45f32de7ba244affeb61d1e69662c5/icons/128x128/org.azahar_emu.Azahar.png",
+      "screenshots": [
+        "https://dl.flathub.org/media/org/azahar_emu/Azahar/4d45f32de7ba244affeb61d1e69662c5/screenshots/image-1_orig.png",
+        "https://dl.flathub.org/media/org/azahar_emu/Azahar/4d45f32de7ba244affeb61d1e69662c5/screenshots/image-2_orig.png",
+        "https://dl.flathub.org/media/org/azahar_emu/Azahar/4d45f32de7ba244affeb61d1e69662c5/screenshots/image-3_orig.png"
+      ],
+      "download": "https://dl.flathub.org/repo/appstream/org.azahar_emu.Azahar.flatpakref",
+      "installs": 10082,
+      "updated": "2026-11-30T00:47:46.000Z",
+      "curated": true
+    },
+    {
+      "id": "com.guiforge.bati",
+      "source": "fdroid",
+      "kind": "game",
+      "category": "games",
+      "title": "Bati: Fitness RPG",
+      "owner": "Guillaume Pouyat",
+      "description": "Turn workouts into quests, boss fights and a village built by your training.",
+      "url": "https://f-droid.org/packages/com.guiforge.bati/",
+      "homepage": "https://getbati.app",
+      "license": "MIT",
+      "platforms": [
+        "android"
+      ],
+      "store": [
+        "casual"
+      ],
+      "tags": [
+        "casual",
+        "game",
+        "android",
+        "f-droid"
+      ],
+      "repo": "Guiforge/bati",
+      "icon": "https://f-droid.org/repo/icons-640/com.guiforge.bati.30001.png",
+      "download": "https://f-droid.org/repo/com.guiforge.bati_30001.apk",
+      "updated": "2026-12-10T16:05:57.904Z",
+      "created": "2026-08-21T12:02:48.252Z",
+      "curated": true
+    },
+    {
+      "id": "org.wesnoth.Wesnoth",
+      "source": "flathub",
+      "kind": "game",
+      "category": "games",
+      "title": "Battle for Wesnoth",
+      "owner": "The Battle for Wesnoth Project",
+      "description": "A turn-based strategy game with a high fantasy theme",
+      "url": "https://flathub.org/apps/org.wesnoth.Wesnoth",
+      "homepage": "https://www.wesnoth.org",
+      "license": "GPL-2.0-or-later",
+      "platforms": [
+        "linux"
+      ],
+      "store": [
+        "strategy"
+      ],
+      "tags": [
+        "medieval",
+        "mediaeval",
+        "game",
+        "linux",
+        "flatpak"
+      ],
+      "icon": "https://dl.flathub.org/media/org/wesnoth/Wesnoth/c28ef1cedc39d7dd0725c0d6aaeaaa7e/icons/128x128/org.wesnoth.Wesnoth.png",
+      "screenshots": [
+        "https://dl.flathub.org/media/org/wesnoth/Wesnoth/c28ef1cedc39d7dd0725c0d6aaeaaa7e/screenshots/image-1_orig.png",
+        "https://dl.flathub.org/media/org/wesnoth/Wesnoth/c28ef1cedc39d7dd0725c0d6aaeaaa7e/screenshots/image-2_orig.png",
+        "https://dl.flathub.org/media/org/wesnoth/Wesnoth/c28ef1cedc39d7dd0725c0d6aaeaaa7e/screenshots/image-3_orig.png"
+      ],
+      "download": "https://dl.flathub.org/repo/appstream/org.wesnoth.Wesnoth.flatpakref",
+      "installs": 1658,
+      "updated": "2026-11-08T21:47:07.000Z",
+      "curated": true
+    },
+    {
+      "id": "com.sidhant.blockblast",
+      "source": "fdroid",
+      "kind": "game",
+      "category": "games",
+      "title": "Block Blast",
+      "owner": "Sidhant",
+      "description": "A minimal, privacy-focused block puzzle game",
+      "url": "https://f-droid.org/packages/com.sidhant.blockblast/",
+      "license": "GPL-3.0-only",
+      "platforms": [
+        "android"
+      ],
+      "store": [
+        "puzzle"
+      ],
+      "tags": [
+        "puzzle",
+        "game",
+        "android",
+        "f-droid"
+      ],
+      "repo": "sidhant947/BlockBlast",
+      "icon": "https://f-droid.org/repo/icons-640/com.sidhant.blockblast.83.png",
+      "download": "https://f-droid.org/repo/com.sidhant.blockblast_83.apk",
+      "updated": "2026-11-30T17:37:58.412Z",
+      "created": "2026-08-04T08:33:09.119Z",
+      "curated": true
+    },
+    {
+      "id": "com.sidhant.blocksort",
+      "source": "fdroid",
+      "kind": "game",
+      "category": "games",
+      "title": "Block Sort - Reassemble Grid",
+      "owner": "Sidhant",
+      "description": "Break down, fit back, and solve relaxing n x n square grid puzzles!",
+      "url": "https://f-droid.org/packages/com.sidhant.blocksort/",
+      "license": "GPL-3.0-only",
+      "platforms": [
+        "android"
+      ],
+      "store": [
+        "casual",
+        "puzzle"
+      ],
+      "tags": [
+        "casual",
+        "puzzle",
+        "game",
+        "android",
+        "f-droid"
+      ],
+      "repo": "sidhant947/BlockSort",
+      "icon": "https://f-droid.org/repo/icons-640/com.sidhant.blocksort.23.png",
+      "download": "https://f-droid.org/repo/com.sidhant.blocksort_23.apk",
+      "updated": "2026-11-30T17:37:58.412Z",
+      "created": "2026-11-20T17:17:06.044Z",
+      "curated": true
+    },
+    {
+      "id": "com.blockdrop.game",
+      "source": "fdroid",
+      "kind": "game",
+      "category": "games",
+      "title": "BlockDrop: Block Puzzle",
+      "owner": "Brandon Dick",
+      "description": "Free and open source block-stacking puzzle game. Arrange falling shapes to clear",
+      "url": "https://f-droid.org/packages/com.blockdrop.game/",
+      "homepage": "https://github.com/brandonp2412/BlockDrop",
+      "license": "MIT",
+      "platforms": [
+        "android"
+      ],
+      "store": [
+        "puzzle"
+      ],
+      "tags": [
+        "puzzle",
+        "game",
+        "android",
+        "f-droid"
+      ],
+      "repo": "brandonp2412/BlockDrop",
+      "icon": "https://f-droid.org/repo/icons-640/com.blockdrop.game.773.png",
+      "download": "https://f-droid.org/repo/com.blockdrop.game_773.apk",
+      "updated": "2026-12-02T12:53:03.187Z",
+      "created": "2025-12-01T08:04:43.000Z",
+      "curated": true
+    },
+    {
+      "id": "dev.bsnes.bsnes",
+      "source": "flathub",
+      "kind": "game",
+      "category": "games",
+      "title": "bsnes",
+      "owner": "bsnes team",
+      "description": "Super Nintendo emulator",
+      "url": "https://flathub.org/apps/dev.bsnes.bsnes",
+      "homepage": "https://github.com/bsnes-emu/bsnes/",
+      "license": "GPL-3.0",
+      "platforms": [
+        "linux"
+      ],
+      "store": [
+        "emulator"
+      ],
+      "tags": [
+        "game",
+        "linux",
+        "flatpak"
+      ],
+      "repo": "bsnes-emu/bsnes",
+      "icon": "https://dl.flathub.org/media/dev/bsnes/bsnes/0553a705f2878f1d19168c5e2176430f/icons/128x128/dev.bsnes.bsnes.png",
+      "screenshots": [
+        "https://dl.flathub.org/media/dev/bsnes/bsnes/0553a705f2878f1d19168c5e2176430f/screenshots/image-1_orig.png",
+        "https://dl.flathub.org/media/dev/bsnes/bsnes/0553a705f2878f1d19168c5e2176430f/screenshots/image-2_orig.png",
+        "https://dl.flathub.org/media/dev/bsnes/bsnes/0553a705f2878f1d19168c5e2176430f/screenshots/image-3_orig.png"
+      ],
+      "download": "https://dl.flathub.org/repo/appstream/dev.bsnes.bsnes.flatpakref",
+      "installs": 1599,
+      "updated": "2026-01-19T20:01:19.000Z",
+      "curated": true
+    },
+    {
+      "id": "com.dozingcatsoftware.cardswithcats",
+      "source": "fdroid",
+      "kind": "game",
+      "category": "games",
+      "title": "Cards With Cats",
+      "owner": "Dozing Cat Software",
+      "description": "Play Hearts, Spades, and duplicate bridge with cat opponents and partners",
+      "url": "https://f-droid.org/packages/com.dozingcatsoftware.cardswithcats/",
+      "license": "GPL-3.0-only",
+      "platforms": [
+        "android"
+      ],
+      "store": [
+        "board"
+      ],
+      "tags": [
+        "board",
+        "game",
+        "android",
+        "f-droid"
+      ],
+      "repo": "dozingcat/CardsWithCats",
+      "icon": "https://f-droid.org/repo/icons-640/com.dozingcatsoftware.cardswithcats.13.png",
+      "download": "https://f-droid.org/repo/com.dozingcatsoftware.cardswithcats_13.apk",
+      "updated": "2026-12-07T14:46:46.107Z",
+      "created": "2022-03-22T00:00:00.000Z",
+      "curated": true
+    },
+    {
+      "id": "com.clavierhaus.gnubg",
+      "source": "fdroid",
+      "kind": "game",
+      "category": "games",
+      "title": "CBG -- Clavierhaus BackGammon",
+      "owner": "clavierhaus",
+      "description": "The complete GNU Backgammon engine: play, coach, rollouts, career. Offline.",
+      "url": "https://f-droid.org/packages/com.clavierhaus.gnubg/",
+      "license": "GPL-3.0-or-later",
+      "platforms": [
+        "android"
+      ],
+      "store": [
+        "board"
+      ],
+      "tags": [
+        "board",
+        "game",
+        "android",
+        "f-droid"
+      ],
+      "repo": "clavierhaus/gnubg-android",
+      "icon": "https://f-droid.org/repo/icons-640/com.clavierhaus.gnubg.106.png",
+      "download": "https://f-droid.org/repo/com.clavierhaus.gnubg_106.apk",
+      "updated": "2026-12-07T14:46:46.107Z",
+      "created": "2026-07-19T13:14:47.877Z",
+      "curated": true
+    },
+    {
+      "id": "info.cemu.Cemu",
+      "source": "flathub",
+      "kind": "game",
+      "category": "games",
+      "title": "Cemu",
+      "owner": "Cemu Project",
+      "description": "Nintendo Wii U Emulator",
+      "url": "https://flathub.org/apps/info.cemu.Cemu",
+      "homepage": "https://cemu.info",
+      "license": "MPL-2.0",
+      "platforms": [
+        "linux"
+      ],
+      "store": [
+        "emulator"
+      ],
+      "tags": [
+        "nintendo",
+        "game",
+        "linux",
+        "flatpak"
+      ],
+      "icon": "https://dl.flathub.org/media/info/cemu/Cemu/da3bb40975670aef58531f4f125277e4/icons/128x128/info.cemu.Cemu.png",
+      "screenshots": [
+        "https://dl.flathub.org/media/info/cemu/Cemu/da3bb40975670aef58531f4f125277e4/screenshots/image-1_orig.png"
+      ],
+      "download": "https://dl.flathub.org/repo/appstream/info.cemu.Cemu.flatpakref",
+      "installs": 6945,
+      "updated": "2026-10-21T12:11:40.000Z",
+      "curated": true
+    },
+    {
+      "id": "jwtc.android.chess",
+      "source": "fdroid",
+      "kind": "game",
+      "category": "games",
+      "title": "Chess",
+      "owner": "Jeroen Carolus",
+      "description": "Chess program and FICS client",
+      "url": "https://f-droid.org/packages/jwtc.android.chess/",
+      "homepage": "https://www.jwtc.nl/",
+      "license": "MIT",
+      "platforms": [
+        "android"
+      ],
+      "store": [
+        "board"
+      ],
+      "tags": [
+        "board",
+        "game",
+        "android",
+        "f-droid"
+      ],
+      "repo": "jcarolus/android-chess",
+      "download": "https://f-droid.org/repo/jwtc.android.chess_336.apk",
+      "updated": "2026-12-10T16:05:57.904Z",
+      "created": "2014-08-31T00:00:00.000Z",
+      "curated": true
+    },
+    {
+      "id": "io.github.choganhq.chogan",
+      "source": "fdroid",
+      "kind": "game",
+      "category": "games",
+      "title": "Chogan",
+      "owner": "Chogan",
+      "description": "Offline games: chess, sudoku, solitaire, pool, air hockey and more. No ads.",
+      "url": "https://f-droid.org/packages/io.github.choganhq.chogan/",
+      "license": "MIT",
+      "platforms": [
+        "android"
+      ],
+      "store": [
+        "puzzle"
+      ],
+      "tags": [
+        "puzzle",
+        "game",
+        "android",
+        "f-droid"
+      ],
+      "repo": "choganhq/chogan",
+      "icon": "https://f-droid.org/repo/icons-640/io.github.choganhq.chogan.72.png",
+      "download": "https://f-droid.org/repo/io.github.choganhq.chogan_72.apk",
+      "updated": "2026-12-10T16:05:57.904Z",
+      "created": "2026-09-09T11:36:54.236Z",
+      "curated": true
+    },
+    {
+      "id": "party.leidinger.couchcookies",
+      "source": "fdroid",
+      "kind": "game",
+      "category": "games",
+      "title": "Couch & Cookies",
+      "owner": "Hendrik Leidinger, Lea Groeber",
+      "description": "Draw strokes, grab every cookie and get Floppy onto the couch!",
+      "url": "https://f-droid.org/packages/party.leidinger.couchcookies/",
+      "license": "AGPL-3.0-or-later",
+      "platforms": [
+        "android"
+      ],
+      "store": [
+        "puzzle"
+      ],
+      "tags": [
+        "puzzle",
+        "game",
+        "android",
+        "f-droid"
+      ],
+      "icon": "https://f-droid.org/repo/icons-640/party.leidinger.couchcookies.20000.png",
+      "download": "https://f-droid.org/repo/party.leidinger.couchcookies_20000.apk",
+      "updated": "2026-12-07T14:46:46.107Z",
+      "created": "2026-12-07T14:46:46.107Z",
+      "curated": true
+    },
+    {
+      "id": "org.gnome.Crosswords",
+      "source": "flathub",
+      "kind": "game",
+      "category": "games",
+      "title": "Crosswords",
+      "owner": "Jonathan Blandford",
+      "description": "Solve crossword puzzles",
+      "url": "https://flathub.org/apps/org.gnome.Crosswords",
+      "homepage": "https://gitlab.gnome.org/jrb/crosswords",
+      "license": "GPL-3.0-or-later",
+      "platforms": [
+        "linux"
+      ],
+      "store": [
+        "puzzle"
+      ],
+      "tags": [
+        "crossword",
+        "xword",
+        "ipuz",
+        "game",
+        "linux",
+        "flatpak"
+      ],
+      "icon": "https://dl.flathub.org/media/org/gnome/Crosswords/fdb1f3b422f38fb0c4f9b58d7198ee4c/icons/128x128/org.gnome.Crosswords.png",
+      "screenshots": [
+        "https://dl.flathub.org/media/org/gnome/Crosswords/fdb1f3b422f38fb0c4f9b58d7198ee4c/screenshots/image-1_orig.png",
+        "https://dl.flathub.org/media/org/gnome/Crosswords/fdb1f3b422f38fb0c4f9b58d7198ee4c/screenshots/image-2_orig.png",
+        "https://dl.flathub.org/media/org/gnome/Crosswords/fdb1f3b422f38fb0c4f9b58d7198ee4c/screenshots/image-3_orig.png"
+      ],
+      "download": "https://dl.flathub.org/repo/appstream/org.gnome.Crosswords.flatpakref",
+      "installs": 1860,
+      "updated": "2026-10-28T06:15:41.000Z",
+      "curated": true
+    },
+    {
+      "id": "de.taymaerz.cubit",
+      "source": "fdroid",
+      "kind": "game",
+      "category": "games",
+      "title": "Cubit",
+      "owner": "taynotfound",
+      "description": "A hard puzzle cube of winding arrows. Free the pink one.",
+      "url": "https://f-droid.org/packages/de.taymaerz.cubit/",
+      "homepage": "https://taynotfound.github.io/cubit/",
+      "license": "MIT",
+      "platforms": [
+        "android"
+      ],
+      "store": [
+        "puzzle"
+      ],
+      "tags": [
+        "puzzle",
+        "game",
+        "android",
+        "f-droid"
+      ],
+      "repo": "taynotfound/cubit",
+      "download": "https://f-droid.org/repo/de.taymaerz.cubit_26.apk",
+      "updated": "2026-12-07T14:46:46.107Z",
+      "created": "2026-11-06T17:13:43.464Z",
+      "curated": true
+    },
+    {
+      "id": "org.kristbaum.dacit",
+      "source": "fdroid",
+      "kind": "game",
+      "category": "games",
+      "title": "Dacit",
+      "owner": "Kristbaum",
+      "description": "Hearing training for people with cochlear implants",
+      "url": "https://f-droid.org/packages/org.kristbaum.dacit/",
+      "homepage": "https://dacit.toolforge.org",
+      "license": "GPL-3.0-or-later",
+      "platforms": [
+        "android"
+      ],
+      "store": [
+        "educational"
+      ],
+      "tags": [
+        "educational",
+        "game",
+        "android",
+        "f-droid"
+      ],
+      "icon": "https://f-droid.org/repo/icons-640/org.kristbaum.dacit.223.png",
+      "download": "https://f-droid.org/repo/org.kristbaum.dacit_223.apk",
+      "updated": "2026-12-07T14:46:46.107Z",
+      "created": "2026-12-07T14:46:46.107Z",
+      "curated": true
+    },
+    {
+      "id": "com.deepvariations.DeepVariations",
+      "source": "flathub",
+      "kind": "game",
+      "category": "games",
+      "title": "DeepVariations",
+      "owner": "Jan Roger Ekedal",
+      "description": "Analyze and improve your chess",
+      "url": "https://flathub.org/apps/com.deepvariations.DeepVariations",
+      "homepage": "https://deepvariations.com/",
+      "license": "LicenseRef-proprietary=https://deepvariations.com/license.html",
+      "platforms": [
+        "linux"
+      ],
+      "store": [
+        "board"
+      ],
+      "tags": [
+        "game",
+        "linux",
+        "flatpak"
+      ],
+      "icon": "https://dl.flathub.org/media/com/deepvariations/DeepVariations/1375fed1ed847c1e600b30ae56e1b968/icons/128x128/com.deepvariations.DeepVariations.png",
+      "screenshots": [
+        "https://dl.flathub.org/media/com/deepvariations/DeepVariations/1375fed1ed847c1e600b30ae56e1b968/screenshots/image-1_orig.png",
+        "https://dl.flathub.org/media/com/deepvariations/DeepVariations/1375fed1ed847c1e600b30ae56e1b968/screenshots/image-2_orig.png",
+        "https://dl.flathub.org/media/com/deepvariations/DeepVariations/1375fed1ed847c1e600b30ae56e1b968/screenshots/image-3_orig.png"
+      ],
+      "download": "https://dl.flathub.org/repo/appstream/com.deepvariations.DeepVariations.flatpakref",
+      "installs": 1852,
+      "updated": "2026-12-01T19:34:24.000Z",
+      "curated": true
+    },
+    {
+      "id": "org.desmume.DeSmuME",
+      "source": "flathub",
+      "kind": "game",
+      "category": "games",
+      "title": "DeSmuME",
+      "owner": "DeSmuME Team",
+      "description": "Nintendo DS emulator",
+      "url": "https://flathub.org/apps/org.desmume.DeSmuME",
+      "homepage": "http://desmume.org",
+      "license": "GPL-2.0-or-later",
+      "platforms": [
+        "linux"
+      ],
+      "store": [
+        "emulator"
+      ],
+      "tags": [
+        "game",
+        "linux",
+        "flatpak"
+      ],
+      "icon": "https://dl.flathub.org/media/org/desmume/DeSmuME/e4ef5fc5d2213343745bb198936f5b19/icons/128x128/org.desmume.DeSmuME.png",
+      "screenshots": [
+        "https://dl.flathub.org/media/org/desmume/DeSmuME/e4ef5fc5d2213343745bb198936f5b19/screenshots/image-1_orig.png"
+      ],
+      "download": "https://dl.flathub.org/repo/appstream/org.desmume.DeSmuME.flatpakref",
+      "installs": 1641,
+      "updated": "2026-10-05T10:46:59.000Z",
+      "curated": true
+    },
+    {
+      "id": "org.diasurgical.DevilutionX",
+      "source": "flathub",
+      "kind": "game",
+      "category": "games",
+      "title": "DevilutionX",
+      "owner": "Diasurgical team",
+      "description": "Experience Diablo and Hellfire anew",
+      "url": "https://flathub.org/apps/org.diasurgical.DevilutionX",
+      "homepage": "https://github.com/diasurgical/devilutionX",
+      "license": "SUL-1.0",
+      "platforms": [
+        "linux"
+      ],
+      "store": [
+        "action",
+        "rpg"
+      ],
+      "tags": [
+        "game",
+        "linux",
+        "flatpak"
+      ],
+      "repo": "diasurgical/devilutionX",
+      "icon": "https://dl.flathub.org/media/org/diasurgical/DevilutionX/2783437f0f0c7607f63bbcca2b01f8cf/icons/128x128/org.diasurgical.DevilutionX.png",
+      "screenshots": [
+        "https://dl.flathub.org/media/org/diasurgical/DevilutionX/2783437f0f0c7607f63bbcca2b01f8cf/screenshots/image-1_orig.png",
+        "https://dl.flathub.org/media/org/diasurgical/DevilutionX/2783437f0f0c7607f63bbcca2b01f8cf/screenshots/image-2_orig.png",
+        "https://dl.flathub.org/media/org/diasurgical/DevilutionX/2783437f0f0c7607f63bbcca2b01f8cf/screenshots/image-3_orig.png"
+      ],
+      "download": "https://dl.flathub.org/repo/appstream/org.diasurgical.DevilutionX.flatpakref",
+      "installs": 1456,
+      "updated": "2026-09-02T12:22:31.000Z",
+      "curated": true
+    },
+    {
+      "id": "org.xolatgames.dima.defense",
+      "source": "fdroid",
+      "kind": "game",
+      "category": "games",
+      "title": "Dima Defense ⚔️",
+      "owner": "xolatgames",
+      "description": "A simple Tower Defense game that was made in LibGDX",
+      "url": "https://f-droid.org/packages/org.xolatgames.dima.defense/",
+      "license": "Apache-2.0",
+      "platforms": [
+        "android"
+      ],
+      "store": [
+        "strategy"
+      ],
+      "tags": [
+        "strategy",
+        "game",
+        "android",
+        "f-droid"
+      ],
+      "icon": "https://f-droid.org/repo/icons-640/org.xolatgames.dima.defense.21.png",
+      "download": "https://f-droid.org/repo/org.xolatgames.dima.defense_21.apk",
+      "updated": "2026-12-07T14:46:46.107Z",
+      "created": "2026-04-08T07:32:45.753Z",
+      "curated": true
+    },
+    {
+      "id": "org.DolphinEmu.dolphin-emu",
+      "source": "flathub",
+      "kind": "game",
+      "category": "games",
+      "title": "Dolphin Emulator",
+      "owner": "Dolphin Emulator Project",
+      "description": "GameCube / Wii / Triforce Emulator",
+      "url": "https://flathub.org/apps/org.DolphinEmu.dolphin-emu",
+      "homepage": "https://dolphin-emu.org",
+      "license": "GPL-2.0+",
+      "platforms": [
+        "linux"
+      ],
+      "store": [
+        "emulator"
+      ],
+      "tags": [
+        "game",
+        "linux",
+        "flatpak"
+      ],
+      "repo": "dolphin-emu/dolphin",
+      "icon": "https://dl.flathub.org/media/org/dolphinemu/dolphin-emu/3addcf579c2984c5a782c4d4c8e28353/icons/128x128/org.DolphinEmu.dolphin-emu.png",
+      "screenshots": [
+        "https://dl.flathub.org/media/org/dolphinemu/dolphin-emu/3addcf579c2984c5a782c4d4c8e28353/screenshots/image-1_orig.png",
+        "https://dl.flathub.org/media/org/dolphinemu/dolphin-emu/3addcf579c2984c5a782c4d4c8e28353/screenshots/image-2_orig.png",
+        "https://dl.flathub.org/media/org/dolphinemu/dolphin-emu/3addcf579c2984c5a782c4d4c8e28353/screenshots/image-3_orig.png"
+      ],
+      "download": "https://dl.flathub.org/repo/appstream/org.DolphinEmu.dolphin-emu.flatpakref",
+      "installs": 46823,
+      "updated": "2026-11-14T11:25:27.000Z",
+      "curated": true
+    },
+    {
+      "id": "com.dosbox.DOSBox",
+      "source": "flathub",
+      "kind": "game",
+      "category": "games",
+      "title": "DOSBox",
+      "owner": "The DOSBox Team",
+      "description": "Run old DOS applications",
+      "url": "https://flathub.org/apps/com.dosbox.DOSBox",
+      "homepage": "https://www.dosbox.com",
+      "license": "GPL-2.0",
+      "platforms": [
+        "linux"
+      ],
+      "store": [
+        "emulator"
+      ],
+      "tags": [
+        "DOS",
+        "Emulator",
+        "game",
+        "linux",
+        "flatpak"
+      ],
+      "icon": "https://dl.flathub.org/media/com/dosbox/DOSBox/0218e30c3ba208e2622528acfa29c02c/icons/128x128/com.dosbox.DOSBox.png",
+      "screenshots": [
+        "https://dl.flathub.org/media/com/dosbox/DOSBox/0218e30c3ba208e2622528acfa29c02c/screenshots/image-1_orig.png",
+        "https://dl.flathub.org/media/com/dosbox/DOSBox/0218e30c3ba208e2622528acfa29c02c/screenshots/image-2_orig.png"
+      ],
+      "download": "https://dl.flathub.org/repo/appstream/com.dosbox.DOSBox.flatpakref",
+      "installs": 1529,
+      "updated": "2026-11-26T11:42:38.000Z",
+      "curated": true
+    },
+    {
+      "id": "com.dosbox_x.DOSBox-X",
+      "source": "flathub",
+      "kind": "game",
+      "category": "games",
+      "title": "DOSBox-X",
+      "owner": "DOSBox-X team",
+      "description": "x86/DOS emulator with sound and graphics",
+      "url": "https://flathub.org/apps/com.dosbox_x.DOSBox-X",
+      "homepage": "https://dosbox-x.com",
+      "license": "GPL-2.0",
+      "platforms": [
+        "linux"
+      ],
+      "store": [
+        "emulator"
+      ],
+      "tags": [
+        "PCjr",
+        "Tandy",
+        "PC98",
+        "game",
+        "linux",
+        "flatpak"
+      ],
+      "icon": "https://dl.flathub.org/media/com/dosbox_x/DOSBox-X/701c9af7784511798d34fbeef5d07088/icons/128x128/com.dosbox_x.DOSBox-X.png",
+      "screenshots": [
+        "https://dl.flathub.org/media/com/dosbox_x/DOSBox-X/701c9af7784511798d34fbeef5d07088/screenshots/image-1_orig.png",
+        "https://dl.flathub.org/media/com/dosbox_x/DOSBox-X/701c9af7784511798d34fbeef5d07088/screenshots/image-2_orig.png",
+        "https://dl.flathub.org/media/com/dosbox_x/DOSBox-X/701c9af7784511798d34fbeef5d07088/screenshots/image-3_orig.png"
+      ],
+      "download": "https://dl.flathub.org/repo/appstream/com.dosbox_x.DOSBox-X.flatpakref",
+      "installs": 2738,
+      "updated": "2026-12-04T22:24:12.000Z",
+      "curated": true
+    },
+    {
+      "id": "org.kartkrew.RingRacers",
+      "source": "flathub",
+      "kind": "game",
+      "category": "games",
+      "title": "Dr. Robotnik's Ring Racers",
+      "owner": "Kart Krew Dev",
+      "description": "Racing at the Next Level",
+      "url": "https://flathub.org/apps/org.kartkrew.RingRacers",
+      "homepage": "https://www.kartkrew.org",
+      "license": "GPL-2.0+",
+      "platforms": [
+        "linux"
+      ],
+      "store": [
+        "sports"
+      ],
+      "tags": [
+        "sonic",
+        "kart",
+        "game",
+        "linux",
+        "flatpak"
+      ],
+      "icon": "https://dl.flathub.org/media/org/kartkrew/RingRacers/f109f604f0fcc9e4af4cbb82cee2d5cd/icons/128x128/org.kartkrew.RingRacers.png",
+      "screenshots": [
+        "https://dl.flathub.org/media/org/kartkrew/RingRacers/f109f604f0fcc9e4af4cbb82cee2d5cd/screenshots/image-1_orig.png",
+        "https://dl.flathub.org/media/org/kartkrew/RingRacers/f109f604f0fcc9e4af4cbb82cee2d5cd/screenshots/image-2_orig.png",
+        "https://dl.flathub.org/media/org/kartkrew/RingRacers/f109f604f0fcc9e4af4cbb82cee2d5cd/screenshots/image-3_orig.png"
+      ],
+      "download": "https://dl.flathub.org/repo/appstream/org.kartkrew.RingRacers.flatpakref",
+      "installs": 1473,
+      "updated": "2025-11-05T06:09:19.000Z",
+      "curated": true
+    },
+    {
+      "id": "org.duckstation.DuckStation",
+      "source": "flathub",
+      "kind": "game",
+      "category": "games",
+      "title": "DuckStation",
+      "owner": "Stenzek",
+      "description": "PlayStation Emulator",
+      "url": "https://flathub.org/apps/org.duckstation.DuckStation",
+      "homepage": "https://www.duckstation.org/",
+      "license": "CC-BY-NC-ND-4.0",
+      "platforms": [
+        "linux"
+      ],
+      "store": [
+        "emulator"
+      ],
+      "tags": [
+        "game",
+        "linux",
+        "flatpak"
+      ],
+      "repo": "stenzek/duckstation",
+      "icon": "https://dl.flathub.org/media/org/duckstation/DuckStation/82041c24455e57c0f6e940e3b3a3606d/icons/128x128/org.duckstation.DuckStation.png",
+      "screenshots": [
+        "https://dl.flathub.org/media/org/duckstation/DuckStation/82041c24455e57c0f6e940e3b3a3606d/screenshots/image-2_orig.png"
+      ],
+      "download": "https://dl.flathub.org/repo/appstream/org.duckstation.DuckStation.flatpakref",
+      "installs": 9021,
+      "updated": "2026-11-23T11:52:26.000Z",
+      "curated": true
+    },
+    {
+      "id": "org.develz.crawl",
+      "source": "fdroid",
+      "kind": "game",
+      "category": "games",
+      "title": "Dungeon Crawl Stone Soup",
+      "description": "A roguelike adventure through dungeons in a quest to find the Orb of Zot",
+      "url": "https://f-droid.org/packages/org.develz.crawl/",
+      "homepage": "https://crawl.develz.org/",
+      "license": "GPL-2.0-or-later",
+      "platforms": [
+        "android"
+      ],
+      "store": [
+        "casual"
+      ],
+      "tags": [
+        "casual",
+        "game",
+        "android",
+        "f-droid"
+      ],
+      "repo": "crawl/crawl",
+      "icon": "https://f-droid.org/repo/icons-640/org.develz.crawl.41.png",
+      "download": "https://f-droid.org/repo/org.develz.crawl_41.apk",
+      "updated": "2026-12-10T16:05:57.904Z",
+      "created": "2023-01-11T06:59:29.000Z",
+      "curated": true
+    },
+    {
+      "id": "com.sidhant.echotiles",
+      "source": "fdroid",
+      "kind": "game",
+      "category": "games",
+      "title": "Echo Tiles - Play Your Music",
+      "owner": "Sidhant",
+      "description": "Play piano tiles to your own music. Open-source, offline, and completely ad-free",
+      "url": "https://f-droid.org/packages/com.sidhant.echotiles/",
+      "license": "GPL-3.0-only",
+      "platforms": [
+        "android"
+      ],
+      "store": [
+        "casual"
+      ],
+      "tags": [
+        "casual",
+        "game",
+        "android",
+        "f-droid"
+      ],
+      "repo": "sidhant947/EchoTiles",
+      "icon": "https://f-droid.org/repo/icons-640/com.sidhant.echotiles.33.png",
+      "download": "https://f-droid.org/repo/com.sidhant.echotiles_33.apk",
+      "updated": "2026-12-07T14:46:46.107Z",
+      "created": "2026-10-15T16:59:35.173Z",
+      "curated": true
+    },
+    {
+      "id": "dev.eden_emu.eden",
+      "source": "flathub",
+      "kind": "game",
+      "category": "games",
+      "title": "Eden",
+      "owner": "Eden Contributors",
+      "description": "Nintendo Switch emulator",
+      "url": "https://flathub.org/apps/dev.eden_emu.eden",
+      "homepage": "https://eden-emu.dev/",
+      "license": "GPL-3.0-or-later",
+      "platforms": [
+        "linux"
+      ],
+      "store": [
+        "emulator"
+      ],
+      "tags": [
+        "Nintendo",
+        "Switch",
+        "game",
+        "linux",
+        "flatpak"
+      ],
+      "icon": "https://dl.flathub.org/media/dev/eden_emu/eden/75d26d912728e2da9badbb72b734120a/icons/128x128/dev.eden_emu.eden.png",
+      "screenshots": [
+        "https://dl.flathub.org/media/dev/eden_emu/eden/75d26d912728e2da9badbb72b734120a/screenshots/image-1_orig.png",
+        "https://dl.flathub.org/media/dev/eden_emu/eden/75d26d912728e2da9badbb72b734120a/screenshots/image-2_orig.png",
+        "https://dl.flathub.org/media/dev/eden_emu/eden/75d26d912728e2da9badbb72b734120a/screenshots/image-3_orig.png"
+      ],
+      "download": "https://dl.flathub.org/repo/appstream/dev.eden_emu.eden.flatpakref",
+      "installs": 7883,
+      "updated": "2026-10-25T12:39:15.000Z",
+      "curated": true
+    },
+    {
+      "id": "net.sourceforge.ExtremeTuxRacer",
+      "source": "flathub",
+      "kind": "game",
+      "category": "games",
+      "title": "Extreme Tux Racer",
+      "owner": "Extreme Tux Racer team",
+      "description": "High speed arctic racing game based on Tux Racer",
+      "url": "https://flathub.org/apps/net.sourceforge.ExtremeTuxRacer",
+      "homepage": "https://extremetuxracer.sourceforge.net/",
+      "license": "GPL-2.0-or-later",
+      "platforms": [
+        "linux"
+      ],
+      "store": [
+        "arcade"
+      ],
+      "tags": [
+        "game",
+        "tux",
+        "3D",
+        "linux",
+        "flatpak"
+      ],
+      "icon": "https://dl.flathub.org/media/net/sourceforge/ExtremeTuxRacer/4ed8024c5bee9c5d4e64a8e042962056/icons/128x128/net.sourceforge.ExtremeTuxRacer.png",
+      "screenshots": [
+        "https://dl.flathub.org/media/net/sourceforge/ExtremeTuxRacer/4ed8024c5bee9c5d4e64a8e042962056/screenshots/image-1_orig.png",
+        "https://dl.flathub.org/media/net/sourceforge/ExtremeTuxRacer/4ed8024c5bee9c5d4e64a8e042962056/screenshots/image-2_orig.png",
+        "https://dl.flathub.org/media/net/sourceforge/ExtremeTuxRacer/4ed8024c5bee9c5d4e64a8e042962056/screenshots/image-3_orig.png"
+      ],
+      "download": "https://dl.flathub.org/repo/appstream/net.sourceforge.ExtremeTuxRacer.flatpakref",
+      "installs": 1492,
+      "updated": "2025-12-31T16:32:04.000Z",
+      "curated": true
+    },
+    {
+      "id": "com.fightcade.Fightcade",
+      "source": "flathub",
+      "kind": "game",
+      "category": "games",
+      "title": "Fightcade",
+      "owner": "Fightcade",
+      "description": "Play arcade games online",
+      "url": "https://flathub.org/apps/com.fightcade.Fightcade",
+      "homepage": "https://www.fightcade.com",
+      "license": "LicenseRef-proprietary",
+      "platforms": [
+        "linux"
+      ],
+      "store": [
+        "emulator",
+        "arcade"
+      ],
+      "tags": [
+        "game",
+        "linux",
+        "flatpak"
+      ],
+      "icon": "https://dl.flathub.org/media/com/fightcade/Fightcade/0c08d92637cd5a6367f494fc765d7c87/icons/128x128/com.fightcade.Fightcade.png",
+      "screenshots": [
+        "https://dl.flathub.org/media/com/fightcade/Fightcade/0c08d92637cd5a6367f494fc765d7c87/screenshots/image-1_orig.png",
+        "https://dl.flathub.org/media/com/fightcade/Fightcade/0c08d92637cd5a6367f494fc765d7c87/screenshots/image-2_orig.png",
+        "https://dl.flathub.org/media/com/fightcade/Fightcade/0c08d92637cd5a6367f494fc765d7c87/screenshots/image-3_orig.png"
+      ],
+      "download": "https://dl.flathub.org/repo/appstream/com.fightcade.Fightcade.flatpakref",
+      "installs": 22040,
+      "updated": "2026-11-12T19:53:41.000Z",
+      "curated": true
+    },
+    {
+      "id": "org.flightgear.FlightGear",
+      "source": "flathub",
+      "kind": "game",
+      "category": "games",
+      "title": "FlightGear",
+      "owner": "The FlightGear Developers",
+      "description": "Flight simulator",
+      "url": "https://flathub.org/apps/org.flightgear.FlightGear",
+      "homepage": "https://www.flightgear.org/",
+      "license": "GPL-2.0-or-later",
+      "platforms": [
+        "linux"
+      ],
+      "store": [
+        "simulation"
+      ],
+      "tags": [
+        "aviation",
+        "pilot",
+        "piloting",
+        "game",
+        "linux",
+        "flatpak"
+      ],
+      "icon": "https://dl.flathub.org/media/org/flightgear/FlightGear/4402216194a84189c542e9d25ea2b745/icons/128x128/org.flightgear.FlightGear.png",
+      "screenshots": [
+        "https://dl.flathub.org/media/org/flightgear/FlightGear/4402216194a84189c542e9d25ea2b745/screenshots/image-1_orig.png",
+        "https://dl.flathub.org/media/org/flightgear/FlightGear/4402216194a84189c542e9d25ea2b745/screenshots/image-2_orig.png",
+        "https://dl.flathub.org/media/org/flightgear/FlightGear/4402216194a84189c542e9d25ea2b745/screenshots/image-3_orig.png"
+      ],
+      "download": "https://dl.flathub.org/repo/appstream/org.flightgear.FlightGear.flatpakref",
+      "installs": 2159,
+      "updated": "2026-12-01T23:02:12.000Z",
+      "curated": true
+    },
+    {
+      "id": "org.flycast.Flycast",
+      "source": "flathub",
+      "kind": "game",
+      "category": "games",
+      "title": "Flycast",
+      "owner": "Flyinghead",
+      "description": "Sega Dreamcast, Naomi and Atomiswave emulator",
+      "url": "https://flathub.org/apps/org.flycast.Flycast",
+      "homepage": "https://github.com/flyinghead/flycast#readme",
+      "license": "GPL-2.0",
+      "platforms": [
+        "linux"
+      ],
+      "store": [
+        "emulator"
+      ],
+      "tags": [
+        "game",
+        "linux",
+        "flatpak"
+      ],
+      "icon": "https://dl.flathub.org/media/org/flycast/Flycast/171b80a8c8f3219d43482fa37e4596be/icons/128x128/org.flycast.Flycast.png",
+      "screenshots": [
+        "https://dl.flathub.org/media/org/flycast/Flycast/171b80a8c8f3219d43482fa37e4596be/screenshots/image-1_orig.png",
+        "https://dl.flathub.org/media/org/flycast/Flycast/171b80a8c8f3219d43482fa37e4596be/screenshots/image-2_orig.png",
+        "https://dl.flathub.org/media/org/flycast/Flycast/171b80a8c8f3219d43482fa37e4596be/screenshots/image-3_orig.png"
+      ],
+      "download": "https://dl.flathub.org/repo/appstream/org.flycast.Flycast.flatpakref",
+      "installs": 7344,
+      "updated": "2026-10-04T16:16:36.000Z",
+      "curated": true
+    },
+    {
+      "id": "app.crossword.yourealwaysbe.forkyz",
+      "source": "fdroid",
+      "kind": "game",
+      "category": "games",
+      "title": "Forkyz",
+      "description": "Crossword puzzles application, download and play.",
+      "url": "https://f-droid.org/packages/app.crossword.yourealwaysbe.forkyz/",
+      "license": "GPL-3.0-only",
+      "platforms": [
+        "android"
+      ],
+      "store": [
+        "casual"
+      ],
+      "tags": [
+        "casual",
+        "game",
+        "android",
+        "f-droid"
+      ],
+      "icon": "https://f-droid.org/repo/icons-640/app.crossword.yourealwaysbe.forkyz.8800000.png",
+      "download": "https://f-droid.org/repo/app.crossword.yourealwaysbe.forkyz_8800000.apk",
+      "updated": "2026-12-10T16:05:57.904Z",
+      "created": "2021-04-09T00:00:00.000Z",
+      "curated": true
+    },
+    {
+      "id": "org.gnome.Chess",
+      "source": "flathub",
+      "kind": "game",
+      "category": "games",
+      "title": "GNOME Chess",
+      "owner": "The GNOME Project",
+      "description": "Play the classic two-player board game of chess",
+      "url": "https://flathub.org/apps/org.gnome.Chess",
+      "homepage": "https://gitlab.gnome.org/GNOME/gnome-chess/",
+      "license": "GPL-3.0+",
+      "platforms": [
+        "linux"
+      ],
+      "store": [
+        "board"
+      ],
+      "tags": [
+        "game",
+        "strategy",
+        "linux",
+        "flatpak"
+      ],
+      "icon": "https://dl.flathub.org/media/org/gnome/Chess/0714dad21a5aad8667d9ddc5df3d6f38/icons/128x128/org.gnome.Chess.png",
+      "screenshots": [
+        "https://dl.flathub.org/media/org/gnome/Chess/0714dad21a5aad8667d9ddc5df3d6f38/screenshots/image-1_orig.png"
+      ],
+      "download": "https://dl.flathub.org/repo/appstream/org.gnome.Chess.flatpakref",
+      "installs": 3346,
+      "updated": "2026-09-17T21:58:07.000Z",
+      "curated": true
+    },
+    {
+      "id": "org.gnome.Sudoku",
+      "source": "flathub",
+      "kind": "game",
+      "category": "games",
+      "title": "GNOME Sudoku",
+      "owner": "The GNOME Project",
+      "description": "Test yourself in the classic puzzle",
+      "url": "https://flathub.org/apps/org.gnome.Sudoku",
+      "homepage": "https://gitlab.gnome.org/GNOME/gnome-sudoku",
+      "license": "GPL-3.0-or-later",
+      "platforms": [
+        "linux"
+      ],
+      "store": [
+        "puzzle"
+      ],
+      "tags": [
+        "magic",
+        "square",
+        "game",
+        "linux",
+        "flatpak"
+      ],
+      "icon": "https://dl.flathub.org/media/org/gnome/Sudoku/c80432103c2f5417661edb16d10efa88/icons/128x128/org.gnome.Sudoku.png",
+      "screenshots": [
+        "https://dl.flathub.org/media/org/gnome/Sudoku/c80432103c2f5417661edb16d10efa88/screenshots/image-1_orig.png",
+        "https://dl.flathub.org/media/org/gnome/Sudoku/c80432103c2f5417661edb16d10efa88/screenshots/image-2_orig.png"
+      ],
+      "download": "https://dl.flathub.org/repo/appstream/org.gnome.Sudoku.flatpakref",
+      "installs": 2184,
+      "updated": "2026-09-18T04:30:22.000Z",
+      "curated": true
+    },
+    {
+      "id": "com.samthegliderpilot.godroid",
+      "source": "fdroid",
+      "kind": "game",
+      "category": "games",
+      "title": "GoDroid",
+      "owner": "Sam Gilbert",
+      "description": "Play Go against GnuGo, Pachi, or a friend, on your phone or tablet",
+      "url": "https://f-droid.org/packages/com.samthegliderpilot.godroid/",
+      "license": "GPL-3.0-or-later",
+      "platforms": [
+        "android"
+      ],
+      "store": [
+        "board"
+      ],
+      "tags": [
+        "board",
+        "game",
+        "android",
+        "f-droid"
+      ],
+      "repo": "samthegliderpilot/GoDroid",
+      "icon": "https://f-droid.org/repo/icons-640/com.samthegliderpilot.godroid.23.png",
+      "download": "https://f-droid.org/repo/com.samthegliderpilot.godroid_23.apk",
+      "updated": "2026-12-04T19:27:05.585Z",
+      "created": "2026-12-04T19:27:05.585Z",
+      "curated": true
+    },
+    {
+      "id": "app.hexodus.ios",
+      "source": "fdroid",
+      "kind": "game",
+      "category": "games",
+      "title": "Hexsweeper",
+      "owner": "Luke Steuber",
+      "description": "Hexagonal minesweeper on a 3D sphere. Offline, no account, no ads",
+      "url": "https://f-droid.org/packages/app.hexodus.ios/",
+      "homepage": "https://dr.eamer.dev/games/hexsweeper/",
+      "license": "MIT",
+      "platforms": [
+        "android"
+      ],
+      "store": [
+        "puzzle"
+      ],
+      "tags": [
+        "puzzle",
+        "game",
+        "android",
+        "f-droid"
+      ],
+      "repo": "lukeslp/hexsweeper",
+      "icon": "https://f-droid.org/repo/icons-640/app.hexodus.ios.46.png",
+      "download": "https://f-droid.org/repo/app.hexodus.ios_46.apk",
+      "updated": "2026-12-04T19:27:05.585Z",
+      "created": "2026-11-23T15:59:23.495Z",
+      "curated": true
+    },
+    {
+      "id": "com.tristinbaker.idlefantasy",
+      "source": "fdroid",
+      "kind": "game",
+      "category": "games",
+      "title": "Idle Fantasy",
+      "description": "Idle RPG: train skills, fight dungeons, craft gear. No ads, no accounts.",
+      "url": "https://f-droid.org/packages/com.tristinbaker.idlefantasy/",
+      "license": "GPL-3.0-only",
+      "platforms": [
+        "android"
+      ],
+      "store": [
+        "casual"
+      ],
+      "tags": [
+        "casual",
+        "game",
+        "android",
+        "f-droid"
+      ],
+      "repo": "tristinbaker/IdleFantasy",
+      "download": "https://f-droid.org/repo/com.tristinbaker.idlefantasy_222000.apk",
+      "updated": "2026-12-10T16:05:57.904Z",
+      "created": "2026-05-06T09:02:31.118Z",
+      "curated": true
+    },
+    {
+      "id": "camp.werewolf.infraarcana",
+      "source": "fdroid",
+      "kind": "game",
+      "category": "games",
+      "title": "Infra Arcana",
+      "owner": "Werewolf Camp",
+      "description": "Infra Arcana - a Lovecraftian horror roguelike",
+      "url": "https://f-droid.org/packages/camp.werewolf.infraarcana/",
+      "license": "AGPL-3.0-or-later",
+      "platforms": [
+        "android"
+      ],
+      "store": [
+        "casual"
+      ],
+      "tags": [
+        "casual",
+        "game",
+        "android",
+        "f-droid"
+      ],
+      "repo": "tyrannotorus/cpp-infra-arcana-android",
+      "icon": "https://f-droid.org/repo/icons-640/camp.werewolf.infraarcana.23000010.png",
+      "download": "https://f-droid.org/repo/camp.werewolf.infraarcana_23000010.apk",
+      "updated": "2026-11-30T17:37:58.412Z",
+      "created": "2026-08-19T14:30:45.961Z",
+      "curated": true
+    },
+    {
+      "id": "org.kde.kmahjongg",
+      "source": "flathub",
+      "kind": "game",
+      "category": "games",
+      "title": "KMahjongg",
+      "owner": "KDE",
+      "description": "Mahjong Solitaire",
+      "url": "https://flathub.org/apps/org.kde.kmahjongg",
+      "homepage": "https://apps.kde.org/kmahjongg",
+      "license": "GPL-2.0+",
+      "platforms": [
+        "linux"
+      ],
+      "store": [
+        "board"
+      ],
+      "tags": [
+        "game",
+        "linux",
+        "flatpak"
+      ],
+      "icon": "https://dl.flathub.org/media/org/kde/kmahjongg/aa3a449fb3591831a4d165412a9f9be1/icons/128x128/org.kde.kmahjongg.png",
+      "screenshots": [
+        "https://dl.flathub.org/media/org/kde/kmahjongg/aa3a449fb3591831a4d165412a9f9be1/screenshots/image-1_orig.png"
+      ],
+      "download": "https://dl.flathub.org/repo/appstream/org.kde.kmahjongg.flatpakref",
+      "installs": 3129,
+      "updated": "2026-12-11T10:12:55.000Z",
+      "curated": true
+    },
+    {
+      "id": "org.kde.knights",
+      "source": "flathub",
+      "kind": "game",
+      "category": "games",
+      "title": "KNights",
+      "owner": "KDE",
+      "description": "Chess game",
+      "url": "https://flathub.org/apps/org.kde.knights",
+      "homepage": "https://apps.kde.org/knights",
+      "license": "GPL-2.0+",
+      "platforms": [
+        "linux"
+      ],
+      "store": [
+        "board"
+      ],
+      "tags": [
+        "game",
+        "linux",
+        "flatpak"
+      ],
+      "icon": "https://dl.flathub.org/media/org/kde/knights/e08e7d142918c501aa6ace9248104c60/icons/128x128/org.kde.knights.png",
+      "screenshots": [
+        "https://dl.flathub.org/media/org/kde/knights/e08e7d142918c501aa6ace9248104c60/screenshots/image-1_orig.png",
+        "https://dl.flathub.org/media/org/kde/knights/e08e7d142918c501aa6ace9248104c60/screenshots/image-2_orig.png",
+        "https://dl.flathub.org/media/org/kde/knights/e08e7d142918c501aa6ace9248104c60/screenshots/image-3_orig.png"
+      ],
+      "download": "https://dl.flathub.org/repo/appstream/org.kde.knights.flatpakref",
+      "installs": 1444,
+      "updated": "2026-12-11T10:27:48.000Z",
+      "curated": true
+    },
+    {
+      "id": "org.kde.kpat",
+      "source": "flathub",
+      "kind": "game",
+      "category": "games",
+      "title": "KPatience",
+      "owner": "KDE",
+      "description": "Solitaire card game",
+      "url": "https://flathub.org/apps/org.kde.kpat",
+      "homepage": "https://apps.kde.org/kpat",
+      "license": "GPL-2.0+",
+      "platforms": [
+        "linux"
+      ],
+      "store": [
+        "board"
+      ],
+      "tags": [
+        "castle",
+        "freecell",
+        "gold",
+        "game",
+        "linux",
+        "flatpak"
+      ],
+      "icon": "https://dl.flathub.org/media/org/kde/kpat/232f8992f6abea5b8061f2e3500becd9/icons/128x128/org.kde.kpat.png",
+      "screenshots": [
+        "https://dl.flathub.org/media/org/kde/kpat/232f8992f6abea5b8061f2e3500becd9/screenshots/image-1_orig.png"
+      ],
+      "download": "https://dl.flathub.org/repo/appstream/org.kde.kpat.flatpakref",
+      "installs": 5346,
+      "updated": "2026-12-11T10:09:59.000Z",
+      "curated": true
+    },
+    {
+      "id": "org.lichess.mobileV2",
+      "source": "fdroid",
+      "kind": "game",
+      "category": "games",
+      "title": "Lichess",
+      "owner": "lichess.org",
+      "description": "The one open-source chess platform",
+      "url": "https://f-droid.org/packages/org.lichess.mobileV2/",
+      "homepage": "https://lichess.org",
+      "license": "GPL-3.0-or-later",
+      "platforms": [
+        "android"
+      ],
+      "store": [
+        "board"
+      ],
+      "tags": [
+        "board",
+        "game",
+        "android",
+        "f-droid"
+      ],
+      "repo": "lichess-org/mobile",
+      "download": "https://f-droid.org/repo/org.lichess.mobileV2_311003.apk",
+      "updated": "2026-12-07T14:46:46.107Z",
+      "created": "2026-03-27T16:38:23.321Z",
+      "curated": true
+    },
+    {
+      "id": "org.luanti.luanti",
+      "source": "flathub",
+      "kind": "game",
+      "category": "games",
+      "title": "Luanti",
+      "owner": "Luanti Team",
+      "description": "Block-based multiplayer game platform",
+      "url": "https://flathub.org/apps/org.luanti.luanti",
+      "homepage": "https://www.luanti.org",
+      "license": "LGPL-2.1+ AND CC-BY-SA-3.0 AND MIT AND Apache-2.0",
+      "platforms": [
+        "linux"
+      ],
+      "store": [
+        "simulation"
+      ],
+      "tags": [
+        "sandbox",
+        "world",
+        "mining",
+        "game",
+        "linux",
+        "flatpak"
+      ],
+      "repo": "luanti-org/luanti",
+      "icon": "https://dl.flathub.org/media/org/luanti/luanti/8f1bccd1f9458ad6cf82531e417a3ede/icons/128x128/org.luanti.luanti.png",
+      "screenshots": [
+        "https://dl.flathub.org/media/org/luanti/luanti/8f1bccd1f9458ad6cf82531e417a3ede/screenshots/image-1_orig.png",
+        "https://dl.flathub.org/media/org/luanti/luanti/8f1bccd1f9458ad6cf82531e417a3ede/screenshots/image-2_orig.png",
+        "https://dl.flathub.org/media/org/luanti/luanti/8f1bccd1f9458ad6cf82531e417a3ede/screenshots/image-3_orig.png"
+      ],
+      "download": "https://dl.flathub.org/repo/appstream/org.luanti.luanti.flatpakref",
+      "installs": 6031,
+      "updated": "2026-12-02T14:37:37.000Z",
+      "curated": true
+    },
+    {
+      "id": "net.minetest.minetest",
+      "source": "fdroid",
+      "kind": "game",
+      "category": "games",
+      "title": "Luanti",
+      "description": "Voxel-based multiplayer game platform",
+      "url": "https://f-droid.org/packages/net.minetest.minetest/",
+      "homepage": "https://www.luanti.org/",
+      "license": "LGPL-2.1-or-later",
+      "platforms": [
+        "android"
+      ],
+      "store": [
+        "casual"
+      ],
+      "tags": [
+        "casual",
+        "game",
+        "android",
+        "f-droid"
+      ],
+      "repo": "luanti-org/luanti",
+      "icon": "https://f-droid.org/repo/icons-640/net.minetest.minetest.5180001.png",
+      "download": "https://f-droid.org/repo/net.minetest.minetest_5180001.apk",
+      "updated": "2026-12-04T19:27:05.585Z",
+      "created": "2015-03-23T00:00:00.000Z",
+      "curated": true
+    },
+    {
+      "id": "com.sidhant.ludo",
+      "source": "fdroid",
+      "kind": "game",
+      "category": "games",
+      "title": "Ludo",
+      "owner": "Sidhant",
+      "description": "Multiplayer Board Game",
+      "url": "https://f-droid.org/packages/com.sidhant.ludo/",
+      "license": "GPL-3.0-only",
+      "platforms": [
+        "android"
+      ],
+      "store": [
+        "board"
+      ],
+      "tags": [
+        "board",
+        "game",
+        "android",
+        "f-droid"
+      ],
+      "repo": "sidhant947/Ludo",
+      "icon": "https://f-droid.org/repo/icons-640/com.sidhant.ludo.63.png",
+      "download": "https://f-droid.org/repo/com.sidhant.ludo_63.apk",
+      "updated": "2026-12-04T19:27:05.585Z",
+      "created": "2026-09-15T12:28:48.195Z",
+      "curated": true
+    },
+    {
+      "id": "com.vortessence.mahjong",
+      "source": "fdroid",
+      "kind": "game",
+      "category": "games",
+      "title": "Mahjong Solitaire",
+      "owner": "PcmciaKai",
+      "description": "A performance-oriented classic Mahjong Solitaire game.",
+      "url": "https://f-droid.org/packages/com.vortessence.mahjong/",
+      "license": "GPL-3.0-only",
+      "platforms": [
+        "android"
+      ],
+      "store": [
+        "board",
+        "puzzle"
+      ],
+      "tags": [
+        "board",
+        "puzzle",
+        "game",
+        "android",
+        "f-droid"
+      ],
+      "repo": "PcmciaKai/mahjong_solitaire",
+      "download": "https://f-droid.org/repo/com.vortessence.mahjong_11.apk",
+      "updated": "2026-12-10T16:05:57.904Z",
+      "created": "2026-10-14T02:38:54.915Z",
+      "curated": true
+    },
+    {
+      "id": "com.sidhant.mahjong",
+      "source": "fdroid",
+      "kind": "game",
+      "category": "games",
+      "title": "Mahjong Solitaire",
+      "owner": "Sidhant",
+      "description": "Classic tile-matching puzzles without interruptions, tracking, or ads.",
+      "url": "https://f-droid.org/packages/com.sidhant.mahjong/",
+      "license": "GPL-3.0-only",
+      "platforms": [
+        "android"
+      ],
+      "store": [
+        "puzzle"
+      ],
+      "tags": [
+        "puzzle",
+        "game",
+        "android",
+        "f-droid"
+      ],
+      "repo": "sidhant947/Mahjong",
+      "icon": "https://f-droid.org/repo/icons-640/com.sidhant.mahjong.20093.png",
+      "download": "https://f-droid.org/repo/com.sidhant.mahjong_20093.apk",
+      "updated": "2026-12-07T14:46:46.107Z",
+      "created": "2026-08-04T08:33:09.119Z",
+      "curated": true
+    },
+    {
+      "id": "org.gnome.Mahjongg",
+      "source": "flathub",
+      "kind": "game",
+      "category": "games",
+      "title": "Mahjongg",
+      "owner": "The Mahjongg Team",
+      "description": "Match tiles and clear the board",
+      "url": "https://flathub.org/apps/org.gnome.Mahjongg",
+      "homepage": "https://apps.gnome.org/Mahjongg/",
+      "license": "GPL-3.0-or-later",
+      "platforms": [
+        "linux"
+      ],
+      "store": [
+        "board",
+        "puzzle"
+      ],
+      "tags": [
+        "game",
+        "strategy",
+        "puzzle",
+        "linux",
+        "flatpak"
+      ],
+      "icon": "https://dl.flathub.org/media/org/gnome/Mahjongg/f5530064ec456485ae5d0fbde892c864/icons/128x128/org.gnome.Mahjongg.png",
+      "screenshots": [
+        "https://dl.flathub.org/media/org/gnome/Mahjongg/f5530064ec456485ae5d0fbde892c864/screenshots/image-1_orig.png",
+        "https://dl.flathub.org/media/org/gnome/Mahjongg/f5530064ec456485ae5d0fbde892c864/screenshots/image-2_orig.png",
+        "https://dl.flathub.org/media/org/gnome/Mahjongg/f5530064ec456485ae5d0fbde892c864/screenshots/image-3_orig.png"
+      ],
+      "download": "https://dl.flathub.org/repo/appstream/org.gnome.Mahjongg.flatpakref",
+      "installs": 4008,
+      "updated": "2026-12-08T20:25:56.000Z",
+      "curated": true
+    },
+    {
+      "id": "org.mamedev.MAME",
+      "source": "flathub",
+      "kind": "game",
+      "category": "games",
+      "title": "MAME",
+      "owner": "MAMEDev and contributors",
+      "description": "MAME is a multi-purpose emulation framework.",
+      "url": "https://flathub.org/apps/org.mamedev.MAME",
+      "homepage": "https://www.mamedev.org",
+      "license": "GPL-2.0-or-later",
+      "platforms": [
+        "linux"
+      ],
+      "store": [
+        "arcade",
+        "emulator"
+      ],
+      "tags": [
+        "game",
+        "linux",
+        "flatpak"
+      ],
+      "repo": "mamedev/mame",
+      "icon": "https://dl.flathub.org/media/org/mamedev/MAME/2f148eb3399537f36adeb744dddcb778/icons/128x128/org.mamedev.MAME.png",
+      "screenshots": [
+        "https://dl.flathub.org/media/org/mamedev/MAME/2f148eb3399537f36adeb744dddcb778/screenshots/image-1_orig.png"
+      ],
+      "download": "https://dl.flathub.org/repo/appstream/org.mamedev.MAME.flatpakref",
+      "installs": 4953,
+      "updated": "2026-07-31T18:21:13.000Z",
+      "curated": true
+    },
+    {
+      "id": "com.sidhant.match3",
+      "source": "fdroid",
+      "kind": "game",
+      "category": "games",
+      "title": "Match 3",
+      "owner": "Sidhant",
+      "description": "Minimal and open-source Match-3 puzzle game",
+      "url": "https://f-droid.org/packages/com.sidhant.match3/",
+      "license": "GPL-3.0-only",
+      "platforms": [
+        "android"
+      ],
+      "store": [
+        "casual",
+        "puzzle"
+      ],
+      "tags": [
+        "casual",
+        "puzzle",
+        "game",
+        "android",
+        "f-droid"
+      ],
+      "repo": "sidhant947/Match3",
+      "icon": "https://f-droid.org/repo/icons-640/com.sidhant.match3.20183.png",
+      "download": "https://f-droid.org/repo/com.sidhant.match3_20183.apk",
+      "updated": "2026-12-10T16:05:57.904Z",
+      "created": "2026-08-13T14:06:44.763Z",
+      "curated": true
+    },
+    {
+      "id": "cc.skysparkle.matewave",
+      "source": "fdroid",
+      "kind": "game",
+      "category": "games",
+      "title": "Matewave: Offline Chess & AI",
+      "owner": "kalarina",
+      "description": "Play chess offline, sharpen tactics, and practice openings with AI or friends.",
+      "url": "https://f-droid.org/packages/cc.skysparkle.matewave/",
+      "homepage": "https://skysparkle.cc",
+      "license": "GPL-3.0-or-later",
+      "platforms": [
+        "android"
+      ],
+      "store": [
+        "board"
+      ],
+      "tags": [
+        "board",
+        "game",
+        "android",
+        "f-droid"
+      ],
+      "repo": "kalarina-bit/Matewave",
+      "icon": "https://f-droid.org/repo/icons-640/cc.skysparkle.matewave.14.png",
+      "download": "https://f-droid.org/repo/cc.skysparkle.matewave_14.apk",
+      "updated": "2026-12-10T16:05:57.904Z",
+      "created": "2026-10-15T16:59:35.173Z",
+      "curated": true
+    },
+    {
+      "id": "net.kuribo64.melonDS",
+      "source": "flathub",
+      "kind": "game",
+      "category": "games",
+      "title": "melonDS",
+      "owner": "Arisotura",
+      "description": "Nintendo DS and DSi emulator",
+      "url": "https://flathub.org/apps/net.kuribo64.melonDS",
+      "homepage": "https://melonds.kuribo64.net/",
+      "license": "GPL-3.0",
+      "platforms": [
+        "linux"
+      ],
+      "store": [
+        "emulator"
+      ],
+      "tags": [
+        "emulator",
+        "Nintendo",
+        "DS",
+        "game",
+        "linux",
+        "flatpak"
+      ],
+      "repo": "melonDS-emu/melonDS",
+      "icon": "https://dl.flathub.org/media/net/kuribo64/melonDS/6842819c4568f34600bcd750f46ecac8/icons/128x128/net.kuribo64.melonDS.png",
+      "screenshots": [
+        "https://dl.flathub.org/media/net/kuribo64/melonDS/6842819c4568f34600bcd750f46ecac8/screenshots/image-1_orig.png",
+        "https://dl.flathub.org/media/net/kuribo64/melonDS/6842819c4568f34600bcd750f46ecac8/screenshots/image-2_orig.png",
+        "https://dl.flathub.org/media/net/kuribo64/melonDS/6842819c4568f34600bcd750f46ecac8/screenshots/image-3_orig.png"
+      ],
+      "download": "https://dl.flathub.org/repo/appstream/net.kuribo64.melonDS.flatpakref",
+      "installs": 34702,
+      "updated": "2026-12-10T14:01:14.000Z",
+      "curated": true
+    },
+    {
+      "id": "com.helddertierwelt.mentalmath",
+      "source": "fdroid",
+      "kind": "game",
+      "category": "games",
+      "title": "Mental Math",
+      "owner": "HeldDerTierwelt",
+      "description": "Practice mental arithmetic solo or compete with friends.",
+      "url": "https://f-droid.org/packages/com.helddertierwelt.mentalmath/",
+      "homepage": "https://mental-math.codeberg.page/",
+      "license": "GPL-3.0-only",
+      "platforms": [
+        "android"
+      ],
+      "store": [
+        "educational"
+      ],
+      "tags": [
+        "educational",
+        "game",
+        "android",
+        "f-droid"
+      ],
+      "icon": "https://f-droid.org/repo/icons-640/com.helddertierwelt.mentalmath.31.png",
+      "download": "https://f-droid.org/repo/com.helddertierwelt.mentalmath_31.apk",
+      "updated": "2026-12-04T19:27:05.585Z",
+      "created": "2025-11-22T22:55:20.000Z",
+      "curated": true
+    },
+    {
+      "id": "io.mgba.mGBA",
+      "source": "flathub",
+      "kind": "game",
+      "category": "games",
+      "title": "mGBA",
+      "owner": "Vicki Pfau (endrift)",
+      "description": "Nintendo Game Boy Advance Emulator",
+      "url": "https://flathub.org/apps/io.mgba.mGBA",
+      "homepage": "https://mgba.io",
+      "license": "MPL-2.0",
+      "platforms": [
+        "linux"
+      ],
+      "store": [
+        "emulator"
+      ],
+      "tags": [
+        "emulator",
+        "Nintendo",
+        "advance",
+        "game",
+        "linux",
+        "flatpak"
+      ],
+      "repo": "mgba-emu/mgba",
+      "icon": "https://dl.flathub.org/media/io/mgba/mGBA/2f65671469625509ad1786c4cce32b30/icons/128x128/io.mgba.mGBA.png",
+      "screenshots": [
+        "https://dl.flathub.org/media/io/mgba/mGBA/2f65671469625509ad1786c4cce32b30/screenshots/image-1_orig.png",
+        "https://dl.flathub.org/media/io/mgba/mGBA/2f65671469625509ad1786c4cce32b30/screenshots/image-2_orig.png",
+        "https://dl.flathub.org/media/io/mgba/mGBA/2f65671469625509ad1786c4cce32b30/screenshots/image-3_orig.png"
+      ],
+      "download": "https://dl.flathub.org/repo/appstream/io.mgba.mGBA.flatpakref",
+      "installs": 6011,
+      "updated": "2026-04-30T17:05:47.000Z",
+      "curated": true
+    },
+    {
+      "id": "com.thebrokenrail.MCPIReborn",
+      "source": "flathub",
+      "kind": "game",
+      "category": "games",
+      "title": "Minecraft: Pi Edition: Reborn",
+      "owner": "TheBrokenRail & Mojang AB",
+      "description": "Fun with Blocks",
+      "url": "https://flathub.org/apps/com.thebrokenrail.MCPIReborn",
+      "homepage": "https://gitea.thebrokenrail.com/minecraft-pi-reborn/minecraft-pi-reborn",
+      "license": "LicenseRef-proprietary=https://github.com/martinohanlon/mcpi/raw/91769a2782e5e278e494e17b13db3f975714751c/minecraft-pi-edition-LICENSE.txt",
+      "platforms": [
+        "linux"
+      ],
+      "store": [
+        "simulation"
+      ],
+      "tags": [
+        "sandbox",
+        "world",
+        "mining",
+        "game",
+        "linux",
+        "flatpak"
+      ],
+      "icon": "https://dl.flathub.org/media/com/thebrokenrail/MCPIReborn/230fe9e2806c3393033cee8af362aa87/icons/128x128/com.thebrokenrail.MCPIReborn.png",
+      "screenshots": [
+        "https://dl.flathub.org/media/com/thebrokenrail/MCPIReborn/230fe9e2806c3393033cee8af362aa87/screenshots/image-1_orig.png",
+        "https://dl.flathub.org/media/com/thebrokenrail/MCPIReborn/230fe9e2806c3393033cee8af362aa87/screenshots/image-2_orig.png"
+      ],
+      "download": "https://dl.flathub.org/repo/appstream/com.thebrokenrail.MCPIReborn.flatpakref",
+      "installs": 1665,
+      "updated": "2026-10-29T19:08:44.000Z",
+      "curated": true
+    },
+    {
+      "id": "org.gnome.Mines",
+      "source": "flathub",
+      "kind": "game",
+      "category": "games",
+      "title": "Mines",
+      "owner": "Robert Roth",
+      "description": "Clear hidden mines from a minefield",
+      "url": "https://flathub.org/apps/org.gnome.Mines",
+      "homepage": "https://gitlab.gnome.org/GNOME/gnome-mines/",
+      "license": "GPL-3.0+",
+      "platforms": [
+        "linux"
+      ],
+      "store": [
+        "puzzle"
+      ],
+      "tags": [
+        "game",
+        "linux",
+        "flatpak"
+      ],
+      "icon": "https://dl.flathub.org/media/org/gnome/Mines/8ca6efccaa9530780522ffbd8599c502/icons/128x128/org.gnome.Mines.png",
+      "screenshots": [
+        "https://dl.flathub.org/media/org/gnome/Mines/8ca6efccaa9530780522ffbd8599c502/screenshots/image-1_orig.png"
+      ],
+      "download": "https://dl.flathub.org/repo/appstream/org.gnome.Mines.flatpakref",
+      "installs": 1752,
+      "updated": "2026-03-20T05:29:45.000Z",
+      "curated": true
+    },
+    {
+      "id": "com.sidhant.mistycube",
+      "source": "fdroid",
+      "kind": "game",
+      "category": "games",
+      "title": "Misty Cube: Memory Path Puzzle",
+      "owner": "Sidhant",
+      "description": "Train your brain! Memorize hidden tiles and guide your cube through the mist.",
+      "url": "https://f-droid.org/packages/com.sidhant.mistycube/",
+      "license": "GPL-3.0-only",
+      "platforms": [
+        "android"
+      ],
+      "store": [
+        "casual",
+        "puzzle"
+      ],
+      "tags": [
+        "casual",
+        "puzzle",
+        "game",
+        "android",
+        "f-droid"
+      ],
+      "repo": "sidhant947/MistyCube",
+      "icon": "https://f-droid.org/repo/icons-640/com.sidhant.mistycube.13.png",
+      "download": "https://f-droid.org/repo/com.sidhant.mistycube_13.apk",
+      "updated": "2026-12-07T14:46:46.107Z",
+      "created": "2026-12-07T14:46:46.107Z",
+      "curated": true
+    },
+    {
+      "id": "com.dash1971.maia_chess",
+      "source": "fdroid",
+      "kind": "game",
+      "category": "games",
+      "title": "Mobile Maia",
+      "owner": "Dash1971",
+      "description": "Offline Maia-3 79M model chess with electronic-board play",
+      "url": "https://f-droid.org/packages/com.dash1971.maia_chess/",
+      "license": "AGPL-3.0-only",
+      "platforms": [
+        "android"
+      ],
+      "store": [
+        "board"
+      ],
+      "tags": [
+        "board",
+        "game",
+        "android",
+        "f-droid"
+      ],
+      "repo": "Dash1971/maia-chess-android",
+      "icon": "https://f-droid.org/repo/icons-640/com.dash1971.maia_chess.86.png",
+      "download": "https://f-droid.org/repo/com.dash1971.maia_chess_86.apk",
+      "updated": "2026-12-10T16:05:57.904Z",
+      "created": "2026-09-20T20:59:30.288Z",
+      "curated": true
+    },
+    {
+      "id": "com.modrinth.ModrinthApp",
+      "source": "flathub",
+      "kind": "game",
+      "category": "games",
+      "title": "Modrinth App",
+      "owner": "Rinth, Inc",
+      "description": "Play modded Minecraft with ease",
+      "url": "https://flathub.org/apps/com.modrinth.ModrinthApp",
+      "homepage": "https://modrinth.com",
+      "license": "GPL-3.0-only",
+      "platforms": [
+        "linux"
+      ],
+      "store": [
+        "action",
+        "adventure",
+        "simulation"
+      ],
+      "tags": [
+        "game",
+        "minecraft",
+        "mc",
+        "linux",
+        "flatpak"
+      ],
+      "repo": "modrinth/code",
+      "icon": "https://dl.flathub.org/media/com/modrinth/ModrinthApp/3d051a34ef087cdd94a98a0096e979ed/icons/128x128/com.modrinth.ModrinthApp.png",
+      "screenshots": [
+        "https://dl.flathub.org/media/com/modrinth/ModrinthApp/3d051a34ef087cdd94a98a0096e979ed/screenshots/image-1_orig.png",
+        "https://dl.flathub.org/media/com/modrinth/ModrinthApp/3d051a34ef087cdd94a98a0096e979ed/screenshots/image-2_orig.png"
+      ],
+      "download": "https://dl.flathub.org/repo/appstream/com.modrinth.ModrinthApp.flatpakref",
+      "installs": 16980,
+      "updated": "2026-12-10T20:21:45.000Z",
+      "curated": true
+    },
+    {
+      "id": "de.moroway.oc",
+      "source": "fdroid",
+      "kind": "game",
+      "category": "games",
+      "title": "MOROway App",
+      "owner": "Jonathan Herrmann-Engel",
+      "description": "Play with the MORO model railroad…",
+      "url": "https://f-droid.org/packages/de.moroway.oc/",
+      "homepage": "https://moroway.de",
+      "license": "GPL-3.0-only",
+      "platforms": [
+        "android"
+      ],
+      "store": [
+        "strategy"
+      ],
+      "tags": [
+        "strategy",
+        "game",
+        "android",
+        "f-droid"
+      ],
+      "repo": "MOROway/moroway-app-oc",
+      "icon": "https://f-droid.org/repo/icons-640/de.moroway.oc.110003.png",
+      "download": "https://f-droid.org/repo/de.moroway.oc_110003.apk",
+      "updated": "2026-12-10T16:05:57.904Z",
+      "created": "2020-08-21T00:00:00.000Z",
+      "curated": true
+    },
+    {
+      "id": "de.schliweb.moveapiece",
+      "source": "fdroid",
+      "kind": "game",
+      "category": "games",
+      "title": "MoveAPiece: Offline Chess",
+      "owner": "egdels",
+      "description": "Offline chess vs Stockfish or Maia, puzzles, openings, Pegasus & Chessnut boards",
+      "url": "https://f-droid.org/packages/de.schliweb.moveapiece/",
+      "license": "GPL-3.0-or-later",
+      "platforms": [
+        "android"
+      ],
+      "store": [
+        "board"
+      ],
+      "tags": [
+        "board",
+        "game",
+        "android",
+        "f-droid"
+      ],
+      "repo": "egdels/moveapiece",
+      "download": "https://f-droid.org/repo/de.schliweb.moveapiece_111004.apk",
+      "updated": "2026-11-30T17:37:58.412Z",
+      "created": "2026-10-02T17:38:56.974Z",
+      "curated": true
+    },
+    {
+      "id": "ca._0ldsk00l.Nestopia",
+      "source": "flathub",
+      "kind": "game",
+      "category": "games",
+      "title": "Nestopia",
+      "owner": "0ldsk00l",
+      "description": "Nintendo Entertainment System emulator",
+      "url": "https://flathub.org/apps/ca._0ldsk00l.Nestopia",
+      "homepage": "http://0ldsk00l.ca/nestopia",
+      "license": "GPL-2.0+",
+      "platforms": [
+        "linux"
+      ],
+      "store": [
+        "emulator"
+      ],
+      "tags": [
+        "game",
+        "linux",
+        "flatpak"
+      ],
+      "repo": "0ldsk00l/nestopia",
+      "icon": "https://dl.flathub.org/media/ca/_0ldsk00l/Nestopia/98b4a736c58e425926e42ca508ce9e7a/icons/128x128/ca._0ldsk00l.Nestopia.png",
+      "screenshots": [
+        "https://dl.flathub.org/media/ca/_0ldsk00l/Nestopia/98b4a736c58e425926e42ca508ce9e7a/screenshots/image-1_orig.png"
+      ],
+      "download": "https://dl.flathub.org/repo/appstream/ca._0ldsk00l.Nestopia.flatpakref",
+      "installs": 1462,
+      "updated": "2026-05-30T12:23:55.000Z",
+      "curated": true
+    },
+    {
+      "id": "org.moire.opensudoku",
+      "source": "fdroid",
+      "kind": "game",
+      "category": "games",
+      "title": "Open Sudoku",
+      "owner": "Open Sudoku developers",
+      "description": "Open Sudoku is an Open Source Sudoku game.",
+      "url": "https://f-droid.org/packages/org.moire.opensudoku/",
+      "homepage": "https://opensudoku.moire.org/",
+      "license": "GPL-3.0-or-later",
+      "platforms": [
+        "android"
+      ],
+      "store": [
+        "puzzle"
+      ],
+      "tags": [
+        "puzzle",
+        "game",
+        "android",
+        "f-droid"
+      ],
+      "icon": "https://f-droid.org/repo/icons-640/org.moire.opensudoku.20261204.png",
+      "download": "https://f-droid.org/repo/org.moire.opensudoku_20261204.apk",
+      "updated": "2026-12-10T16:05:57.904Z",
+      "created": "2018-06-02T00:00:00.000Z",
+      "curated": true
+    },
+    {
+      "id": "org.openmw.OpenMW",
+      "source": "flathub",
+      "kind": "game",
+      "category": "games",
+      "title": "OpenMW",
+      "owner": "OpenMW Contributors",
+      "description": "Reimplementation of The Elder Scrolls III: Morrowind",
+      "url": "https://flathub.org/apps/org.openmw.OpenMW",
+      "homepage": "https://openmw.org",
+      "license": "GPL-3.0-or-later",
+      "platforms": [
+        "linux"
+      ],
+      "store": [
+        "rpg"
+      ],
+      "tags": [
+        "Morrowind",
+        "esm",
+        "bsa",
+        "game",
+        "linux",
+        "flatpak"
+      ],
+      "icon": "https://dl.flathub.org/media/org/openmw/OpenMW/d07e5ded314b29ddbbe934b131e45cec/icons/128x128/org.openmw.OpenMW.png",
+      "screenshots": [
+        "https://dl.flathub.org/media/org/openmw/OpenMW/d07e5ded314b29ddbbe934b131e45cec/screenshots/image-1_orig.png",
+        "https://dl.flathub.org/media/org/openmw/OpenMW/d07e5ded314b29ddbbe934b131e45cec/screenshots/image-2_orig.png",
+        "https://dl.flathub.org/media/org/openmw/OpenMW/d07e5ded314b29ddbbe934b131e45cec/screenshots/image-3_orig.png"
+      ],
+      "download": "https://dl.flathub.org/repo/appstream/org.openmw.OpenMW.flatpakref",
+      "installs": 2788,
+      "updated": "2026-12-10T11:08:46.000Z",
+      "curated": true
+    },
+    {
+      "id": "net.openra.OpenRA",
+      "source": "flathub",
+      "kind": "game",
+      "category": "games",
+      "title": "OpenRA",
+      "owner": "The OpenRA Developers",
+      "description": "Reimagining of early Westwood real-time strategy games",
+      "url": "https://flathub.org/apps/net.openra.OpenRA",
+      "homepage": "https://www.openra.net",
+      "license": "GPL-3.0",
+      "platforms": [
+        "linux"
+      ],
+      "store": [
+        "strategy"
+      ],
+      "tags": [
+        "game",
+        "linux",
+        "flatpak"
+      ],
+      "repo": "OpenRA/OpenRA",
+      "icon": "https://dl.flathub.org/media/net/openra/OpenRA/8b07c2b6e4516699034e6cb5cf503e3d/icons/128x128/net.openra.OpenRA.png",
+      "screenshots": [
+        "https://dl.flathub.org/media/net/openra/OpenRA/8b07c2b6e4516699034e6cb5cf503e3d/screenshots/image-1_orig.png",
+        "https://dl.flathub.org/media/net/openra/OpenRA/8b07c2b6e4516699034e6cb5cf503e3d/screenshots/image-2_orig.png",
+        "https://dl.flathub.org/media/net/openra/OpenRA/8b07c2b6e4516699034e6cb5cf503e3d/screenshots/image-3_orig.png"
+      ],
+      "download": "https://dl.flathub.org/repo/appstream/net.openra.OpenRA.flatpakref",
+      "installs": 2353,
+      "updated": "2026-12-06T19:02:05.000Z",
+      "curated": true
+    },
+    {
+      "id": "io.openrct2.OpenRCT2",
+      "source": "flathub",
+      "kind": "game",
+      "category": "games",
+      "title": "OpenRCT2",
+      "owner": "The OpenRCT2 Team",
+      "description": "Amusement park simulation",
+      "url": "https://flathub.org/apps/io.openrct2.OpenRCT2",
+      "homepage": "https://openrct2.io/",
+      "license": "GPL-3.0",
+      "platforms": [
+        "linux"
+      ],
+      "store": [
+        "simulation"
+      ],
+      "tags": [
+        "openrct2",
+        "rct2",
+        "rct",
+        "game",
+        "linux",
+        "flatpak"
+      ],
+      "repo": "OpenRCT2/OpenRCT2",
+      "icon": "https://dl.flathub.org/media/io/openrct2/OpenRCT2/f25abbb4eb0d1df3d4ad8d93d72b4a48/icons/128x128/io.openrct2.OpenRCT2.png",
+      "screenshots": [
+        "https://dl.flathub.org/media/io/openrct2/OpenRCT2/f25abbb4eb0d1df3d4ad8d93d72b4a48/screenshots/image-1_orig.png"
+      ],
+      "download": "https://dl.flathub.org/repo/appstream/io.openrct2.OpenRCT2.flatpakref",
+      "installs": 1484,
+      "updated": "2026-12-06T14:15:12.000Z",
+      "curated": true
+    },
+    {
+      "id": "org.opensgolf.game",
+      "source": "fdroid",
+      "kind": "game",
+      "category": "games",
+      "title": "OpenSGolf",
+      "owner": "The OpenSGolf contributors",
+      "description": "Build and run your own golf resort: a free engine that plays like SimGolf",
+      "url": "https://f-droid.org/packages/org.opensgolf.game/",
+      "license": "GPL-2.0-or-later",
+      "platforms": [
+        "android"
+      ],
+      "store": [
+        "strategy"
+      ],
+      "tags": [
+        "strategy",
+        "game",
+        "android",
+        "f-droid"
+      ],
+      "repo": "crspytopgn/opensgolf",
+      "icon": "https://f-droid.org/repo/icons-640/org.opensgolf.game.903.png",
+      "download": "https://f-droid.org/repo/org.opensgolf.game_903.apk",
+      "updated": "2026-12-10T16:05:57.904Z",
+      "created": "2026-11-23T15:59:23.495Z",
+      "curated": true
+    },
+    {
+      "id": "org.openttd.OpenTTD",
+      "source": "flathub",
+      "kind": "game",
+      "category": "games",
+      "title": "OpenTTD",
+      "owner": "The OpenTTD team",
+      "description": "Open source simulation game based upon Transport Tycoon Deluxe",
+      "url": "https://flathub.org/apps/org.openttd.OpenTTD",
+      "homepage": "https://www.openttd.org",
+      "license": "GPL-2.0-only",
+      "platforms": [
+        "linux"
+      ],
+      "store": [
+        "simulation"
+      ],
+      "tags": [
+        "game",
+        "simulation",
+        "transport",
+        "linux",
+        "flatpak"
+      ],
+      "repo": "OpenTTD/OpenTTD",
+      "icon": "https://dl.flathub.org/media/org/openttd/OpenTTD/cf50e926adf1b7da3c604ea4a38c39e6/icons/128x128/org.openttd.OpenTTD.png",
+      "screenshots": [
+        "https://dl.flathub.org/media/org/openttd/OpenTTD/cf50e926adf1b7da3c604ea4a38c39e6/screenshots/image-1_orig.png",
+        "https://dl.flathub.org/media/org/openttd/OpenTTD/cf50e926adf1b7da3c604ea4a38c39e6/screenshots/image-2_orig.png",
+        "https://dl.flathub.org/media/org/openttd/OpenTTD/cf50e926adf1b7da3c604ea4a38c39e6/screenshots/image-3_orig.png"
+      ],
+      "download": "https://dl.flathub.org/repo/appstream/org.openttd.OpenTTD.flatpakref",
+      "installs": 1991,
+      "updated": "2026-09-01T18:50:26.000Z",
+      "curated": true
+    },
+    {
+      "id": "net.pcsx2.PCSX2",
+      "source": "flathub",
+      "kind": "game",
+      "category": "games",
+      "title": "PCSX2",
+      "owner": "PCSX2 Team",
+      "description": "PlayStation 2 emulator",
+      "url": "https://flathub.org/apps/net.pcsx2.PCSX2",
+      "homepage": "https://pcsx2.net/",
+      "license": "GPL-3.0+",
+      "platforms": [
+        "linux"
+      ],
+      "store": [
+        "emulator"
+      ],
+      "tags": [
+        "game",
+        "emulator",
+        "linux",
+        "flatpak"
+      ],
+      "repo": "PCSX2/pcsx2",
+      "icon": "https://dl.flathub.org/media/net/pcsx2/PCSX2/374d48f39b8b90c9f400fdfe2d0b0595/icons/128x128/net.pcsx2.PCSX2.png",
+      "screenshots": [
+        "https://dl.flathub.org/media/net/pcsx2/PCSX2/374d48f39b8b90c9f400fdfe2d0b0595/screenshots/image-1_orig.png",
+        "https://dl.flathub.org/media/net/pcsx2/PCSX2/374d48f39b8b90c9f400fdfe2d0b0595/screenshots/image-2_orig.png"
+      ],
+      "download": "https://dl.flathub.org/repo/appstream/net.pcsx2.PCSX2.flatpakref",
+      "installs": 21138,
+      "updated": "2026-09-04T16:01:12.000Z",
+      "curated": true
+    },
+    {
+      "id": "com.phonegolf.app",
+      "source": "fdroid",
+      "kind": "game",
+      "category": "games",
+      "title": "Phone Golf",
+      "owner": "Damian Silbergleith",
+      "description": "Use your phone less. Each day is a hole. Your unlocks are your score.",
+      "url": "https://f-droid.org/packages/com.phonegolf.app/",
+      "homepage": "https://phonegolf.com",
+      "license": "MIT",
+      "platforms": [
+        "android"
+      ],
+      "store": [
+        "casual"
+      ],
+      "tags": [
+        "casual",
+        "game",
+        "android",
+        "f-droid"
+      ],
+      "repo": "ds17f/phone-golf",
+      "download": "https://f-droid.org/repo/com.phonegolf.app_104.apk",
+      "updated": "2026-12-10T16:05:57.904Z",
+      "created": "2026-12-10T16:05:57.904Z",
+      "curated": true
+    },
+    {
+      "id": "dev.pocketfoundry",
+      "source": "fdroid",
+      "kind": "game",
+      "category": "games",
+      "title": "Pocket Foundry",
+      "owner": "JulioFerrero",
+      "description": "Play your own copy of Factorio on Android, on the phone's GPU",
+      "url": "https://f-droid.org/packages/dev.pocketfoundry/",
+      "homepage": "https://pocketfoundry.dev",
+      "license": "GPL-3.0-only",
+      "platforms": [
+        "android"
+      ],
+      "store": [
+        "strategy"
+      ],
+      "tags": [
+        "strategy",
+        "game",
+        "android",
+        "f-droid"
+      ],
+      "repo": "JulioFerrero/pocket-foundry",
+      "download": "https://f-droid.org/repo/dev.pocketfoundry_96.apk",
+      "updated": "2026-12-07T14:46:46.107Z",
+      "created": "2026-12-02T12:53:03.187Z",
+      "curated": true
+    },
+    {
+      "id": "com.pokemmo.PokeMMO",
+      "source": "flathub",
+      "kind": "game",
+      "category": "games",
+      "title": "PokeMMO",
+      "owner": "PokeMMO Developers",
+      "description": "Multiplayer Nintendo DS and GBA game emulator",
+      "url": "https://flathub.org/apps/com.pokemmo.PokeMMO",
+      "homepage": "https://pokemmo.com/",
+      "license": "LicenseRef-proprietary=https://pokemmo.com/tos",
+      "platforms": [
+        "linux"
+      ],
+      "store": [
+        "emulator",
+        "rpg"
+      ],
+      "tags": [
+        "mmorpg",
+        "mmo",
+        "monster",
+        "game",
+        "linux",
+        "flatpak"
+      ],
+      "icon": "https://dl.flathub.org/media/com/pokemmo/PokeMMO/51adfd49963c2b87d8e3e4548e011844/icons/128x128/com.pokemmo.PokeMMO.png",
+      "screenshots": [
+        "https://dl.flathub.org/media/com/pokemmo/PokeMMO/51adfd49963c2b87d8e3e4548e011844/screenshots/image-1_orig.png",
+        "https://dl.flathub.org/media/com/pokemmo/PokeMMO/51adfd49963c2b87d8e3e4548e011844/screenshots/image-2_orig.png",
+        "https://dl.flathub.org/media/com/pokemmo/PokeMMO/51adfd49963c2b87d8e3e4548e011844/screenshots/image-3_orig.png"
+      ],
+      "download": "https://dl.flathub.org/repo/appstream/com.pokemmo.PokeMMO.flatpakref",
+      "installs": 3425,
+      "updated": "2026-08-01T20:57:15.000Z",
+      "curated": true
+    },
+    {
+      "id": "org.ppsspp.PPSSPP",
+      "source": "flathub",
+      "kind": "game",
+      "category": "games",
+      "title": "PPSSPP",
+      "owner": "Henrik Rydgård",
+      "description": "A PlayStation Portable emulator",
+      "url": "https://flathub.org/apps/org.ppsspp.PPSSPP",
+      "homepage": "https://www.ppsspp.org/",
+      "license": "GPL-2.0-or-later",
+      "platforms": [
+        "linux"
+      ],
+      "store": [
+        "emulator"
+      ],
+      "tags": [
+        "Sony",
+        "Portable",
+        "PSP",
+        "game",
+        "linux",
+        "flatpak"
+      ],
+      "repo": "hrydgard/ppsspp",
+      "icon": "https://dl.flathub.org/media/org/ppsspp/PPSSPP/8174fe90cd5929dceea1d8c31cefd163/icons/128x128/org.ppsspp.PPSSPP.png",
+      "screenshots": [
+        "https://dl.flathub.org/media/org/ppsspp/PPSSPP/8174fe90cd5929dceea1d8c31cefd163/screenshots/image-1_orig.png",
+        "https://dl.flathub.org/media/org/ppsspp/PPSSPP/8174fe90cd5929dceea1d8c31cefd163/screenshots/image-2_orig.png",
+        "https://dl.flathub.org/media/org/ppsspp/PPSSPP/8174fe90cd5929dceea1d8c31cefd163/screenshots/image-3_orig.png"
+      ],
+      "download": "https://dl.flathub.org/repo/appstream/org.ppsspp.PPSSPP.flatpakref",
+      "installs": 56215,
+      "updated": "2026-12-10T08:57:27.000Z",
+      "curated": true
+    },
+    {
+      "id": "io.github.shiiion.primehack",
+      "source": "flathub",
+      "kind": "game",
+      "category": "games",
+      "title": "PrimeHack",
+      "owner": "Shiiion, SirMangler",
+      "description": "Dolphin Emu fork for various Metroid Prime mods",
+      "url": "https://flathub.org/apps/io.github.shiiion.primehack",
+      "homepage": "https://github.com/shiiion/dolphin",
+      "license": "GPL-2.0+",
+      "platforms": [
+        "linux"
+      ],
+      "store": [
+        "emulator"
+      ],
+      "tags": [
+        "game",
+        "linux",
+        "flatpak"
+      ],
+      "icon": "https://dl.flathub.org/media/io/github/shiiion.primehack/228ebb798795e052dab61f4e1db8c469/icons/128x128/io.github.shiiion.primehack.png",
+      "screenshots": [
+        "https://dl.flathub.org/media/io/github/shiiion.primehack/228ebb798795e052dab61f4e1db8c469/screenshots/image-1_orig.png",
+        "https://dl.flathub.org/media/io/github/shiiion.primehack/228ebb798795e052dab61f4e1db8c469/screenshots/image-2_orig.png",
+        "https://dl.flathub.org/media/io/github/shiiion.primehack/228ebb798795e052dab61f4e1db8c469/screenshots/image-3_orig.png"
+      ],
+      "download": "https://dl.flathub.org/repo/appstream/io.github.shiiion.primehack.flatpakref",
+      "installs": 26419,
+      "updated": "2026-06-10T19:32:04.000Z",
+      "curated": true
+    },
+    {
+      "id": "com.sidhant.puzzle",
+      "source": "fdroid",
+      "kind": "game",
+      "category": "games",
+      "title": "Puzzle Games",
+      "owner": "Sidhant",
+      "description": "300+ minimalist brain games. Challenge your logic, memory & attention in game",
+      "url": "https://f-droid.org/packages/com.sidhant.puzzle/",
+      "license": "GPL-3.0-only",
+      "platforms": [
+        "android"
+      ],
+      "store": [
+        "puzzle"
+      ],
+      "tags": [
+        "puzzle",
+        "game",
+        "android",
+        "f-droid"
+      ],
+      "repo": "sidhant947/puzzle",
+      "icon": "https://f-droid.org/repo/icons-640/com.sidhant.puzzle.363.png",
+      "download": "https://f-droid.org/repo/com.sidhant.puzzle_363.apk",
+      "updated": "2026-12-10T16:05:57.904Z",
+      "created": "2026-05-10T08:34:20.034Z",
+      "curated": true
+    },
+    {
+      "id": "io.github.munzzyy.puzzlepress",
+      "source": "fdroid",
+      "kind": "game",
+      "category": "games",
+      "title": "Puzzle Press",
+      "owner": "Munzzyy",
+      "description": "Eight daily word and logic puzzles. Offline, no ads, no account.",
+      "url": "https://f-droid.org/packages/io.github.munzzyy.puzzlepress/",
+      "license": "GPL-3.0-or-later",
+      "platforms": [
+        "android"
+      ],
+      "store": [
+        "puzzle",
+        "casual"
+      ],
+      "tags": [
+        "puzzle",
+        "casual",
+        "game",
+        "android",
+        "f-droid"
+      ],
+      "icon": "https://f-droid.org/repo/icons-640/io.github.munzzyy.puzzlepress.10301.png",
+      "download": "https://f-droid.org/repo/io.github.munzzyy.puzzlepress_10301.apk",
+      "updated": "2026-12-10T16:05:57.904Z",
+      "created": "2026-10-12T14:11:00.868Z",
+      "curated": true
+    },
+    {
+      "id": "io.sourceforge.pysolfc.PySolFC",
+      "source": "flathub",
+      "kind": "game",
+      "category": "games",
+      "title": "PySolFC",
+      "owner": "PySolFC",
+      "description": "Solitaire game compilation",
+      "url": "https://flathub.org/apps/io.sourceforge.pysolfc.PySolFC",
+      "homepage": "https://pysolfc.sourceforge.io/",
+      "license": "GPL-3.0-or-later",
+      "platforms": [
+        "linux"
+      ],
+      "store": [
+        "board"
+      ],
+      "tags": [
+        "cards",
+        "klondike",
+        "patience",
+        "game",
+        "linux",
+        "flatpak"
+      ],
+      "repo": "shlomif/PySolFC",
+      "icon": "https://dl.flathub.org/media/io/sourceforge/pysolfc.PySolFC/b22f0036288c04f34094f62052a15143/icons/128x128/io.sourceforge.pysolfc.PySolFC.png",
+      "screenshots": [
+        "https://dl.flathub.org/media/io/sourceforge/pysolfc.PySolFC/b22f0036288c04f34094f62052a15143/screenshots/image-1_orig.png",
+        "https://dl.flathub.org/media/io/sourceforge/pysolfc.PySolFC/b22f0036288c04f34094f62052a15143/screenshots/image-2_orig.png",
+        "https://dl.flathub.org/media/io/sourceforge/pysolfc.PySolFC/b22f0036288c04f34094f62052a15143/screenshots/image-3_orig.png"
+      ],
+      "download": "https://dl.flathub.org/repo/appstream/io.sourceforge.pysolfc.PySolFC.flatpakref",
+      "installs": 1805,
+      "updated": "2026-11-16T01:43:14.000Z",
+      "curated": true
+    },
+    {
+      "id": "org.lufebe16.pysolfc",
+      "source": "fdroid",
+      "kind": "game",
+      "category": "games",
+      "title": "PySolFC",
+      "description": "PySolFC is a collection of solitaire card games",
+      "url": "https://f-droid.org/packages/org.lufebe16.pysolfc/",
+      "homepage": "https://pysolfc.sourceforge.io/",
+      "license": "GPL-3.0-only",
+      "platforms": [
+        "android"
+      ],
+      "store": [
+        "board"
+      ],
+      "tags": [
+        "board",
+        "game",
+        "android",
+        "f-droid"
+      ],
+      "repo": "shlomif/PySolFC",
+      "icon": "https://f-droid.org/repo/icons-640/org.lufebe16.pysolfc.102430700.png",
+      "download": "https://f-droid.org/repo/org.lufebe16.pysolfc_102430700.apk",
+      "updated": "2026-12-02T12:53:03.187Z",
+      "created": "2017-10-03T00:00:00.000Z",
+      "curated": true
+    },
+    {
+      "id": "com.sidhant.queens",
+      "source": "fdroid",
+      "kind": "game",
+      "category": "games",
+      "title": "Queens",
+      "owner": "Sidhant",
+      "description": "Challenging crown-placement logic puzzle. Infinite levels. No tracking & ads.",
+      "url": "https://f-droid.org/packages/com.sidhant.queens/",
+      "license": "GPL-3.0-only",
+      "platforms": [
+        "android"
+      ],
+      "store": [
+        "casual",
+        "puzzle"
+      ],
+      "tags": [
+        "casual",
+        "puzzle",
+        "game",
+        "android",
+        "f-droid"
+      ],
+      "repo": "sidhant947/queens",
+      "icon": "https://f-droid.org/repo/icons-640/com.sidhant.queens.133.png",
+      "download": "https://f-droid.org/repo/com.sidhant.queens_133.apk",
+      "updated": "2026-12-10T16:05:57.904Z",
+      "created": "2026-07-01T00:30:37.367Z",
+      "curated": true
+    },
+    {
+      "id": "com.quietgrid.app",
+      "source": "fdroid",
+      "kind": "game",
+      "category": "games",
+      "title": "Quiet Grid: Logic Puzzles",
+      "owner": "Lendl",
+      "description": "Sudoku, Nonogram, Minesweeper, Word Search & more. Calm puzzles, fully offline.",
+      "url": "https://f-droid.org/packages/com.quietgrid.app/",
+      "license": "GPL-3.0-only",
+      "platforms": [
+        "android"
+      ],
+      "store": [
+        "puzzle"
+      ],
+      "tags": [
+        "puzzle",
+        "game",
+        "android",
+        "f-droid"
+      ],
+      "repo": "lendl/quiet-grid",
+      "download": "https://f-droid.org/repo/com.quietgrid.app_46.apk",
+      "updated": "2026-12-07T14:46:46.107Z",
+      "created": "2026-08-12T10:22:43.440Z",
+      "curated": true
+    },
+    {
+      "id": "net.retrodeck.retrodeck",
+      "source": "flathub",
+      "kind": "game",
+      "category": "games",
+      "title": "RetroDECK",
+      "owner": "RetroDECK Team",
+      "description": "All-in-one Retro Gaming Platform",
+      "url": "https://flathub.org/apps/net.retrodeck.retrodeck",
+      "homepage": "https://retrodeck.net",
+      "license": "GPL-3.0",
+      "platforms": [
+        "linux"
+      ],
+      "store": [
+        "emulator"
+      ],
+      "tags": [
+        "arcade",
+        "classic",
+        "client",
+        "game",
+        "linux",
+        "flatpak"
+      ],
+      "repo": "RetroDECK/RetroDECK",
+      "icon": "https://dl.flathub.org/media/net/retrodeck/retrodeck/02bff83dbd406b9d0fcf774b48731794/icons/128x128/net.retrodeck.retrodeck.png",
+      "screenshots": [
+        "https://dl.flathub.org/media/net/retrodeck/retrodeck/02bff83dbd406b9d0fcf774b48731794/screenshots/image-2_orig.png",
+        "https://dl.flathub.org/media/net/retrodeck/retrodeck/02bff83dbd406b9d0fcf774b48731794/screenshots/image-3_orig.png",
+        "https://dl.flathub.org/media/net/retrodeck/retrodeck/02bff83dbd406b9d0fcf774b48731794/screenshots/image-4_orig.png"
+      ],
+      "download": "https://dl.flathub.org/repo/appstream/net.retrodeck.retrodeck.flatpakref",
+      "installs": 12781,
+      "updated": "2026-10-03T14:01:35.000Z",
+      "curated": true
+    },
+    {
+      "id": "com.github.Rosalie241.RMG",
+      "source": "flathub",
+      "kind": "game",
+      "category": "games",
+      "title": "Rosalie's Mupen GUI",
+      "owner": "Rosalie",
+      "description": "Play Nintendo 64 games easily",
+      "url": "https://flathub.org/apps/com.github.Rosalie241.RMG",
+      "homepage": "https://github.com/Rosalie241/RMG",
+      "license": "GPL-3.0-only",
+      "platforms": [
+        "linux"
+      ],
+      "store": [
+        "emulator"
+      ],
+      "tags": [
+        "RMG",
+        "game",
+        "linux",
+        "flatpak"
+      ],
+      "repo": "Rosalie241/RMG",
+      "icon": "https://dl.flathub.org/media/com/github/Rosalie241.RMG/59e4d75f2747de3afbc491b434634dd0/icons/128x128/com.github.Rosalie241.RMG.png",
+      "screenshots": [
+        "https://dl.flathub.org/media/com/github/Rosalie241.RMG/59e4d75f2747de3afbc491b434634dd0/screenshots/image-1_orig.png",
+        "https://dl.flathub.org/media/com/github/Rosalie241.RMG/59e4d75f2747de3afbc491b434634dd0/screenshots/image-2_orig.png",
+        "https://dl.flathub.org/media/com/github/Rosalie241.RMG/59e4d75f2747de3afbc491b434634dd0/screenshots/image-3_orig.png"
+      ],
+      "download": "https://dl.flathub.org/repo/appstream/com.github.Rosalie241.RMG.flatpakref",
+      "installs": 8405,
+      "updated": "2026-11-24T13:30:28.000Z",
+      "curated": true
+    },
+    {
+      "id": "net.rpcs3.RPCS3",
+      "source": "flathub",
+      "kind": "game",
+      "category": "games",
+      "title": "RPCS3",
+      "owner": "RPCS3 Developers",
+      "description": "Open-source Sony PlayStation 3 Emulator",
+      "url": "https://flathub.org/apps/net.rpcs3.RPCS3",
+      "homepage": "https://rpcs3.net",
+      "license": "GPL-2.0-only",
+      "platforms": [
+        "linux"
+      ],
+      "store": [
+        "emulator"
+      ],
+      "tags": [
+        "ps3",
+        "game",
+        "linux",
+        "flatpak"
+      ],
+      "repo": "RPCS3/rpcs3",
+      "icon": "https://dl.flathub.org/media/net/rpcs3/RPCS3/f6db74230e934cf16d60c98d9d46cc2a/icons/128x128/net.rpcs3.RPCS3.png",
+      "screenshots": [
+        "https://dl.flathub.org/media/net/rpcs3/RPCS3/f6db74230e934cf16d60c98d9d46cc2a/screenshots/image-1_orig.png"
+      ],
+      "download": "https://dl.flathub.org/repo/appstream/net.rpcs3.RPCS3.flatpakref",
+      "installs": 9370,
+      "updated": "2026-10-23T06:55:23.000Z",
+      "curated": true
+    },
+    {
+      "id": "org.scummvm.ScummVM",
+      "source": "flathub",
+      "kind": "game",
+      "category": "games",
+      "title": "ScummVM",
+      "owner": "The ScummVM Team",
+      "description": "Interpreter for numerous adventure games and role-playing games",
+      "url": "https://flathub.org/apps/org.scummvm.ScummVM",
+      "homepage": "https://www.scummvm.org",
+      "license": "GPL-3.0-or-later",
+      "platforms": [
+        "linux"
+      ],
+      "store": [
+        "adventure",
+        "rpg"
+      ],
+      "tags": [
+        "game",
+        "linux",
+        "flatpak"
+      ],
+      "icon": "https://dl.flathub.org/media/org/scummvm/ScummVM/95f5f2c213a318979e31e8702b5cec0d/icons/128x128/org.scummvm.ScummVM.png",
+      "screenshots": [
+        "https://dl.flathub.org/media/org/scummvm/ScummVM/95f5f2c213a318979e31e8702b5cec0d/screenshots/image-1_orig.png",
+        "https://dl.flathub.org/media/org/scummvm/ScummVM/95f5f2c213a318979e31e8702b5cec0d/screenshots/image-2_orig.png",
+        "https://dl.flathub.org/media/org/scummvm/ScummVM/95f5f2c213a318979e31e8702b5cec0d/screenshots/image-3_orig.png"
+      ],
+      "download": "https://dl.flathub.org/repo/appstream/org.scummvm.ScummVM.flatpakref",
+      "installs": 26402,
+      "updated": "2026-11-18T18:35:55.000Z",
+      "curated": true
+    },
+    {
+      "id": "com.sidhant.shikaku",
+      "source": "fdroid",
+      "kind": "game",
+      "category": "games",
+      "title": "Shikaku",
+      "owner": "Sidhant",
+      "description": "A minimalist block logic puzzle game",
+      "url": "https://f-droid.org/packages/com.sidhant.shikaku/",
+      "license": "GPL-3.0-only",
+      "platforms": [
+        "android"
+      ],
+      "store": [
+        "casual",
+        "puzzle"
+      ],
+      "tags": [
+        "casual",
+        "puzzle",
+        "game",
+        "android",
+        "f-droid"
+      ],
+      "repo": "sidhant947/Shikaku",
+      "icon": "https://f-droid.org/repo/icons-640/com.sidhant.shikaku.43.png",
+      "download": "https://f-droid.org/repo/com.sidhant.shikaku_43.apk",
+      "updated": "2026-12-10T16:05:57.904Z",
+      "created": "2026-09-18T07:36:54.055Z",
+      "curated": true
+    },
+    {
+      "id": "com.snes9x.Snes9x",
+      "source": "flathub",
+      "kind": "game",
+      "category": "games",
+      "title": "Snes9x",
+      "owner": "Snes9x",
+      "description": "A Super Nintendo emulator",
+      "url": "https://flathub.org/apps/com.snes9x.Snes9x",
+      "homepage": "https://www.snes9x.com",
+      "license": "LicenseRef-proprietary=https://raw.githubusercontent.com/snes9xgit/snes9x/refs/heads/master/LICENSE",
+      "platforms": [
+        "linux"
+      ],
+      "store": [
+        "emulator"
+      ],
+      "tags": [
+        "game",
+        "linux",
+        "flatpak"
+      ],
+      "repo": "snes9xgit/snes9x",
+      "icon": "https://dl.flathub.org/media/com/snes9x/Snes9x/a4d1c66c9667088361c41469e407649d/icons/128x128/com.snes9x.Snes9x.png",
+      "screenshots": [
+        "https://dl.flathub.org/media/com/snes9x/Snes9x/a4d1c66c9667088361c41469e407649d/screenshots/image-1_orig.png",
+        "https://dl.flathub.org/media/com/snes9x/Snes9x/a4d1c66c9667088361c41469e407649d/screenshots/image-2_orig.png",
+        "https://dl.flathub.org/media/com/snes9x/Snes9x/a4d1c66c9667088361c41469e407649d/screenshots/image-3_orig.png"
+      ],
+      "download": "https://dl.flathub.org/repo/appstream/com.snes9x.Snes9x.flatpakref",
+      "installs": 4960,
+      "updated": "2026-11-15T18:21:55.000Z",
+      "curated": true
+    },
+    {
+      "id": "org.gnome.gitlab.wwarner.Solitaire",
+      "source": "flathub",
+      "kind": "game",
+      "category": "games",
+      "title": "Solitaire",
+      "owner": "Will Warner",
+      "description": "Play patience games",
+      "url": "https://flathub.org/apps/org.gnome.gitlab.wwarner.Solitaire",
+      "homepage": "https://gitlab.gnome.org/wwarner/Solitaire",
+      "license": "GPL-3.0-or-later",
+      "platforms": [
+        "linux"
+      ],
+      "store": [
+        "board"
+      ],
+      "tags": [
+        "patience",
+        "cards",
+        "klondike",
+        "game",
+        "linux",
+        "flatpak"
+      ],
+      "icon": "https://dl.flathub.org/media/org/gnome/gitlab.wwarner.Solitaire/a78841934cbf64b804765e3b7c26bc65/icons/128x128/org.gnome.gitlab.wwarner.Solitaire.png",
+      "screenshots": [
+        "https://dl.flathub.org/media/org/gnome/gitlab.wwarner.Solitaire/a78841934cbf64b804765e3b7c26bc65/screenshots/image-1_orig.png"
+      ],
+      "download": "https://dl.flathub.org/repo/appstream/org.gnome.gitlab.wwarner.Solitaire.flatpakref",
+      "installs": 3396,
+      "updated": "2026-10-19T15:48:59.000Z",
+      "curated": true
+    },
+    {
+      "id": "com.github.k4zmu2a.spacecadetpinball",
+      "source": "flathub",
+      "kind": "game",
+      "category": "games",
+      "title": "Space Cadet Pinball",
+      "owner": "Andrey Muzychenko",
+      "description": "Game engine for Space Cadet Pinball",
+      "url": "https://flathub.org/apps/com.github.k4zmu2a.spacecadetpinball",
+      "homepage": "https://github.com/k4zmu2a/SpaceCadetPinball",
+      "license": "MIT",
+      "platforms": [
+        "linux"
+      ],
+      "store": [
+        "arcade"
+      ],
+      "tags": [
+        "pinball",
+        "space",
+        "cadet",
+        "game",
+        "linux",
+        "flatpak"
+      ],
+      "icon": "https://dl.flathub.org/media/com/github/k4zmu2a.spacecadetpinball/7d9a2c5eaae92f1f0705e30bf836e1d0/icons/128x128/com.github.k4zmu2a.spacecadetpinball.png",
+      "screenshots": [
+        "https://dl.flathub.org/media/com/github/k4zmu2a.spacecadetpinball/7d9a2c5eaae92f1f0705e30bf836e1d0/screenshots/image-1_orig.png",
+        "https://dl.flathub.org/media/com/github/k4zmu2a.spacecadetpinball/7d9a2c5eaae92f1f0705e30bf836e1d0/screenshots/image-2_orig.png"
+      ],
+      "download": "https://dl.flathub.org/repo/appstream/com.github.k4zmu2a.spacecadetpinball.flatpakref",
+      "installs": 8079,
+      "updated": "2026-11-13T14:31:30.000Z",
+      "curated": true
+    },
+    {
+      "id": "com.dataespresso.squarechess",
+      "source": "fdroid",
+      "kind": "game",
+      "category": "games",
+      "title": "Square Chess",
+      "owner": "Christopher Ottesen",
+      "description": "Chess built for square screens, compact devices, e-ink and physical keyboards.",
+      "url": "https://f-droid.org/packages/com.dataespresso.squarechess/",
+      "homepage": "https://dataespresso.com/",
+      "license": "GPL-3.0-or-later",
+      "platforms": [
+        "android"
+      ],
+      "store": [
+        "board",
+        "strategy"
+      ],
+      "tags": [
+        "board",
+        "strategy",
+        "game",
+        "android",
+        "f-droid"
+      ],
+      "repo": "chriotte/square-chess",
+      "icon": "https://f-droid.org/repo/icons-640/com.dataespresso.squarechess.20.png",
+      "download": "https://f-droid.org/repo/com.dataespresso.squarechess_20.apk",
+      "updated": "2026-12-10T16:05:57.904Z",
+      "created": "2026-10-12T14:11:00.868Z",
+      "curated": true
+    },
+    {
+      "id": "io.github.sepehr_rs.Sudoku",
+      "source": "flathub",
+      "kind": "game",
+      "category": "games",
+      "title": "Sudoku",
+      "owner": "SepehrRS",
+      "description": "Solve puzzles in style",
+      "url": "https://flathub.org/apps/io.github.sepehr_rs.Sudoku",
+      "homepage": "https://github.com/sepehr-rs/Sudoku",
+      "license": "GPL-3.0-or-later",
+      "platforms": [
+        "linux"
+      ],
+      "store": [
+        "puzzle"
+      ],
+      "tags": [
+        "sudoku",
+        "puzzle",
+        "game",
+        "linux",
+        "flatpak"
+      ],
+      "repo": "sepehr-rs/Sudoku",
+      "icon": "https://dl.flathub.org/media/io/github/sepehr_rs.Sudoku/3218378d02789db6ede8fa55ef76d83d/icons/128x128/io.github.sepehr_rs.Sudoku.png",
+      "screenshots": [
+        "https://dl.flathub.org/media/io/github/sepehr_rs.Sudoku/3218378d02789db6ede8fa55ef76d83d/screenshots/image-1_orig.png",
+        "https://dl.flathub.org/media/io/github/sepehr_rs.Sudoku/3218378d02789db6ede8fa55ef76d83d/screenshots/image-2_orig.png",
+        "https://dl.flathub.org/media/io/github/sepehr_rs.Sudoku/3218378d02789db6ede8fa55ef76d83d/screenshots/image-3_orig.png"
+      ],
+      "download": "https://dl.flathub.org/repo/appstream/io.github.sepehr_rs.Sudoku.flatpakref",
+      "installs": 1661,
+      "updated": "2026-07-24T12:41:21.000Z",
+      "curated": true
+    },
+    {
+      "id": "com.supermodel3.Supermodel",
+      "source": "flathub",
+      "kind": "game",
+      "category": "games",
+      "title": "Supermodel",
+      "owner": "The Supermodel Team",
+      "description": "A Sega Model 3 Arcade Emulator",
+      "url": "https://flathub.org/apps/com.supermodel3.Supermodel",
+      "homepage": "https://www.supermodel3.com",
+      "license": "GPL-3.0-or-later",
+      "platforms": [
+        "linux"
+      ],
+      "store": [
+        "arcade",
+        "emulator"
+      ],
+      "tags": [
+        "game",
+        "linux",
+        "flatpak"
+      ],
+      "icon": "https://dl.flathub.org/media/com/supermodel3/Supermodel/59fafd822318b7cf3a3149ef973221af/icons/128x128/com.supermodel3.Supermodel.png",
+      "screenshots": [
+        "https://dl.flathub.org/media/com/supermodel3/Supermodel/59fafd822318b7cf3a3149ef973221af/screenshots/image-1_orig.png",
+        "https://dl.flathub.org/media/com/supermodel3/Supermodel/59fafd822318b7cf3a3149ef973221af/screenshots/image-2_orig.png",
+        "https://dl.flathub.org/media/com/supermodel3/Supermodel/59fafd822318b7cf3a3149ef973221af/screenshots/image-3_orig.png"
+      ],
+      "download": "https://dl.flathub.org/repo/appstream/com.supermodel3.Supermodel.flatpakref",
+      "installs": 25443,
+      "updated": "2026-10-26T19:49:58.000Z",
+      "curated": true
+    },
+    {
+      "id": "org.supertuxproject.SuperTux",
+      "source": "flathub",
+      "kind": "game",
+      "category": "games",
+      "title": "SuperTux",
+      "owner": "The SuperTux Team",
+      "description": "A jump-and-run game starring Tux the Penguin",
+      "url": "https://flathub.org/apps/org.supertuxproject.SuperTux",
+      "homepage": "https://www.supertux.org",
+      "license": "GPL-3.0-or-later",
+      "platforms": [
+        "linux"
+      ],
+      "store": [
+        "action",
+        "arcade"
+      ],
+      "tags": [
+        "game",
+        "arcade",
+        "platform",
+        "linux",
+        "flatpak"
+      ],
+      "repo": "SuperTux/supertux",
+      "icon": "https://dl.flathub.org/media/org/supertuxproject/SuperTux/63db50926e45a6f201604e3cffe82b5a/icons/128x128/org.supertuxproject.SuperTux.png",
+      "screenshots": [
+        "https://dl.flathub.org/media/org/supertuxproject/SuperTux/63db50926e45a6f201604e3cffe82b5a/screenshots/image-1_orig.png",
+        "https://dl.flathub.org/media/org/supertuxproject/SuperTux/63db50926e45a6f201604e3cffe82b5a/screenshots/image-2_orig.png",
+        "https://dl.flathub.org/media/org/supertuxproject/SuperTux/63db50926e45a6f201604e3cffe82b5a/screenshots/image-3_orig.png"
+      ],
+      "download": "https://dl.flathub.org/repo/appstream/org.supertuxproject.SuperTux.flatpakref",
+      "installs": 3300,
+      "updated": "2026-12-07T16:46:14.000Z",
+      "curated": true
+    },
+    {
+      "id": "net.supertuxkart.SuperTuxKart",
+      "source": "flathub",
+      "kind": "game",
+      "category": "games",
+      "title": "SuperTuxKart",
+      "owner": "SuperTuxKart Team",
+      "description": "A 3D open-source kart racing game",
+      "url": "https://flathub.org/apps/net.supertuxkart.SuperTuxKart",
+      "homepage": "https://supertuxkart.net",
+      "license": "GPL-3.0+",
+      "platforms": [
+        "linux"
+      ],
+      "store": [
+        "arcade"
+      ],
+      "tags": [
+        "tux",
+        "game",
+        "race",
+        "linux",
+        "flatpak"
+      ],
+      "repo": "supertuxkart/stk-code",
+      "icon": "https://dl.flathub.org/media/net/supertuxkart/SuperTuxKart/028ae02b599fe94c187b4956f39b6245/icons/128x128/net.supertuxkart.SuperTuxKart.png",
+      "screenshots": [
+        "https://dl.flathub.org/media/net/supertuxkart/SuperTuxKart/028ae02b599fe94c187b4956f39b6245/screenshots/image-1_orig.png",
+        "https://dl.flathub.org/media/net/supertuxkart/SuperTuxKart/028ae02b599fe94c187b4956f39b6245/screenshots/image-2_orig.png",
+        "https://dl.flathub.org/media/net/supertuxkart/SuperTuxKart/028ae02b599fe94c187b4956f39b6245/screenshots/image-3_orig.png"
+      ],
+      "download": "https://dl.flathub.org/repo/appstream/net.supertuxkart.SuperTuxKart.flatpakref",
+      "installs": 7088,
+      "updated": "2026-11-01T15:11:56.000Z",
+      "curated": true
+    },
+    {
+      "id": "com.torchclient.game",
+      "source": "fdroid",
+      "kind": "game",
+      "category": "games",
+      "title": "Torch Client",
+      "owner": "xpncvr",
+      "description": "Minecraft client written in Rust",
+      "url": "https://f-droid.org/packages/com.torchclient.game/",
+      "homepage": "https://torchclient.com",
+      "license": "AGPL-3.0-or-later",
+      "platforms": [
+        "android"
+      ],
+      "store": [
+        "action"
+      ],
+      "tags": [
+        "action",
+        "game",
+        "android",
+        "f-droid"
+      ],
+      "repo": "torch-client/torch-client",
+      "download": "https://f-droid.org/repo/com.torchclient.game_11.apk",
+      "updated": "2026-12-02T12:53:03.187Z",
+      "created": "2026-11-23T15:59:23.495Z",
+      "curated": true
+    },
+    {
+      "id": "io.github.yairm210.unciv",
+      "source": "flathub",
+      "kind": "game",
+      "category": "games",
+      "title": "Unciv",
+      "owner": "Yair Morgenstern",
+      "description": "Turn-based strategy game",
+      "url": "https://flathub.org/apps/io.github.yairm210.unciv",
+      "homepage": "https://github.com/yairm210/Unciv/",
+      "license": "MPL-2.0",
+      "platforms": [
+        "linux"
+      ],
+      "store": [
+        "strategy"
+      ],
+      "tags": [
+        "Game",
+        "Strategy",
+        "Turn-Based",
+        "game",
+        "linux",
+        "flatpak"
+      ],
+      "repo": "yairm210/Unciv",
+      "icon": "https://dl.flathub.org/media/io/github/yairm210.unciv/e8c3c1825b782c935c270618b6d528da/icons/128x128/io.github.yairm210.unciv.png",
+      "screenshots": [
+        "https://dl.flathub.org/media/io/github/yairm210.unciv/e8c3c1825b782c935c270618b6d528da/screenshots/image-1_orig.png",
+        "https://dl.flathub.org/media/io/github/yairm210.unciv/e8c3c1825b782c935c270618b6d528da/screenshots/image-2_orig.png",
+        "https://dl.flathub.org/media/io/github/yairm210.unciv/e8c3c1825b782c935c270618b6d528da/screenshots/image-3_orig.png"
+      ],
+      "download": "https://dl.flathub.org/repo/appstream/io.github.yairm210.unciv.flatpakref",
+      "installs": 1790,
+      "updated": "2026-12-06T13:04:04.000Z",
+      "curated": true
+    },
+    {
+      "id": "com.unciv.app",
+      "source": "fdroid",
+      "kind": "game",
+      "category": "games",
+      "title": "Unciv",
+      "owner": "Yair Morgenstern",
+      "description": "Open source 4X civilization-building game",
+      "url": "https://f-droid.org/packages/com.unciv.app/",
+      "license": "MPL-2.0",
+      "platforms": [
+        "android"
+      ],
+      "store": [
+        "strategy"
+      ],
+      "tags": [
+        "strategy",
+        "game",
+        "android",
+        "f-droid"
+      ],
+      "repo": "yairm210/Unciv",
+      "icon": "https://f-droid.org/repo/icons-640/com.unciv.app.1291.png",
+      "download": "https://f-droid.org/repo/com.unciv.app_1291.apk",
+      "updated": "2026-12-10T16:05:57.904Z",
+      "created": "2019-09-25T00:00:00.000Z",
+      "curated": true
+    },
+    {
+      "id": "org.zdoom.UZDoom",
+      "source": "flathub",
+      "kind": "game",
+      "category": "games",
+      "title": "UZDoom",
+      "owner": "UZDoom Team",
+      "description": "Game engine for Classic Doom",
+      "url": "https://flathub.org/apps/org.zdoom.UZDoom",
+      "homepage": "https://zdoom.org/index",
+      "license": "GPL-3.0",
+      "platforms": [
+        "linux"
+      ],
+      "store": [
+        "action"
+      ],
+      "tags": [
+        "retro",
+        "fps",
+        "shooter",
+        "game",
+        "linux",
+        "flatpak"
+      ],
+      "repo": "UZDoom/UZDoom",
+      "icon": "https://dl.flathub.org/media/org/zdoom/UZDoom/86bc6e4ea587375d5776b53d77fc0b99/icons/128x128/org.zdoom.UZDoom.png",
+      "screenshots": [
+        "https://dl.flathub.org/media/org/zdoom/UZDoom/86bc6e4ea587375d5776b53d77fc0b99/screenshots/image-1_orig.png",
+        "https://dl.flathub.org/media/org/zdoom/UZDoom/86bc6e4ea587375d5776b53d77fc0b99/screenshots/image-2_orig.png",
+        "https://dl.flathub.org/media/org/zdoom/UZDoom/86bc6e4ea587375d5776b53d77fc0b99/screenshots/image-3_orig.png"
+      ],
+      "download": "https://dl.flathub.org/repo/appstream/org.zdoom.UZDoom.flatpakref",
+      "installs": 2628,
+      "updated": "2026-11-17T23:18:11.000Z",
+      "curated": true
+    },
+    {
+      "id": "app.xemu.xemu",
+      "source": "flathub",
+      "kind": "game",
+      "category": "games",
+      "title": "xemu",
+      "owner": "xemu project",
+      "description": "Original Xbox Emulator",
+      "url": "https://flathub.org/apps/app.xemu.xemu",
+      "homepage": "https://xemu.app",
+      "license": "GPL-2.0-only",
+      "platforms": [
+        "linux"
+      ],
+      "store": [
+        "emulator"
+      ],
+      "tags": [
+        "original",
+        "xbox",
+        "game",
+        "linux",
+        "flatpak"
+      ],
+      "icon": "https://dl.flathub.org/media/app/xemu/xemu/5fb681efb7de70e15ae8a3431c8d37b7/icons/128x128/app.xemu.xemu.png",
+      "screenshots": [
+        "https://dl.flathub.org/media/app/xemu/xemu/5fb681efb7de70e15ae8a3431c8d37b7/screenshots/image-1_orig.png",
+        "https://dl.flathub.org/media/app/xemu/xemu/5fb681efb7de70e15ae8a3431c8d37b7/screenshots/image-2_orig.png",
+        "https://dl.flathub.org/media/app/xemu/xemu/5fb681efb7de70e15ae8a3431c8d37b7/screenshots/image-3_orig.png"
+      ],
+      "download": "https://dl.flathub.org/repo/appstream/app.xemu.xemu.flatpakref",
+      "installs": 32588,
+      "updated": "2026-10-05T00:00:40.000Z",
+      "curated": true
+    },
+    {
+      "id": "org.xonotic.Xonotic",
+      "source": "flathub",
+      "kind": "game",
+      "category": "games",
+      "title": "Xonotic",
+      "owner": "Team Xonotic",
+      "description": "The Free and Fast Arena Shooter",
+      "url": "https://flathub.org/apps/org.xonotic.Xonotic",
+      "homepage": "https://xonotic.org",
+      "license": "GPL-3.0-or-later",
+      "platforms": [
+        "linux"
+      ],
+      "store": [
+        "action"
+      ],
+      "tags": [
+        "FPS",
+        "AFPS",
+        "arena",
+        "game",
+        "linux",
+        "flatpak"
+      ],
+      "icon": "https://dl.flathub.org/media/org/xonotic/Xonotic/f2d9cb80cb249597a5c113fcfe95b8e2/icons/128x128/org.xonotic.Xonotic.png",
+      "screenshots": [
+        "https://dl.flathub.org/media/org/xonotic/Xonotic/f2d9cb80cb249597a5c113fcfe95b8e2/screenshots/image-1_orig.png",
+        "https://dl.flathub.org/media/org/xonotic/Xonotic/f2d9cb80cb249597a5c113fcfe95b8e2/screenshots/image-2_orig.png",
+        "https://dl.flathub.org/media/org/xonotic/Xonotic/f2d9cb80cb249597a5c113fcfe95b8e2/screenshots/image-3_orig.png"
+      ],
+      "download": "https://dl.flathub.org/repo/appstream/org.xonotic.Xonotic.flatpakref",
+      "installs": 2798,
+      "updated": "2026-11-01T14:30:34.000Z",
+      "curated": true
+    },
+    {
+      "id": "io.github.xyproto.zsnes",
+      "source": "flathub",
+      "kind": "game",
+      "category": "games",
+      "title": "ZSNES",
+      "owner": "Alexander F. Rødseth",
+      "description": "Super Nintendo emulator",
+      "url": "https://flathub.org/apps/io.github.xyproto.zsnes",
+      "homepage": "https://github.com/xyproto/zsnes",
+      "license": "GPL-2.0",
+      "platforms": [
+        "linux"
+      ],
+      "store": [
+        "emulator"
+      ],
+      "tags": [
+        "game",
+        "linux",
+        "flatpak"
+      ],
+      "icon": "https://dl.flathub.org/media/io/github/xyproto.zsnes/c665aac5f18c7203f1dab774e24a40f9/icons/128x128/io.github.xyproto.zsnes.png",
+      "screenshots": [
+        "https://dl.flathub.org/media/io/github/xyproto.zsnes/c665aac5f18c7203f1dab774e24a40f9/screenshots/image-1_orig.png"
+      ],
+      "download": "https://dl.flathub.org/repo/appstream/io.github.xyproto.zsnes.flatpakref",
+      "installs": 2127,
+      "updated": "2026-07-25T13:37:31.000Z",
+      "curated": true
+    }
+  ]
+}
