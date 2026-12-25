@@ -13,7 +13,8 @@ export type Source =
   | "playstation"
   | "gog"
   | "apple"
-  | "ps4";
+  | "ps4"
+  | "ps5";
 
 export type Kind =
   | "repo"
@@ -42,9 +43,10 @@ export type CategoryId =
   | "huggingface"
   | "developers"
   | "games"
-  | "ps4";
+  | "ps4"
+  | "ps5";
 
-export type Platform = "windows" | "macos" | "linux" | "android" | "ios" | "web" | "self-hosted" | "ps4";
+export type Platform = "windows" | "macos" | "linux" | "android" | "ios" | "web" | "self-hosted" | "ps4" | "ps5";
 
 /** One normalized record. Every provider (JSON, GitHub, Hugging Face) produces this shape. */
 export interface Resource {
@@ -97,7 +99,7 @@ export interface Resource {
   download?: string;
   /** Games: installs last month as reported by Flathub (never estimated). */
   installs?: number;
-  /** Games/deals: current price in USD as reported by the source (0 = free). PS4 prices are US-store USD. */
+  /** Games/deals: current price in USD as reported by the source (0 = free). PlayStation prices are US-store USD. */
   price?: number;
   /** Deals: regular (pre-sale) price in USD as reported by CheapShark. */
   normalPrice?: number;
@@ -125,10 +127,12 @@ export interface Resource {
   ratingCount?: number;
   /** Games: Metascore when the source reports one. */
   metacritic?: number;
-  /** PS4: supported firmware range, e.g. "9.00" or "5.05-11.00". */
+  /** PS4/PS5 homebrew: supported firmware range, e.g. "9.00" or "5.05-11.00", or "varies"/"any". */
   firmware?: string;
-  /** PS4: section grouping. */
+  /** PS4 homebrew: section grouping. */
   ps4Category?: string;
+  /** PS5 homebrew: section grouping. */
+  ps5Category?: string;
 }
 
 export interface DataFile {
