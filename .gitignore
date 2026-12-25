@@ -8,3 +8,7 @@ dist-ssr/
 .DS_Store
 Thumbs.db
 .vite/
+
+# Archives (source belongs in git, not in a .rar)
+*.rar
+*.zip
