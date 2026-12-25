@@ -1,0 +1,969 @@
+{
+  "__label": "Steam featured games",
+  "generatedAt": "2026-12-25T21:29:43.018Z",
+  "source": "https://store.steampowered.com/api/featuredcategories + https://store.steampowered.com/api/appdetails",
+  "note": "Featured Steam games (specials, top sellers and new releases, US store, English; hardware, DLC and adult-only titles curated out) from Steam's public storefront endpoints. Prices are USD at collection time and change fast. story is Steam's short description; rating is the Metacritic score Steam lists (absent when there is none) and ratingCount is Steam's recommendations total. Links go to each game's Steam store page.",
+  "items": [
+    {
+      "id": "1086940",
+      "source": "steam",
+      "kind": "game",
+      "category": "games",
+      "title": "Baldur's Gate 3",
+      "owner": "Larian Studios",
+      "description": "Baldur’s Gate 3 is a story-rich, party-based RPG set in the universe of Dungeons & Dragons, where your choices shape a tale of fellowship and betrayal, survival and sacrifice, and the lure of absolute power.",
+      "story": "Baldur’s Gate 3 is a story-rich, party-based RPG set in the universe of Dungeons & Dragons, where your choices shape a tale of fellowship and betrayal, survival and sacrifice, and the lure of absolute power.",
+      "url": "https://store.steampowered.com/app/1086940",
+      "homepage": "https://baldursgate3.game",
+      "tags": [
+        "adventure",
+        "rpg",
+        "strategy"
+      ],
+      "genre": "Adventure",
+      "store": [
+        "adventure",
+        "rpg",
+        "strategy"
+      ],
+      "price": 38.99,
+      "normalPrice": 59.99,
+      "savings": 35,
+      "rating": 96,
+      "ratingCount": 772851,
+      "platforms": [
+        "windows",
+        "macos"
+      ],
+      "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1086940/48a2fcbda8565bb45025e98fd8ebde8a7203f6a0/header.jpg?t=1797422384",
+      "screenshots": [
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1086940/ss_c73bc54415178c07fef85f54ee26621728c77504.1920x1080.jpg?t=1797422384",
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1086940/ss_73d93bea842b93914d966622104dcb8c0f42972b.1920x1080.jpg?t=1797422384",
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1086940/ss_cf936d31061b58e98e0c646aee00e6030c410cda.1920x1080.jpg?t=1797422384",
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1086940/ss_b6a6ee6e046426d08ceea7a4506a1b5f44181543.1920x1080.jpg?t=1797422384",
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1086940/ss_6b8faba0f6831a406ce015648958da9612d14dbb.1920x1080.jpg?t=1797422384",
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1086940/ss_8fc5eba770b4a1639b31666908bdd2bbc1aa2ae4.1920x1080.jpg?t=1797422384"
+      ],
+      "created": "2023-08-03T00:00:00.000Z",
+      "ratingText": "Metacritic 96"
+    },
+    {
+      "id": "2406770",
+      "source": "steam",
+      "kind": "game",
+      "category": "games",
+      "title": "Bodycam",
+      "owner": "Reissad",
+      "description": "Bodycam is the first tactical multiplayer FPS with a true body-camera view in Unreal Engine 5. Close-quarters combats feel raw and loud. Every angle, callout, and bullet matters. Play Deathmatch, Team Deathmatch, and Wingman on photoreal maps where teamplay, tactics, and clutch skill are key.",
+      "story": "Bodycam is the first tactical multiplayer FPS with a true body-camera view in Unreal Engine 5. Close-quarters combats feel raw and loud. Every angle, callout, and bullet matters. Play Deathmatch, Team Deathmatch, and Wingman on photoreal maps where teamplay, tactics, and clutch skill are key.",
+      "url": "https://store.steampowered.com/app/2406770",
+      "homepage": "https://www.reissad.com/",
+      "tags": [
+        "action",
+        "indie",
+        "massively-multiplayer",
+        "simulation",
+        "strategy",
+        "early-access"
+      ],
+      "genre": "Action",
+      "store": [
+        "action",
+        "indie",
+        "massively-multiplayer",
+        "simulation",
+        "strategy",
+        "early-access"
+      ],
+      "price": 24.99,
+      "normalPrice": 33.32,
+      "savings": 25,
+      "ratingCount": 79885,
+      "platforms": [
+        "windows"
+      ],
+      "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2406770/36264077393918f3945447eed3d6374cdf21e69a/header.jpg?t=1797531809",
+      "screenshots": [
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2406770/5689aeb849dc9ed3d9b70ad1b830d0c94c143138/ss_5689aeb849dc9ed3d9b70ad1b830d0c94c143138.1920x1080.jpg?t=1797531809",
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2406770/ad5579da682b0f91c23a895b37089a24dda24258/ss_ad5579da682b0f91c23a895b37089a24dda24258.1920x1080.jpg?t=1797531809",
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2406770/dcf7dfe29365b0bf8e3e30798f7c8be5ac9a3ea2/ss_dcf7dfe29365b0bf8e3e30798f7c8be5ac9a3ea2.1920x1080.jpg?t=1797531809",
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2406770/9ea48df963ebc872b59a03f31336705ee8fdc145/ss_9ea48df963ebc872b59a03f31336705ee8fdc145.1920x1080.jpg?t=1797531809",
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2406770/926c3c136c80c1aaafc97b68a6bad427b61e127e/ss_926c3c136c80c1aaafc97b68a6bad427b61e127e.1920x1080.jpg?t=1797531809",
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2406770/ed5ec44dde87f40b2d47e21f0600a8f786db985e/ss_ed5ec44dde87f40b2d47e21f0600a8f786db985e.1920x1080.jpg?t=1797531809"
+      ],
+      "created": "2024-06-07T00:00:00.000Z"
+    },
+    {
+      "id": "1245620",
+      "source": "steam",
+      "kind": "game",
+      "category": "games",
+      "title": "ELDEN RING",
+      "owner": "FromSoftware, Inc.",
+      "description": "THE CRITICALLY ACCLAIMED FANTASY ACTION RPG. Rise, Tarnished, and be guided by grace to brandish the power of the Elden Ring and become an Elden Lord in the Lands Between.",
+      "story": "THE CRITICALLY ACCLAIMED FANTASY ACTION RPG. Rise, Tarnished, and be guided by grace to brandish the power of the Elden Ring and become an Elden Lord in the Lands Between.",
+      "url": "https://store.steampowered.com/app/1245620",
+      "tags": [
+        "action",
+        "rpg"
+      ],
+      "genre": "Action",
+      "store": [
+        "action",
+        "rpg"
+      ],
+      "price": 38.99,
+      "normalPrice": 59.99,
+      "savings": 35,
+      "rating": 94,
+      "ratingCount": 845159,
+      "platforms": [
+        "windows"
+      ],
+      "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1245620/header.jpg?t=1790290043",
+      "screenshots": [
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1245620/ss_943bf6fe62352757d9070c1d33e50b92fe8539f1.1920x1080.jpg?t=1790290043",
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1245620/ss_dcdac9e4b26ac0ee5248bfd2967d764fd00cdb42.1920x1080.jpg?t=1790290043",
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1245620/ss_3c41384a24d86dddd58a8f61db77f9dc0bfda8b5.1920x1080.jpg?t=1790290043",
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1245620/ss_e0316c76f8197405c1312d072b84331dd735d60b.1920x1080.jpg?t=1790290043",
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1245620/ss_ef61b771ee6b269b1f0cb484233e07a0bfb5f81b.1920x1080.jpg?t=1790290043",
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1245620/ss_b1b91299d7e4b94201ac840aa64de54d9f5cb7f3.1920x1080.jpg?t=1790290043"
+      ],
+      "created": "2022-02-24T00:00:00.000Z",
+      "ratingText": "Metacritic 94"
+    },
+    {
+      "id": "1091500",
+      "source": "steam",
+      "kind": "game",
+      "category": "games",
+      "title": "Cyberpunk 2077",
+      "owner": "CD PROJEKT RED",
+      "description": "Cyberpunk 2077 is an open-world, action-adventure RPG set in the dark future of Night City — a dangerous megalopolis obsessed with power, glamor, and ceaseless body modification.",
+      "story": "Cyberpunk 2077 is an open-world, action-adventure RPG set in the dark future of Night City — a dangerous megalopolis obsessed with power, glamor, and ceaseless body modification.",
+      "url": "https://store.steampowered.com/app/1091500",
+      "homepage": "https://www.cyberpunk.net",
+      "tags": [
+        "rpg"
+      ],
+      "genre": "RPG",
+      "store": [
+        "rpg"
+      ],
+      "price": 17.99,
+      "normalPrice": 59.99,
+      "savings": 70,
+      "rating": 86,
+      "ratingCount": 930068,
+      "platforms": [
+        "windows",
+        "macos"
+      ],
+      "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1091500/e9047d8ec47ae3d94bb8b464fb0fc9e9972b4ac7/header.jpg?t=1794474878",
+      "screenshots": [
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1091500/ss_2f649b68d579bf87011487d29bc4ccbfdd97d34f.1920x1080.jpg?t=1794474878",
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1091500/900f9bda156599fcd235f08ffb64667f9baa1afe/ss_900f9bda156599fcd235f08ffb64667f9baa1afe.1920x1080.jpg?t=1794474878",
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1091500/f678ed77c2fe7060ac9c64e32e1472e3ec3ab7dc/ss_f678ed77c2fe7060ac9c64e32e1472e3ec3ab7dc.1920x1080.jpg?t=1794474878",
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1091500/0ed9487e305983d60646ba163a3d8970efb6b347/ss_0ed9487e305983d60646ba163a3d8970efb6b347.1920x1080.jpg?t=1794474878",
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1091500/ss_0e64170751e1ae20ff8fdb7001a8892fd48260e7.1920x1080.jpg?t=1794474878",
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1091500/f39ac45fd0d29c687b0c822b704f93a0764ce3e0/ss_f39ac45fd0d29c687b0c822b704f93a0764ce3e0.1920x1080.jpg?t=1794474878"
+      ],
+      "created": "2020-12-09T00:00:00.000Z",
+      "ratingText": "Metacritic 86"
+    },
+    {
+      "id": "3764200",
+      "source": "steam",
+      "kind": "game",
+      "category": "games",
+      "title": "Resident Evil Requiem",
+      "owner": "CAPCOM Co., Ltd.",
+      "description": "Requiem for the dead. Nightmare for the living. Prepare to escape death in a heart-stopping experience that will chill you to your core.",
+      "story": "Requiem for the dead. Nightmare for the living. Prepare to escape death in a heart-stopping experience that will chill you to your core.",
+      "url": "https://store.steampowered.com/app/3764200",
+      "homepage": "https://www.residentevil.com/requiem",
+      "tags": [
+        "action",
+        "adventure"
+      ],
+      "genre": "Action",
+      "store": [
+        "action",
+        "adventure"
+      ],
+      "price": 39.89,
+      "normalPrice": 69.99,
+      "savings": 43,
+      "rating": 92,
+      "ratingCount": 121844,
+      "platforms": [
+        "windows"
+      ],
+      "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3764200/ce5437442768e38eb575f205ab9397d0264017b0/header.jpg?t=1798076642",
+      "screenshots": [
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3764200/08af4e9398b8e45152bfbedce3bc24d22e2c0990/ss_08af4e9398b8e45152bfbedce3bc24d22e2c0990.1920x1080.jpg?t=1798076642",
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3764200/4921eb5fb45f6b7a3b62195e47c6d7b4175935a8/ss_4921eb5fb45f6b7a3b62195e47c6d7b4175935a8.1920x1080.jpg?t=1798076642",
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3764200/e7b791b703759aebe774b813eb29a364008552b8/ss_e7b791b703759aebe774b813eb29a364008552b8.1920x1080.jpg?t=1798076642",
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3764200/bbe5c4e0ba4fc551d9389cf2411c2cefe413af1d/ss_bbe5c4e0ba4fc551d9389cf2411c2cefe413af1d.1920x1080.jpg?t=1798076642",
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3764200/9422ad111dfd5fe1df34352946c6aa715c23f0f6/ss_9422ad111dfd5fe1df34352946c6aa715c23f0f6.1920x1080.jpg?t=1798076642",
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3764200/a5ad021e191c2f3cfcb4fcdd7abe193c887b3500/ss_a5ad021e191c2f3cfcb4fcdd7abe193c887b3500.1920x1080.jpg?t=1798076642"
+      ],
+      "created": "2026-02-26T00:00:00.000Z",
+      "ratingText": "Metacritic 92"
+    },
+    {
+      "id": "1174180",
+      "source": "steam",
+      "kind": "game",
+      "category": "games",
+      "title": "Red Dead Redemption 2",
+      "owner": "Rockstar Games",
+      "description": "Arthur Morgan and the Van der Linde Gang are outlaws on the run. With federal agents and bounty hunters massing on their heels, the gang must rob, steal, and fight their way across the rugged heartland in order to survive.",
+      "story": "Arthur Morgan and the Van der Linde Gang are outlaws on the run. With federal agents and bounty hunters massing on their heels, the gang must rob, steal, and fight their way across the rugged heartland in order to survive.",
+      "url": "https://store.steampowered.com/app/1174180",
+      "homepage": "https://www.rockstargames.com/reddeadredemption2/",
+      "tags": [
+        "action",
+        "adventure"
+      ],
+      "genre": "Action",
+      "store": [
+        "action",
+        "adventure"
+      ],
+      "price": 14.99,
+      "normalPrice": 59.99,
+      "savings": 75,
+      "rating": 93,
+      "ratingCount": 898739,
+      "platforms": [
+        "windows"
+      ],
+      "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1174180/header.jpg?t=1759502961",
+      "screenshots": [
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1174180/ss_66b553f4c209476d3e4ce25fa4714002cc914c4f.1920x1080.jpg?t=1759502961",
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1174180/ss_bac60bacbf5da8945103648c08d27d5e202444ca.1920x1080.jpg?t=1759502961",
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1174180/ss_668dafe477743f8b50b818d5bbfcec669e9ba93e.1920x1080.jpg?t=1759502961",
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1174180/ss_4ce07ae360b166f0f650e9a895a3b4b7bf15e34f.1920x1080.jpg?t=1759502961",
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1174180/ss_d1a8f5a69155c3186c65d1da90491fcfd43663d9.1920x1080.jpg?t=1759502961"
+      ],
+      "created": "2019-12-05T00:00:00.000Z",
+      "ratingText": "Metacritic 93"
+    },
+    {
+      "id": "4078430",
+      "source": "steam",
+      "kind": "game",
+      "category": "games",
+      "title": "STAR WARS: Galactic Racer™",
+      "owner": "Fuse Games",
+      "description": "STAR WARS: Galactic Racer™ is a runs-based, high-stakes reinvention of racing born in the lawless Outer Rim. With the Empire gone and the galaxy rebuilding, the Galactic League is created: an underground, unsanctioned circuit where syndicates bankroll chaos and champions are forged.",
+      "story": "STAR WARS: Galactic Racer™ is a runs-based, high-stakes reinvention of racing born in the lawless Outer Rim. With the Empire gone and the galaxy rebuilding, the Galactic League is created: an underground, unsanctioned circuit where syndicates bankroll chaos and champions are forged.",
+      "url": "https://store.steampowered.com/app/4078430",
+      "homepage": "https://starwarsgalacticracer.com",
+      "tags": [
+        "action",
+        "adventure",
+        "racing",
+        "simulation",
+        "sports"
+      ],
+      "genre": "Action",
+      "store": [
+        "action",
+        "adventure",
+        "racing",
+        "simulation",
+        "sports"
+      ],
+      "price": 41.99,
+      "normalPrice": 59.99,
+      "savings": 30,
+      "ratingCount": 9750,
+      "platforms": [
+        "windows"
+      ],
+      "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4078430/97215eb609882139ce6a28419116be23fcf5ac86/header.jpg?t=1797866947",
+      "screenshots": [
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4078430/678c46e3c0b0f82e3af8b0e901b8434057a36966/ss_678c46e3c0b0f82e3af8b0e901b8434057a36966.1920x1080.jpg?t=1797866947",
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4078430/a4730f74ffd9a95e2db6789ba0ebec7b32bac531/ss_a4730f74ffd9a95e2db6789ba0ebec7b32bac531.1920x1080.jpg?t=1797866947",
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4078430/b17162ee3e49e49450b532612e8326cc43d1cceb/ss_b17162ee3e49e49450b532612e8326cc43d1cceb.1920x1080.jpg?t=1797866947",
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4078430/adcaebfacfac26dff5790acb41fee8ca1ad9d1bb/ss_adcaebfacfac26dff5790acb41fee8ca1ad9d1bb.1920x1080.jpg?t=1797866947",
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4078430/39f75ae27f9b1a9c8d2d6ed93c672e88dac75943/ss_39f75ae27f9b1a9c8d2d6ed93c672e88dac75943.1920x1080.jpg?t=1797866947",
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4078430/3d1f5528d060715a7cb3f1360ac5b033db7b8927/ss_3d1f5528d060715a7cb3f1360ac5b033db7b8927.1920x1080.jpg?t=1797866947"
+      ],
+      "created": "2026-10-06T00:00:00.000Z"
+    },
+    {
+      "id": "2483190",
+      "source": "steam",
+      "kind": "game",
+      "category": "games",
+      "title": "Forza Horizon 6",
+      "owner": "Playground Games",
+      "description": "Discover the breathtaking landscapes of Japan in over 550 real-world cars and become a racing Legend in Forza Horizon's biggest open world driving adventure yet.",
+      "story": "Discover the breathtaking landscapes of Japan in over 550 real-world cars and become a racing Legend in Forza Horizon's biggest open world driving adventure yet.",
+      "url": "https://store.steampowered.com/app/2483190",
+      "homepage": "https://forza.net/",
+      "tags": [
+        "racing",
+        "simulation",
+        "sports"
+      ],
+      "genre": "Racing",
+      "store": [
+        "racing",
+        "simulation",
+        "sports"
+      ],
+      "price": 52.49,
+      "normalPrice": 69.99,
+      "savings": 25,
+      "ratingCount": 104966,
+      "platforms": [
+        "windows"
+      ],
+      "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2483190/27abb1584a118d50d0e3950fd48d557c51981db7/header.jpg?t=1797379308",
+      "screenshots": [
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2483190/706eb79418b2a74192de059693ddcbfaa803108a/ss_706eb79418b2a74192de059693ddcbfaa803108a.1920x1080.jpg?t=1797379308",
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2483190/383ace7815eaa8f8f5128a58fd8ca7df911d3e14/ss_383ace7815eaa8f8f5128a58fd8ca7df911d3e14.1920x1080.jpg?t=1797379308",
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2483190/d4b81f0cafcfba410371e53bd696fb5cc9b434c0/ss_d4b81f0cafcfba410371e53bd696fb5cc9b434c0.1920x1080.jpg?t=1797379308",
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2483190/041b9a2854dc647bf54d7d8b36d2f4186ed72c13/ss_041b9a2854dc647bf54d7d8b36d2f4186ed72c13.1920x1080.jpg?t=1797379308",
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2483190/945a08124625ffa26ec0077761fcbe19df07dad5/ss_945a08124625ffa26ec0077761fcbe19df07dad5.1920x1080.jpg?t=1797379308",
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2483190/0824558c70b2e5ed67fe239d577434929f157a26/ss_0824558c70b2e5ed67fe239d577434929f157a26.1920x1080.jpg?t=1797379308"
+      ],
+      "created": "2026-05-18T00:00:00.000Z"
+    },
+    {
+      "id": "2288340",
+      "source": "steam",
+      "kind": "game",
+      "category": "games",
+      "title": "ACE COMBAT 8: WINGS OF THEVE",
+      "owner": "Bandai Namco Aces Inc.",
+      "description": "Soar through the skies and rise above every challenge to earn your place among the elite. Engage in intense aerial combat to dominate the battlefield with powerful weapons. Experience a breathtaking campaign filled with high-stakes missions, hard choices, and deep squad connections.",
+      "story": "Soar through the skies and rise above every challenge to earn your place among the elite. Engage in intense aerial combat to dominate the battlefield with powerful weapons. Experience a breathtaking campaign filled with high-stakes missions, hard choices, and deep squad connections.",
+      "url": "https://store.steampowered.com/app/2288340",
+      "tags": [
+        "action"
+      ],
+      "genre": "Action",
+      "store": [
+        "action"
+      ],
+      "price": 48.99,
+      "normalPrice": 69.99,
+      "savings": 30,
+      "ratingCount": 27311,
+      "platforms": [
+        "windows"
+      ],
+      "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2288340/13dea8084135fd130605b78189c82e39bf944c35/header.jpg?t=1797977575",
+      "screenshots": [
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2288340/4a99c9c55a7d7163370dc68a5a9008517a32e84a/ss_4a99c9c55a7d7163370dc68a5a9008517a32e84a.1920x1080.jpg?t=1797977575",
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2288340/21213f14e460fd45dcc765d1d5ac02333b909d99/ss_21213f14e460fd45dcc765d1d5ac02333b909d99.1920x1080.jpg?t=1797977575",
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2288340/9a10471075c3e34d3dcfa7def65d23a2adca478d/ss_9a10471075c3e34d3dcfa7def65d23a2adca478d.1920x1080.jpg?t=1797977575",
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2288340/e3759c9a25dbc27325e0454d5f80af8021e8b505/ss_e3759c9a25dbc27325e0454d5f80af8021e8b505.1920x1080.jpg?t=1797977575",
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2288340/a704b72d7c8647b2c6773731fe7a79979674dc70/ss_a704b72d7c8647b2c6773731fe7a79979674dc70.1920x1080.jpg?t=1797977575",
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2288340/3336e83dd7a62acaf7c254803ca5a26e6712355b/ss_3336e83dd7a62acaf7c254803ca5a26e6712355b.1920x1080.jpg?t=1797977575"
+      ],
+      "created": "2026-10-01T00:00:00.000Z"
+    },
+    {
+      "id": "284160",
+      "source": "steam",
+      "kind": "game",
+      "category": "games",
+      "title": "BeamNG.drive",
+      "owner": "BeamNG",
+      "description": "A dynamic soft-body physics vehicle simulator capable of doing just about anything.",
+      "story": "A dynamic soft-body physics vehicle simulator capable of doing just about anything.",
+      "url": "https://store.steampowered.com/app/284160",
+      "homepage": "https://www.beamng.com",
+      "tags": [
+        "racing",
+        "simulation",
+        "early-access"
+      ],
+      "genre": "Racing",
+      "store": [
+        "racing",
+        "simulation",
+        "early-access"
+      ],
+      "price": 19.99,
+      "normalPrice": 24.99,
+      "savings": 20,
+      "ratingCount": 408582,
+      "platforms": [
+        "windows"
+      ],
+      "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/284160/17f8af1312bc48e6cd90e5fb639d4981682af260/header.jpg?t=1797333371",
+      "screenshots": [
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/284160/ss_ae4c258e6f13ddf00ee8e72be8bd0b0fc5e67801.1920x1080.jpg?t=1797333371",
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/284160/ss_50b8ba7ff80d50af3bd6b1b4e326849555a952a2.1920x1080.jpg?t=1797333371",
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/284160/ss_e55bbb37fa7208d720d15e69c23c8d932283b4fe.1920x1080.jpg?t=1797333371",
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/284160/ss_ac6c91223f4f12662a9ae7c3a06e2c951a2551f0.1920x1080.jpg?t=1797333371",
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/284160/ss_1b129249ad662d242a81a34ee2fdcdcbe064eb32.1920x1080.jpg?t=1797333371",
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/284160/ss_9cff66c2f780d440c123c7f6307c3eb72d8aacc0.1920x1080.jpg?t=1797333371"
+      ],
+      "created": "2015-05-29T00:00:00.000Z"
+    },
+    {
+      "id": "2272360",
+      "source": "steam",
+      "kind": "game",
+      "category": "games",
+      "title": "Warhammer 40,000: Dawn of War IV",
+      "owner": "KING Art",
+      "description": "Return to the RTS series’ roots with deeply satisfying strategy gameplay. Take command of four unique Warhammer 40,000 factions, including the Adeptus Mechanicus in their series debut! Fight through 70+ epic campaign missions, as well as the replayable Last Stand, Skirmish and multiplayer modes.",
+      "story": "Return to the RTS series’ roots with deeply satisfying strategy gameplay. Take command of four unique Warhammer 40,000 factions, including the Adeptus Mechanicus in their series debut! Fight through 70+ epic campaign missions, as well as the replayable Last Stand, Skirmish and multiplayer modes.",
+      "url": "https://store.steampowered.com/app/2272360",
+      "homepage": "https://dawnofwar4.com/",
+      "tags": [
+        "action",
+        "strategy"
+      ],
+      "genre": "Action",
+      "store": [
+        "action",
+        "strategy"
+      ],
+      "price": 59.99,
+      "ratingCount": 14571,
+      "platforms": [
+        "windows"
+      ],
+      "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2272360/f50a309da98ef75cbdae400a7d492e36314ce415/header.jpg?t=1797861289",
+      "screenshots": [
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2272360/b8f475f02f9a66102dee02b732e30e1d0679f94d/ss_b8f475f02f9a66102dee02b732e30e1d0679f94d.1920x1080.jpg?t=1797861289",
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2272360/0769644935c2acb355c9daeed3f58fa11e589664/ss_0769644935c2acb355c9daeed3f58fa11e589664.1920x1080.jpg?t=1797861289",
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2272360/f9496f0b19146a72dc919e971bc5a3b32e4fe682/ss_f9496f0b19146a72dc919e971bc5a3b32e4fe682.1920x1080.jpg?t=1797861289",
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2272360/1126663c38fc3bd6ffde162e4cd860de86dafb88/ss_1126663c38fc3bd6ffde162e4cd860de86dafb88.1920x1080.jpg?t=1797861289",
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2272360/d94758cd638cf69ba1c48bc76b698e19907b8b40/ss_d94758cd638cf69ba1c48bc76b698e19907b8b40.1920x1080.jpg?t=1797861289",
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2272360/d9ea8b57137008505991adad5a667f4dba68314a/ss_d9ea8b57137008505991adad5a667f4dba68314a.1920x1080.jpg?t=1797861289"
+      ],
+      "created": "2026-12-03T00:00:00.000Z"
+    },
+    {
+      "id": "5785770",
+      "source": "steam",
+      "kind": "game",
+      "category": "games",
+      "title": "A Lot of Snow",
+      "owner": "Floop Entertainment",
+      "description": "The Frost Mart parking lot is buried in snow, time to get to work! Clean up the snow, burn it for cash, and unlock bigger machines. Become the hero of Frost Mart in a relaxing, satisfying progression loop - play solo or as a party of up to 4.",
+      "story": "The Frost Mart parking lot is buried in snow, time to get to work! Clean up the snow, burn it for cash, and unlock bigger machines. Become the hero of Frost Mart in a relaxing, satisfying progression loop - play solo or as a party of up to 4.",
+      "url": "https://store.steampowered.com/app/5785770",
+      "tags": [
+        "indie",
+        "simulation"
+      ],
+      "genre": "Indie",
+      "store": [
+        "indie",
+        "simulation"
+      ],
+      "price": 3.59,
+      "normalPrice": 3.99,
+      "savings": 10,
+      "platforms": [
+        "windows"
+      ],
+      "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5785770/693e532be371a29f8400902dd667e44ffc28764c/header.jpg?t=1798228391",
+      "screenshots": [
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5785770/c62eef7235afa5c152f480a98db1143d8eb9a882/ss_c62eef7235afa5c152f480a98db1143d8eb9a882.1920x1080.jpg?t=1798228391",
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5785770/d9baa1dc66a6f2b90881df12bad5ddf5a4fe3a82/ss_d9baa1dc66a6f2b90881df12bad5ddf5a4fe3a82.1920x1080.jpg?t=1798228391",
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5785770/cc67d2ebe14441a7c6b9effbb951b153c4e7c5d1/ss_cc67d2ebe14441a7c6b9effbb951b153c4e7c5d1.1920x1080.jpg?t=1798228391",
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5785770/62ac773cb14713271cdcfdb577bb0c8246feaee6/ss_62ac773cb14713271cdcfdb577bb0c8246feaee6.1920x1080.jpg?t=1798228391",
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5785770/f7676d401a027106177213419e99f17a29aac30e/ss_f7676d401a027106177213419e99f17a29aac30e.1920x1080.jpg?t=1798228391",
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5785770/dade991d719612268c1e1b754381bfe85a80802a/ss_dade991d719612268c1e1b754381bfe85a80802a.1920x1080.jpg?t=1798228391"
+      ],
+      "created": "2026-12-25T00:00:00.000Z"
+    },
+    {
+      "id": "5552760",
+      "source": "steam",
+      "kind": "game",
+      "category": "games",
+      "title": "BlueTunes",
+      "owner": "BlackSails.com",
+      "description": "A control centre for Bluetooth® wireless headphones, earbuds and speakers on Windows: live battery and state, one-click switching and shortcuts, a per-device EQ that follows the device, connection history with reasons, and a fix for headsets stuck in call quality.",
+      "story": "A control centre for Bluetooth® wireless headphones, earbuds and speakers on Windows: live battery and state, one-click switching and shortcuts, a per-device EQ that follows the device, connection history with reasons, and a fix for headsets stuck in call quality.",
+      "url": "https://store.steampowered.com/app/5552760",
+      "homepage": "https://blacksails.com/",
+      "tags": [
+        "audio-production",
+        "utilities"
+      ],
+      "genre": "Audio Production",
+      "store": [
+        "audio-production",
+        "utilities"
+      ],
+      "price": 1.19,
+      "normalPrice": 1.99,
+      "savings": 40,
+      "platforms": [
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5552760/65d259f2cadaa091ea511d0c19c7e06e70e46fc1/header.jpg?t=1798222642",
+      "screenshots": [
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5552760/dcdde013ab5378b00e44e047fc3bba9d6bb2f156/ss_dcdde013ab5378b00e44e047fc3bba9d6bb2f156.1920x1080.jpg?t=1798222642",
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5552760/a3d9d0d7c0aaa0cd7fcae36540f4a40cfd6defbb/ss_a3d9d0d7c0aaa0cd7fcae36540f4a40cfd6defbb.1920x1080.jpg?t=1798222642",
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5552760/e13ea9735c67e85c0b7a902ff646539fdfdaf6fc/ss_e13ea9735c67e85c0b7a902ff646539fdfdaf6fc.1920x1080.jpg?t=1798222642",
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5552760/2f6e7563799d8ff520039079a859c5f2af3eb004/ss_2f6e7563799d8ff520039079a859c5f2af3eb004.1920x1080.jpg?t=1798222642",
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5552760/997ad8c0d1b3a41b410649f20e646bd380780d54/ss_997ad8c0d1b3a41b410649f20e646bd380780d54.1920x1080.jpg?t=1798222642"
+      ],
+      "created": "2026-12-25T00:00:00.000Z"
+    },
+    {
+      "id": "5288740",
+      "source": "steam",
+      "kind": "game",
+      "category": "games",
+      "title": "Lumi: A Cat in the Mist",
+      "owner": "Commando Panda",
+      "description": "Lumi returns to find her village lost in mist. Ghosts linger where the villagers once lived. Creep through bushes, scramble over rooftops and let your magic amulet lead you into trouble. Solve puzzles to help lost spirits find peace. Keep out of reach of the rest.",
+      "story": "Lumi returns to find her village lost in mist. Ghosts linger where the villagers once lived. Creep through bushes, scramble over rooftops and let your magic amulet lead you into trouble. Solve puzzles to help lost spirits find peace. Keep out of reach of the rest.",
+      "url": "https://store.steampowered.com/app/5288740",
+      "homepage": "https://commandopanda.com/",
+      "tags": [
+        "action",
+        "adventure",
+        "casual",
+        "indie",
+        "simulation"
+      ],
+      "genre": "Action",
+      "store": [
+        "action",
+        "adventure",
+        "casual",
+        "indie",
+        "simulation"
+      ],
+      "price": 11.99,
+      "normalPrice": 14.99,
+      "savings": 20,
+      "platforms": [
+        "windows"
+      ],
+      "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5288740/d3a7bf672debb52966702a773d1bafe830567f5b/header.jpg?t=1798221888",
+      "screenshots": [
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5288740/a9af9e5826f49cb16678cd2cde57129b02523126/ss_a9af9e5826f49cb16678cd2cde57129b02523126.1920x1080.jpg?t=1798221888",
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5288740/4eb660a3f0cd698b07dd33f3ed9d120465c8141e/ss_4eb660a3f0cd698b07dd33f3ed9d120465c8141e.1920x1080.jpg?t=1798221888",
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5288740/982fa8b7a2f412644b020161bdbb63af8c64749c/ss_982fa8b7a2f412644b020161bdbb63af8c64749c.1920x1080.jpg?t=1798221888",
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5288740/2bfe9cb544376ccbd11036e3c68721ec4ccad04b/ss_2bfe9cb544376ccbd11036e3c68721ec4ccad04b.1920x1080.jpg?t=1798221888",
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5288740/c57ff527d1b11ba03fd4e0fa46b5934ba88195e4/ss_c57ff527d1b11ba03fd4e0fa46b5934ba88195e4.1920x1080.jpg?t=1798221888",
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5288740/cbb72e21ba4e0dfcc57f23a5008f93d99cc9236f/ss_cbb72e21ba4e0dfcc57f23a5008f93d99cc9236f.1920x1080.jpg?t=1798221888"
+      ],
+      "created": "2026-12-25T00:00:00.000Z"
+    },
+    {
+      "id": "4770630",
+      "source": "steam",
+      "kind": "game",
+      "category": "games",
+      "title": "Shelf Preservation",
+      "owner": "8th Studio",
+      "description": "Shelf Preservation is a first-person laboratory organizing game. Sort 6,760 specimen jars, petri dishes, and varioues pieces of laboratory equipment, then unlock upgrades and experimental abilities to bring order to a very unusual mess.",
+      "story": "Shelf Preservation is a first-person laboratory organizing game. Sort 6,760 specimen jars, petri dishes, and varioues pieces of laboratory equipment, then unlock upgrades and experimental abilities to bring order to a very unusual mess.",
+      "url": "https://store.steampowered.com/app/4770630",
+      "tags": [
+        "casual",
+        "indie",
+        "simulation",
+        "strategy"
+      ],
+      "genre": "Casual",
+      "store": [
+        "casual",
+        "indie",
+        "simulation",
+        "strategy"
+      ],
+      "price": 2.99,
+      "normalPrice": 3.99,
+      "savings": 25,
+      "platforms": [
+        "windows"
+      ],
+      "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4770630/4bfbf5533bbaa3b4099dcda29444a991d4a5304e/header.jpg?t=1798218514",
+      "screenshots": [
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4770630/42729d769ed8792f58ca0cbab4bce542b2df6701/ss_42729d769ed8792f58ca0cbab4bce542b2df6701.1920x1080.jpg?t=1798218514",
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4770630/dbe7c035792477548e66115e4538b751a9f240b2/ss_dbe7c035792477548e66115e4538b751a9f240b2.1920x1080.jpg?t=1798218514",
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4770630/a14c9b4275ec99642c9da606608c0749176f2ac7/ss_a14c9b4275ec99642c9da606608c0749176f2ac7.1920x1080.jpg?t=1798218514",
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4770630/b2a10b8d80dcd957dd6bc04fe3a05f285227e7c2/ss_b2a10b8d80dcd957dd6bc04fe3a05f285227e7c2.1920x1080.jpg?t=1798218514",
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4770630/651e4319aec31774e0ba62eb5a1570a32f5cdd94/ss_651e4319aec31774e0ba62eb5a1570a32f5cdd94.1920x1080.jpg?t=1798218514"
+      ],
+      "created": "2026-12-25T00:00:00.000Z"
+    },
+    {
+      "id": "3129900",
+      "source": "steam",
+      "kind": "game",
+      "category": "games",
+      "title": "Murmurs of Fear - A whisper of loneliness",
+      "owner": "BraveCat'Studios",
+      "description": "Murmurs of Fear is a psychological horror about those left alone with the unexplainable. It is a self-contained story about fear, isolation, and the struggle to stay sane as reality itself begins to fracture.",
+      "story": "Murmurs of Fear is a psychological horror about those left alone with the unexplainable. It is a self-contained story about fear, isolation, and the struggle to stay sane as reality itself begins to fracture.",
+      "url": "https://store.steampowered.com/app/3129900",
+      "tags": [
+        "action",
+        "adventure",
+        "casual",
+        "indie",
+        "simulation"
+      ],
+      "genre": "Action",
+      "store": [
+        "action",
+        "adventure",
+        "casual",
+        "indie",
+        "simulation"
+      ],
+      "price": 6.74,
+      "normalPrice": 8.99,
+      "savings": 25,
+      "platforms": [
+        "windows"
+      ],
+      "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3129900/7a7ce4d21c22e980ad2bb804ebb61e471c1f3af0/header.jpg?t=1798218104",
+      "screenshots": [
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3129900/2f023fecbe5427946fd108bcfea495f540beb1ed/ss_2f023fecbe5427946fd108bcfea495f540beb1ed.1920x1080.jpg?t=1798218104",
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3129900/155d90e8c12c8451dbcbaad3c514c632e7ebd798/ss_155d90e8c12c8451dbcbaad3c514c632e7ebd798.1920x1080.jpg?t=1798218104",
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3129900/532d1029d599e29114483b82d6290225aa33f70d/ss_532d1029d599e29114483b82d6290225aa33f70d.1920x1080.jpg?t=1798218104",
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3129900/ac94bae778d654ea35f65e9045b4fdb17d9d1940/ss_ac94bae778d654ea35f65e9045b4fdb17d9d1940.1920x1080.jpg?t=1798218104",
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3129900/708512b5006611503718a741d24debfcfc5202ba/ss_708512b5006611503718a741d24debfcfc5202ba.1920x1080.jpg?t=1798218104",
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3129900/6c6c91149cd4004ba45ae77fc8cbb36d87f42ead/ss_6c6c91149cd4004ba45ae77fc8cbb36d87f42ead.1920x1080.jpg?t=1798218104"
+      ],
+      "created": "2026-12-25T00:00:00.000Z"
+    },
+    {
+      "id": "5530100",
+      "source": "steam",
+      "kind": "game",
+      "category": "games",
+      "title": "Kotatsu Cat",
+      "owner": "StudyShort Inc.",
+      "description": "A cozy logic puzzle where you fit cats of every shape snugly under a kotatsu. Each cat has a wish: sit by a friend, keep away from a rival, nap on the heater. Grant every wish and fill every gap to clear the stage. Easy to learn, with endless stages that keep getting trickier.",
+      "story": "A cozy logic puzzle where you fit cats of every shape snugly under a kotatsu. Each cat has a wish: sit by a friend, keep away from a rival, nap on the heater. Grant every wish and fill every gap to clear the stage. Easy to learn, with endless stages that keep getting trickier.",
+      "url": "https://store.steampowered.com/app/5530100",
+      "homepage": "https://www.studyshort.co.jp",
+      "tags": [
+        "casual",
+        "indie"
+      ],
+      "genre": "Casual",
+      "store": [
+        "casual",
+        "indie"
+      ],
+      "price": 1.59,
+      "normalPrice": 1.99,
+      "savings": 20,
+      "platforms": [
+        "windows",
+        "macos"
+      ],
+      "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5530100/bfd48a573a4399e7b2e49deee896a376c87315df/header.jpg?t=1798217388",
+      "screenshots": [
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5530100/230bcd030117d4cb040c8776c8585a130a293645/ss_230bcd030117d4cb040c8776c8585a130a293645.1920x1080.jpg?t=1798217388",
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5530100/67ca398b4ee99e75702b9ba443d4d824eb3bbfc4/ss_67ca398b4ee99e75702b9ba443d4d824eb3bbfc4.1920x1080.jpg?t=1798217388",
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5530100/3dd3674da417fcaf64d882a7a86a733c35b878b1/ss_3dd3674da417fcaf64d882a7a86a733c35b878b1.1920x1080.jpg?t=1798217388",
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5530100/d0e6771e7ed257e3a7b265f9ac91d7c3b686c7dc/ss_d0e6771e7ed257e3a7b265f9ac91d7c3b686c7dc.1920x1080.jpg?t=1798217388",
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5530100/4be5f743e0ed2c742e0dc736c8cace23ca3d23c1/ss_4be5f743e0ed2c742e0dc736c8cace23ca3d23c1.1920x1080.jpg?t=1798217388",
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5530100/fd6a0c72a745aea7f7fa8e7e2c168f41c5bc50e6/ss_fd6a0c72a745aea7f7fa8e7e2c168f41c5bc50e6.1920x1080.jpg?t=1798217388"
+      ],
+      "created": "2026-12-25T00:00:00.000Z"
+    },
+    {
+      "id": "5258530",
+      "source": "steam",
+      "kind": "game",
+      "category": "games",
+      "title": "Billiards soul",
+      "owner": "Melody Studio 迷迭工坊",
+      "description": "Run the table and have a ball! Line up your shot in Billiard Souls, a free-to-play anime billiards game. Climb the ranks, mix it up with items or shoot simultaneously with three other players! Try both new Chase modes. Make every shot count in Eleven Shots or send the cue balls flying in Intercept!",
+      "story": "Run the table and have a ball! Line up your shot in Billiard Souls, a free-to-play anime billiards game. Climb the ranks, mix it up with items or shoot simultaneously with three other players! Try both new Chase modes. Make every shot count in Eleven Shots or send the cue balls flying in Intercept!",
+      "url": "https://store.steampowered.com/app/5258530",
+      "tags": [
+        "casual",
+        "indie",
+        "simulation",
+        "sports",
+        "free-to-play",
+        "free"
+      ],
+      "genre": "Casual",
+      "store": [
+        "casual",
+        "indie",
+        "simulation",
+        "sports",
+        "free-to-play"
+      ],
+      "price": 0,
+      "platforms": [
+        "windows"
+      ],
+      "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5258530/c4fa6a16f822f9af36210d20c4ecdf34eb82e20f/header.jpg?t=1798218660",
+      "screenshots": [
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5258530/95fd694533e69becc11b632f69573c21f2058db4/ss_95fd694533e69becc11b632f69573c21f2058db4.1920x1080.jpg?t=1798218660",
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5258530/a3752b8455fb11b71169aaf48a8ff55cfb8c0ab6/ss_a3752b8455fb11b71169aaf48a8ff55cfb8c0ab6.1920x1080.jpg?t=1798218660",
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5258530/f356a8748d2114546e8252468a14bb3a3cb24d17/ss_f356a8748d2114546e8252468a14bb3a3cb24d17.1920x1080.jpg?t=1798218660",
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5258530/a8bc4fad63ac2d65c16810048f596aabe8bcab36/ss_a8bc4fad63ac2d65c16810048f596aabe8bcab36.1920x1080.jpg?t=1798218660",
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5258530/4eec03f47a7d7a5f3d68217ea963f3cf6a8368d3/ss_4eec03f47a7d7a5f3d68217ea963f3cf6a8368d3.1920x1080.jpg?t=1798218660",
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5258530/15a87afa6a3d40f29382259934bbf8d38f1e9bf4/ss_15a87afa6a3d40f29382259934bbf8d38f1e9bf4.1920x1080.jpg?t=1798218660"
+      ],
+      "created": "2026-12-25T00:00:00.000Z"
+    },
+    {
+      "id": "5665460",
+      "source": "steam",
+      "kind": "game",
+      "category": "games",
+      "title": "Destroy The Datacenter",
+      "owner": "JHHG",
+      "description": "A giant datacenter moved in on the hill and the river town went loud, gray and thirsty. Now the townsfolk are taking it apart, piece by piece. Knock scrap loose, hire oddball crews, reopen homes, and watch the smog lift as the river runs clear.",
+      "story": "A giant datacenter moved in on the hill and the river town went loud, gray and thirsty. Now the townsfolk are taking it apart, piece by piece. Knock scrap loose, hire oddball crews, reopen homes, and watch the smog lift as the river runs clear.",
+      "url": "https://store.steampowered.com/app/5665460",
+      "tags": [
+        "casual",
+        "indie",
+        "strategy"
+      ],
+      "genre": "Casual",
+      "store": [
+        "casual",
+        "indie",
+        "strategy"
+      ],
+      "price": 2.99,
+      "normalPrice": 4.99,
+      "savings": 40,
+      "platforms": [
+        "windows",
+        "linux"
+      ],
+      "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5665460/48928fad17569aa4b9632c0f5a1321fa26efd942/header.jpg?t=1798215331",
+      "screenshots": [
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5665460/f66777e7257ab34edfc2e63d6aeac4f02396a232/ss_f66777e7257ab34edfc2e63d6aeac4f02396a232.1920x1080.jpg?t=1798215331",
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5665460/36446dba95ca6fec9cfe539d78d807fd61c36512/ss_36446dba95ca6fec9cfe539d78d807fd61c36512.1920x1080.jpg?t=1798215331",
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5665460/1f18feb27c7d0e79674663790ba76c6c8bdf59e6/ss_1f18feb27c7d0e79674663790ba76c6c8bdf59e6.1920x1080.jpg?t=1798215331",
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5665460/b5cee4c00173c612da37e5e6def46eeac87ce22f/ss_b5cee4c00173c612da37e5e6def46eeac87ce22f.1920x1080.jpg?t=1798215331",
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5665460/142ef9e14bc5b3e44c747ec7bd778d793c63ba52/ss_142ef9e14bc5b3e44c747ec7bd778d793c63ba52.1920x1080.jpg?t=1798215331",
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5665460/25a0141523e1e7c3d087bf9390b03bf891dbb44b/ss_25a0141523e1e7c3d087bf9390b03bf891dbb44b.1920x1080.jpg?t=1798215331"
+      ],
+      "created": "2026-12-25T00:00:00.000Z"
+    },
+    {
+      "id": "5068300",
+      "source": "steam",
+      "kind": "game",
+      "category": "games",
+      "title": "Quarter Mile",
+      "owner": "nitzan.games LLC",
+      "description": "A two-button drag racer about squeezing one more tenth of a second out of your car. Nail the launch, hit your shifts, and spend your winnings in the garage. Race across 10 tracks in 48 cars, from street hatchbacks to Top Fuel dragsters.",
+      "story": "A two-button drag racer about squeezing one more tenth of a second out of your car. Nail the launch, hit your shifts, and spend your winnings in the garage. Race across 10 tracks in 48 cars, from street hatchbacks to Top Fuel dragsters.",
+      "url": "https://store.steampowered.com/app/5068300",
+      "homepage": "https://nitzan.games/steam",
+      "tags": [
+        "indie",
+        "racing",
+        "simulation",
+        "sports"
+      ],
+      "genre": "Indie",
+      "store": [
+        "indie",
+        "racing",
+        "simulation",
+        "sports"
+      ],
+      "price": 9.99,
+      "platforms": [
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5068300/a3b3afad8ae6a459a557812910137d63060676c5/header.jpg?t=1798213946",
+      "screenshots": [
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5068300/d2043f125de31109961d747e8942360737d9d70b/ss_d2043f125de31109961d747e8942360737d9d70b.1920x1080.jpg?t=1798213946",
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5068300/de161146f56b8579accbe1ab566bc1c6fece5c12/ss_de161146f56b8579accbe1ab566bc1c6fece5c12.1920x1080.jpg?t=1798213946",
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5068300/e2872514ec03022a497ef2a008de8dd4bdd87eac/ss_e2872514ec03022a497ef2a008de8dd4bdd87eac.1920x1080.jpg?t=1798213946",
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5068300/bc8e914aced4cfb1a34fe7e9488a056ca611ca46/ss_bc8e914aced4cfb1a34fe7e9488a056ca611ca46.1920x1080.jpg?t=1798213946",
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5068300/34e53776e3d663776da3aebfaf33afeb226632c8/ss_34e53776e3d663776da3aebfaf33afeb226632c8.1920x1080.jpg?t=1798213946",
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5068300/e758ec2ccb8bf2924cfdb469671b60b97e06e57f/ss_e758ec2ccb8bf2924cfdb469671b60b97e06e57f.1920x1080.jpg?t=1798213946"
+      ],
+      "created": "2026-12-25T00:00:00.000Z"
+    },
+    {
+      "id": "5579120",
+      "source": "steam",
+      "kind": "game",
+      "category": "games",
+      "title": "Tower Defense Arsenal",
+      "owner": "玩火",
+      "description": "Deploy a full squad with one card and command infantry, armor, artillery, and aircraft in real time. Take on 46 single-player missions, the Ash Expedition, and 15 waves of Ringwatch. Build, share, and play custom maps in the in-game workshop.",
+      "story": "Deploy a full squad with one card and command infantry, armor, artillery, and aircraft in real time. Take on 46 single-player missions, the Ash Expedition, and 15 waves of Ringwatch. Build, share, and play custom maps in the in-game workshop.",
+      "url": "https://store.steampowered.com/app/5579120",
+      "tags": [
+        "indie",
+        "strategy"
+      ],
+      "genre": "Indie",
+      "store": [
+        "indie",
+        "strategy"
+      ],
+      "price": 2.1,
+      "normalPrice": 3,
+      "savings": 30,
+      "platforms": [
+        "windows"
+      ],
+      "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5579120/a4fe62ba438fcaacdf05ad08fcf07efa986699c8/header.jpg?t=1798215167",
+      "screenshots": [
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5579120/22654ce37ae899d08b3ee31fcdbc24d08c5fff6c/ss_22654ce37ae899d08b3ee31fcdbc24d08c5fff6c.1920x1080.jpg?t=1798215167",
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5579120/a66c96871f169f5a6fde86fa46facc44ebf29f3b/ss_a66c96871f169f5a6fde86fa46facc44ebf29f3b.1920x1080.jpg?t=1798215167",
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5579120/5b77c2284515c2504ac7de21bd128d541a0c29dd/ss_5b77c2284515c2504ac7de21bd128d541a0c29dd.1920x1080.jpg?t=1798215167",
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5579120/700e4580a53beb8df16080a53974115fba66eca5/ss_700e4580a53beb8df16080a53974115fba66eca5.1920x1080.jpg?t=1798215167",
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5579120/1b0eb6dd01d0de23734ae7e7d25724a3b385d339/ss_1b0eb6dd01d0de23734ae7e7d25724a3b385d339.1920x1080.jpg?t=1798215167",
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5579120/5e59880d288c8b95b431cecc5b5a6da91bcb2f47/ss_5e59880d288c8b95b431cecc5b5a6da91bcb2f47.1920x1080.jpg?t=1798215167"
+      ],
+      "created": "2026-12-25T00:00:00.000Z"
+    },
+    {
+      "id": "1408080",
+      "source": "steam",
+      "kind": "game",
+      "category": "games",
+      "title": "Minigame Madness",
+      "owner": "Chaotic Entertainment",
+      "description": "Minigame Madness is the ultimate party & sandbox game for 1-16 players online. Compete with friends, strangers & bots in an ever-growing collection of challenging minigames to unlock shiny badges, design stylish outfits, build awesome condos & more!",
+      "story": "Minigame Madness is the ultimate party & sandbox game for 1-16 players online. Compete with friends, strangers & bots in an ever-growing collection of challenging minigames to unlock shiny badges, design stylish outfits, build awesome condos & more!",
+      "url": "https://store.steampowered.com/app/1408080",
+      "homepage": "https://minigamemadness.net/",
+      "tags": [
+        "action",
+        "casual",
+        "indie",
+        "massively-multiplayer",
+        "simulation",
+        "sports",
+        "strategy"
+      ],
+      "genre": "Action",
+      "store": [
+        "action",
+        "casual",
+        "indie",
+        "massively-multiplayer",
+        "simulation",
+        "sports",
+        "strategy"
+      ],
+      "price": 5.99,
+      "normalPrice": 9.99,
+      "savings": 40,
+      "platforms": [
+        "windows"
+      ],
+      "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1408080/dfe6723ae20a5a9a60fb48b92b269e4634e131d7/header_alt_assets_2.jpg?t=1798212129",
+      "screenshots": [
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1408080/eacde6f106e5774df3af586a480e7272cecef9de/ss_eacde6f106e5774df3af586a480e7272cecef9de.1920x1080.jpg?t=1798212129",
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1408080/ss_b9e95e1266430bdc30495658f55b9f340208b24b.1920x1080.jpg?t=1798212129",
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1408080/ss_7cd106c615224a6aea793cd272caa46f33b1a096.1920x1080.jpg?t=1798212129",
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1408080/ss_d85ee4e6213f5a6190ee7c0abb6550df7777cc5c.1920x1080.jpg?t=1798212129",
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1408080/ss_3fd17e1d5aa258b0aeae073ea3a83188fd780c18.1920x1080.jpg?t=1798212129",
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1408080/ss_aba9347c038d4f522e8660cf7453e856dac4aead.1920x1080.jpg?t=1798212129"
+      ],
+      "created": "2026-12-25T00:00:00.000Z"
+    },
+    {
+      "id": "5651240",
+      "source": "steam",
+      "kind": "game",
+      "category": "games",
+      "title": "Slacking Off: Idle Cultivation",
+      "owner": "亦如小草",
+      "description": "[Try the demo first. Buy only if you like it — don’t make impulsive purchases.]There is a little cultivator living in the corner of your desktop. While you write docs, it meditates. While you sit in meetings, it slays demons. By the time you look again, it may have quietly broken through.",
+      "story": "[Try the demo first. Buy only if you like it — don’t make impulsive purchases.]There is a little cultivator living in the corner of your desktop. While you write docs, it meditates. While you sit in meetings, it slays demons. By the time you look again, it may have quietly broken through.",
+      "url": "https://store.steampowered.com/app/5651240",
+      "tags": [
+        "casual",
+        "rpg",
+        "simulation"
+      ],
+      "genre": "Casual",
+      "store": [
+        "casual",
+        "rpg",
+        "simulation"
+      ],
+      "price": 1.8,
+      "normalPrice": 2,
+      "savings": 10,
+      "platforms": [
+        "windows"
+      ],
+      "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5651240/1043986e799a69c609c9bd09dfdec0b585722769/header.jpg?t=1798209219",
+      "screenshots": [
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5651240/5565c02f8145b5ae67c423f433a4255ad91a946c/ss_5565c02f8145b5ae67c423f433a4255ad91a946c.1920x1080.jpg?t=1798209219",
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5651240/b620b6b80c97afbfc2bafd4d784b989d64e3bfac/ss_b620b6b80c97afbfc2bafd4d784b989d64e3bfac.1920x1080.jpg?t=1798209219",
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5651240/7542da54b39bd9e985d694cbbae90fa375fbaff0/ss_7542da54b39bd9e985d694cbbae90fa375fbaff0.1920x1080.jpg?t=1798209219",
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5651240/9a764b99c578c732f4630d49821f994024e65fea/ss_9a764b99c578c732f4630d49821f994024e65fea.1920x1080.jpg?t=1798209219",
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5651240/9acf56fae5074d0a2181f304174c3ba6311f8bc8/ss_9acf56fae5074d0a2181f304174c3ba6311f8bc8.1920x1080.jpg?t=1798209219",
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5651240/ddd9e11ee2a2d164881a58aa6db2e63edd7601c9/ss_ddd9e11ee2a2d164881a58aa6db2e63edd7601c9.1920x1080.jpg?t=1798209219"
+      ],
+      "created": "2026-12-25T00:00:00.000Z"
+    },
+    {
+      "id": "4832890",
+      "source": "steam",
+      "kind": "game",
+      "category": "games",
+      "title": "A Healer's Almanac",
+      "owner": "PINEROOST STUDIO LLC",
+      "description": "A cozy pixel-art life sim inspired by traditional Chinese medicine. Grow medicinal herbs, examine symptoms, read the pulse, diagnose patterns, craft remedies, and care for a village through four seasons and the twenty-four solar terms.",
+      "story": "A cozy pixel-art life sim inspired by traditional Chinese medicine. Grow medicinal herbs, examine symptoms, read the pulse, diagnose patterns, craft remedies, and care for a village through four seasons and the twenty-four solar terms.",
+      "url": "https://store.steampowered.com/app/4832890",
+      "homepage": "https://healersalmanac.pineroost.com/",
+      "tags": [
+        "casual",
+        "indie",
+        "rpg",
+        "simulation"
+      ],
+      "genre": "Casual",
+      "store": [
+        "casual",
+        "indie",
+        "rpg",
+        "simulation"
+      ],
+      "price": 12.74,
+      "normalPrice": 14.99,
+      "savings": 15,
+      "platforms": [
+        "windows",
+        "macos"
+      ],
+      "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4832890/67654d469ad3805f0961ce94d548cc304e61c2e5/header.jpg?t=1798216268",
+      "screenshots": [
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4832890/d25390fc18e21adb8c50d21a7a9484acdbba9d7c/ss_d25390fc18e21adb8c50d21a7a9484acdbba9d7c.1920x1080.jpg?t=1798216268",
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4832890/8fc9d9f7526e5a2a0015c15a0ef1de1767efaa55/ss_8fc9d9f7526e5a2a0015c15a0ef1de1767efaa55.1920x1080.jpg?t=1798216268",
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4832890/b562ac94535e87b5701addadb5aab839116f09d1/ss_b562ac94535e87b5701addadb5aab839116f09d1.1920x1080.jpg?t=1798216268",
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4832890/228160b0540129cc57d54d8c2fd456b47f7a5c59/ss_228160b0540129cc57d54d8c2fd456b47f7a5c59.1920x1080.jpg?t=1798216268",
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4832890/45e45572bdd0ee7f3bca1005e3a6d802c513f2df/ss_45e45572bdd0ee7f3bca1005e3a6d802c513f2df.1920x1080.jpg?t=1798216268",
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4832890/12aa3ecd9aa1b01a350f614a325e19376a0aece3/ss_12aa3ecd9aa1b01a350f614a325e19376a0aece3.1920x1080.jpg?t=1798216268"
+      ],
+      "created": "2026-12-25T00:00:00.000Z"
+    }
+  ]
+}
