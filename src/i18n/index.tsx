@@ -32,6 +32,9 @@ const en = {
   "nav.privacy": "Privacy",
   "nav.terms": "Terms",
   "nav.health": "Health",
+  "nav.apps": "Apps",
+  "nav.games": "Games",
+  "nav.library": "Library",
 
   "action.search": "Search",
   "action.viewAll": "View all",
@@ -144,6 +147,9 @@ const fr: Record<TranslationKey, string> = {
   "nav.privacy": "Confidentialité",
   "nav.terms": "Conditions",
   "nav.health": "Santé",
+  "nav.apps": "Applications",
+  "nav.games": "Jeux",
+  "nav.library": "Bibliothèque",
 
   "action.search": "Rechercher",
   "action.viewAll": "Tout voir",
@@ -254,6 +260,9 @@ const ar: Record<TranslationKey, string> = {
   "nav.privacy": "الخصوصية",
   "nav.terms": "الشروط",
   "nav.health": "الحالة",
+  "nav.apps": "التطبيقات",
+  "nav.games": "الألعاب",
+  "nav.library": "المكتبة",
 
   "action.search": "بحث",
   "action.viewAll": "عرض الكل",
