@@ -5,6 +5,7 @@ import { useRoute } from "./lib/router";
 import { AIHubPage } from "./pages/AIHub";
 import { AlternativesPage } from "./pages/Alternatives";
 import { CategoryPage } from "./pages/Category";
+import { CollectionsPage } from "./pages/Collections";
 import { ComparePage } from "./pages/Compare";
 import { DetailPage } from "./pages/Detail";
 import { DownloadsPage } from "./pages/Downloads";
@@ -16,6 +17,7 @@ import { HomePage } from "./pages/Home";
 import { HuggingFacePage } from "./pages/HuggingFacePage";
 import { PromptsPage } from "./pages/Prompts";
 import { SearchPage } from "./pages/Search";
+import { SourcesPage } from "./pages/Sources";
 import { AboutPage, NotFoundPage, PrivacyPage, SubmitPage, TermsPage } from "./pages/Static";
 import { StorePage } from "./pages/Store";
 import { ToolkitPage } from "./pages/Toolkit";
@@ -36,6 +38,8 @@ const PAGES: Record<string, () => ReactNode> = {
   "/ai": AIHubPage,
   "/store": StorePage,
   "/games": GamesPage,
+  "/collections": CollectionsPage,
+  "/sources": SourcesPage,
   "/prompts": PromptsPage,
   "/toolkit": ToolkitPage,
   "/downloads": DownloadsPage,
