@@ -4,7 +4,12 @@ export function LoadingGrid({ count = 6 }: { count?: number }) {
   return (
     <div className="skeleton-grid" aria-busy="true" aria-label="Loading results">
       {Array.from({ length: count }, (_, index) => (
-        <div className="skeleton" key={index} />
+        <div className="skeleton" key={index} aria-hidden="true">
+          <span className="skeleton-line skeleton-line-short" />
+          <span className="skeleton-line skeleton-line-title" />
+          <span className="skeleton-line" />
+          <span className="skeleton-line skeleton-line-mid" />
+        </div>
       ))}
     </div>
   );
@@ -21,7 +26,9 @@ export function EmptyState({
 }) {
   return (
     <div className="state">
-      <Inbox size={22} />
+      <span className="state-icon" aria-hidden="true">
+        <Inbox size={21} strokeWidth={1.8} />
+      </span>
       <h3>{title}</h3>
       {message && <p>{message}</p>}
       {action}
@@ -32,12 +39,14 @@ export function EmptyState({
 export function ErrorState({ message, onRetry }: { message: string; onRetry?: () => void }) {
   return (
     <div className="state state-error" role="alert">
-      <AlertTriangle size={22} />
+      <span className="state-icon state-icon-error" aria-hidden="true">
+        <AlertTriangle size={21} strokeWidth={1.8} />
+      </span>
       <h3>Something went wrong</h3>
       <p>{message}</p>
       {onRetry && (
-        <button className="btn btn-sm" onClick={onRetry}>
-          <RefreshCw size={13} /> Try again
+        <button className="btn" onClick={onRetry}>
+          <RefreshCw size={14} /> Try again
         </button>
       )}
     </div>
