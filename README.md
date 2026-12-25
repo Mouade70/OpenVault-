@@ -55,12 +55,11 @@ Real screenshots of the published app (Christmas edition, live on Vercel) — no
   <img src="docs/screenshots/home-mobile.svg" alt="OpenVault on mobile, Christmas edition" width="280" />
 </p>
 
-> The published Vercel build carries the seasonal Christmas design (snowfall, garland, ornaments).
-> The source in this repository is the base V3 design without the seasonal layer — see
-> [Deployment](#deployment) before redeploying over the live site.
+> The seasonal Christmas design (snowfall, garland, ornaments, greeting banner) now lives in
+> this repository's source (`src/components/Christmas.tsx`), ported from the published Vercel
+> edition. It turns on automatically in season (1 December – 6 January) and can be toggled
+> anytime from the snowflake button in the header.
 
----: | :---: | :---: | :---: |
-| <img src="docs/screenshots/home-search.svg" alt="OpenVault home and search UI preview" width="200" /> | <img src="docs/screenshots/ai-discovery.svg" alt="OpenVault AI discovery UI preview" width="200" /> | <img src="docs/screenshots/app-store.svg" alt="OpenVault app store UI preview" width="200" /> | <img src="docs/screenshots/vault.svg" alt="OpenVault personal vault UI preview" width="200" /> |
 
 ---
 
@@ -335,11 +334,11 @@ resource index; they load through `loadAux()`.
 
 **Live demo:** [openvault-orcin.vercel.app](https://openvault-orcin.vercel.app) (Vercel project `openvault`).
 
-> **Warning before linking Git to Vercel:** the live Vercel build includes the Christmas design,
-> which is not in this repository's source yet. Connecting this repo and deploying `main` to
-> production would replace the Christmas edition with the base design. Port the seasonal layer
-> into `src/` first, or deploy to a preview project until then. Vercel needs `BASE_PATH=/`
-> (the default); GitHub Pages resolves `/OpenVault-/` in `deploy.yml`.
+> **Linking Git to Vercel is now safe:** the Christmas layer and the Games catalogue from the
+> live edition have been ported into `src/`, so deploying `main` keeps the published design.
+> Connect once in the Vercel dashboard: project `openvault` → Settings → Git → Connect Git
+> Repository → `Mouade70/OpenVault-`. Vercel needs `BASE_PATH=/` (the default); GitHub Pages
+> resolves `/OpenVault-/` in `deploy.yml`.
 
 ### GitHub Pages
 
