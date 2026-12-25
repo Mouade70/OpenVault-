@@ -115,6 +115,7 @@ const KIND_BY_CATEGORY: Record<CategoryId, Kind> = {
   huggingface: "model",
   developers: "resource",
   games: "game",
+  ps4: "tool",
 };
 
 export function SubmitPage() {
