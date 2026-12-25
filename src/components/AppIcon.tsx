@@ -9,12 +9,14 @@ function monogram(title: string): string {
 const failed = new Set<string>();
 
 /**
- * App icon from the GitHub owner avatar when the project is GitHub-hosted,
- * otherwise a monogram. The image is decorative; the title is always rendered.
+ * App icon: the source-published icon when there is one, else the GitHub
+ * owner avatar, else a monogram. Decorative; the title is always rendered.
  */
 export function AppIcon({ resource, size = 44 }: { resource: Resource; size?: number }) {
   const owner = resource.repo?.split("/")[0];
-  const src = owner ? `https://github.com/${owner}.png?size=${Math.max(96, size * 2)}` : null;
+  const src =
+    resource.icon ??
+    (owner ? `https://github.com/${owner}.png?size=${Math.max(96, size * 2)}` : null);
   const [broken, setBroken] = useState(() => Boolean(src && (failed.has(src) || !src)));
   const style = { width: size, height: size, borderRadius: Math.round(size * 0.27) };
 
