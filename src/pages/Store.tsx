@@ -1,14 +1,13 @@
-import { ArrowRight, Search, ShieldCheck, Store } from "lucide-react";
-import { useMemo, useState } from "react";
-import { AppIcon } from "../components/AppIcon";
-import { DownloadRow, priced, SOURCE_LABELS } from "../components/ResourceCard";
+import { Search, Store } from "lucide-react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { AppRow, chunk, FeaturedHero, Shelf, ShowMore, StoreSkeleton } from "../components/StoreUI";
 import { EmptyState } from "../components/States";
 import { useData } from "../data/DataContext";
 import { useI18n } from "../i18n";
 import { useSeo } from "../lib/hooks";
-import { detailPath, href } from "../lib/router";
+import { href } from "../lib/router";
 import { searchWithin } from "../lib/search";
-import type { Platform, Resource } from "../lib/types";
+import type { Platform } from "../lib/types";
 
 const PLATFORMS: { id: Platform; label: string }[] = [
   { id: "windows", label: "Windows" },
@@ -41,44 +40,6 @@ const SOURCE_FILTERS = [
   { id: "github", label: "GitHub" },
 ] as const;
 
-function StoreCard({ resource }: { resource: Resource }) {
-  return (
-    <article className="card store-card">
-      <div className="store-head">
-        <AppIcon resource={resource} />
-        <div className="store-head-text">
-          <h3 className="store-name">
-            <a href={href(detailPath(resource.source, resource.id))}>{resource.title}</a>
-          </h3>
-          <p className="store-dev">{resource.owner ?? "Open source"}</p>
-        </div>
-      </div>
-      <p className="card-desc">{resource.description}</p>
-      <DownloadRow resource={resource} />
-      <div className="platform-chips">
-        <span className="platform-chip">{SOURCE_LABELS[resource.source as string] ?? resource.source}</span>
-        {priced(resource).genre && <span className="platform-chip">{priced(resource).genre}</span>}
-        {(resource.platforms ?? []).map((platform) => (
-          <span className="platform-chip" key={platform}>
-            {platform}
-          </span>
-        ))}
-      </div>
-      <div className="card-meta">
-        {resource.license && (
-          <span className="metric" title="License">
-            <ShieldCheck /> {resource.license}
-          </span>
-        )}
-        <span className="spacer" />
-        <a className="section-link" href={href(detailPath(resource.source, resource.id))}>
-          Details <ArrowRight size={12} />
-        </a>
-      </div>
-    </article>
-  );
-}
-
 export function StorePage() {
   useSeo(
     "App Store — OpenVault",
@@ -90,6 +51,7 @@ export function StorePage() {
   const [platform, setPlatform] = useState<Platform | "all">("all");
   const [group, setGroup] = useState("all");
   const [source, setSource] = useState<string>("all");
+  const [visible, setVisible] = useState(60);
 
   const apps = useMemo(() => items.filter((item) => item.kind === "app"), [items]);
 
@@ -112,6 +74,36 @@ export function StorePage() {
     if (group !== "all") list = list.filter((app) => app.store?.includes(group));
     return list.sort((a, b) => a.title.localeCompare(b.title));
   }, [apps, query, platform, group, source]);
+
+  useEffect(() => setVisible(60), [query, platform, group, source]);
+  const catalogueRef = useRef<HTMLDivElement>(null);
+  const showShelves = !query.trim() && platform === "all" && group === "all" && source === "all" && !loading;
+  const hero = useMemo(
+    () =>
+      apps.find((app) => app.icon && app.screenshots?.length) ??
+      apps.find((app) => app.icon) ??
+      apps.find((app) => app.source === "curated" && app.store?.includes("design")) ??
+      apps[0],
+    [apps],
+  );
+  const groupShelves = useMemo(
+    () =>
+      groups
+        .filter(([, count]) => count >= 6)
+        .slice(0, 4)
+        .map(([id]) => ({
+          id,
+          label: GROUP_LABELS[id] ?? id,
+          items: apps.filter((app) => app.store?.includes(id)).slice(0, 12),
+        })),
+    [apps, groups],
+  );
+  const goCatalogue = (apply: () => void) => () => {
+    apply();
+    requestAnimationFrame(() =>
+      catalogueRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }),
+    );
+  };
 
   return (
     <div className="container page">
@@ -178,16 +170,37 @@ export function StorePage() {
         </div>
       </div>
 
+      {showShelves && hero && (
+        <>
+          <FeaturedHero resource={hero} eyebrow="Featured app" />
+          {groupShelves.map((shelf) => (
+            <Shelf
+              key={shelf.id}
+              title={shelf.label}
+              subtitle="Open-source picks, honestly labelled by source"
+              seeAll={{ onClick: goCatalogue(() => setGroup(shelf.id)) }}
+            >
+              {chunk(shelf.items, 3).map((column, index) => (
+                <div className="shelf-rows" key={index}>
+                  {column.map((app) => (
+                    <AppRow key={`${app.source}:${app.id}`} resource={app} />
+                  ))}
+                </div>
+              ))}
+            </Shelf>
+          ))}
+        </>
+      )}
+
+      <div ref={catalogueRef} className="catalogue-head">
+        <h2 className="shelf-title">{showShelves ? "All apps" : "Results"}</h2>
+      </div>
       <p className="small faint" style={{ marginBottom: 14 }}>
         {filtered.length} {filtered.length === 1 ? "application" : "applications"}
       </p>
 
       {loading ? (
-        <div className="skeleton-grid" aria-busy="true">
-          {Array.from({ length: 6 }, (_, index) => (
-            <div className="skeleton" key={index} />
-          ))}
-        </div>
+        <StoreSkeleton variant="app" count={6} />
       ) : filtered.length === 0 ? (
         <EmptyState
           title={t("state.noResults")}
@@ -207,11 +220,14 @@ export function StorePage() {
           }
         />
       ) : (
-        <div className="grid">
-          {filtered.map((app) => (
-            <StoreCard key={`${app.source}:${app.id}`} resource={app} />
-          ))}
-        </div>
+        <>
+          <div className="app-grid">
+            {filtered.slice(0, visible).map((app) => (
+              <AppRow key={`${app.source}:${app.id}`} resource={app} card />
+            ))}
+          </div>
+          <ShowMore shown={Math.min(visible, filtered.length)} total={filtered.length} noun="apps" onMore={() => setVisible((v) => v + 60)} />
+        </>
       )}
 
       <div className="notice" style={{ marginTop: 26 }}>
