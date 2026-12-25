@@ -116,6 +116,7 @@ const KIND_BY_CATEGORY: Record<CategoryId, Kind> = {
   developers: "resource",
   games: "game",
   ps4: "tool",
+  ps5: "tool",
 };
 
 export function SubmitPage() {
