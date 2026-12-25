@@ -26,6 +26,7 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { deriveIcon, githubAvatarIcon, resolveHubAvatars } from "./fill-icons.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const DATA_DIR = join(ROOT, "public", "data");
@@ -62,15 +63,23 @@ async function gh(path, params) {
 
 function normalizeRepo(repo, category) {
   if (!repo || !repo.full_name || repo.archived || repo.fork) return null;
+  const owner = repo.owner?.login ?? repo.full_name.split("/")[0];
+  // Card icon: the owner's avatar. The API's avatar_url is already resolved;
+  // github.com/<owner>.png is the same avatar when it is absent.
+  const avatarUrl = typeof repo.owner?.avatar_url === "string" ? repo.owner.avatar_url : undefined;
+  const icon = avatarUrl
+    ? `${avatarUrl}${avatarUrl.includes("?") ? "&" : "?"}s=128`
+    : githubAvatarIcon(owner);
   return {
     id: repo.full_name,
     source: "github",
     kind: "repo",
     category,
     title: repo.name,
-    owner: repo.owner?.login ?? repo.full_name.split("/")[0],
+    owner,
     description: (repo.description || "").trim() || "No description provided by the repository owner.",
     url: repo.html_url,
+    ...(icon ? { icon } : {}),
     ...(typeof repo.homepage === "string" && /^https?:\/\//i.test(repo.homepage) ? { homepage: repo.homepage } : {}),
     tags: (repo.topics ?? []).slice(0, 8),
     ...(repo.license?.spdx_id && repo.license.spdx_id !== "NOASSERTION"
@@ -289,6 +298,16 @@ async function collectHub(type, file, label, sorts) {
       console.warn(`    skipped: ${error.message}`);
     }
     await sleep(600);
+  }
+  // Card icon: each owner's real Hub avatar (one lookup per unique owner).
+  // Owners without an avatar stay iconless; no generic logo is substituted.
+  const hubAvatarByOwner = await resolveHubAvatars(
+    items.map((item) => item.owner),
+    HF_TOKEN ? { Authorization: `Bearer ${HF_TOKEN}` } : {},
+  );
+  for (const item of items) {
+    const derived = deriveIcon(item, { hubAvatarByOwner });
+    if (derived) item.icon = derived.icon;
   }
   return { items, label };
 }
@@ -1188,7 +1207,13 @@ async function collectAndroid() {
       cleanText(meta.description) ||
       `${genre ?? "Open-source"} game for Android on F-Droid.`;
     const story = cleanText(meta.description, 1200) || undefined;
-    const icon = app.icon ? `https://f-droid.org/repo/icons-640/${app.icon}` : undefined;
+    // Some index entries (several curated games) carry no icon at all and
+    // F-Droid shows a default placeholder for them; derive one from the
+    // source repo / homepage instead of publishing an imageless card.
+    const homepageForIcon = httpsOrUndefined(app.webSite) ?? httpsOrUndefined(app.sourceCode);
+    const icon = app.icon
+      ? `https://f-droid.org/repo/icons-640/${app.icon}`
+      : deriveIcon({ source: "fdroid", kind: "game", title, homepage: homepageForIcon })?.icon;
     const screenshots = (Array.isArray(meta.phoneScreenshots) ? meta.phoneScreenshots : [])
       .map((file) => `https://f-droid.org/repo/${app.packageName}/en-US/phoneScreenshots/${file}`)
       .slice(0, 6);
@@ -1231,7 +1256,7 @@ async function collectAndroid() {
     items,
     label: "Android games (F-Droid)",
     source: "https://f-droid.org/repo/index-v1.json",
-    note: "Free and open-source Android games from F-Droid (https://f-droid.org): a curated set of well-known titles first, then the most recently updated other games in F-Droid's game categories (at most two per author). Names, summaries, icons, screenshots, licences and versions are F-Droid's; download is the suggested version's APK on f-droid.org. Price 0 means free on F-Droid. F-Droid publishes no ratings or download counts, so none are shown. FreeToGame's public API has no mobile/Android platform, so no FreeToGame games are included.",
+    note: "Free and open-source Android games from F-Droid (https://f-droid.org): a curated set of well-known titles first, then the most recently updated other games in F-Droid's game categories (at most two per author). Names, summaries, screenshots, licences and versions are F-Droid's, as are icons where the index publishes one; games whose index entry has no icon get the source repo owner's avatar or the homepage favicon instead. download is the suggested version's APK on f-droid.org. Price 0 means free on F-Droid. F-Droid publishes no ratings or download counts, so none are shown. FreeToGame's public API has no mobile/Android platform, so no FreeToGame games are included.",
   };
 }
 
@@ -1613,6 +1638,9 @@ async function collectWinget() {
         .map((tag) => slugify(tag))
         .filter(Boolean)
         .slice(0, 8);
+      // winget manifests publish no icon; derive the product homepage's
+      // favicon (or GitHub owner avatar) so cards are never imageless.
+      const icon = deriveIcon({ id: packageId, source: "winget", kind: "app", title, homepage })?.icon;
       items.push({
         id: packageId,
         source: "winget",
@@ -1623,6 +1651,7 @@ async function collectWinget() {
         description,
         url: `https://github.com/microsoft/winget-pkgs/tree/master/${dir}/${encodeURIComponent(version)}`,
         ...(homepage ? { homepage } : {}),
+        ...(icon ? { icon } : {}),
         ...(download ? { download } : {}),
         install: `winget install ${packageId}`,
         version,
@@ -1642,7 +1671,7 @@ async function collectWinget() {
     items,
     label: "Windows apps (winget)",
     source: "https://github.com/microsoft/winget-pkgs",
-    note: "Curated popular Windows apps from the winget community repository (microsoft/winget-pkgs), latest manifest version at collection time. Names, publishers, descriptions and licences come from each package's own manifest; links go to the manifest folder. download is the direct https installer URL from the package's installer manifest (x64 preferred) when one is published; install is the winget command for the package.",
+    note: "Curated popular Windows apps from the winget community repository (microsoft/winget-pkgs), latest manifest version at collection time. Names, publishers, descriptions and licences come from each package's own manifest; links go to the manifest folder. download is the direct https installer URL from the package's installer manifest (x64 preferred) when one is published; install is the winget command for the package. Manifests publish no icon, so icon is the product homepage's favicon (or the GitHub owner avatar when the homepage is a repo).",
   };
 }
 
@@ -1686,6 +1715,8 @@ async function collectHomebrew() {
     const download =
       typeof cask.url === "string" && !cask.url.includes("#{") ? httpsOrUndefined(cask.url) : undefined;
     const version = cleanText(cask.version, 60) || undefined;
+    // The cask API publishes no icon; derive the product homepage's favicon.
+    const icon = deriveIcon({ id: token, source: "homebrew", kind: "app", title, homepage })?.icon;
     items.push({
       id: token,
       source: "homebrew",
@@ -1695,6 +1726,7 @@ async function collectHomebrew() {
       description: cleanText(cask.desc) || `${title} for macOS, installable with Homebrew (brew install --cask ${token}).`,
       url: `https://formulae.brew.sh/cask/${encodeURIComponent(token)}`,
       ...(homepage ? { homepage } : {}),
+      ...(icon ? { icon } : {}),
       ...(download ? { download } : {}),
       install: `brew install --cask ${token}`,
       ...(version ? { version } : {}),
@@ -1707,7 +1739,7 @@ async function collectHomebrew() {
     items,
     label: "macOS apps (Homebrew Cask)",
     source: "https://formulae.brew.sh/api/cask.json",
-    note: "Curated popular macOS apps from Homebrew Cask (https://formulae.brew.sh), filtered from the bulk cask API at collection time. Names, descriptions and versions are Homebrew's; links go to each cask's formulae.brew.sh page. download is the cask's direct https installer URL when Homebrew publishes one; install is the brew command for the cask.",
+    note: "Curated popular macOS apps from Homebrew Cask (https://formulae.brew.sh), filtered from the bulk cask API at collection time. Names, descriptions and versions are Homebrew's; links go to each cask's formulae.brew.sh page. download is the cask's direct https installer URL when Homebrew publishes one; install is the brew command for the cask. The cask API publishes no icon, so icon is the product homepage's favicon.",
   };
 }
 
