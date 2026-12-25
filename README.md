@@ -16,8 +16,11 @@ Static site. No database, no server runtime, no accounts, no paid services, no A
 [![PWA](https://img.shields.io/badge/PWA-offline--ready-0d9488.svg)](#pwa)
 [![i18n](https://img.shields.io/badge/i18n-EN%20%C2%B7%20FR%20%C2%B7%20Arabic-0b1220.svg)](#features)
 [![Open Source](https://img.shields.io/badge/open-source-0d9488.svg)](#contributing)
+[![Live demo](https://img.shields.io/badge/live%20demo-Vercel-000000.svg?logo=vercel&logoColor=white)](https://openvault-orcin.vercel.app)
+[![GitHub stars](https://img.shields.io/github/stars/Mouade70/OpenVault-?style=flat&color=0d9488)](https://github.com/Mouade70/OpenVault-/stargazers)
+[![Last commit](https://img.shields.io/github/last-commit/Mouade70/OpenVault-?color=0b1220)](https://github.com/Mouade70/OpenVault-/commits/main)
 
-[Features](#features) · [Screenshots](#screenshots) · [How it works](#how-it-works) · [Quick start](#quick-start) · [Data pipeline](#data-pipeline) · [Roadmap](#roadmap) · [Contributing](#contributing)
+[Live demo](https://openvault-orcin.vercel.app) · [Features](#features) · [Screenshots](#screenshots) · [How it works](#how-it-works) · [Quick start](#quick-start) · [Data pipeline](#data-pipeline) · [Roadmap](#roadmap) · [Contributing](#contributing)
 
 </div>
 
@@ -40,10 +43,23 @@ with where it came from.
 
 ## Screenshots
 
-UI previews (illustrations of the shipped interface, liquid-glass design system):
+Real screenshots of the published app (Christmas edition, live on Vercel) — not mockups:
 
-| Home / Search | AI Discovery | App Store | Personal Vault |
-| :---: | :---: | :---: | :---: |
+| Home / Search | AI Discovery |
+| :---: | :---: |
+| <img src="docs/screenshots/home.svg" alt="OpenVault home and search, Christmas edition" width="100%" /> | <img src="docs/screenshots/ai.svg" alt="OpenVault AI Discovery, Christmas edition" width="100%" /> |
+| **App Store** | **Personal Vault** |
+| <img src="docs/screenshots/store.svg" alt="OpenVault App Store, Christmas edition" width="100%" /> | <img src="docs/screenshots/vault.svg" alt="OpenVault Personal Vault, Christmas edition" width="100%" /> |
+
+<p align="center">
+  <img src="docs/screenshots/home-mobile.svg" alt="OpenVault on mobile, Christmas edition" width="280" />
+</p>
+
+> The published Vercel build carries the seasonal Christmas design (snowfall, garland, ornaments).
+> The source in this repository is the base V3 design without the seasonal layer — see
+> [Deployment](#deployment) before redeploying over the live site.
+
+---: | :---: | :---: | :---: |
 | <img src="docs/screenshots/home-search.svg" alt="OpenVault home and search UI preview" width="200" /> | <img src="docs/screenshots/ai-discovery.svg" alt="OpenVault AI discovery UI preview" width="200" /> | <img src="docs/screenshots/app-store.svg" alt="OpenVault app store UI preview" width="200" /> | <img src="docs/screenshots/vault.svg" alt="OpenVault personal vault UI preview" width="200" /> |
 
 ---
@@ -226,7 +242,7 @@ Layout of the application:
 ```text
 openvault/
 ├── .github/workflows/     # collect, health and deploy automation
-├── docs/                  # README banner, icons and UI previews
+├── docs/                  # README banner, icons and real screenshots
 ├── public/
 │   ├── data/              # committed JSON snapshots (the index)
 │   ├── manifest.webmanifest
@@ -316,6 +332,17 @@ resource index; they load through `loadAux()`.
 ---
 
 ## Deployment
+
+**Live demo:** [openvault-orcin.vercel.app](https://openvault-orcin.vercel.app) (Vercel project `openvault`).
+
+> **Warning before linking Git to Vercel:** the live Vercel build includes the Christmas design,
+> which is not in this repository's source yet. Connecting this repo and deploying `main` to
+> production would replace the Christmas edition with the base design. Port the seasonal layer
+> into `src/` first, or deploy to a preview project until then. Vercel needs `BASE_PATH=/`
+> (the default); GitHub Pages resolves `/OpenVault-/` in `deploy.yml`.
+
+### GitHub Pages
+
 
 1. Push the repository to GitHub. `deploy.yml` resolves `BASE_PATH` automatically.
 2. Settings → Pages → Source: **GitHub Actions**.
