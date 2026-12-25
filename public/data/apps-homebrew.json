@@ -1,0 +1,1045 @@
+{
+  "__label": "macOS apps (Homebrew Cask)",
+  "generatedAt": "2026-12-25T21:13:41.516Z",
+  "source": "https://formulae.brew.sh/api/cask.json",
+  "note": "Curated popular macOS apps from Homebrew Cask (https://formulae.brew.sh), filtered from the bulk cask API at collection time. Names and descriptions are Homebrew's; links go to each cask's formulae.brew.sh page. Install with: brew install --cask <token>.",
+  "items": [
+    {
+      "id": "firefox",
+      "source": "homebrew",
+      "kind": "app",
+      "category": "apps",
+      "title": "Mozilla Firefox",
+      "description": "Web browser",
+      "url": "https://formulae.brew.sh/cask/firefox",
+      "homepage": "https://www.mozilla.org/firefox/",
+      "tags": [
+        "homebrew",
+        "macos"
+      ],
+      "platforms": [
+        "macos"
+      ]
+    },
+    {
+      "id": "google-chrome",
+      "source": "homebrew",
+      "kind": "app",
+      "category": "apps",
+      "title": "Google Chrome",
+      "description": "Web browser",
+      "url": "https://formulae.brew.sh/cask/google-chrome",
+      "homepage": "https://www.google.com/chrome/",
+      "tags": [
+        "homebrew",
+        "macos"
+      ],
+      "platforms": [
+        "macos"
+      ]
+    },
+    {
+      "id": "brave-browser",
+      "source": "homebrew",
+      "kind": "app",
+      "category": "apps",
+      "title": "Brave",
+      "description": "Web browser focusing on privacy",
+      "url": "https://formulae.brew.sh/cask/brave-browser",
+      "homepage": "https://brave.com/",
+      "tags": [
+        "homebrew",
+        "macos"
+      ],
+      "platforms": [
+        "macos"
+      ]
+    },
+    {
+      "id": "tor-browser",
+      "source": "homebrew",
+      "kind": "app",
+      "category": "apps",
+      "title": "Tor Browser",
+      "description": "Web browser focusing on security",
+      "url": "https://formulae.brew.sh/cask/tor-browser",
+      "homepage": "https://www.torproject.org/",
+      "tags": [
+        "homebrew",
+        "macos"
+      ],
+      "platforms": [
+        "macos"
+      ]
+    },
+    {
+      "id": "visual-studio-code",
+      "source": "homebrew",
+      "kind": "app",
+      "category": "apps",
+      "title": "Microsoft Visual Studio Code",
+      "description": "Open-source code editor",
+      "url": "https://formulae.brew.sh/cask/visual-studio-code",
+      "homepage": "https://code.visualstudio.com/",
+      "tags": [
+        "homebrew",
+        "macos"
+      ],
+      "platforms": [
+        "macos"
+      ]
+    },
+    {
+      "id": "zed",
+      "source": "homebrew",
+      "kind": "app",
+      "category": "apps",
+      "title": "Zed",
+      "description": "Multiplayer code editor",
+      "url": "https://formulae.brew.sh/cask/zed",
+      "homepage": "https://zed.dev/",
+      "tags": [
+        "homebrew",
+        "macos"
+      ],
+      "platforms": [
+        "macos"
+      ]
+    },
+    {
+      "id": "sublime-text",
+      "source": "homebrew",
+      "kind": "app",
+      "category": "apps",
+      "title": "Sublime Text",
+      "description": "Text editor for code, markup and prose",
+      "url": "https://formulae.brew.sh/cask/sublime-text",
+      "homepage": "https://www.sublimetext.com/",
+      "tags": [
+        "homebrew",
+        "macos"
+      ],
+      "platforms": [
+        "macos"
+      ]
+    },
+    {
+      "id": "jetbrains-toolbox",
+      "source": "homebrew",
+      "kind": "app",
+      "category": "apps",
+      "title": "JetBrains Toolbox",
+      "description": "JetBrains tools manager",
+      "url": "https://formulae.brew.sh/cask/jetbrains-toolbox",
+      "homepage": "https://www.jetbrains.com/toolbox-app/",
+      "tags": [
+        "homebrew",
+        "macos"
+      ],
+      "platforms": [
+        "macos"
+      ]
+    },
+    {
+      "id": "github",
+      "source": "homebrew",
+      "kind": "app",
+      "category": "apps",
+      "title": "GitHub Desktop",
+      "description": "Desktop client for GitHub repositories",
+      "url": "https://formulae.brew.sh/cask/github",
+      "homepage": "https://desktop.github.com/",
+      "tags": [
+        "homebrew",
+        "macos"
+      ],
+      "platforms": [
+        "macos"
+      ]
+    },
+    {
+      "id": "iterm2",
+      "source": "homebrew",
+      "kind": "app",
+      "category": "apps",
+      "title": "iTerm2",
+      "description": "Terminal emulator as alternative to Apple's Terminal app",
+      "url": "https://formulae.brew.sh/cask/iterm2",
+      "homepage": "https://iterm2.com/",
+      "tags": [
+        "homebrew",
+        "macos"
+      ],
+      "platforms": [
+        "macos"
+      ]
+    },
+    {
+      "id": "warp",
+      "source": "homebrew",
+      "kind": "app",
+      "category": "apps",
+      "title": "Warp",
+      "description": "Rust-based terminal",
+      "url": "https://formulae.brew.sh/cask/warp",
+      "homepage": "https://www.warp.dev/terminal",
+      "tags": [
+        "homebrew",
+        "macos"
+      ],
+      "platforms": [
+        "macos"
+      ]
+    },
+    {
+      "id": "ghostty",
+      "source": "homebrew",
+      "kind": "app",
+      "category": "apps",
+      "title": "Ghostty",
+      "description": "Terminal emulator that uses platform-native UI and GPU acceleration",
+      "url": "https://formulae.brew.sh/cask/ghostty",
+      "homepage": "https://ghostty.org/",
+      "tags": [
+        "homebrew",
+        "macos"
+      ],
+      "platforms": [
+        "macos"
+      ]
+    },
+    {
+      "id": "docker-desktop",
+      "source": "homebrew",
+      "kind": "app",
+      "category": "apps",
+      "title": "Docker Desktop",
+      "description": "App to build and share containerised applications and microservices",
+      "url": "https://formulae.brew.sh/cask/docker-desktop",
+      "homepage": "https://www.docker.com/products/docker-desktop",
+      "tags": [
+        "homebrew",
+        "macos"
+      ],
+      "platforms": [
+        "macos"
+      ]
+    },
+    {
+      "id": "orbstack",
+      "source": "homebrew",
+      "kind": "app",
+      "category": "apps",
+      "title": "OrbStack",
+      "description": "Replacement for Docker Desktop",
+      "url": "https://formulae.brew.sh/cask/orbstack",
+      "homepage": "https://orbstack.dev/",
+      "tags": [
+        "homebrew",
+        "macos"
+      ],
+      "platforms": [
+        "macos"
+      ]
+    },
+    {
+      "id": "postman",
+      "source": "homebrew",
+      "kind": "app",
+      "category": "apps",
+      "title": "Postman",
+      "description": "Collaboration platform for API development",
+      "url": "https://formulae.brew.sh/cask/postman",
+      "homepage": "https://www.postman.com/",
+      "tags": [
+        "homebrew",
+        "macos"
+      ],
+      "platforms": [
+        "macos"
+      ]
+    },
+    {
+      "id": "insomnia",
+      "source": "homebrew",
+      "kind": "app",
+      "category": "apps",
+      "title": "Insomnia",
+      "description": "HTTP and GraphQL Client",
+      "url": "https://formulae.brew.sh/cask/insomnia",
+      "homepage": "https://insomnia.rest/",
+      "tags": [
+        "homebrew",
+        "macos"
+      ],
+      "platforms": [
+        "macos"
+      ]
+    },
+    {
+      "id": "tableplus",
+      "source": "homebrew",
+      "kind": "app",
+      "category": "apps",
+      "title": "TablePlus",
+      "description": "Native GUI tool for relational databases",
+      "url": "https://formulae.brew.sh/cask/tableplus",
+      "homepage": "https://tableplus.com/",
+      "tags": [
+        "homebrew",
+        "macos"
+      ],
+      "platforms": [
+        "macos"
+      ]
+    },
+    {
+      "id": "dbeaver-community",
+      "source": "homebrew",
+      "kind": "app",
+      "category": "apps",
+      "title": "DBeaver Community Edition",
+      "description": "Universal database tool and SQL client",
+      "url": "https://formulae.brew.sh/cask/dbeaver-community",
+      "homepage": "https://dbeaver.io/",
+      "tags": [
+        "homebrew",
+        "macos"
+      ],
+      "platforms": [
+        "macos"
+      ]
+    },
+    {
+      "id": "figma",
+      "source": "homebrew",
+      "kind": "app",
+      "category": "apps",
+      "title": "Figma",
+      "description": "Collaborative team software",
+      "url": "https://formulae.brew.sh/cask/figma",
+      "homepage": "https://www.figma.com/",
+      "tags": [
+        "homebrew",
+        "macos"
+      ],
+      "platforms": [
+        "macos"
+      ]
+    },
+    {
+      "id": "notion",
+      "source": "homebrew",
+      "kind": "app",
+      "category": "apps",
+      "title": "Notion",
+      "description": "App to write, plan, collaborate, and get organised",
+      "url": "https://formulae.brew.sh/cask/notion",
+      "homepage": "https://www.notion.com/",
+      "tags": [
+        "homebrew",
+        "macos"
+      ],
+      "platforms": [
+        "macos"
+      ]
+    },
+    {
+      "id": "obsidian",
+      "source": "homebrew",
+      "kind": "app",
+      "category": "apps",
+      "title": "Obsidian",
+      "description": "Knowledge base that works on top of a local folder of plain text Markdown files",
+      "url": "https://formulae.brew.sh/cask/obsidian",
+      "homepage": "https://obsidian.md/",
+      "tags": [
+        "homebrew",
+        "macos"
+      ],
+      "platforms": [
+        "macos"
+      ]
+    },
+    {
+      "id": "slack",
+      "source": "homebrew",
+      "kind": "app",
+      "category": "apps",
+      "title": "Slack",
+      "description": "Team communication and collaboration software",
+      "url": "https://formulae.brew.sh/cask/slack",
+      "homepage": "https://slack.com/",
+      "tags": [
+        "homebrew",
+        "macos"
+      ],
+      "platforms": [
+        "macos"
+      ]
+    },
+    {
+      "id": "discord",
+      "source": "homebrew",
+      "kind": "app",
+      "category": "apps",
+      "title": "Discord",
+      "description": "Voice and text chat software",
+      "url": "https://formulae.brew.sh/cask/discord",
+      "homepage": "https://discord.com/",
+      "tags": [
+        "homebrew",
+        "macos"
+      ],
+      "platforms": [
+        "macos"
+      ]
+    },
+    {
+      "id": "telegram",
+      "source": "homebrew",
+      "kind": "app",
+      "category": "apps",
+      "title": "Telegram for macOS",
+      "description": "Messaging app with a focus on speed and security",
+      "url": "https://formulae.brew.sh/cask/telegram",
+      "homepage": "https://macos.telegram.org/",
+      "tags": [
+        "homebrew",
+        "macos"
+      ],
+      "platforms": [
+        "macos"
+      ]
+    },
+    {
+      "id": "whatsapp",
+      "source": "homebrew",
+      "kind": "app",
+      "category": "apps",
+      "title": "WhatsApp",
+      "description": "Native desktop client for WhatsApp",
+      "url": "https://formulae.brew.sh/cask/whatsapp",
+      "homepage": "https://www.whatsapp.com/",
+      "tags": [
+        "homebrew",
+        "macos"
+      ],
+      "platforms": [
+        "macos"
+      ]
+    },
+    {
+      "id": "signal",
+      "source": "homebrew",
+      "kind": "app",
+      "category": "apps",
+      "title": "Signal",
+      "description": "Instant messaging application focusing on security",
+      "url": "https://formulae.brew.sh/cask/signal",
+      "homepage": "https://signal.org/",
+      "tags": [
+        "homebrew",
+        "macos"
+      ],
+      "platforms": [
+        "macos"
+      ]
+    },
+    {
+      "id": "zoom",
+      "source": "homebrew",
+      "kind": "app",
+      "category": "apps",
+      "title": "Zoom",
+      "description": "Video communication and virtual meeting platform",
+      "url": "https://formulae.brew.sh/cask/zoom",
+      "homepage": "https://www.zoom.us/",
+      "tags": [
+        "homebrew",
+        "macos"
+      ],
+      "platforms": [
+        "macos"
+      ]
+    },
+    {
+      "id": "microsoft-teams",
+      "source": "homebrew",
+      "kind": "app",
+      "category": "apps",
+      "title": "Microsoft Teams",
+      "description": "Meet, chat, call, and collaborate in just one place",
+      "url": "https://formulae.brew.sh/cask/microsoft-teams",
+      "homepage": "https://www.microsoft.com/en/microsoft-teams/group-chat-software/",
+      "tags": [
+        "homebrew",
+        "macos"
+      ],
+      "platforms": [
+        "macos"
+      ]
+    },
+    {
+      "id": "spotify",
+      "source": "homebrew",
+      "kind": "app",
+      "category": "apps",
+      "title": "Spotify",
+      "description": "Music streaming service",
+      "url": "https://formulae.brew.sh/cask/spotify",
+      "homepage": "https://www.spotify.com/",
+      "tags": [
+        "homebrew",
+        "macos"
+      ],
+      "platforms": [
+        "macos"
+      ]
+    },
+    {
+      "id": "vlc",
+      "source": "homebrew",
+      "kind": "app",
+      "category": "apps",
+      "title": "VLC media player",
+      "description": "Multimedia player",
+      "url": "https://formulae.brew.sh/cask/vlc",
+      "homepage": "https://www.videolan.org/vlc/",
+      "tags": [
+        "homebrew",
+        "macos"
+      ],
+      "platforms": [
+        "macos"
+      ]
+    },
+    {
+      "id": "iina",
+      "source": "homebrew",
+      "kind": "app",
+      "category": "apps",
+      "title": "IINA",
+      "description": "Free and open-source media player",
+      "url": "https://formulae.brew.sh/cask/iina",
+      "homepage": "https://iina.io/",
+      "tags": [
+        "homebrew",
+        "macos"
+      ],
+      "platforms": [
+        "macos"
+      ]
+    },
+    {
+      "id": "obs",
+      "source": "homebrew",
+      "kind": "app",
+      "category": "apps",
+      "title": "OBS",
+      "description": "Open-source software for live streaming and screen recording",
+      "url": "https://formulae.brew.sh/cask/obs",
+      "homepage": "https://obsproject.com/",
+      "tags": [
+        "homebrew",
+        "macos"
+      ],
+      "platforms": [
+        "macos"
+      ]
+    },
+    {
+      "id": "audacity",
+      "source": "homebrew",
+      "kind": "app",
+      "category": "apps",
+      "title": "Audacity",
+      "description": "Multi-track audio editor and recorder",
+      "url": "https://formulae.brew.sh/cask/audacity",
+      "homepage": "https://www.audacityteam.org/",
+      "tags": [
+        "homebrew",
+        "macos"
+      ],
+      "platforms": [
+        "macos"
+      ]
+    },
+    {
+      "id": "handbrake-app",
+      "source": "homebrew",
+      "kind": "app",
+      "category": "apps",
+      "title": "HandBrake",
+      "description": "Open-source video transcoder",
+      "url": "https://formulae.brew.sh/cask/handbrake-app",
+      "homepage": "https://handbrake.fr/",
+      "tags": [
+        "homebrew",
+        "macos"
+      ],
+      "platforms": [
+        "macos"
+      ]
+    },
+    {
+      "id": "blender",
+      "source": "homebrew",
+      "kind": "app",
+      "category": "apps",
+      "title": "Blender",
+      "description": "3D creation suite",
+      "url": "https://formulae.brew.sh/cask/blender",
+      "homepage": "https://www.blender.org/",
+      "tags": [
+        "homebrew",
+        "macos"
+      ],
+      "platforms": [
+        "macos"
+      ]
+    },
+    {
+      "id": "gimp",
+      "source": "homebrew",
+      "kind": "app",
+      "category": "apps",
+      "title": "GIMP",
+      "description": "Free and open-source image editor",
+      "url": "https://formulae.brew.sh/cask/gimp",
+      "homepage": "https://www.gimp.org/",
+      "tags": [
+        "homebrew",
+        "macos"
+      ],
+      "platforms": [
+        "macos"
+      ]
+    },
+    {
+      "id": "inkscape",
+      "source": "homebrew",
+      "kind": "app",
+      "category": "apps",
+      "title": "Inkscape",
+      "description": "Vector graphics editor",
+      "url": "https://formulae.brew.sh/cask/inkscape",
+      "homepage": "https://inkscape.org/",
+      "tags": [
+        "homebrew",
+        "macos"
+      ],
+      "platforms": [
+        "macos"
+      ]
+    },
+    {
+      "id": "krita",
+      "source": "homebrew",
+      "kind": "app",
+      "category": "apps",
+      "title": "Krita",
+      "description": "Free and open-source painting and sketching program",
+      "url": "https://formulae.brew.sh/cask/krita",
+      "homepage": "https://krita.org/",
+      "tags": [
+        "homebrew",
+        "macos"
+      ],
+      "platforms": [
+        "macos"
+      ]
+    },
+    {
+      "id": "libreoffice",
+      "source": "homebrew",
+      "kind": "app",
+      "category": "apps",
+      "title": "LibreOffice",
+      "description": "Free cross-platform office suite, fresh version",
+      "url": "https://formulae.brew.sh/cask/libreoffice",
+      "homepage": "https://www.libreoffice.org/",
+      "tags": [
+        "homebrew",
+        "macos"
+      ],
+      "platforms": [
+        "macos"
+      ]
+    },
+    {
+      "id": "thunderbird",
+      "source": "homebrew",
+      "kind": "app",
+      "category": "apps",
+      "title": "Mozilla Thunderbird",
+      "description": "Customizable email client",
+      "url": "https://formulae.brew.sh/cask/thunderbird",
+      "homepage": "https://www.thunderbird.net/en-US/",
+      "tags": [
+        "homebrew",
+        "macos"
+      ],
+      "platforms": [
+        "macos"
+      ]
+    },
+    {
+      "id": "bitwarden",
+      "source": "homebrew",
+      "kind": "app",
+      "category": "apps",
+      "title": "Bitwarden",
+      "description": "Open source desktop password manager with encrypted vault and autofilling",
+      "url": "https://formulae.brew.sh/cask/bitwarden",
+      "homepage": "https://bitwarden.com/",
+      "tags": [
+        "homebrew",
+        "macos"
+      ],
+      "platforms": [
+        "macos"
+      ]
+    },
+    {
+      "id": "1password",
+      "source": "homebrew",
+      "kind": "app",
+      "category": "apps",
+      "title": "1Password",
+      "description": "Password manager that keeps all passwords secure behind one password",
+      "url": "https://formulae.brew.sh/cask/1password",
+      "homepage": "https://1password.com/",
+      "tags": [
+        "homebrew",
+        "macos"
+      ],
+      "platforms": [
+        "macos"
+      ]
+    },
+    {
+      "id": "keepassxc",
+      "source": "homebrew",
+      "kind": "app",
+      "category": "apps",
+      "title": "KeePassXC",
+      "description": "Password manager app",
+      "url": "https://formulae.brew.sh/cask/keepassxc",
+      "homepage": "https://keepassxc.org/",
+      "tags": [
+        "homebrew",
+        "macos"
+      ],
+      "platforms": [
+        "macos"
+      ]
+    },
+    {
+      "id": "rectangle",
+      "source": "homebrew",
+      "kind": "app",
+      "category": "apps",
+      "title": "Rectangle",
+      "description": "Move and resize windows using keyboard shortcuts or snap areas",
+      "url": "https://formulae.brew.sh/cask/rectangle",
+      "homepage": "https://rectangleapp.com/",
+      "tags": [
+        "homebrew",
+        "macos"
+      ],
+      "platforms": [
+        "macos"
+      ]
+    },
+    {
+      "id": "raycast",
+      "source": "homebrew",
+      "kind": "app",
+      "category": "apps",
+      "title": "Raycast",
+      "description": "Control your tools with a few keystrokes",
+      "url": "https://formulae.brew.sh/cask/raycast",
+      "homepage": "https://raycast.com/",
+      "tags": [
+        "homebrew",
+        "macos"
+      ],
+      "platforms": [
+        "macos"
+      ]
+    },
+    {
+      "id": "alfred",
+      "source": "homebrew",
+      "kind": "app",
+      "category": "apps",
+      "title": "Alfred",
+      "description": "Application launcher and productivity software",
+      "url": "https://formulae.brew.sh/cask/alfred",
+      "homepage": "https://www.alfredapp.com/",
+      "tags": [
+        "homebrew",
+        "macos"
+      ],
+      "platforms": [
+        "macos"
+      ]
+    },
+    {
+      "id": "cleanshot",
+      "source": "homebrew",
+      "kind": "app",
+      "category": "apps",
+      "title": "CleanShot",
+      "description": "Screen capturing tool",
+      "url": "https://formulae.brew.sh/cask/cleanshot",
+      "homepage": "https://cleanshot.com/",
+      "tags": [
+        "homebrew",
+        "macos"
+      ],
+      "platforms": [
+        "macos"
+      ]
+    },
+    {
+      "id": "little-snitch",
+      "source": "homebrew",
+      "kind": "app",
+      "category": "apps",
+      "title": "Little Snitch",
+      "description": "Host-based application firewall",
+      "url": "https://formulae.brew.sh/cask/little-snitch",
+      "homepage": "https://www.obdev.at/products/littlesnitch/index.html",
+      "tags": [
+        "homebrew",
+        "macos"
+      ],
+      "platforms": [
+        "macos"
+      ]
+    },
+    {
+      "id": "tailscale-app",
+      "source": "homebrew",
+      "kind": "app",
+      "category": "apps",
+      "title": "Tailscale",
+      "description": "Mesh VPN based on WireGuard",
+      "url": "https://formulae.brew.sh/cask/tailscale-app",
+      "homepage": "https://tailscale.com/",
+      "tags": [
+        "homebrew",
+        "macos"
+      ],
+      "platforms": [
+        "macos"
+      ]
+    },
+    {
+      "id": "protonvpn",
+      "source": "homebrew",
+      "kind": "app",
+      "category": "apps",
+      "title": "ProtonVPN",
+      "description": "VPN client focusing on security",
+      "url": "https://formulae.brew.sh/cask/protonvpn",
+      "homepage": "https://protonvpn.com/",
+      "tags": [
+        "homebrew",
+        "macos"
+      ],
+      "platforms": [
+        "macos"
+      ]
+    },
+    {
+      "id": "nordvpn",
+      "source": "homebrew",
+      "kind": "app",
+      "category": "apps",
+      "title": "NordVPN",
+      "description": "VPN client for secure internet access and private browsing",
+      "url": "https://formulae.brew.sh/cask/nordvpn",
+      "homepage": "https://nordvpn.com/",
+      "tags": [
+        "homebrew",
+        "macos"
+      ],
+      "platforms": [
+        "macos"
+      ]
+    },
+    {
+      "id": "google-drive",
+      "source": "homebrew",
+      "kind": "app",
+      "category": "apps",
+      "title": "Google Drive",
+      "description": "Client for the Google Drive storage service",
+      "url": "https://formulae.brew.sh/cask/google-drive",
+      "homepage": "https://www.google.com/drive/",
+      "tags": [
+        "homebrew",
+        "macos"
+      ],
+      "platforms": [
+        "macos"
+      ]
+    },
+    {
+      "id": "dropbox",
+      "source": "homebrew",
+      "kind": "app",
+      "category": "apps",
+      "title": "Dropbox",
+      "description": "Client for the Dropbox cloud storage service",
+      "url": "https://formulae.brew.sh/cask/dropbox",
+      "homepage": "https://www.dropbox.com/",
+      "tags": [
+        "homebrew",
+        "macos"
+      ],
+      "platforms": [
+        "macos"
+      ]
+    },
+    {
+      "id": "syncthing-app",
+      "source": "homebrew",
+      "kind": "app",
+      "category": "apps",
+      "title": "Syncthing",
+      "description": "Real time file synchronisation software",
+      "url": "https://formulae.brew.sh/cask/syncthing-app",
+      "homepage": "https://syncthing.net/",
+      "tags": [
+        "homebrew",
+        "macos"
+      ],
+      "platforms": [
+        "macos"
+      ]
+    },
+    {
+      "id": "transmission",
+      "source": "homebrew",
+      "kind": "app",
+      "category": "apps",
+      "title": "Transmission",
+      "description": "Open-source BitTorrent client",
+      "url": "https://formulae.brew.sh/cask/transmission",
+      "homepage": "https://transmissionbt.com/",
+      "tags": [
+        "homebrew",
+        "macos"
+      ],
+      "platforms": [
+        "macos"
+      ]
+    },
+    {
+      "id": "localsend",
+      "source": "homebrew",
+      "kind": "app",
+      "category": "apps",
+      "title": "LocalSend",
+      "description": "Open-source cross-platform alternative to AirDrop",
+      "url": "https://formulae.brew.sh/cask/localsend",
+      "homepage": "https://localsend.org/",
+      "tags": [
+        "homebrew",
+        "macos"
+      ],
+      "platforms": [
+        "macos"
+      ]
+    },
+    {
+      "id": "calibre",
+      "source": "homebrew",
+      "kind": "app",
+      "category": "apps",
+      "title": "calibre",
+      "description": "E-books management software",
+      "url": "https://formulae.brew.sh/cask/calibre",
+      "homepage": "https://calibre-ebook.com/",
+      "tags": [
+        "homebrew",
+        "macos"
+      ],
+      "platforms": [
+        "macos"
+      ]
+    },
+    {
+      "id": "anki",
+      "source": "homebrew",
+      "kind": "app",
+      "category": "apps",
+      "title": "Anki",
+      "description": "Memory training application",
+      "url": "https://formulae.brew.sh/cask/anki",
+      "homepage": "https://apps.ankiweb.net/",
+      "tags": [
+        "homebrew",
+        "macos"
+      ],
+      "platforms": [
+        "macos"
+      ]
+    },
+    {
+      "id": "steam",
+      "source": "homebrew",
+      "kind": "app",
+      "category": "apps",
+      "title": "Steam",
+      "description": "Video game digital distribution service",
+      "url": "https://formulae.brew.sh/cask/steam",
+      "homepage": "https://store.steampowered.com/about/",
+      "tags": [
+        "homebrew",
+        "macos"
+      ],
+      "platforms": [
+        "macos"
+      ]
+    },
+    {
+      "id": "epic-games",
+      "source": "homebrew",
+      "kind": "app",
+      "category": "apps",
+      "title": "Epic Games Launcher",
+      "description": "Launcher for *Epic Games* games",
+      "url": "https://formulae.brew.sh/cask/epic-games",
+      "homepage": "https://www.epicgames.com/",
+      "tags": [
+        "homebrew",
+        "macos"
+      ],
+      "platforms": [
+        "macos"
+      ]
+    },
+    {
+      "id": "gog-galaxy",
+      "source": "homebrew",
+      "kind": "app",
+      "category": "apps",
+      "title": "GOG Galaxy",
+      "description": "Game client",
+      "url": "https://formulae.brew.sh/cask/gog-galaxy",
+      "homepage": "https://www.gog.com/galaxy",
+      "tags": [
+        "homebrew",
+        "macos"
+      ],
+      "platforms": [
+        "macos"
+      ]
+    }
+  ]
+}
