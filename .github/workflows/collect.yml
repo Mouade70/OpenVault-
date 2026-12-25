@@ -1,0 +1,46 @@
+name: Collect resource data
+
+on:
+  schedule:
+    # Every six hours. GitHub may delay scheduled runs under load.
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: collect
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      # The collector uses only Node built-ins, so no npm install is needed.
+      - name: Collect snapshots
+        run: node scripts/collect.mjs
+        env:
+          GITHUB_TOKEN: ${{ secrets.OPENVAULT_GITHUB_TOKEN || secrets.GITHUB_TOKEN }}
+          HF_TOKEN: ${{ secrets.OPENVAULT_HF_TOKEN }}
+
+      - name: Validate JSON output
+        run: node scripts/validate.mjs
+
+      - name: Commit changes
+        run: |
+          if git diff --quiet -- public/data; then
+            echo "No data changes."
+            exit 0
+          fi
+          git config user.name "openvault-collector"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/data
+          git commit -m "chore(data): refresh resource snapshots"
+          git push

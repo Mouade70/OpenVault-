@@ -1,0 +1,42 @@
+name: Check resource links
+
+on:
+  schedule:
+    # Weekly, Monday 04:17 UTC. Spread away from the collector's 6-hour cadence.
+    - cron: "17 4 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: linkcheck
+  cancel-in-progress: false
+
+jobs:
+  health:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Check links
+        run: node scripts/linkcheck.mjs
+
+      - name: Validate JSON output
+        run: node scripts/validate.mjs
+
+      - name: Commit health report
+        run: |
+          if git diff --quiet -- public/data/health.json; then
+            echo "Health report unchanged."
+            exit 0
+          fi
+          git config user.name "openvault-bot"
+          git config user.email "openvault-bot@users.noreply.github.com"
+          git add public/data/health.json
+          git commit -m "chore(data): refresh link health"
+          git push
