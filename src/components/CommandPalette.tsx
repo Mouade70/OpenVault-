@@ -6,12 +6,15 @@ import {
   CornerDownLeft,
   Download,
   FileText,
+  Gamepad2,
   GitCompare,
   HeartPulse,
+  Joystick,
   Moon,
   Repeat,
   Search,
   Store,
+  X,
   TrendingUp,
   Wrench,
   type LucideIcon,
@@ -46,6 +49,8 @@ export function CommandPalette({ open, onClose }: { open: boolean; onClose: () =
       { label: "Trending projects and models", to: "/trending", icon: TrendingUp },
       { label: "AI discovery and model explorer", to: "/ai", icon: Bot },
       { label: "App Store", hint: "Curated open-source apps", to: "/store", icon: Store },
+      { label: "Games and deals", hint: "Free games, indie picks, store discounts", to: "/games", icon: Gamepad2 },
+      { label: "PlayStation PS5 and PS4 games and homebrew", to: "/playstation", icon: Joystick },
       { label: "Prompt workspace", to: "/prompts", icon: FileText },
       { label: "Developer toolkit", hint: "12 local utilities", to: "/toolkit", icon: Wrench },
       { label: "Download center", to: "/downloads", icon: Download },
@@ -78,6 +83,12 @@ export function CommandPalette({ open, onClose }: { open: boolean; onClose: () =
   }, [open]);
 
   useEffect(() => setActive(0), [query]);
+
+  useEffect(() => {
+    listRef.current
+      ?.querySelector<HTMLElement>(`[data-index="${active}"]`)
+      ?.scrollIntoView({ block: "nearest" });
+  }, [active]);
 
   if (!open) return null;
 
@@ -142,12 +153,31 @@ export function CommandPalette({ open, onClose }: { open: boolean; onClose: () =
             value={query}
             placeholder="Search resources, or jump to a page…"
             aria-label="Search query"
+            role="combobox"
+            aria-expanded="true"
+            aria-controls="palette-listbox"
+            aria-activedescendant={`palette-option-${active}`}
+            autoComplete="off"
             onChange={(event) => setQuery(event.target.value)}
           />
-          <kbd>Esc</kbd>
+          {query ? (
+            <button
+              type="button"
+              className="field-clear"
+              aria-label="Clear search"
+              onClick={() => {
+                setQuery("");
+                inputRef.current?.focus();
+              }}
+            >
+              <X size={14} />
+            </button>
+          ) : (
+            <kbd>Esc</kbd>
+          )}
         </div>
 
-        <div className="palette-results" ref={listRef}>
+        <div className="palette-results" ref={listRef} role="listbox" id="palette-listbox" aria-label="Results">
           {loading && <div className="palette-item muted small">Loading the local index…</div>}
 
           {!query && vault.history.length > 0 && (
@@ -160,7 +190,7 @@ export function CommandPalette({ open, onClose }: { open: boolean; onClose: () =
               </div>
               {vault.history.slice(0, 4).map((entry) => (
                 <button key={entry} className="palette-item" onClick={() => setQuery(entry)}>
-                  <Clock size={14} />
+                  <span className="palette-icon" aria-hidden="true"><Clock size={15} /></span>
                   <span className="palette-item-main">
                     <span className="palette-item-title">{entry}</span>
                   </span>
@@ -181,13 +211,22 @@ export function CommandPalette({ open, onClose }: { open: boolean; onClose: () =
             return (
               <button
                 key={`${resource.source}:${resource.id}`}
+                id={`palette-option-${index}`}
+                role="option"
+                aria-selected={active === index}
                 data-index={index}
                 data-active={active === index}
                 className="palette-item"
                 onMouseEnter={() => setActive(index)}
                 onClick={() => go(detailPath(resource.source, resource.id))}
               >
-                <Icon size={14} />
+                {resource.icon ? (
+                  <img className="palette-thumb" src={resource.icon} alt="" loading="lazy" decoding="async" />
+                ) : (
+                  <span className="palette-icon" aria-hidden="true">
+                    <Icon size={15} />
+                  </span>
+                )}
                 <span className="palette-item-main">
                   <span className="palette-item-title">
                     {resource.owner ? `${resource.owner} / ${resource.title}` : resource.title}
@@ -207,13 +246,18 @@ export function CommandPalette({ open, onClose }: { open: boolean; onClose: () =
             return (
               <button
                 key={command.label}
+                id={`palette-option-${position}`}
+                role="option"
+                aria-selected={active === position}
                 data-index={position}
                 data-active={active === position}
                 className="palette-item"
                 onMouseEnter={() => setActive(position)}
                 onClick={() => run(command)}
               >
-                <Icon size={14} />
+                <span className="palette-icon" aria-hidden="true">
+                  <Icon size={15} />
+                </span>
                 <span className="palette-item-main">
                   <span className="palette-item-title">{command.label}</span>
                   {command.hint && <span className="palette-item-sub">{command.hint}</span>}
@@ -224,13 +268,18 @@ export function CommandPalette({ open, onClose }: { open: boolean; onClose: () =
 
           {query.trim() && (
             <button
+              id={`palette-option-${total - 1}`}
+              role="option"
+              aria-selected={active === total - 1}
               data-index={total - 1}
               data-active={active === total - 1}
               className="palette-item"
               onMouseEnter={() => setActive(total - 1)}
               onClick={() => go(`/search?q=${encodeURIComponent(query.trim())}`)}
             >
-              <Search size={14} />
+              <span className="palette-icon" aria-hidden="true">
+                <Search size={15} />
+              </span>
               <span className="palette-item-main">
                 <span className="palette-item-title">Search everywhere for “{query.trim()}”</span>
                 <span className="palette-item-sub">Includes live GitHub and Hugging Face results</span>
