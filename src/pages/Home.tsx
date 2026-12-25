@@ -1,5 +1,6 @@
-import { ArrowRight, Command, Search, Sparkles, Store, Wrench } from "lucide-react";
+import { ArrowRight, BadgePercent, Command, Database, Gamepad2, LibraryBig, Search, Sparkles, Store, Wrench } from "lucide-react";
 import { useState } from "react";
+import { ChristmasTree, useChristmasPrefs } from "../components/Christmas";
 import { ResourceGrid } from "../components/ResourceCard";
 import { useData } from "../data/DataContext";
 import { site } from "../data/site";
@@ -13,10 +14,10 @@ import type { Resource } from "../lib/types";
 const SUGGESTIONS = ["AI agents", "prompt engineering", "rust cli", "video editor", "text generation"];
 
 const COLLECTIONS = [
-  { name: "Start an AI side project", query: "agent", note: "Frameworks, MCP servers and skills." },
-  { name: "Replace paid desktop apps", query: "editor", note: "Open-source tools for daily work." },
-  { name: "Harden a Linux box", query: "security", note: "Defensive and auditing resources." },
-  { name: "Ship a web app", query: "react", note: "Libraries, references and starters." },
+  { name: "AI agents & MCP", id: "agents", note: "Frameworks, MCP servers and skills." },
+  { name: "Free games", id: "free-games", note: "Open-source and free-to-play titles." },
+  { name: "Game deals", id: "game-deals", note: "Current discounts, biggest savings first." },
+  { name: "Desktop apps", id: "desktop-apps", note: "Windows and macOS, winget and Homebrew included." },
 ];
 
 function Section({
@@ -51,6 +52,8 @@ export function HomePage() {
   useSeo("OpenVault — discover open-source tools, AI models and prompts", site.description);
   const { items, loading, generatedAt } = useData();
   const { t } = useI18n();
+  const christmas = useChristmasPrefs();
+  const showTree = christmas.enabled && christmas.tree;
   const [query, setQuery] = useState("");
 
   const submit = (event: React.FormEvent) => {
@@ -89,7 +92,8 @@ export function HomePage() {
 
   return (
     <div className="container page">
-      <section className="hero">
+      <section className={`hero${showTree ? " hero-with-tree" : ""}`}>
+        <div className="hero-copy">
         <p className="eyebrow">{t("home.eyebrow")}</p>
         <h1 className="display" style={{ marginTop: 14 }}>
           {t("home.title")}
@@ -122,6 +126,8 @@ export function HomePage() {
             </button>
           ))}
         </div>
+        </div>
+        {showTree && <ChristmasTree className="hero-tree" />}
       </section>
 
       <dl className="stat-row">
@@ -161,13 +167,16 @@ export function HomePage() {
                 <h2 className="h2">{t("home.collections")}</h2>
                 <p>{t("home.collectionsNote")}</p>
               </div>
+              <a className="section-link" href={href("/collections")}>
+                View all <ArrowRight size={13} />
+              </a>
             </div>
             <div className="grid-3">
               {COLLECTIONS.map((collection) => (
                 <a
                   className="category-tile"
                   key={collection.name}
-                  href={href(`/search?q=${encodeURIComponent(collection.query)}`)}
+                  href={href(`/collections?c=${collection.id}`)}
                 >
                   <Sparkles size={16} />
                   <span className="category-tile-name">{collection.name}</span>
@@ -203,6 +212,30 @@ export function HomePage() {
             <p>Original prompts with a local playground. Nothing is sent to a model provider from this site.</p>
             <span className="section-link">
               Open workspace <ArrowRight size={13} />
+            </span>
+          </a>
+          <a className="source-panel" href={href("/games")}>
+            <Gamepad2 size={18} style={{ color: "var(--text-muted)" }} />
+            <h3>{t("nav.games")}</h3>
+            <p>Open-source and indie games, free-to-play picks and current store deals, each labelled by source.</p>
+            <span className="section-link">
+              Browse games <ArrowRight size={13} />
+            </span>
+          </a>
+          <a className="source-panel" href={href("/collections")}>
+            <LibraryBig size={18} style={{ color: "var(--text-muted)" }} />
+            <h3>{t("nav.collections")}</h3>
+            <p>Editorial collections filtered over the catalog with real counts, plus your own from the vault.</p>
+            <span className="section-link">
+              Open collections <ArrowRight size={13} />
+            </span>
+          </a>
+          <a className="source-panel" href={href("/sources")}>
+            <Database size={18} style={{ color: "var(--text-muted)" }} />
+            <h3>{t("nav.sources")}</h3>
+            <p>Every integrated source with its method, limits and attribution — and what is not integrated, and why.</p>
+            <span className="section-link">
+              <BadgePercent size={13} /> How the data works <ArrowRight size={13} />
             </span>
           </a>
         </div>
