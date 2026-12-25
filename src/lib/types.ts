@@ -1,4 +1,14 @@
-export type Source = "github" | "huggingface" | "curated" | "flathub" | "fdroid";
+export type Source =
+  | "github"
+  | "huggingface"
+  | "curated"
+  | "flathub"
+  | "fdroid"
+  | "itch"
+  | "freetogame"
+  | "cheapshark"
+  | "winget"
+  | "homebrew";
 
 export type Kind =
   | "repo"
@@ -81,6 +91,18 @@ export interface Resource {
   download?: string;
   /** Games: installs last month as reported by Flathub (never estimated). */
   installs?: number;
+  /** Games/deals: current price in USD as reported by the source (0 = free). */
+  price?: number;
+  /** Deals: regular (pre-sale) price in USD as reported by CheapShark. */
+  normalPrice?: number;
+  /** Deals: discount percentage (0-100) as reported by CheapShark. */
+  savings?: number;
+  /** Deals: CheapShark deal rating (0-10), when reported. */
+  dealRating?: number;
+  /** Deals: store selling at this price (e.g. "Steam"), as named by CheapShark. */
+  storeName?: string;
+  /** Games: genre as labelled by the source (itch.io / FreeToGame). */
+  genre?: string;
 }
 
 export interface DataFile {
