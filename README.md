@@ -55,7 +55,7 @@ Real screenshots of the published app (Christmas edition, live on Vercel) — no
   <img src="docs/screenshots/home-mobile.svg" alt="OpenVault on mobile, Christmas edition" width="280" />
 </p>
 
-> The seasonal Christmas design (snowfall, garland, ornaments, greeting banner) now lives in
+> The seasonal Christmas design (snowfall, garland, ornaments, greeting banner, and an accumulating snow ground you can drag into drifts and build a snowman on) now lives in
 > this repository's source (`src/components/Christmas.tsx`), ported from the published Vercel
 > edition. It turns on automatically in season (1 December – 6 January) and can be toggled
 > anytime from the snowflake button in the header.
