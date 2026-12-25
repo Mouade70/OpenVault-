@@ -1,8 +1,8 @@
 {
   "__label": "itch.io games",
-  "generatedAt": "2026-12-25T21:13:41.516Z",
-  "source": "https://itch.io/games/top-rated.xml + https://itch.io/games/newest.xml",
-  "note": "Games from itch.io's public top-rated and newest RSS feeds (top-rated first, deduped, capped at 60). Titles, prices, genres and platforms are as published by each developer on itch.io; links go to the game's itch.io page.",
+  "generatedAt": "2026-12-25T22:04:40.787Z",
+  "source": "https://itch.io/games/top-rated.xml (+ page 2) + https://itch.io/games/newest.xml",
+  "note": "Games from itch.io's public top-rated (two pages) and newest RSS feeds (top-rated first, deduped, capped at 90). Titles, prices, genres and platforms are as published by each developer on itch.io; links go to the game's itch.io page.",
   "items": [
     {
       "id": "garula/the-freak-circus",
@@ -1107,99 +1107,805 @@
       "updated": "2026-12-25T09:58:43.000Z"
     },
     {
-      "id": "nightytekken/sarnic",
+      "id": "paranoidhawk/lookouts",
       "source": "itch",
       "kind": "game",
       "category": "games",
-      "title": "Sarnıç",
-      "owner": "nightytekken",
-      "description": "İstanbul'un altındaki sarnıçta ışığın hem canın hem silahın.",
-      "url": "https://nightytekken.itch.io/sarnic",
+      "title": "Lookouts",
+      "owner": "paranoidhawk",
+      "description": "A fateful meeting of queer outlaws in the desert.",
+      "url": "https://paranoidhawk.itch.io/lookouts",
       "tags": [
-        "action",
-        "newest",
+        "visual-novel",
+        "top-rated",
         "free"
       ],
-      "genre": "Action",
+      "genre": "Visual Novel",
       "store": [
-        "action"
+        "visual-novel"
+      ],
+      "price": 0,
+      "platforms": [
+        "web",
+        "windows",
+        "android"
+      ],
+      "icon": "https://img.itch.zone/aW1nLzg1NDg5OTUucG5n/315x250%23c/xFnrlZ.png",
+      "screenshots": [
+        "https://img.itch.zone/aW1nLzg1NDg5OTUucG5n/315x250%23c/xFnrlZ.png"
+      ],
+      "created": "2019-12-11T00:16:42.000Z",
+      "updated": "2026-11-05T22:31:37.000Z"
+    },
+    {
+      "id": "rottenraccoons/obscura",
+      "source": "itch",
+      "kind": "game",
+      "category": "games",
+      "title": "OBSCURA",
+      "owner": "rottenraccoons",
+      "description": "No one goes under the mountain without a reason.",
+      "url": "https://rottenraccoons.itch.io/obscura",
+      "tags": [
+        "11-24",
+        "top-rated"
+      ],
+      "genre": "$11.24",
+      "store": [
+        "11-24"
+      ],
+      "price": 11.24,
+      "platforms": [
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "icon": "https://img.itch.zone/aW1nLzEyMDMzNTMyLnBuZw==/315x250%23c/U1U6%2Fk.png",
+      "screenshots": [
+        "https://img.itch.zone/aW1nLzEyMDMzNTMyLnBuZw==/315x250%23c/U1U6%2Fk.png"
+      ],
+      "created": "2022-06-28T16:12:19.000Z",
+      "updated": "2026-06-05T10:51:17.000Z"
+    },
+    {
+      "id": "dino999z/vincent-the-secret-of-myers",
+      "source": "itch",
+      "kind": "game",
+      "category": "games",
+      "title": "Vincent: The Secret of Myers",
+      "owner": "dino999z",
+      "description": "A horror adventure visual novel with point & click components",
+      "url": "https://dino999z.itch.io/vincent-the-secret-of-myers",
+      "tags": [
+        "visual-novel",
+        "top-rated",
+        "free"
+      ],
+      "genre": "Visual Novel",
+      "store": [
+        "visual-novel"
+      ],
+      "price": 0,
+      "platforms": [
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "icon": "https://img.itch.zone/aW1nLzQzNzk3MDYuanBn/315x250%23c/y%2FzZ6Y.jpg",
+      "screenshots": [
+        "https://img.itch.zone/aW1nLzQzNzk3MDYuanBn/315x250%23c/y%2FzZ6Y.jpg"
+      ],
+      "created": "2019-08-08T16:37:27.000Z",
+      "updated": "2021-11-28T07:21:03.000Z"
+    },
+    {
+      "id": "racheldrawsthis/dead-plate",
+      "source": "itch",
+      "kind": "game",
+      "category": "games",
+      "title": "Dead Plate",
+      "owner": "racheldrawsthis",
+      "description": "60s French restaurant tycoon themed rpg horror game about a waiter and a chef",
+      "url": "https://racheldrawsthis.itch.io/dead-plate",
+      "tags": [
+        "role-playing",
+        "top-rated",
+        "free"
+      ],
+      "genre": "Role Playing",
+      "store": [
+        "role-playing"
+      ],
+      "price": 0,
+      "platforms": [
+        "windows",
+        "macos"
+      ],
+      "icon": "https://img.itch.zone/aW1nLzEzOTExNTU0LnBuZw==/315x250%23c/9Xjwn6.png",
+      "screenshots": [
+        "https://img.itch.zone/aW1nLzEzOTExNTU0LnBuZw==/315x250%23c/9Xjwn6.png"
+      ],
+      "created": "2023-10-31T13:39:19.000Z",
+      "updated": "2026-02-25T17:20:38.000Z"
+    },
+    {
+      "id": "jennyvipham/error143",
+      "source": "itch",
+      "kind": "game",
+      "category": "games",
+      "title": "ERROR143",
+      "owner": "jennyvipham",
+      "description": "A fully voiced bickering-and-bantering rivals-to-lovers visual novel",
+      "url": "https://jennyvipham.itch.io/error143",
+      "tags": [
+        "visual-novel",
+        "top-rated",
+        "free"
+      ],
+      "genre": "Visual Novel",
+      "store": [
+        "visual-novel"
+      ],
+      "price": 0,
+      "platforms": [
+        "windows",
+        "macos",
+        "linux",
+        "android"
+      ],
+      "icon": "https://img.itch.zone/aW1nLzIyNDEzNzA3LnBuZw==/315x250%23c/su4fdE.png",
+      "screenshots": [
+        "https://img.itch.zone/aW1nLzIyNDEzNzA3LnBuZw==/315x250%23c/su4fdE.png"
+      ],
+      "created": "2022-04-04T16:15:01.000Z",
+      "updated": "2026-07-04T03:12:58.000Z"
+    },
+    {
+      "id": "dawn-chorus/dawn-chorus",
+      "source": "itch",
+      "kind": "game",
+      "category": "games",
+      "title": "Dawn Chorus",
+      "owner": "dawn-chorus",
+      "description": "A queer romance visual novel",
+      "url": "https://dawn-chorus.itch.io/dawn-chorus",
+      "tags": [
+        "visual-novel",
+        "top-rated",
+        "free"
+      ],
+      "genre": "Visual Novel",
+      "store": [
+        "visual-novel"
+      ],
+      "price": 0,
+      "platforms": [
+        "windows",
+        "macos",
+        "linux",
+        "android"
+      ],
+      "icon": "https://img.itch.zone/aW1nLzIyNjc4MTkwLmdpZg==/original/hWWLn3.gif",
+      "screenshots": [
+        "https://img.itch.zone/aW1nLzIyNjc4MTkwLmdpZg==/original/hWWLn3.gif"
+      ],
+      "created": "2020-07-22T12:18:23.000Z",
+      "updated": "2026-11-28T11:00:22.000Z"
+    },
+    {
+      "id": "anuke/mindustry",
+      "source": "itch",
+      "kind": "game",
+      "category": "games",
+      "title": "Mindustry",
+      "owner": "anuke",
+      "description": "The automation tower defense game",
+      "url": "https://anuke.itch.io/mindustry",
+      "tags": [
+        "strategy",
+        "top-rated",
+        "free"
+      ],
+      "genre": "Strategy",
+      "store": [
+        "strategy"
+      ],
+      "price": 0,
+      "platforms": [
+        "windows",
+        "macos",
+        "linux",
+        "android"
+      ],
+      "icon": "https://img.itch.zone/aW1nLzI2NjkyMjUxLnBuZw==/315x250%23c/ojkigl.png",
+      "screenshots": [
+        "https://img.itch.zone/aW1nLzI2NjkyMjUxLnBuZw==/315x250%23c/ojkigl.png"
+      ],
+      "created": "2017-04-30T21:40:43.000Z",
+      "updated": "2026-04-14T21:44:59.000Z"
+    },
+    {
+      "id": "danielben/dragonsweeper",
+      "source": "itch",
+      "kind": "game",
+      "category": "games",
+      "title": "Dragonsweeper",
+      "owner": "danielben",
+      "description": "A roguelike minesweeper adventure",
+      "url": "https://danielben.itch.io/dragonsweeper",
+      "tags": [
+        "puzzle",
+        "top-rated",
+        "free"
+      ],
+      "genre": "Puzzle",
+      "store": [
+        "puzzle"
       ],
       "price": 0,
       "platforms": [
         "web"
       ],
-      "icon": "https://img.itch.zone/aW1nLzM0ODU3MTgwLnBuZw==/315x250%23c/CCE2Zu.png",
+      "icon": "https://img.itch.zone/aW1nLzE5MzgwNzUyLnBuZw==/315x250%23c/tDlKwM.png",
       "screenshots": [
-        "https://img.itch.zone/aW1nLzM0ODU3MTgwLnBuZw==/315x250%23c/CCE2Zu.png"
+        "https://img.itch.zone/aW1nLzE5MzgwNzUyLnBuZw==/315x250%23c/tDlKwM.png"
       ],
-      "created": "2026-12-25T20:50:52.000Z",
-      "updated": "2026-12-25T21:02:54.000Z"
+      "created": "2025-01-15T00:27:16.000Z",
+      "updated": "2025-09-16T22:45:39.000Z"
     },
     {
-      "id": "moose-builder-official/candle-quest-1",
+      "id": "waxwing0/fbc",
       "source": "itch",
       "kind": "game",
       "category": "games",
-      "title": "Candle Quest 1",
-      "owner": "moose-builder-official",
-      "description": "Action game on itch.io by moose-builder-official.",
-      "url": "https://moose-builder-official.itch.io/candle-quest-1",
+      "title": "Flesh, Blood, & Concrete",
+      "owner": "waxwing0",
+      "description": "RPG Maker Horror/Apartment Building Exploration Simulator",
+      "url": "https://waxwing0.itch.io/fbc",
       "tags": [
-        "action",
-        "newest",
+        "other",
+        "top-rated",
         "free"
       ],
-      "genre": "Action",
+      "genre": "Other",
       "store": [
-        "action"
+        "other"
       ],
       "price": 0,
       "platforms": [
+        "web",
         "windows"
       ],
-      "icon": "https://img.itch.zone/aW1nLzM0ODU4MTU2LnBuZw==/315x250%23c/S7q1ab.png",
+      "icon": "https://img.itch.zone/aW1nLzcxMDUyNjUucG5n/315x250%23c/%2FSHfYQ.png",
       "screenshots": [
-        "https://img.itch.zone/aW1nLzM0ODU4MTU2LnBuZw==/315x250%23c/S7q1ab.png"
+        "https://img.itch.zone/aW1nLzcxMDUyNjUucG5n/315x250%23c/%2FSHfYQ.png"
       ],
-      "created": "2026-12-25T19:02:28.000Z",
-      "updated": "2026-12-25T21:02:48.000Z"
+      "created": "2021-03-28T13:16:18.000Z",
+      "updated": "2026-06-12T19:51:59.000Z"
     },
     {
-      "id": "ciwco/what-happened",
+      "id": "noelcody/moss-moss",
       "source": "itch",
       "kind": "game",
       "category": "games",
-      "title": "why i left the internet",
-      "owner": "ciwco",
-      "description": "farewell",
-      "url": "https://ciwco.itch.io/what-happened",
+      "title": "Moss Moss",
+      "owner": "noelcody",
+      "description": "Moss the world and find secrets (PICO-8).",
+      "url": "https://noelcody.itch.io/moss-moss",
       "tags": [
-        "newest",
+        "platformer",
+        "top-rated",
         "free"
+      ],
+      "genre": "Platformer",
+      "store": [
+        "platformer"
       ],
       "price": 0,
       "platforms": [
         "web"
       ],
-      "icon": "https://img.itch.zone/aW1nLzM0ODU3NTkxLnBuZw==/315x250%23c/rB9feB.png",
+      "icon": "https://img.itch.zone/aW1nLzI2MTExNDM4LmdpZg==/original/zf17cf.gif",
       "screenshots": [
-        "https://img.itch.zone/aW1nLzM0ODU3NTkxLnBuZw==/315x250%23c/rB9feB.png"
+        "https://img.itch.zone/aW1nLzI2MTExNDM4LmdpZg==/original/zf17cf.gif"
       ],
-      "created": "2026-12-25T20:55:27.000Z",
-      "updated": "2026-12-25T21:02:58.000Z"
+      "created": "2026-03-02T11:41:02.000Z",
+      "updated": "2026-11-24T13:46:28.000Z"
     },
     {
-      "id": "datbrite/raptor-heist",
+      "id": "finji/night-in-the-woods",
       "source": "itch",
       "kind": "game",
       "category": "games",
-      "title": "Raptor heist",
-      "owner": "datbrite",
-      "description": "Grab raptor eggs, survive the raptor, and escape with friends in solo or online lobbies.",
-      "url": "https://datbrite.itch.io/raptor-heist",
+      "title": "Night in the Woods",
+      "owner": "finji",
+      "description": "At the end of everything, hold onto anything.",
+      "url": "https://finji.itch.io/night-in-the-woods",
+      "tags": [
+        "19-99",
+        "top-rated"
+      ],
+      "genre": "$19.99",
+      "store": [
+        "19-99"
+      ],
+      "price": 19.99,
+      "platforms": [
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "icon": "https://img.itch.zone/aW1hZ2UvOTM2NjQvNDM4OTk3LnBuZw==/315x250%23c/bY3lZb.png",
+      "screenshots": [
+        "https://img.itch.zone/aW1hZ2UvOTM2NjQvNDM4OTk3LnBuZw==/315x250%23c/bY3lZb.png"
+      ],
+      "created": "2016-10-26T02:25:08.000Z",
+      "updated": "2017-03-09T19:07:30.000Z"
+    },
+    {
+      "id": "idrellegames/wayfarer",
+      "source": "itch",
+      "kind": "game",
+      "category": "games",
+      "title": "Wayfarer",
+      "owner": "idrellegames",
+      "description": "A fantasy interactive fiction RPG where you are marked by immunity to magic.",
+      "url": "https://idrellegames.itch.io/wayfarer",
+      "tags": [
+        "interactive-fiction",
+        "top-rated",
+        "free"
+      ],
+      "genre": "Interactive Fiction",
+      "store": [
+        "interactive-fiction"
+      ],
+      "price": 0,
+      "platforms": [
+        "web"
+      ],
+      "icon": "https://img.itch.zone/aW1nLzI0NjIyMTQ1LnBuZw==/315x250%23c/2p8g4G.png",
+      "screenshots": [
+        "https://img.itch.zone/aW1nLzI0NjIyMTQ1LnBuZw==/315x250%23c/2p8g4G.png"
+      ],
+      "created": "2020-10-29T04:50:09.000Z",
+      "updated": "2026-01-23T19:43:43.000Z"
+    },
+    {
+      "id": "william-rous/type-help",
+      "source": "itch",
+      "kind": "game",
+      "category": "games",
+      "title": "Type Help",
+      "owner": "william-rous",
+      "description": "The Unsolvable Mystery",
+      "url": "https://william-rous.itch.io/type-help",
+      "tags": [
+        "puzzle",
+        "top-rated",
+        "free"
+      ],
+      "genre": "Puzzle",
+      "store": [
+        "puzzle"
+      ],
+      "price": 0,
+      "platforms": [
+        "web"
+      ],
+      "icon": "https://img.itch.zone/aW1nLzE5NTExNzk0LnBuZw==/315x250%23c/USD9MW.png",
+      "screenshots": [
+        "https://img.itch.zone/aW1nLzE5NTExNzk0LnBuZw==/315x250%23c/USD9MW.png"
+      ],
+      "created": "2025-01-24T23:54:48.000Z",
+      "updated": "2026-08-16T17:21:42.000Z"
+    },
+    {
+      "id": "nivrad00/purrgatory",
+      "source": "itch",
+      "kind": "game",
+      "category": "games",
+      "title": "purrgatory",
+      "owner": "nivrad00",
+      "description": "a slice-of-death adventure",
+      "url": "https://nivrad00.itch.io/purrgatory",
+      "tags": [
+        "visual-novel",
+        "top-rated",
+        "free"
+      ],
+      "genre": "Visual Novel",
+      "store": [
+        "visual-novel"
+      ],
+      "price": 0,
+      "platforms": [
+        "web",
+        "windows"
+      ],
+      "icon": "https://img.itch.zone/aW1nLzEyMjIxMjAwLmdpZg==/original/iTOgtd.gif",
+      "screenshots": [
+        "https://img.itch.zone/aW1nLzEyMjIxMjAwLmdpZg==/original/iTOgtd.gif"
+      ],
+      "created": "2021-07-07T21:24:03.000Z",
+      "updated": "2026-02-28T21:28:29.000Z"
+    },
+    {
+      "id": "jamwitch/trevosa",
+      "source": "itch",
+      "kind": "game",
+      "category": "games",
+      "title": "The Archives of Trevosa (jam version)",
+      "owner": "jamwitch",
+      "description": "Translate terms to untangle the history of a secret kingdom",
+      "url": "https://jamwitch.itch.io/trevosa",
+      "tags": [
+        "puzzle",
+        "top-rated",
+        "free"
+      ],
+      "genre": "Puzzle",
+      "store": [
+        "puzzle"
+      ],
+      "price": 0,
+      "platforms": [
+        "web"
+      ],
+      "icon": "https://img.itch.zone/aW1nLzMxNjc4NTQzLnBuZw==/315x250%23c/iFEztM.png",
+      "screenshots": [
+        "https://img.itch.zone/aW1nLzMxNjc4NTQzLnBuZw==/315x250%23c/iFEztM.png"
+      ],
+      "created": "2026-04-21T00:50:58.000Z",
+      "updated": "2026-11-12T23:38:47.000Z"
+    },
+    {
+      "id": "coolom-games/datingkillmulator",
+      "source": "itch",
+      "kind": "game",
+      "category": "games",
+      "title": "Dating Killmulator",
+      "owner": "coolom-games",
+      "description": "A comedy dating sim about a serial killer, a popular guy, and a psychologist.",
+      "url": "https://coolom-games.itch.io/datingkillmulator",
+      "tags": [
+        "visual-novel",
+        "top-rated",
+        "free"
+      ],
+      "genre": "Visual Novel",
+      "store": [
+        "visual-novel"
+      ],
+      "price": 0,
+      "platforms": [
+        "web",
+        "windows",
+        "macos",
+        "linux",
+        "android"
+      ],
+      "icon": "https://img.itch.zone/aW1nLzI2NDU3OTc1LnBuZw==/315x250%23c/UYEikE.png",
+      "screenshots": [
+        "https://img.itch.zone/aW1nLzI2NDU3OTc1LnBuZw==/315x250%23c/UYEikE.png"
+      ],
+      "created": "2023-05-28T20:42:57.000Z",
+      "updated": "2026-12-11T18:17:34.000Z"
+    },
+    {
+      "id": "zieelane/helping-your-boyfriend",
+      "source": "itch",
+      "kind": "game",
+      "category": "games",
+      "title": "Helping Your Boyfriend",
+      "owner": "zieelane",
+      "description": "Help your boyfriend fix his favorite toy",
+      "url": "https://zieelane.itch.io/helping-your-boyfriend",
+      "tags": [
+        "visual-novel",
+        "top-rated",
+        "free"
+      ],
+      "genre": "Visual Novel",
+      "store": [
+        "visual-novel"
+      ],
+      "price": 0,
+      "platforms": [
+        "windows",
+        "macos",
+        "android"
+      ],
+      "icon": "https://img.itch.zone/aW1nLzMwMTM1Mzc4LmdpZg==/original/U2DC5U.gif",
+      "screenshots": [
+        "https://img.itch.zone/aW1nLzMwMTM1Mzc4LmdpZg==/original/U2DC5U.gif"
+      ],
+      "created": "2026-09-20T21:41:52.000Z",
+      "updated": "2026-12-10T11:21:21.000Z"
+    },
+    {
+      "id": "qwertyprophecy/mortholme",
+      "source": "itch",
+      "kind": "game",
+      "category": "games",
+      "title": "The Dark Queen of Mortholme",
+      "owner": "qwertyprophecy",
+      "description": "The final boss's side of the story",
+      "url": "https://qwertyprophecy.itch.io/mortholme",
+      "tags": [
+        "interactive-fiction",
+        "top-rated",
+        "free"
+      ],
+      "genre": "Interactive Fiction",
+      "store": [
+        "interactive-fiction"
+      ],
+      "price": 0,
+      "platforms": [
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "icon": "https://img.itch.zone/aW1nLzE4ODYxNjQ0LnBuZw==/315x250%23c/%2FQyb8Z.png",
+      "screenshots": [
+        "https://img.itch.zone/aW1nLzE4ODYxNjQ0LnBuZw==/315x250%23c/%2FQyb8Z.png"
+      ],
+      "created": "2024-11-12T20:35:49.000Z",
+      "updated": "2026-12-03T19:22:02.000Z"
+    },
+    {
+      "id": "racheldrawsthis/elevator-hitch",
+      "source": "itch",
+      "kind": "game",
+      "category": "games",
+      "title": "Elevator Hitch",
+      "owner": "racheldrawsthis",
+      "description": "70s office elevator themed surreal horror/escape room visual novel",
+      "url": "https://racheldrawsthis.itch.io/elevator-hitch",
+      "tags": [
+        "visual-novel",
+        "top-rated",
+        "free"
+      ],
+      "genre": "Visual Novel",
+      "store": [
+        "visual-novel"
+      ],
+      "price": 0,
+      "platforms": [
+        "windows",
+        "macos"
+      ],
+      "icon": "https://img.itch.zone/aW1nLzEwMTM5MjUxLnBuZw==/315x250%23c/tItICn.png",
+      "screenshots": [
+        "https://img.itch.zone/aW1nLzEwMTM5MjUxLnBuZw==/315x250%23c/tItICn.png"
+      ],
+      "created": "2022-09-20T20:07:14.000Z",
+      "updated": "2022-09-28T23:51:26.000Z"
+    },
+    {
+      "id": "mikeklubnika/buckshot-roulette",
+      "source": "itch",
+      "kind": "game",
+      "category": "games",
+      "title": "Buckshot Roulette",
+      "owner": "mikeklubnika",
+      "description": "Risk your life.",
+      "url": "https://mikeklubnika.itch.io/buckshot-roulette",
+      "tags": [
+        "2-99",
+        "top-rated"
+      ],
+      "genre": "$2.99",
+      "store": [
+        "2-99"
+      ],
+      "price": 2.99,
+      "platforms": [
+        "windows",
+        "linux"
+      ],
+      "icon": "https://img.itch.zone/aW1nLzE0NjIyNDk0LnBuZw==/315x250%23c/sVIn2e.png",
+      "screenshots": [
+        "https://img.itch.zone/aW1nLzE0NjIyNDk0LnBuZw==/315x250%23c/sVIn2e.png"
+      ],
+      "created": "2023-12-27T18:27:57.000Z",
+      "updated": "2026-01-01T23:54:08.000Z"
+    },
+    {
+      "id": "blank-house/keyframes",
+      "source": "itch",
+      "kind": "game",
+      "category": "games",
+      "title": "Keyframes",
+      "owner": "blank-house",
+      "description": "Holy shit, this is basically just college, huh?",
+      "url": "https://blank-house.itch.io/keyframes",
+      "tags": [
+        "25-00",
+        "top-rated"
+      ],
+      "genre": "$25.00",
+      "store": [
+        "25-00"
+      ],
+      "price": 25,
+      "platforms": [
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "icon": "https://img.itch.zone/aW1nLzMwNDc2MTg2LnBuZw==/315x250%23c/udqQ%2Ba.png",
+      "screenshots": [
+        "https://img.itch.zone/aW1nLzMwNDc2MTg2LnBuZw==/315x250%23c/udqQ%2Ba.png"
+      ],
+      "created": "2023-06-30T16:44:56.000Z",
+      "updated": "2026-12-11T22:18:16.000Z"
+    },
+    {
+      "id": "sovonight/swooning-over-stans",
+      "source": "itch",
+      "kind": "game",
+      "category": "games",
+      "title": "Swooning Over Stans",
+      "owner": "sovonight",
+      "description": "A Grunkle Dating Sim",
+      "url": "https://sovonight.itch.io/swooning-over-stans",
+      "tags": [
+        "visual-novel",
+        "top-rated",
+        "free"
+      ],
+      "genre": "Visual Novel",
+      "store": [
+        "visual-novel"
+      ],
+      "price": 0,
+      "platforms": [
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "icon": "https://img.itch.zone/aW1hZ2UvMjgwNjg4LzEzNjI2MjYucG5n/315x250%23c/xO0lai.png",
+      "screenshots": [
+        "https://img.itch.zone/aW1hZ2UvMjgwNjg4LzEzNjI2MjYucG5n/315x250%23c/xO0lai.png"
+      ],
+      "created": "2018-07-18T05:01:01.000Z",
+      "updated": "2018-07-31T02:05:20.000Z"
+    },
+    {
+      "id": "digitarium/peggys-post",
+      "source": "itch",
+      "kind": "game",
+      "category": "games",
+      "title": "Peggy's Post",
+      "owner": "digitarium",
+      "description": "A peaceful package sorting game",
+      "url": "https://digitarium.itch.io/peggys-post",
+      "tags": [
+        "simulation",
+        "top-rated",
+        "free"
+      ],
+      "genre": "Simulation",
+      "store": [
+        "simulation"
+      ],
+      "price": 0,
+      "platforms": [
+        "web",
+        "windows",
+        "macos"
+      ],
+      "icon": "https://img.itch.zone/aW1nLzEyMDQ2NzA1LnBuZw==/315x250%23c/i4cZgY.png",
+      "screenshots": [
+        "https://img.itch.zone/aW1nLzEyMDQ2NzA1LnBuZw==/315x250%23c/i4cZgY.png"
+      ],
+      "created": "2023-05-02T01:39:52.000Z",
+      "updated": "2026-02-12T17:51:44.000Z"
+    },
+    {
+      "id": "thejaspel/backpack-hero",
+      "source": "itch",
+      "kind": "game",
+      "category": "games",
+      "title": "Backpack Hero",
+      "owner": "thejaspel",
+      "description": "The inventory management roguelike! Collect rare items, organize your backpack, and vanquish your foes!",
+      "url": "https://thejaspel.itch.io/backpack-hero",
+      "tags": [
+        "19-99",
+        "top-rated"
+      ],
+      "genre": "$19.99",
+      "store": [
+        "19-99"
+      ],
+      "price": 19.99,
+      "platforms": [
+        "web",
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "icon": "https://img.itch.zone/aW1nLzE0MDIxNjU2LnBuZw==/315x250%23c/JyAJKY.png",
+      "screenshots": [
+        "https://img.itch.zone/aW1nLzE0MDIxNjU2LnBuZw==/315x250%23c/JyAJKY.png"
+      ],
+      "created": "2022-01-21T20:39:26.000Z",
+      "updated": "2024-03-21T14:24:08.000Z"
+    },
+    {
+      "id": "hahadit/creepydates",
+      "source": "itch",
+      "kind": "game",
+      "category": "games",
+      "title": "CreepyDates",
+      "owner": "hahadit",
+      "description": "A creepypasta dating simulator fangame",
+      "url": "https://hahadit.itch.io/creepydates",
+      "tags": [
+        "visual-novel",
+        "top-rated",
+        "free"
+      ],
+      "genre": "Visual Novel",
+      "store": [
+        "visual-novel"
+      ],
+      "price": 0,
+      "platforms": [
+        "windows",
+        "macos",
+        "linux",
+        "android"
+      ],
+      "icon": "https://img.itch.zone/aW1nLzI2Mzk3ODg5LnBuZw==/315x250%23c/jUvPeh.png",
+      "screenshots": [
+        "https://img.itch.zone/aW1nLzI2Mzk3ODg5LnBuZw==/315x250%23c/jUvPeh.png"
+      ],
+      "created": "2025-07-26T18:09:04.000Z",
+      "updated": "2026-11-22T05:39:33.000Z"
+    },
+    {
+      "id": "hereisremina/chilling-devotion",
+      "source": "itch",
+      "kind": "game",
+      "category": "games",
+      "title": "Chilling Devotion (Day 1-2 Update!)",
+      "owner": "hereisremina",
+      "description": "A winter getaway takes a dangerous turn",
+      "url": "https://hereisremina.itch.io/chilling-devotion",
+      "tags": [
+        "visual-novel",
+        "top-rated",
+        "free"
+      ],
+      "genre": "Visual Novel",
+      "store": [
+        "visual-novel"
+      ],
+      "price": 0,
+      "icon": "https://img.itch.zone/aW1nLzM0ODUwNjcxLmdpZg==/original/hLfFAo.gif",
+      "screenshots": [
+        "https://img.itch.zone/aW1nLzM0ODUwNjcxLmdpZg==/original/hLfFAo.gif"
+      ],
+      "created": "2024-12-30T18:57:13.000Z",
+      "updated": "2026-12-25T19:29:50.000Z"
+    },
+    {
+      "id": "orsonik/scav-prototype",
+      "source": "itch",
+      "kind": "game",
+      "category": "games",
+      "title": "Casualties: Unknown",
+      "owner": "orsonik",
+      "description": "Scavenging survival game demo",
+      "url": "https://orsonik.itch.io/scav-prototype",
       "tags": [
         "survival",
-        "newest",
+        "top-rated",
         "free"
       ],
       "genre": "Survival",
@@ -1207,55 +1913,289 @@
         "survival"
       ],
       "price": 0,
-      "platforms": [
-        "windows",
-        "linux"
-      ],
-      "icon": "https://img.itch.zone/aW1nLzM0ODU0NjU5LnBuZw==/315x250%23c/F6gTT6.png",
+      "icon": "https://img.itch.zone/aW1nLzI0NDU0NjY4LnBuZw==/315x250%23c/CuOD%2B7.png",
       "screenshots": [
-        "https://img.itch.zone/aW1nLzM0ODU0NjU5LnBuZw==/315x250%23c/F6gTT6.png"
+        "https://img.itch.zone/aW1nLzI0NDU0NjY4LnBuZw==/315x250%23c/CuOD%2B7.png"
       ],
-      "created": "2026-12-25T20:19:50.000Z",
-      "updated": "2026-12-25T21:01:56.000Z"
+      "created": "2024-12-31T08:33:11.000Z",
+      "updated": "2026-09-21T14:44:18.000Z"
     },
     {
-      "id": "sqadosh/demo",
+      "id": "steelkrill/1998",
       "source": "itch",
       "kind": "game",
       "category": "games",
-      "title": "Quizzerback™ DEMO",
-      "owner": "sqadosh",
-      "description": "free demo of quizzerback",
-      "url": "https://sqadosh.itch.io/demo",
+      "title": "1998 - Found Footage Backroom Horror Game FREE (Microphone Sensitive Demo Game)",
+      "owner": "steelkrill",
+      "description": "Now you will see what really lies in the backrooms, with this found footage style horror game.",
+      "url": "https://steelkrill.itch.io/1998",
       "tags": [
-        "educational",
-        "newest",
+        "adventure",
+        "top-rated",
         "free"
       ],
-      "genre": "Educational",
+      "genre": "Adventure",
       "store": [
-        "educational"
+        "adventure"
+      ],
+      "price": 0,
+      "icon": "https://img.itch.zone/aW1nLzEwMTIxNDIwLmpwZw==/315x250%23c/gFoqb4.jpg",
+      "screenshots": [
+        "https://img.itch.zone/aW1nLzEwMTIxNDIwLmpwZw==/315x250%23c/gFoqb4.jpg"
+      ],
+      "created": "2022-09-25T17:38:00.000Z",
+      "updated": "2026-10-16T22:26:29.000Z"
+    },
+    {
+      "id": "underbliss/ebon-light",
+      "source": "itch",
+      "kind": "game",
+      "category": "games",
+      "title": "Ebon Light",
+      "owner": "underbliss",
+      "description": "A dark tale of old secrets and romance!",
+      "url": "https://underbliss.itch.io/ebon-light",
+      "tags": [
+        "visual-novel",
+        "top-rated",
+        "free"
+      ],
+      "genre": "Visual Novel",
+      "store": [
+        "visual-novel"
+      ],
+      "price": 0,
+      "platforms": [
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "icon": "https://img.itch.zone/aW1nLzM4OTQ2NDUucG5n/315x250%23c/oD35Sx.png",
+      "screenshots": [
+        "https://img.itch.zone/aW1nLzM4OTQ2NDUucG5n/315x250%23c/oD35Sx.png"
+      ],
+      "created": "2018-01-16T21:35:50.000Z",
+      "updated": "2023-02-02T10:05:17.000Z"
+    },
+    {
+      "id": "adeptus7/dominion",
+      "source": "itch",
+      "kind": "game",
+      "category": "games",
+      "title": "Dominion of Darkness",
+      "owner": "adeptus7",
+      "description": "Story-driven simulator of the Dark Lord/Lady. Use your armies, cunning and magic to conquer Free Peoples.",
+      "url": "https://adeptus7.itch.io/dominion",
+      "tags": [
+        "interactive-fiction",
+        "top-rated",
+        "free"
+      ],
+      "genre": "Interactive Fiction",
+      "store": [
+        "interactive-fiction"
       ],
       "price": 0,
       "platforms": [
         "web"
       ],
-      "icon": "https://img.itch.zone/aW1nLzM0ODU3NTQ3LnBuZw==/315x250%23c/MjV8QO.png",
+      "icon": "https://img.itch.zone/aW1nLzI5ODEwMjcxLmpwZw==/315x250%23c/1PegtD.jpg",
       "screenshots": [
-        "https://img.itch.zone/aW1nLzM0ODU3NTQ3LnBuZw==/315x250%23c/MjV8QO.png"
+        "https://img.itch.zone/aW1nLzI5ODEwMjcxLmpwZw==/315x250%23c/1PegtD.jpg"
       ],
-      "created": "2026-12-25T20:42:39.000Z",
-      "updated": "2026-12-25T21:01:56.000Z"
+      "created": "2022-07-21T19:21:03.000Z",
+      "updated": "2026-12-04T14:16:53.000Z"
     },
     {
-      "id": "zar-x/thiefduck",
+      "id": "lunarisgames/wtnc",
       "source": "itch",
       "kind": "game",
       "category": "games",
-      "title": "Pato Ladrón",
-      "owner": "zar-x",
-      "description": "SPY VS SPY tribute game",
-      "url": "https://zar-x.itch.io/thiefduck",
+      "title": "When The Night Comes",
+      "owner": "lunarisgames",
+      "description": "When the night comes, death follows...",
+      "url": "https://lunarisgames.itch.io/wtnc",
+      "tags": [
+        "9-09",
+        "top-rated"
+      ],
+      "genre": "$9.09",
+      "store": [
+        "9-09"
+      ],
+      "price": 9.09,
+      "platforms": [
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "icon": "https://img.itch.zone/aW1nLzQwNzYzNDAucG5n/315x250%23c/RyNITm.png",
+      "screenshots": [
+        "https://img.itch.zone/aW1nLzQwNzYzNDAucG5n/315x250%23c/RyNITm.png"
+      ],
+      "created": "2018-09-04T21:46:37.000Z",
+      "updated": "2026-11-06T16:22:15.000Z"
+    },
+    {
+      "id": "zephyo/missed-message",
+      "source": "itch",
+      "kind": "game",
+      "category": "games",
+      "title": "missed messages.",
+      "owner": "zephyo",
+      "description": "‘goth gf’s iPhone’ airdrops you - accept or decline? A love/horror story about life, death, & memes.",
+      "url": "https://zephyo.itch.io/missed-message",
+      "tags": [
+        "visual-novel",
+        "top-rated",
+        "free"
+      ],
+      "genre": "Visual Novel",
+      "store": [
+        "visual-novel"
+      ],
+      "price": 0,
+      "platforms": [
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "icon": "https://img.itch.zone/aW1nLzIxNTI3NTAuZ2lm/original/zeDrXs.gif",
+      "screenshots": [
+        "https://img.itch.zone/aW1nLzIxNTI3NTAuZ2lm/original/zeDrXs.gif"
+      ],
+      "created": "2019-04-30T00:55:09.000Z",
+      "updated": "2019-06-04T05:53:50.000Z"
+    },
+    {
+      "id": "leef6010/paper-lily-chapter-1",
+      "source": "itch",
+      "kind": "game",
+      "category": "games",
+      "title": "Paper Lily - Chapter 1",
+      "owner": "leef6010",
+      "description": "A slightly larger unconventional horror RPG in which there is always another way!",
+      "url": "https://leef6010.itch.io/paper-lily-chapter-1",
+      "tags": [
+        "role-playing",
+        "top-rated",
+        "free"
+      ],
+      "genre": "Role Playing",
+      "store": [
+        "role-playing"
+      ],
+      "price": 0,
+      "platforms": [
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "icon": "https://img.itch.zone/aW1nLzE0ODAwNzU4LnBuZw==/315x250%23c/WjK12q.png",
+      "screenshots": [
+        "https://img.itch.zone/aW1nLzE0ODAwNzU4LnBuZw==/315x250%23c/WjK12q.png"
+      ],
+      "created": "2023-01-31T20:42:55.000Z",
+      "updated": "2024-11-21T01:40:15.000Z"
+    },
+    {
+      "id": "evertides/when-twilight-strikes",
+      "source": "itch",
+      "kind": "game",
+      "category": "games",
+      "title": "When Twilight Strikes",
+      "owner": "evertides",
+      "description": "What happens when your boss goes missing in a supernatural world? You go and find him, of course.",
+      "url": "https://evertides.itch.io/when-twilight-strikes",
+      "tags": [
+        "interactive-fiction",
+        "top-rated",
+        "free"
+      ],
+      "genre": "Interactive Fiction",
+      "store": [
+        "interactive-fiction"
+      ],
+      "price": 0,
+      "platforms": [
+        "web"
+      ],
+      "icon": "https://img.itch.zone/aW1nLzMyNzI0OTEzLnBuZw==/315x250%23c/zXaEuw.png",
+      "screenshots": [
+        "https://img.itch.zone/aW1nLzMyNzI0OTEzLnBuZw==/315x250%23c/zXaEuw.png"
+      ],
+      "created": "2022-01-06T23:11:54.000Z",
+      "updated": "2026-11-23T18:49:32.000Z"
+    },
+    {
+      "id": "racheldrawsthis/married-in-red",
+      "source": "itch",
+      "kind": "game",
+      "category": "games",
+      "title": "Married in Red",
+      "owner": "racheldrawsthis",
+      "description": "A short RPG thriller-story game about visiting your old friend's wedding.",
+      "url": "https://racheldrawsthis.itch.io/married-in-red",
+      "tags": [
+        "role-playing",
+        "top-rated",
+        "free"
+      ],
+      "genre": "Role Playing",
+      "store": [
+        "role-playing"
+      ],
+      "price": 0,
+      "platforms": [
+        "windows",
+        "macos"
+      ],
+      "icon": "https://img.itch.zone/aW1nLzE2NzE3MDc4LnBuZw==/315x250%23c/itNyZG.png",
+      "screenshots": [
+        "https://img.itch.zone/aW1nLzE2NzE3MDc4LnBuZw==/315x250%23c/itNyZG.png"
+      ],
+      "created": "2024-06-28T00:49:49.000Z",
+      "updated": "2026-01-29T17:44:27.000Z"
+    },
+    {
+      "id": "hakita/ultrakill-prelude",
+      "source": "itch",
+      "kind": "game",
+      "category": "games",
+      "title": "ULTRAKILL Prelude",
+      "owner": "hakita",
+      "description": "A fast-paced ultraviolent old school FPS with Character Action influences.",
+      "url": "https://hakita.itch.io/ultrakill-prelude",
+      "tags": [
+        "action",
+        "top-rated",
+        "free"
+      ],
+      "genre": "Action",
+      "store": [
+        "action"
+      ],
+      "price": 0,
+      "platforms": [
+        "windows",
+        "linux"
+      ],
+      "icon": "https://img.itch.zone/aW1nLzI0NDUwMjAucG5n/315x250%23c/7%2BI8cQ.png",
+      "screenshots": [
+        "https://img.itch.zone/aW1nLzI0NDUwMjAucG5n/315x250%23c/7%2BI8cQ.png"
+      ],
+      "created": "2019-08-30T18:50:41.000Z",
+      "updated": "2025-01-16T02:56:05.000Z"
+    },
+    {
+      "id": "apricotzinc/pebble-path",
+      "source": "itch",
+      "kind": "game",
+      "category": "games",
+      "title": "Pebble Path",
+      "owner": "apricotzinc",
+      "description": "A calm sketchbook pattern adventure, played alone or side by side, right in your browser.",
+      "url": "https://apricotzinc.itch.io/pebble-path",
       "tags": [
         "platformer",
         "newest",
@@ -1269,43 +2209,185 @@
       "platforms": [
         "web"
       ],
-      "icon": "https://img.itch.zone/aW1nLzM0ODQ3NzQ0LmpwZw==/315x250%23c/9uOcny.jpg",
+      "icon": "https://img.itch.zone/aW1nLzM0ODIxMDY3LnBuZw==/315x250%23c/wlBkwY.png",
       "screenshots": [
-        "https://img.itch.zone/aW1nLzM0ODQ3NzQ0LmpwZw==/315x250%23c/9uOcny.jpg"
+        "https://img.itch.zone/aW1nLzM0ODIxMDY3LnBuZw==/315x250%23c/wlBkwY.png"
       ],
-      "created": "2026-12-25T18:51:40.000Z",
-      "updated": "2026-12-25T21:01:49.000Z"
+      "created": "2026-12-18T23:29:49.000Z",
+      "updated": "2026-12-25T22:03:50.000Z"
     },
     {
-      "id": "sharkythecrafter/scared-apes",
+      "id": "imfawbn/jol",
       "source": "itch",
       "kind": "game",
       "category": "games",
-      "title": "Scared apes",
-      "owner": "sharkythecrafter",
-      "description": "A cool game",
-      "url": "https://sharkythecrafter.itch.io/scared-apes",
+      "title": "jol",
+      "owner": "imfawbn",
+      "description": "Game on itch.io by imfawbn.",
+      "url": "https://imfawbn.itch.io/jol",
       "tags": [
         "newest",
         "free"
       ],
       "price": 0,
-      "icon": "https://img.itch.zone/aW1nLzM0ODU3OTExLmpwZw==/315x250%23c/U6Ka%2FF.jpg",
-      "screenshots": [
-        "https://img.itch.zone/aW1nLzM0ODU3OTExLmpwZw==/315x250%23c/U6Ka%2FF.jpg"
+      "platforms": [
+        "web"
       ],
-      "created": "2026-12-25T20:46:29.000Z",
-      "updated": "2026-12-25T21:01:29.000Z"
+      "icon": "https://img.itch.zone/aW1nLzM0ODYyNjI5LnBuZw==/315x250%23c/3Jtbra.png",
+      "screenshots": [
+        "https://img.itch.zone/aW1nLzM0ODYyNjI5LnBuZw==/315x250%23c/3Jtbra.png"
+      ],
+      "created": "2026-06-23T12:06:36.000Z",
+      "updated": "2026-12-25T22:03:45.000Z"
     },
     {
-      "id": "gonedolar/chain-reaction",
+      "id": "matiasdev11/one-more-floor",
       "source": "itch",
       "kind": "game",
       "category": "games",
-      "title": "Chain Reaction",
-      "owner": "gonedolar",
-      "description": "Fuse three matching worlds into a bigger one. Keep the chain going from Frost Moon to Black Hole.",
-      "url": "https://gonedolar.itch.io/chain-reaction",
+      "title": "One More Floor",
+      "owner": "matiasdev11",
+      "description": "Un action-metroidvania pixel-art",
+      "url": "https://matiasdev11.itch.io/one-more-floor",
+      "tags": [
+        "action",
+        "newest",
+        "free"
+      ],
+      "genre": "Action",
+      "store": [
+        "action"
+      ],
+      "price": 0,
+      "platforms": [
+        "web"
+      ],
+      "icon": "https://img.itch.zone/aW1nLzM0ODYyMTk2LnBuZw==/315x250%23c/HBkWZq.png",
+      "screenshots": [
+        "https://img.itch.zone/aW1nLzM0ODYyMTk2LnBuZw==/315x250%23c/HBkWZq.png"
+      ],
+      "created": "2026-12-25T21:59:01.000Z",
+      "updated": "2026-12-25T22:03:32.000Z"
+    },
+    {
+      "id": "terminator4000/one-week-at-wolfies",
+      "source": "itch",
+      "kind": "game",
+      "category": "games",
+      "title": "One Week at Wolfie's",
+      "owner": "terminator4000",
+      "description": "They're protecting what their boss left behind in the rooms nobody cares to check...",
+      "url": "https://terminator4000.itch.io/one-week-at-wolfies",
+      "tags": [
+        "survival",
+        "newest",
+        "free"
+      ],
+      "genre": "Survival",
+      "store": [
+        "survival"
+      ],
+      "price": 0,
+      "icon": "https://img.itch.zone/aW1nLzM0ODYyMzk3LnBuZw==/315x250%23c/2XzhVA.png",
+      "screenshots": [
+        "https://img.itch.zone/aW1nLzM0ODYyMzk3LnBuZw==/315x250%23c/2XzhVA.png"
+      ],
+      "created": "2026-12-25T22:00:27.000Z",
+      "updated": "2026-12-25T22:03:23.000Z"
+    },
+    {
+      "id": "pysiaqv/flappy-santa",
+      "source": "itch",
+      "kind": "game",
+      "category": "games",
+      "title": "Santa Flappy",
+      "owner": "pysiaqv",
+      "description": "yet another flappy bird, but with snow!",
+      "url": "https://pysiaqv.itch.io/flappy-santa",
+      "tags": [
+        "action",
+        "newest",
+        "free"
+      ],
+      "genre": "Action",
+      "store": [
+        "action"
+      ],
+      "price": 0,
+      "platforms": [
+        "web"
+      ],
+      "icon": "https://img.itch.zone/aW1nLzM0ODYxOTkyLnBuZw==/315x250%23c/%2B8XXsa.png",
+      "screenshots": [
+        "https://img.itch.zone/aW1nLzM0ODYxOTkyLnBuZw==/315x250%23c/%2B8XXsa.png"
+      ],
+      "created": "2026-12-25T21:55:34.000Z",
+      "updated": "2026-12-25T22:03:10.000Z"
+    },
+    {
+      "id": "unfeasible/abuse-1996-for-playdate",
+      "source": "itch",
+      "kind": "game",
+      "category": "games",
+      "title": "Abuse 1996 (for Playdate) — Free Demo",
+      "owner": "unfeasible",
+      "description": "Aim with the crank and fight your way through the first level of Abuse on Playdate.",
+      "url": "https://unfeasible.itch.io/abuse-1996-for-playdate",
+      "tags": [
+        "action",
+        "newest",
+        "free"
+      ],
+      "genre": "Action",
+      "store": [
+        "action"
+      ],
+      "price": 0,
+      "icon": "https://img.itch.zone/aW1nLzM0ODA2Mjc5LnBuZw==/315x250%23c/OAkPBb.png",
+      "screenshots": [
+        "https://img.itch.zone/aW1nLzM0ODA2Mjc5LnBuZw==/315x250%23c/OAkPBb.png"
+      ],
+      "created": "2026-12-25T07:55:15.000Z",
+      "updated": "2026-12-25T22:02:13.000Z"
+    },
+    {
+      "id": "novaflakes/ring-for-service",
+      "source": "itch",
+      "kind": "game",
+      "category": "games",
+      "title": "Ring for Service",
+      "owner": "novaflakes",
+      "description": "A ghost porter answers every bell in this hotel. Ring one, and be somewhere else.",
+      "url": "https://novaflakes.itch.io/ring-for-service",
+      "tags": [
+        "adventure",
+        "newest",
+        "free"
+      ],
+      "genre": "Adventure",
+      "store": [
+        "adventure"
+      ],
+      "price": 0,
+      "platforms": [
+        "windows"
+      ],
+      "icon": "https://img.itch.zone/aW1nLzM0ODYxNjI2LmpwZw==/315x250%23c/b%2BytUq.jpg",
+      "screenshots": [
+        "https://img.itch.zone/aW1nLzM0ODYxNjI2LmpwZw==/315x250%23c/b%2BytUq.jpg"
+      ],
+      "created": "2026-12-25T21:49:32.000Z",
+      "updated": "2026-12-25T22:02:01.000Z"
+    },
+    {
+      "id": "verykan/will-the-fridge-close",
+      "source": "itch",
+      "kind": "game",
+      "category": "games",
+      "title": "冷蔵庫、閉まる？ / Will the Fridge Close?",
+      "owner": "verykan",
+      "description": "買い物袋3つ分、全部入る？重い物は下、プリンは上。冷蔵庫詰めパズル。",
+      "url": "https://verykan.itch.io/will-the-fridge-close",
       "tags": [
         "puzzle",
         "newest",
@@ -1319,139 +2401,22 @@
       "platforms": [
         "web"
       ],
-      "icon": "https://img.itch.zone/aW1nLzM0ODU3OTc4LmpwZw==/315x250%23c/KZkjxp.jpg",
+      "icon": "https://img.itch.zone/aW1nLzM0ODYyNDc3LnBuZw==/315x250%23c/G6LfGt.png",
       "screenshots": [
-        "https://img.itch.zone/aW1nLzM0ODU3OTc4LmpwZw==/315x250%23c/KZkjxp.jpg"
+        "https://img.itch.zone/aW1nLzM0ODYyNDc3LnBuZw==/315x250%23c/G6LfGt.png"
       ],
-      "created": "2026-12-25T21:00:01.000Z",
-      "updated": "2026-12-25T21:02:20.000Z"
+      "created": "2026-12-25T22:00:30.000Z",
+      "updated": "2026-12-25T22:02:01.000Z"
     },
     {
-      "id": "ouzshet/key",
+      "id": "crowdmash/blorbin-2",
       "source": "itch",
       "kind": "game",
       "category": "games",
-      "title": "Key",
-      "owner": "ouzshet",
-      "description": "Supervivencia en un mundo abierto que no te espera. Empieza sin nada, junta a tu gente y levanta tu base.",
-      "url": "https://ouzshet.itch.io/key",
-      "tags": [
-        "survival",
-        "newest",
-        "free"
-      ],
-      "genre": "Survival",
-      "store": [
-        "survival"
-      ],
-      "price": 0,
-      "platforms": [
-        "windows"
-      ],
-      "icon": "https://img.itch.zone/aW1nLzM0ODU3NDgzLnBuZw==/315x250%23c/xRdd8Q.png",
-      "screenshots": [
-        "https://img.itch.zone/aW1nLzM0ODU3NDgzLnBuZw==/315x250%23c/xRdd8Q.png"
-      ],
-      "created": "2026-12-25T20:47:44.000Z",
-      "updated": "2026-12-25T21:00:47.000Z"
-    },
-    {
-      "id": "sidewi/all-in",
-      "source": "itch",
-      "kind": "game",
-      "category": "games",
-      "title": "All-In",
-      "owner": "sidewi",
-      "description": "You're an octopus. You owe a casino 25,000. Go hit it with a tentacle.",
-      "url": "https://sidewi.itch.io/all-in",
-      "tags": [
-        "platformer",
-        "newest",
-        "free"
-      ],
-      "genre": "Platformer",
-      "store": [
-        "platformer"
-      ],
-      "price": 0,
-      "platforms": [
-        "web",
-        "windows"
-      ],
-      "icon": "https://img.itch.zone/aW1nLzM0ODU1MTQzLnBuZw==/315x250%23c/SNfASz.png",
-      "screenshots": [
-        "https://img.itch.zone/aW1nLzM0ODU1MTQzLnBuZw==/315x250%23c/SNfASz.png"
-      ],
-      "created": "2026-12-25T20:14:25.000Z",
-      "updated": "2026-12-25T21:00:28.000Z"
-    },
-    {
-      "id": "cooliguy/brain-damage-forever",
-      "source": "itch",
-      "kind": "game",
-      "category": "games",
-      "title": "BRAIN DAMAGE FOREVER",
-      "owner": "cooliguy",
-      "description": "A fast shooter that is not feeling well.",
-      "url": "https://cooliguy.itch.io/brain-damage-forever",
-      "tags": [
-        "shooter",
-        "newest",
-        "free"
-      ],
-      "genre": "Shooter",
-      "store": [
-        "shooter"
-      ],
-      "price": 0,
-      "platforms": [
-        "windows"
-      ],
-      "icon": "https://img.itch.zone/aW1nLzM0NjU0OTM3LnBuZw==/315x250%23c/CxZ62V.png",
-      "screenshots": [
-        "https://img.itch.zone/aW1nLzM0NjU0OTM3LnBuZw==/315x250%23c/CxZ62V.png"
-      ],
-      "created": "2026-12-23T22:12:34.000Z",
-      "updated": "2026-12-25T21:00:25.000Z"
-    },
-    {
-      "id": "latte-games99999/latte-defense",
-      "source": "itch",
-      "kind": "game",
-      "category": "games",
-      "title": "拿鐵守衛戰",
-      "owner": "latte-games99999",
-      "description": "20關塔防、4位魔王，用拿鐵砲台守住咖啡館！",
-      "url": "https://latte-games99999.itch.io/latte-defense",
-      "tags": [
-        "strategy",
-        "newest",
-        "free"
-      ],
-      "genre": "Strategy",
-      "store": [
-        "strategy"
-      ],
-      "price": 0,
-      "platforms": [
-        "web"
-      ],
-      "icon": "https://img.itch.zone/aW1nLzM0ODU3OTYyLmpwZw==/315x250%23c/599HKF.jpg",
-      "screenshots": [
-        "https://img.itch.zone/aW1nLzM0ODU3OTYyLmpwZw==/315x250%23c/599HKF.jpg"
-      ],
-      "created": "2026-12-25T20:59:01.000Z",
-      "updated": "2026-12-25T21:00:18.000Z"
-    },
-    {
-      "id": "dani3541/ferropolis",
-      "source": "itch",
-      "kind": "game",
-      "category": "games",
-      "title": "FERRÓPOLIS: La última señal",
-      "owner": "dani3541",
-      "description": "Open-world robot action game. Stop the villain CÉNIT.",
-      "url": "https://dani3541.itch.io/ferropolis",
+      "title": "Blorbin 2",
+      "owner": "crowdmash",
+      "description": "A juicy 3D slime brawler: become a hammer, a UFO or a golem, wreck the arena, eat everyone.",
+      "url": "https://crowdmash.itch.io/blorbin-2",
       "tags": [
         "action",
         "newest",
@@ -1465,187 +2430,22 @@
       "platforms": [
         "web"
       ],
-      "icon": "https://img.itch.zone/aW1nLzM0ODU3MTA2LnBuZw==/315x250%23c/xNYYXF.png",
+      "icon": "https://img.itch.zone/aW1nLzM0ODU1MzgwLmpwZw==/315x250%23c/O0VoiA.jpg",
       "screenshots": [
-        "https://img.itch.zone/aW1nLzM0ODU3MTA2LnBuZw==/315x250%23c/xNYYXF.png"
+        "https://img.itch.zone/aW1nLzM0ODU1MzgwLmpwZw==/315x250%23c/O0VoiA.jpg"
       ],
-      "created": "2026-12-25T20:49:48.000Z",
-      "updated": "2026-12-25T21:00:10.000Z"
+      "created": "2026-12-25T19:53:48.000Z",
+      "updated": "2026-12-25T22:01:49.000Z"
     },
     {
-      "id": "verykan/sorry-combo",
+      "id": "paul2015/r-cave-diver-treasures-of-the-deep",
       "source": "itch",
       "kind": "game",
       "category": "games",
-      "title": "謝罪コンボ / Sorry Combo",
-      "owner": "verykan",
-      "description": "謝ることしかできない男の、謝罪だけで戦うカードバトル。謝罪は、順番である。",
-      "url": "https://verykan.itch.io/sorry-combo",
-      "tags": [
-        "card-game",
-        "newest",
-        "free"
-      ],
-      "genre": "Card Game",
-      "store": [
-        "card-game"
-      ],
-      "price": 0,
-      "platforms": [
-        "web"
-      ],
-      "icon": "https://img.itch.zone/aW1nLzM0ODU3OTE2LnBuZw==/315x250%23c/kfiuG2.png",
-      "screenshots": [
-        "https://img.itch.zone/aW1nLzM0ODU3OTE2LnBuZw==/315x250%23c/kfiuG2.png"
-      ],
-      "created": "2026-12-25T20:54:41.000Z",
-      "updated": "2026-12-25T20:59:51.000Z"
-    },
-    {
-      "id": "vardellinteractive/tough-crumb",
-      "source": "itch",
-      "kind": "game",
-      "category": "games",
-      "title": "Tough Crumb",
-      "owner": "vardellinteractive",
-      "description": "A furious little scone against a kitchen that cheats.",
-      "url": "https://vardellinteractive.itch.io/tough-crumb",
-      "tags": [
-        "2-99",
-        "newest"
-      ],
-      "genre": "$2.99",
-      "store": [
-        "2-99"
-      ],
-      "price": 2.99,
-      "platforms": [
-        "windows"
-      ],
-      "icon": "https://img.itch.zone/aW1nLzM0ODU0OTQ5LnBuZw==/315x250%23c/YUezvG.png",
-      "screenshots": [
-        "https://img.itch.zone/aW1nLzM0ODU0OTQ5LnBuZw==/315x250%23c/YUezvG.png"
-      ],
-      "created": "2026-12-25T20:13:38.000Z",
-      "updated": "2026-12-25T20:59:40.000Z"
-    },
-    {
-      "id": "thesillyvampire/little-vampire",
-      "source": "itch",
-      "kind": "game",
-      "category": "games",
-      "title": "The Silly Life of the Little Vampire",
-      "owner": "thesillyvampire",
-      "description": "A cozy vampire incremental. Bite your way through 2,500 years of history and become Queen of the Vampires.",
-      "url": "https://thesillyvampire.itch.io/little-vampire",
-      "tags": [
-        "simulation",
-        "newest",
-        "free"
-      ],
-      "genre": "Simulation",
-      "store": [
-        "simulation"
-      ],
-      "price": 0,
-      "platforms": [
-        "web"
-      ],
-      "icon": "https://img.itch.zone/aW1nLzM0ODU2MTUwLnBuZw==/315x250%23c/Xbu3VK.png",
-      "screenshots": [
-        "https://img.itch.zone/aW1nLzM0ODU2MTUwLnBuZw==/315x250%23c/Xbu3VK.png"
-      ],
-      "created": "2026-12-24T21:24:02.000Z",
-      "updated": "2026-12-25T20:59:25.000Z"
-    },
-    {
-      "id": "ismetemre/wall-watch",
-      "source": "itch",
-      "kind": "game",
-      "category": "games",
-      "title": "Wall Watch",
-      "owner": "ismetemre",
-      "description": "Game on itch.io by ismetemre.",
-      "url": "https://ismetemre.itch.io/wall-watch",
-      "tags": [
-        "newest",
-        "free"
-      ],
-      "price": 0,
-      "platforms": [
-        "web"
-      ],
-      "icon": "https://img.itch.zone/aW1nLzM0ODU3NzU1LnBuZw==/315x250%23c/FA27p7.png",
-      "screenshots": [
-        "https://img.itch.zone/aW1nLzM0ODU3NzU1LnBuZw==/315x250%23c/FA27p7.png"
-      ],
-      "created": "2026-12-25T20:58:21.000Z",
-      "updated": "2026-12-25T20:59:22.000Z"
-    },
-    {
-      "id": "yealeygames/glutton-button",
-      "source": "itch",
-      "kind": "game",
-      "category": "games",
-      "title": "Glutton Button",
-      "owner": "yealeygames",
-      "description": "Incremental Button Pusher Hungry Hippo",
-      "url": "https://yealeygames.itch.io/glutton-button",
-      "tags": [
-        "other",
-        "newest",
-        "free"
-      ],
-      "genre": "Other",
-      "store": [
-        "other"
-      ],
-      "price": 0,
-      "icon": "https://img.itch.zone/aW1nLzM0ODU3ODYwLnBuZw==/315x250%23c/m1TA8v.png",
-      "screenshots": [
-        "https://img.itch.zone/aW1nLzM0ODU3ODYwLnBuZw==/315x250%23c/m1TA8v.png"
-      ],
-      "created": "2026-12-25T20:38:01.000Z",
-      "updated": "2026-12-25T20:58:48.000Z"
-    },
-    {
-      "id": "edurcastroo/football-legacy",
-      "source": "itch",
-      "kind": "game",
-      "category": "games",
-      "title": "Football Legacy",
-      "owner": "edurcastroo",
-      "description": "Vive la carrera de un futbolista de los 16 años a la retirada. Penaltis y faltas en 3D. Gratis y en español.",
-      "url": "https://edurcastroo.itch.io/football-legacy",
-      "tags": [
-        "sports",
-        "newest",
-        "free"
-      ],
-      "genre": "Sports",
-      "store": [
-        "sports"
-      ],
-      "price": 0,
-      "platforms": [
-        "web"
-      ],
-      "icon": "https://img.itch.zone/aW1nLzM0ODU3Mzk0LnBuZw==/315x250%23c/uWxLi4.png",
-      "screenshots": [
-        "https://img.itch.zone/aW1nLzM0ODU3Mzk0LnBuZw==/315x250%23c/uWxLi4.png"
-      ],
-      "created": "2026-12-25T20:45:30.000Z",
-      "updated": "2026-12-25T20:58:36.000Z"
-    },
-    {
-      "id": "jogatinando/noite-de-simbolos",
-      "source": "itch",
-      "kind": "game",
-      "category": "games",
-      "title": "Noite de Símbolos",
-      "owner": "jogatinando",
-      "description": "Exploração ASCII: colete 8 runas e abra o portal. / ASCII exploration: collect 8 runes, open the portal.",
-      "url": "https://jogatinando.itch.io/noite-de-simbolos",
+      "title": "r Cave Diver: Treasures of the Deep",
+      "owner": "paul2015",
+      "description": "Dive into ancient underwater caves, dodge dangers, and discover legendary golden treasures!",
+      "url": "https://paul2015.itch.io/r-cave-diver-treasures-of-the-deep",
       "tags": [
         "adventure",
         "newest",
@@ -1659,46 +2459,141 @@
       "platforms": [
         "web"
       ],
-      "icon": "https://img.itch.zone/aW1nLzM0ODU3NzYzLnBuZw==/315x250%23c/waPtX8.png",
+      "icon": "https://img.itch.zone/aW1nLzM0ODYyMDc3LmpwZw==/315x250%23c/Hrr%2BGf.jpg",
       "screenshots": [
-        "https://img.itch.zone/aW1nLzM0ODU3NzYzLnBuZw==/315x250%23c/waPtX8.png"
+        "https://img.itch.zone/aW1nLzM0ODYyMDc3LmpwZw==/315x250%23c/Hrr%2BGf.jpg"
       ],
-      "created": "2026-12-25T20:56:58.000Z",
-      "updated": "2026-12-25T20:58:22.000Z"
+      "created": "2026-12-25T21:57:20.000Z",
+      "updated": "2026-12-25T22:01:12.000Z"
     },
     {
-      "id": "jgamestudios291/aetherfall",
+      "id": "foreverplane/squarmation-demo",
       "source": "itch",
       "kind": "game",
       "category": "games",
-      "title": "AetherFall Chapter 1",
-      "owner": "jgamestudios291",
-      "description": "A rpg game",
-      "url": "https://jgamestudios291.itch.io/aetherfall",
+      "title": "Squarmation Demo",
+      "owner": "foreverplane",
+      "description": "One swipe, one impulse. A free arcade challenge of momentum and precision.",
+      "url": "https://foreverplane.itch.io/squarmation-demo",
       "tags": [
+        "action",
         "newest",
         "free"
+      ],
+      "genre": "Action",
+      "store": [
+        "action"
+      ],
+      "price": 0,
+      "platforms": [
+        "windows",
+        "android"
+      ],
+      "icon": "https://img.itch.zone/aW1nLzM0ODYyMTA4LnBuZw==/315x250%23c/AbReb3.png",
+      "screenshots": [
+        "https://img.itch.zone/aW1nLzM0ODYyMTA4LnBuZw==/315x250%23c/AbReb3.png"
+      ],
+      "created": "2026-12-25T21:52:39.000Z",
+      "updated": "2026-12-25T22:01:02.000Z"
+    },
+    {
+      "id": "nilvaniofarias/10-dias",
+      "source": "itch",
+      "kind": "game",
+      "category": "games",
+      "title": "10 Dias",
+      "owner": "nilvaniofarias",
+      "description": "Tower defense roguelite medieval: escolha rotas e bênçãos e sobreviva dez dias.",
+      "url": "https://nilvaniofarias.itch.io/10-dias",
+      "tags": [
+        "strategy",
+        "newest",
+        "free"
+      ],
+      "genre": "Strategy",
+      "store": [
+        "strategy"
+      ],
+      "price": 0,
+      "platforms": [
+        "windows",
+        "android"
+      ],
+      "icon": "https://img.itch.zone/aW1nLzM0ODYxNDk3LnBuZw==/315x250%23c/LAI8Pz.png",
+      "screenshots": [
+        "https://img.itch.zone/aW1nLzM0ODYxNDk3LnBuZw==/315x250%23c/LAI8Pz.png"
+      ],
+      "created": "2026-12-25T21:48:52.000Z",
+      "updated": "2026-12-25T22:01:00.000Z"
+    },
+    {
+      "id": "jcodfish/skyrunner-overdrive",
+      "source": "itch",
+      "kind": "game",
+      "category": "games",
+      "title": "Skyrunner: Overdrive",
+      "owner": "jcodfish",
+      "description": "Sprint, vault, wall-run, grapple and air-dash across 100 rooftop courses in 10 acts. Chase medals and race your ghost.",
+      "url": "https://jcodfish.itch.io/skyrunner-overdrive",
+      "tags": [
+        "1-00",
+        "newest"
+      ],
+      "genre": "$1.00",
+      "store": [
+        "1-00"
+      ],
+      "price": 1,
+      "platforms": [
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "icon": "https://img.itch.zone/aW1nLzM0ODYyMjE1LnBuZw==/315x250%23c/uY1wuU.png",
+      "screenshots": [
+        "https://img.itch.zone/aW1nLzM0ODYyMjE1LnBuZw==/315x250%23c/uY1wuU.png"
+      ],
+      "created": "2026-12-25T21:56:46.000Z",
+      "updated": "2026-12-25T22:00:48.000Z"
+    },
+    {
+      "id": "marak32/ruleta-de-la-suerte",
+      "source": "itch",
+      "kind": "game",
+      "category": "games",
+      "title": "Ruleta De La Suerte",
+      "owner": "marak32",
+      "description": "Vive la experiencia de la ruleta de la suerte",
+      "url": "https://marak32.itch.io/ruleta-de-la-suerte",
+      "tags": [
+        "other",
+        "newest",
+        "free"
+      ],
+      "genre": "Other",
+      "store": [
+        "other"
       ],
       "price": 0,
       "platforms": [
         "windows"
       ],
-      "icon": "https://img.itch.zone/aW1nLzM0ODU2OTE4LnBuZw==/315x250%23c/OESqID.png",
+      "icon": "https://img.itch.zone/aW1nLzM0ODYxMzE0LnBuZw==/315x250%23c/14Oswu.png",
       "screenshots": [
-        "https://img.itch.zone/aW1nLzM0ODU2OTE4LnBuZw==/315x250%23c/OESqID.png"
+        "https://img.itch.zone/aW1nLzM0ODYxMzE0LnBuZw==/315x250%23c/14Oswu.png"
       ],
-      "created": "2026-12-25T20:51:50.000Z",
-      "updated": "2026-12-25T20:58:17.000Z"
+      "created": "2026-12-25T21:00:18.000Z",
+      "updated": "2026-12-25T22:00:07.000Z"
     },
     {
-      "id": "taylorgod4/ultimadefesa",
+      "id": "k-sachin-07/neon-snake-cybernetic",
       "source": "itch",
       "kind": "game",
       "category": "games",
-      "title": "Ultima Defesa",
-      "owner": "taylorgod4",
-      "description": "Something is happening on an isolated island in southern Brazil",
-      "url": "https://taylorgod4.itch.io/ultimadefesa",
+      "title": "Neon Snake // Cybernetic",
+      "owner": "k-sachin-07",
+      "description": "A glowing cyberpunk take on classic Snake.",
+      "url": "https://k-sachin-07.itch.io/neon-snake-cybernetic",
       "tags": [
         "action",
         "newest",
@@ -1712,71 +2607,94 @@
       "platforms": [
         "web"
       ],
-      "icon": "https://img.itch.zone/aW1nLzM0ODUzOTk5LnBuZw==/315x250%23c/h%2FQ9Oh.png",
+      "icon": "https://img.itch.zone/aW1nLzM0ODYyNDIxLmpwZw==/315x250%23c/aAKACJ.jpg",
       "screenshots": [
-        "https://img.itch.zone/aW1nLzM0ODUzOTk5LnBuZw==/315x250%23c/h%2FQ9Oh.png"
+        "https://img.itch.zone/aW1nLzM0ODYyNDIxLmpwZw==/315x250%23c/aAKACJ.jpg"
       ],
-      "created": "2026-12-25T20:08:45.000Z",
-      "updated": "2026-12-25T20:58:13.000Z"
+      "created": "2026-12-25T21:21:36.000Z",
+      "updated": "2026-12-25T22:00:05.000Z"
     },
     {
-      "id": "marwanhany/the-last-class",
+      "id": "harborlightstudio/emberhollow",
       "source": "itch",
       "kind": "game",
       "category": "games",
-      "title": "الحصة الأخيرة",
-      "owner": "marwanhany",
-      "description": "لعبة رعب بالعربي من منظور الشخص الأول، جوّه مدرسة مقفولة",
-      "url": "https://marwanhany.itch.io/the-last-class",
+      "title": "Emberhollow",
+      "owner": "harborlightstudio",
+      "description": "A turn-based tactical RPG on a hand-drawn isometric grid. 11 classes, level 30, dungeons and legendary relics.",
+      "url": "https://harborlightstudio.itch.io/emberhollow",
       "tags": [
-        "survival",
+        "role-playing",
         "newest",
         "free"
       ],
-      "genre": "Survival",
+      "genre": "Role Playing",
       "store": [
-        "survival"
+        "role-playing"
       ],
       "price": 0,
       "platforms": [
-        "windows",
+        "web"
+      ],
+      "icon": "https://img.itch.zone/aW1nLzM0ODYyMzk5LnBuZw==/315x250%23c/rlETGs.png",
+      "screenshots": [
+        "https://img.itch.zone/aW1nLzM0ODYyMzk5LnBuZw==/315x250%23c/rlETGs.png"
+      ],
+      "created": "2026-12-25T21:57:12.000Z",
+      "updated": "2026-12-25T22:00:03.000Z"
+    },
+    {
+      "id": "lyssio/not-mine",
+      "source": "itch",
+      "kind": "game",
+      "category": "games",
+      "title": "Not Mine",
+      "owner": "lyssio",
+      "description": "A grey suitcase was left in a ferry terminal. Read what is inside and work out whose it is.",
+      "url": "https://lyssio.itch.io/not-mine",
+      "tags": [
+        "puzzle",
+        "newest",
+        "free"
+      ],
+      "genre": "Puzzle",
+      "store": [
+        "puzzle"
+      ],
+      "price": 0,
+      "platforms": [
+        "web"
+      ],
+      "icon": "https://img.itch.zone/aW1nLzM0ODYxNjQ1LnBuZw==/315x250%23c/Y8Q4Na.png",
+      "screenshots": [
+        "https://img.itch.zone/aW1nLzM0ODYxNjQ1LnBuZw==/315x250%23c/Y8Q4Na.png"
+      ],
+      "created": "2026-12-25T21:49:52.000Z",
+      "updated": "2026-12-25T22:00:00.000Z"
+    },
+    {
+      "id": "youssef-itchio/drone-reaper",
+      "source": "itch",
+      "kind": "game",
+      "category": "games",
+      "title": "Drone reaper",
+      "owner": "youssef-itchio",
+      "description": "Game on itch.io by youssef-itchio.",
+      "url": "https://youssef-itchio.itch.io/drone-reaper",
+      "tags": [
+        "newest",
+        "free"
+      ],
+      "price": 0,
+      "platforms": [
         "android"
       ],
-      "icon": "https://img.itch.zone/aW1nLzM0ODU3NTExLnBuZw==/315x250%23c/keCQVK.png",
+      "icon": "https://img.itch.zone/aW1nLzM0ODYyMjU2LnBuZw==/315x250%23c/LsPZW%2F.png",
       "screenshots": [
-        "https://img.itch.zone/aW1nLzM0ODU3NTExLnBuZw==/315x250%23c/keCQVK.png"
+        "https://img.itch.zone/aW1nLzM0ODYyMjU2LnBuZw==/315x250%23c/LsPZW%2F.png"
       ],
-      "created": "2026-12-25T20:53:19.000Z",
-      "updated": "2026-12-25T20:58:06.000Z"
-    },
-    {
-      "id": "cycle01/battlecore",
-      "source": "itch",
-      "kind": "game",
-      "category": "games",
-      "title": "BATTLECORE Demo",
-      "owner": "cycle01",
-      "description": "A fast third-person robot shooter. Six robots, five sectors, giant bosses and waves without end.",
-      "url": "https://cycle01.itch.io/battlecore",
-      "tags": [
-        "shooter",
-        "newest",
-        "free"
-      ],
-      "genre": "Shooter",
-      "store": [
-        "shooter"
-      ],
-      "price": 0,
-      "platforms": [
-        "windows"
-      ],
-      "icon": "https://img.itch.zone/aW1nLzM0ODU2OTcwLmpwZw==/315x250%23c/iZjb5c.jpg",
-      "screenshots": [
-        "https://img.itch.zone/aW1nLzM0ODU2OTcwLmpwZw==/315x250%23c/iZjb5c.jpg"
-      ],
-      "created": "2026-12-25T20:37:13.000Z",
-      "updated": "2026-12-25T20:57:55.000Z"
+      "created": "2026-12-25T21:57:59.000Z",
+      "updated": "2026-12-25T21:59:48.000Z"
     }
   ]
 }
