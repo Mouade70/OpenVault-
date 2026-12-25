@@ -563,13 +563,13 @@ const TOOLS: Tool[] = [
   { id: "url", title: "URL encoder", note: "Component encode and decode", icon: Link2, render: () => <UrlTool /> },
   { id: "json", title: "JSON formatter", note: "Validate, format, minify", icon: Braces, render: () => <JsonTool /> },
   { id: "jwt", title: "JWT inspector", note: "Decode claims, never verify", icon: KeyRound, render: () => <JwtTool /> },
-  { id: "time", title: "Timestamp", note: "Unix ↔ ISO ↔ local", icon: Clock, render: () => <TimeTool /> },
+  { id: "time", title: "Timestamp", note: "Unix, ISO and local time", icon: Clock, render: () => <TimeTool /> },
   { id: "uuid", title: "UUID v4", note: "Cryptographic random ids", icon: Fingerprint, render: () => <UuidTool /> },
   { id: "diff", title: "Text diff", note: "Line-based LCS", icon: GitCompare, render: () => <DiffTool /> },
   { id: "case", title: "Case converter", note: "camel, snake, kebab, title", icon: CaseSensitive, render: () => <CaseTool /> },
   { id: "slug", title: "Slug generator", note: "Accent folding, URL safe", icon: Type, render: () => <SlugTool /> },
   { id: "regex", title: "Regex tester", note: "Pattern, flags, matches", icon: Regex, render: () => <RegexTool /> },
-  { id: "color", title: "Colour converter", note: "HEX → RGB → HSL", icon: Palette, render: () => <ColorTool /> },
+  { id: "color", title: "Colour converter", note: "HEX, RGB and HSL", icon: Palette, render: () => <ColorTool /> },
 ];
 
 export function ToolkitPage() {
