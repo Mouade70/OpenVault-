@@ -25,6 +25,8 @@ export const LOCAL_FILES = [
   "games-deals.json",
   "apps-winget.json",
   "apps-homebrew.json",
+  "games-steam.json",
+  "ps4.json",
 ] as const;
 
 const NON_GITHUB_FILES = new Set<string>([
@@ -33,6 +35,8 @@ const NON_GITHUB_FILES = new Set<string>([
   "games-deals.json",
   "apps-winget.json",
   "apps-homebrew.json",
+  "games-steam.json",
+  "ps4.json",
 ]);
 
 export const GITHUB_FILES = LOCAL_FILES.filter(
