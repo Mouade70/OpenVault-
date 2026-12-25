@@ -114,6 +114,7 @@ const KIND_BY_CATEGORY: Record<CategoryId, Kind> = {
   opensource: "repo",
   huggingface: "model",
   developers: "resource",
+  games: "game",
 };
 
 export function SubmitPage() {
