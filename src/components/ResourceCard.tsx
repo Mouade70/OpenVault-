@@ -1,5 +1,6 @@
 import {
   AppWindow,
+  BadgePercent,
   Bookmark,
   Boxes,
   Brain,
@@ -8,9 +9,11 @@ import {
   FileCode2,
   GitFork,
   Gamepad2,
+  Gift,
   Github,
   GraduationCap,
   Heart,
+  Joystick,
   Layers,
   Package,
   ShieldCheck,
@@ -25,12 +28,92 @@ import { detailPath, href } from "../lib/router";
 import { isBookmarked, toggleBookmark, useVault } from "../lib/store";
 import type { Resource } from "../lib/types";
 
-const SOURCE_META: Record<Resource["source"], { label: string; icon: LucideIcon; className: string }> = {
+/**
+ * Commerce / catalogue fields added by the itch.io, FreeToGame, CheapShark,
+ * winget and Homebrew sources. Declared locally as an extension so the UI
+ * compiles whether or not lib/types.ts has caught up yet; once Resource
+ * carries the same optional fields this stays compatible.
+ */
+export interface PricedResource extends Resource {
+  /** Current price in USD. 0 means free. Undefined: no price published. */
+  price?: number;
+  /** Regular (pre-sale) price in USD, when the source publishes one. */
+  normalPrice?: number;
+  /** Discount percentage (0-100), when the source publishes one. */
+  savings?: number;
+  /** CheapShark deal rating (0-10), when available. */
+  dealRating?: number;
+  /** Store the deal is at (Steam, GOG, ...), when available. */
+  storeName?: string;
+  /** Primary genre, when the source publishes one. */
+  genre?: string;
+}
+
+export function priced(resource: Resource): PricedResource {
+  return resource as PricedResource;
+}
+
+export function formatPrice(value: number): string {
+  if (value <= 0) return "Free";
+  return `$${value.toFixed(2)}`;
+}
+
+const FREE_SOURCES = new Set(["flathub", "fdroid", "freetogame"]);
+
+export function isFreeResource(resource: Resource): boolean {
+  const item = priced(resource);
+  return item.price === 0 || FREE_SOURCES.has(resource.source as string);
+}
+
+export function isOnSale(resource: Resource): boolean {
+  const item = priced(resource);
+  if (typeof item.savings === "number" && item.savings > 0) return true;
+  return (
+    typeof item.price === "number" &&
+    typeof item.normalPrice === "number" &&
+    item.normalPrice > item.price
+  );
+}
+
+/** Whole-percent discount, from `savings` or derived from the two prices. */
+export function savingsPercent(resource: Resource): number | null {
+  const item = priced(resource);
+  if (typeof item.savings === "number" && item.savings > 0) return Math.round(item.savings);
+  if (
+    typeof item.price === "number" &&
+    typeof item.normalPrice === "number" &&
+    item.normalPrice > item.price &&
+    item.normalPrice > 0
+  ) {
+    return Math.round((1 - item.price / item.normalPrice) * 100);
+  }
+  return null;
+}
+
+export const SOURCE_LABELS: Record<string, string> = {
+  github: "GitHub",
+  huggingface: "Hugging Face",
+  curated: "Curated",
+  flathub: "Flathub",
+  fdroid: "F-Droid",
+  itch: "itch.io",
+  freetogame: "FreeToGame",
+  cheapshark: "CheapShark deals",
+  winget: "winget",
+  homebrew: "Homebrew",
+};
+
+const SOURCE_META: Record<string, { label: string; icon: LucideIcon; className: string }> = {
   github: { label: "GitHub", icon: Github, className: "badge-github" },
   huggingface: { label: "Hugging Face", icon: Boxes, className: "badge-huggingface" },
   curated: { label: "Curated", icon: Sparkles, className: "badge-curated" },
   flathub: { label: "Flathub", icon: Gamepad2, className: "badge-curated" },
   fdroid: { label: "F-Droid", icon: Gamepad2, className: "badge-curated" },
+  itch: { label: "itch.io", icon: Joystick, className: "badge-curated" },
+  freetogame: { label: "FreeToGame", icon: Gift, className: "badge-good" },
+  cheapshark: { label: "Deal", icon: BadgePercent, className: "badge-warn" },
+  winget: { label: "winget", icon: Package, className: "badge-curated" },
+  homebrew: { label: "Homebrew", icon: Terminal, className: "badge-curated" },
 };
 
 export const KIND_META: Record<string, { label: string; icon: LucideIcon }> = {
@@ -39,6 +122,8 @@ export const KIND_META: Record<string, { label: string; icon: LucideIcon }> = {
   dataset: { label: "Dataset", icon: Layers },
   space: { label: "Space", icon: AppWindow },
   prompt: { label: "Prompt library", icon: FileCode2 },
+  agent: { label: "Agent", icon: Sparkles },
+  mcp: { label: "MCP server", icon: Package },
   skill: { label: "Skill", icon: Sparkles },
   tool: { label: "Tool", icon: Wrench },
   app: { label: "App", icon: AppWindow },
@@ -48,11 +133,11 @@ export const KIND_META: Record<string, { label: string; icon: LucideIcon }> = {
 };
 
 export function sourceLabel(resource: Resource): string {
-  return SOURCE_META[resource.source]?.label ?? "Resource";
+  return SOURCE_LABELS[resource.source as string] ?? SOURCE_META[resource.source as string]?.label ?? "Resource";
 }
 
 export function SourceBadge({ resource }: { resource: Resource }) {
-  const meta = SOURCE_META[resource.source] ?? SOURCE_META.curated;
+  const meta = SOURCE_META[resource.source as string] ?? SOURCE_META.curated;
   const Icon = meta.icon;
   return (
     <span className={`badge ${meta.className}`}>
@@ -82,6 +167,32 @@ export function SaveButton({ resource, className = "card-save" }: { resource: Re
   );
 }
 
+/** Sale / normal price, savings badge and store, when the source publishes them. */
+export function PriceRow({ resource, showRating = false }: { resource: Resource; showRating?: boolean }) {
+  const item = priced(resource);
+  const savings = savingsPercent(resource);
+  const hasPrice = typeof item.price === "number";
+  if (!hasPrice && !item.storeName && !item.genre) return null;
+  return (
+    <div className="price-row">
+      {hasPrice && <span className="price-now">{formatPrice(item.price as number)}</span>}
+      {typeof item.normalPrice === "number" &&
+        typeof item.price === "number" &&
+        item.normalPrice > item.price && (
+          <span className="price-was">{formatPrice(item.normalPrice)}</span>
+        )}
+      {savings !== null && savings > 0 && <span className="badge badge-good">-{savings}%</span>}
+      {item.storeName && <span className="price-store">at {item.storeName}</span>}
+      {showRating && typeof item.dealRating === "number" && (
+        <span className="price-store" title="CheapShark deal rating">
+          Deal rating {item.dealRating.toFixed(1)}/10
+        </span>
+      )}
+      {item.genre && <span className="tag">{item.genre}</span>}
+    </div>
+  );
+}
+
 export function ResourceCard({ resource }: { resource: Resource }) {
   const kind = KIND_META[resource.kind];
   const showKind = resource.source === "huggingface" && kind;
@@ -100,6 +211,8 @@ export function ResourceCard({ resource }: { resource: Resource }) {
       </h3>
 
       <p className="card-desc">{resource.description}</p>
+
+      <PriceRow resource={resource} />
 
       {resource.tags.length > 0 && (
         <div className="card-tags">
