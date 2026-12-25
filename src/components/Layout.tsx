@@ -1,4 +1,5 @@
 import {
+  ArrowUp,
   ArrowUpRight,
   Bookmark,
   Bot,
@@ -6,6 +7,7 @@ import {
   CloudOff,
   Command,
   Compass,
+  Database,
   Download,
   FileCheck2,
   FileText,
@@ -13,9 +15,11 @@ import {
   GitCompare,
   Github,
   HeartPulse,
+  History,
   Home,
   Languages,
   Layers,
+  LibraryBig,
   Menu,
   Moon,
   PanelLeftClose,
@@ -23,6 +27,7 @@ import {
   Search,
   Store,
   Sun,
+  Trash2,
   TrendingUp,
   Wrench,
   X,
@@ -33,7 +38,10 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { categories } from "../data/categories";
 import { useData } from "../data/DataContext";
 import { useI18n, LANGS, formatDate, type Lang, type TranslationKey } from "../i18n";
-import { href, useRoute } from "../lib/router";
+import { detailPath, href, useRoute } from "../lib/router";
+import { resourceKey, useVault } from "../lib/store";
+import { AppIcon } from "./AppIcon";
+import { sourceLabel } from "./ResourceCard";
 import { toast } from "./Toaster";
 import { CommandPalette } from "./CommandPalette";
 import {
@@ -58,6 +66,7 @@ const PRIMARY: NavItem[] = [
   { to: "/games", key: "nav.games", icon: Gamepad2 },
   { to: "/search", key: "nav.search", icon: Search },
   { to: "/vault", key: "nav.library", icon: Bookmark },
+  { to: "/collections", key: "nav.collections", icon: LibraryBig },
 ];
 
 const SIDEBAR: { title: string; items: NavItem[] }[] = [
@@ -69,6 +78,8 @@ const SIDEBAR: { title: string; items: NavItem[] }[] = [
       { to: "/search", key: "nav.search", icon: Search },
       { to: "/trending", key: "nav.trending", icon: TrendingUp },
       { to: "/ai", key: "nav.ai", icon: Bot },
+      { to: "/collections", key: "nav.collections", icon: LibraryBig },
+      { to: "/sources", key: "nav.sources", icon: Database },
     ],
   },
   {
@@ -101,7 +112,7 @@ const SIDEBAR: { title: string; items: NavItem[] }[] = [
 
 const BOTTOM = [PRIMARY[0], PRIMARY[1], PRIMARY[2], PRIMARY[4]];
 
-const FOOTER: { title: string; links: { to: string; label: string }[] }[] = [
+const FOOTER: { title: string; links: { to: string; label?: string; key?: TranslationKey }[] }[] = [
   {
     title: "Discover",
     links: [
@@ -109,6 +120,8 @@ const FOOTER: { title: string; links: { to: string; label: string }[] }[] = [
       { to: "/trending", label: "Trending" },
       { to: "/ai", label: "AI discovery" },
       { to: "/store", label: "App Store" },
+      { to: "/collections", key: "nav.collections" },
+      { to: "/games", key: "nav.games" },
     ],
   },
   {
@@ -127,6 +140,7 @@ const FOOTER: { title: string; links: { to: string; label: string }[] }[] = [
       { to: "/health", label: "Resource health" },
       { to: "/alternatives", label: "Open alternatives" },
       { to: "/submit", label: "Submit a resource" },
+      { to: "/sources", key: "nav.sources" },
     ],
   },
   {
@@ -176,6 +190,15 @@ export function Layout({ children }: { children: ReactNode }) {
   const [install, setInstall] = useState<InstallPromptEvent | null>(null);
   const [christmas, setChristmas] = useState<ChristmasPrefs>(() => loadChristmasPrefs());
   const [online, setOnline] = useState(() => navigator.onLine);
+  const vault = useVault();
+  const [recentOpen, setRecentOpen] = useState(false);
+  // store.ts has no clearRecent(); clearing hides the current list in this
+  // session and empties it in localStorage, so a reload stays cleared and
+  // the next resource viewed (new front of the list) shows up again.
+  const [clearedRecent, setClearedRecent] = useState<ReadonlySet<string>>(new Set());
+  const recentFrontRef = useRef<string | null>(null);
+  const [scrollProgress, setScrollProgress] = useState(0);
+  const [showBackToTop, setShowBackToTop] = useState(false);
   const [updateReady, setUpdateReady] = useState(false);
   const langRef = useRef<HTMLDetailsElement>(null);
 
@@ -191,6 +214,65 @@ export function Layout({ children }: { children: ReactNode }) {
   useEffect(() => {
     saveChristmasPrefs(christmas);
   }, [christmas]);
+
+  useEffect(() => {
+    let frame = 0;
+    const onScroll = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        setScrollProgress(max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0);
+        setShowBackToTop(window.scrollY > 600);
+      });
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, [route.path]);
+
+  // A newly viewed resource becomes the front of `recent`; un-hide it.
+  useEffect(() => {
+    const front = vault.recent[0] ? resourceKey(vault.recent[0]) : null;
+    if (front && recentFrontRef.current && front !== recentFrontRef.current) {
+      setClearedRecent((cleared) => {
+        if (!cleared.has(front)) return cleared;
+        const next = new Set(cleared);
+        next.delete(front);
+        return next;
+      });
+    }
+    recentFrontRef.current = front;
+  }, [vault.recent]);
+
+  useEffect(() => {
+    if (!recentOpen) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setRecentOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [recentOpen]);
+
+  const visibleRecent = vault.recent.filter((item) => !clearedRecent.has(resourceKey(item)));
+
+  const clearRecent = () => {
+    setClearedRecent(new Set(vault.recent.map(resourceKey)));
+    try {
+      const raw = localStorage.getItem("openvault:v1");
+      if (raw) {
+        const parsed = JSON.parse(raw) as Record<string, unknown>;
+        parsed.recent = [];
+        localStorage.setItem("openvault:v1", JSON.stringify(parsed));
+      }
+    } catch {
+      /* storage disabled: the in-session hide above still applies */
+    }
+  };
 
   useEffect(() => {
     try {
@@ -224,6 +306,7 @@ export function Layout({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     setSheetOpen(false);
+    setRecentOpen(false);
     langRef.current?.removeAttribute("open");
   }, [route.path]);
 
@@ -287,6 +370,16 @@ export function Layout({ children }: { children: ReactNode }) {
 
   return (
     <div className="app-shell" data-rail={rail}>
+      <div
+        className="scroll-progress"
+        role="progressbar"
+        aria-label="Page scroll progress"
+        aria-valuemin={0}
+        aria-valuemax={100}
+        aria-valuenow={Math.round(scrollProgress * 100)}
+      >
+        <span style={{ transform: `scaleX(${scrollProgress})` }} />
+      </div>
       <a className="skip-link" href="#main">
         {t("shell.skip")}
       </a>
@@ -352,6 +445,19 @@ export function Layout({ children }: { children: ReactNode }) {
                 ))}
               </div>
             </details>
+
+            <button
+              type="button"
+              className="icon-btn recent-trigger"
+              onClick={() => setRecentOpen(true)}
+              aria-label={t("nav.recent")}
+              aria-haspopup="dialog"
+              aria-expanded={recentOpen}
+              title={t("nav.recent")}
+            >
+              <History size={16} />
+              {visibleRecent.length > 0 && <span className="recent-dot" aria-hidden="true" />}
+            </button>
 
             <FestiveMenu prefs={christmas} onChange={setChristmas} />
 
@@ -466,8 +572,8 @@ export function Layout({ children }: { children: ReactNode }) {
               <div className="footer-col" key={group.title}>
                 <h3>{group.title}</h3>
                 {group.links.map((link) => (
-                  <a className="footer-link" key={link.to + link.label} href={href(link.to)}>
-                    {link.label}
+                  <a className="footer-link" key={link.to + (link.label ?? link.key)} href={href(link.to)}>
+                    {link.key ? t(link.key) : link.label}
                   </a>
                 ))}
               </div>
@@ -583,6 +689,71 @@ export function Layout({ children }: { children: ReactNode }) {
               ))}
             </div>
           </div>
+        </div>
+      )}
+
+      {showBackToTop && (
+        <button
+          type="button"
+          className="back-to-top"
+          aria-label="Back to top"
+          title="Back to top"
+          onClick={() =>
+            window.scrollTo({
+              top: 0,
+              behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+            })
+          }
+        >
+          <ArrowUp size={17} />
+        </button>
+      )}
+
+      {recentOpen && (
+        <div
+          className="drawer-backdrop"
+          onMouseDown={(event) => event.target === event.currentTarget && setRecentOpen(false)}
+        >
+          <aside className="recent-drawer" role="dialog" aria-modal="true" aria-label={t("nav.recent")}>
+            <div className="row" style={{ justifyContent: "space-between", marginBottom: 6 }}>
+              <h2 className="h3 row" style={{ gap: 8 }}>
+                <History size={16} aria-hidden="true" /> {t("nav.recent")}
+              </h2>
+              <button className="icon-btn" onClick={() => setRecentOpen(false)} aria-label={t("action.close")}>
+                <X size={16} />
+              </button>
+            </div>
+            {visibleRecent.length ? (
+              <>
+                <div className="stack gap-1 recent-list">
+                  {visibleRecent.map((item) => (
+                    <a
+                      key={resourceKey(item)}
+                      className="recent-item"
+                      href={href(detailPath(item.source, item.id))}
+                      onClick={() => setRecentOpen(false)}
+                    >
+                      <AppIcon resource={item} size={34} />
+                      <span className="recent-item-main">
+                        <span className="dl-title">{item.title}</span>
+                        <span className="dl-sub">
+                          {sourceLabel(item)}
+                          {item.owner ? ` · ${item.owner}` : ""}
+                        </span>
+                      </span>
+                    </a>
+                  ))}
+                </div>
+                <button type="button" className="btn btn-sm btn-danger" onClick={clearRecent} style={{ marginTop: 14 }}>
+                  <Trash2 size={13} /> {t("action.clear")}
+                </button>
+              </>
+            ) : (
+              <p className="small muted" style={{ marginTop: 10 }}>
+                Nothing viewed yet. Resources you open will appear here for quick return.
+              </p>
+            )}
+          </aside>
         </div>
       )}
 
