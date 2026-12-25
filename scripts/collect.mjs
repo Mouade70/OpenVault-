@@ -3,14 +3,15 @@
  * OpenVault data collector.
  *
  * Pulls public metadata from the GitHub REST API, the Hugging Face Hub API,
- * itch.io RSS feeds, the FreeToGame catalog, CheapShark deals, winget-pkgs
- * manifests and the Homebrew Cask API; validates + normalizes every record,
+ * itch.io RSS feeds, the FreeToGame catalog, CheapShark deals, the Steam
+ * storefront, winget-pkgs manifests and the Homebrew Cask API; validates +
+ * normalizes every record,
  * and writes the JSON snapshots the static site reads at runtime. The
  * games/apps sources are keyless; no API key ever reaches the browser.
  *
  * Usage:
  *   GITHUB_TOKEN=... node scripts/collect.mjs
- *   node scripts/collect.mjs --only=itch,freetogame,cheapshark,winget,homebrew
+ *   node scripts/collect.mjs --only=itch,freetogame,cheapshark,steam,winget,homebrew
  *
  * A source that fails (or returns far fewer records than the committed
  * snapshot) never overwrites good data: the previous snapshot is kept and
@@ -505,11 +506,44 @@ async function collectFreeToGame() {
     });
   }
   if (items.length === 0) throw new Error("FreeToGame catalog returned no usable games");
+
+  // Detail pass for the top games: long description (story/overview),
+  // screenshots and minimum system requirements. FreeToGame publishes no
+  // rating, so none is added. Best-effort per game; failures keep the
+  // catalog record as-is.
+  let enriched = 0;
+  for (const item of items.slice(0, 40)) {
+    try {
+      const detail = await fetchExternalJson(`https://www.freetogame.com/api/game?id=${encodeURIComponent(item.id)}`);
+      const story = cleanText(detail.description, 1500);
+      if (story && story !== item.description) item.story = story;
+      const shots = (Array.isArray(detail.screenshots) ? detail.screenshots : [])
+        .map((shot) => httpsOrUndefined(shot?.image))
+        .filter(Boolean)
+        .slice(0, 6);
+      if (shots.length) item.screenshots = [...new Set([...(item.screenshots ?? []), ...shots])].slice(0, 7);
+      const rawRequirements = detail.minimum_system_requirements;
+      if (rawRequirements && typeof rawRequirements === "object") {
+        const requirements = {};
+        for (const key of ["os", "processor", "memory", "graphics", "storage"]) {
+          const value = cleanText(rawRequirements[key], 160);
+          if (value) requirements[key] = value;
+        }
+        if (Object.keys(requirements).length) item.requirements = requirements;
+      }
+      if (item.story || item.requirements) enriched++;
+    } catch (error) {
+      console.warn(`    freetogame detail ${item.id} skipped: ${error.message}`);
+    }
+    await sleep(150);
+  }
+  process.stdout.write(`  freetogame: detail-enriched ${enriched}/${Math.min(items.length, 40)} top games (story/requirements)\n`);
+
   return {
     items,
     label: "free-to-play games",
     source: "https://www.freetogame.com/api/games?sort-by=popularity",
-    note: "Top free-to-play games by popularity from the FreeToGame catalog (https://www.freetogame.com). Metadata is FreeToGame's; links go to each game's FreeToGame profile. Price 0 means free to play, not free of in-game purchases.",
+    note: "Top free-to-play games by popularity from the FreeToGame catalog (https://www.freetogame.com). Metadata is FreeToGame's; links go to each game's FreeToGame profile. Price 0 means free to play, not free of in-game purchases. The top games also carry FreeToGame's long description as story, extra screenshots and minimum system requirements; FreeToGame publishes no rating, so none is shown.",
   };
 }
 
@@ -542,6 +576,11 @@ async function collectCheapShark() {
     const normalPrice = Number.parseFloat(deal.normalPrice);
     const savings = Number.parseFloat(deal.savings);
     const dealRating = Number.parseFloat(deal.dealRating);
+    // CheapShark rating fields: steamRatingPercent is 0-100, metacriticScore
+    // is 0 when Metacritic has no score — 0 means "unknown", never a rating.
+    const rating = Number.parseFloat(deal.steamRatingPercent);
+    const ratingText = cleanText(deal.steamRatingText, 60) || undefined;
+    const metacritic = Number.parseFloat(deal.metacriticScore);
     const storeName = storeNames.get(String(deal.storeID));
     const thumb = httpsOrUndefined(deal.thumb);
     const money = (value) => `$${value.toFixed(2)}`;
@@ -562,6 +601,9 @@ async function collectCheapShark() {
       ...(Number.isFinite(normalPrice) ? { normalPrice } : {}),
       ...(Number.isFinite(savings) ? { savings: Math.round(savings * 10) / 10 } : {}),
       ...(Number.isFinite(dealRating) ? { dealRating } : {}),
+      ...(Number.isFinite(rating) && rating > 0 ? { rating } : {}),
+      ...(ratingText ? { ratingText } : {}),
+      ...(Number.isFinite(metacritic) && metacritic > 0 ? { metacritic } : {}),
       ...(storeName ? { storeName } : {}),
       ...(deal.steamAppID ? { homepage: `https://store.steampowered.com/app/${deal.steamAppID}` } : {}),
       ...(thumb ? { icon: thumb, screenshots: [thumb] } : {}),
@@ -574,7 +616,117 @@ async function collectCheapShark() {
     items: items.slice(0, 60),
     label: "game deals",
     source: "https://www.cheapshark.com/api/1.0/deals",
-    note: "Current game deals from CheapShark (https://www.cheapshark.com), sorted by CheapShark's deal rating. Prices, savings and ratings are CheapShark's snapshot at collection time and change fast; links go through CheapShark to the store.",
+    note: "Current game deals from CheapShark (https://www.cheapshark.com), sorted by CheapShark's deal rating. Prices, savings and ratings are CheapShark's snapshot at collection time and change fast; links go through CheapShark to the store. rating/ratingText are the Steam user rating CheapShark reports; metacritic is the Metacritic score when one exists.",
+  };
+}
+
+/* Steam — keyless storefront endpoints. featuredcategories picks the apps
+ * (specials, then top sellers, then new releases); appdetails fills each one.
+ * appdetails is fetched one app at a time (the multi-app form returns a
+ * reduced field set) and paced to stay well under Steam's rate limit.
+ * rating is the Metacritic score when Steam lists one; ratingCount is
+ * Steam's recommendations total. Neither is estimated. */
+
+async function collectSteam() {
+  const featuredUrl = "https://store.steampowered.com/api/featuredcategories?cc=us&l=en";
+  process.stdout.write(`  steam: ${featuredUrl}\n`);
+  const featured = await fetchExternalJson(featuredUrl);
+
+  const candidates = [];
+  const seen = new Set();
+  for (const section of ["specials", "top_sellers", "new_releases"]) {
+    for (const entry of featured?.[section]?.items ?? []) {
+      const appId = Number(entry?.id);
+      if (!Number.isInteger(appId) || appId <= 0 || seen.has(appId)) continue;
+      seen.add(appId);
+      candidates.push(appId);
+    }
+  }
+  if (candidates.length === 0) throw new Error("Steam featuredcategories returned no apps");
+
+  const items = [];
+  let attempts = 0;
+  for (const appId of candidates) {
+    if (items.length >= 24 || attempts >= 40) break;
+    attempts++;
+    try {
+      const payload = await fetchExternalJson(
+        `https://store.steampowered.com/api/appdetails?appids=${appId}&cc=us&l=en`,
+      );
+      const app = payload?.[String(appId)]?.data;
+      // Featured lists also carry hardware (Steam Deck/Machine) and DLC;
+      // only actual games belong in this snapshot. Adult-only titles
+      // (Steam content descriptor 4, common in new releases) are curated
+      // out; mature-rated mainstream games do not carry that descriptor.
+      if (!app || app.type !== "game") continue;
+      if ((app.content_descriptors?.ids ?? []).includes(4)) continue;
+      const title = cleanText(app.name, 120);
+      if (!title) continue;
+
+      const story = cleanText(app.short_description, 600) || undefined;
+      const genres = (Array.isArray(app.genres) ? app.genres : [])
+        .map((genre) => cleanText(genre?.description, 60))
+        .filter(Boolean);
+      const priceOverview = app.price_overview;
+      const price = app.is_free ? 0 : Number.isFinite(priceOverview?.final) ? priceOverview.final / 100 : undefined;
+      const normalPrice =
+        Number.isFinite(priceOverview?.initial) && priceOverview.initial > (priceOverview.final ?? 0)
+          ? priceOverview.initial / 100
+          : undefined;
+      const savings =
+        Number.isFinite(priceOverview?.discount_percent) && priceOverview.discount_percent > 0
+          ? priceOverview.discount_percent
+          : undefined;
+      const metacritic = Number(app.metacritic?.score);
+      const ratingCount = Number(app.recommendations?.total);
+      const header = httpsOrUndefined(app.header_image);
+      const screenshots = (Array.isArray(app.screenshots) ? app.screenshots : [])
+        .map((shot) => httpsOrUndefined(shot?.path_full))
+        .filter(Boolean)
+        .slice(0, 6);
+      const platforms = [];
+      if (app.platforms?.windows) platforms.push("windows");
+      if (app.platforms?.mac) platforms.push("macos");
+      if (app.platforms?.linux) platforms.push("linux");
+      const released =
+        app.release_date && !app.release_date.coming_soon ? isoOrUndefined(app.release_date.date) : undefined;
+      const homepage = httpsOrUndefined(app.website);
+
+      items.push({
+        id: String(appId),
+        source: "steam",
+        kind: "game",
+        category: "games",
+        title,
+        ...(cleanText(app.developers?.[0], 80) ? { owner: cleanText(app.developers[0], 80) } : {}),
+        description: story ? cleanText(story, 300) : `${genres[0] ?? "Game"} on Steam.`,
+        ...(story ? { story } : {}),
+        url: `https://store.steampowered.com/app/${appId}`,
+        ...(homepage ? { homepage } : {}),
+        tags: [...new Set([...genres.map((genre) => slugify(genre)).filter(Boolean), ...(price === 0 ? ["free"] : [])])],
+        ...(genres[0] ? { genre: genres[0], store: genres.map((genre) => slugify(genre)).filter(Boolean) } : {}),
+        ...(price !== undefined ? { price } : {}),
+        ...(normalPrice !== undefined ? { normalPrice } : {}),
+        ...(savings !== undefined ? { savings } : {}),
+        ...(Number.isFinite(metacritic) && metacritic > 0 ? { rating: metacritic, ratingText: `Metacritic ${metacritic}` } : {}),
+        ...(Number.isFinite(ratingCount) && ratingCount > 0 ? { ratingCount } : {}),
+        ...(platforms.length ? { platforms } : {}),
+        ...(header ? { icon: header } : {}),
+        ...(screenshots.length ? { screenshots } : header ? { screenshots: [header] } : {}),
+        ...(released ? { created: released } : {}),
+      });
+    } catch (error) {
+      console.warn(`    steam app ${appId} skipped: ${error.message}`);
+    }
+    await sleep(300);
+  }
+  process.stdout.write(`  steam: ${items.length} games from ${attempts} featured apps checked\n`);
+  if (items.length === 0) throw new Error("Steam appdetails returned no usable games");
+  return {
+    items,
+    label: "Steam featured games",
+    source: "https://store.steampowered.com/api/featuredcategories + https://store.steampowered.com/api/appdetails",
+    note: "Featured Steam games (specials, top sellers and new releases, US store, English; hardware, DLC and adult-only titles curated out) from Steam's public storefront endpoints. Prices are USD at collection time and change fast. story is Steam's short description; rating is the Metacritic score Steam lists (absent when there is none) and ratingCount is Steam's recommendations total. Links go to each game's Steam store page.",
   };
 }
 
@@ -652,6 +804,41 @@ function parseWingetYaml(text) {
   return fields;
 }
 
+/**
+ * Direct installer URL from a winget installer (or singleton) manifest:
+ * the first x64 entry, else neutral, else any https InstallerUrl. Only
+ * https URLs are returned — an http installer link is dropped, never
+ * upgraded by guessing. Returns undefined when the manifest has none.
+ */
+function parseWingetInstallerUrl(text) {
+  const entries = [];
+  let current = null;
+  for (const line of String(text ?? "").split(/\r?\n/)) {
+    const item = line.match(/^\s*-\s+Architecture:\s*(\S+)/);
+    if (item) {
+      current = { architecture: item[1].toLowerCase() };
+      entries.push(current);
+      continue;
+    }
+    const architecture = line.match(/^\s+Architecture:\s*(\S+)/);
+    if (architecture && current) current.architecture = architecture[1].toLowerCase();
+    const url = line.match(/^\s*-?\s*InstallerUrl:\s*(\S+)/);
+    if (url) {
+      if (!current) {
+        current = { architecture: "neutral" };
+        entries.push(current);
+      }
+      current.url = url[1].replace(/^'(.*)'$/, "$1").replace(/^"(.*)"$/, "$1");
+    }
+  }
+  const usable = entries.filter((entry) => entry.url && /^https:\/\//i.test(entry.url));
+  const pick =
+    usable.find((entry) => entry.architecture === "x64") ??
+    usable.find((entry) => entry.architecture === "neutral") ??
+    usable[0];
+  return pick?.url;
+}
+
 async function collectWinget() {
   const items = [];
   let failures = 0;
@@ -671,9 +858,11 @@ async function collectWinget() {
 
       const rawBase = `https://raw.githubusercontent.com/microsoft/winget-pkgs/master/${dir}/${encodeURIComponent(version)}`;
       let yaml = null;
+      let singleton = false;
       for (const file of [`${packageId}.locale.en-US.yaml`, `${packageId}.yaml`]) {
         try {
           yaml = await fetchExternalText(`${rawBase}/${encodeURIComponent(file)}`);
+          singleton = file === `${packageId}.yaml`;
           break;
         } catch {
           // Try the next manifest shape.
@@ -681,6 +870,19 @@ async function collectWinget() {
       }
       if (!yaml) throw new Error(`no locale/singleton manifest for ${version}`);
       const manifest = parseWingetYaml(yaml);
+
+      // Direct installer link from the installer manifest (a singleton
+      // manifest carries its installers inline). Best-effort: a missing or
+      // http-only installer leaves the record without a download field.
+      let download;
+      try {
+        const installerYaml = singleton
+          ? yaml
+          : await fetchExternalText(`${rawBase}/${encodeURIComponent(`${packageId}.installer.yaml`)}`);
+        download = parseWingetInstallerUrl(installerYaml);
+      } catch (error) {
+        console.warn(`    winget ${packageId} installer manifest skipped: ${error.message}`);
+      }
 
       const title = cleanText(manifest.PackageName, 120) || packageId.split(".").slice(1).join(" ");
       const description =
@@ -702,6 +904,9 @@ async function collectWinget() {
         description,
         url: `https://github.com/microsoft/winget-pkgs/tree/master/${dir}/${encodeURIComponent(version)}`,
         ...(homepage ? { homepage } : {}),
+        ...(download ? { download } : {}),
+        install: `winget install ${packageId}`,
+        version,
         tags: tags.length ? tags : ["windows"],
         ...(license && !/^unknown$/i.test(license) ? { license } : {}),
         platforms: ["windows"],
@@ -718,7 +923,7 @@ async function collectWinget() {
     items,
     label: "Windows apps (winget)",
     source: "https://github.com/microsoft/winget-pkgs",
-    note: "Curated popular Windows apps from the winget community repository (microsoft/winget-pkgs), latest manifest version at collection time. Names, publishers, descriptions and licences come from each package's own manifest; links go to the manifest folder. Install with: winget install <package id>.",
+    note: "Curated popular Windows apps from the winget community repository (microsoft/winget-pkgs), latest manifest version at collection time. Names, publishers, descriptions and licences come from each package's own manifest; links go to the manifest folder. download is the direct https installer URL from the package's installer manifest (x64 preferred) when one is published; install is the winget command for the package.",
   };
 }
 
@@ -756,6 +961,12 @@ async function collectHomebrew() {
     }
     const title = cleanText(Array.isArray(cask.name) ? cask.name[0] : cask.name, 120) || token;
     const homepage = httpsOrUndefined(cask.homepage);
+    // cask.url is the direct installer download. A few casks still carry an
+    // uninterpolated #{...} placeholder or an http URL; those are dropped
+    // rather than published as broken/insecure links.
+    const download =
+      typeof cask.url === "string" && !cask.url.includes("#{") ? httpsOrUndefined(cask.url) : undefined;
+    const version = cleanText(cask.version, 60) || undefined;
     items.push({
       id: token,
       source: "homebrew",
@@ -765,6 +976,9 @@ async function collectHomebrew() {
       description: cleanText(cask.desc) || `${title} for macOS, installable with Homebrew (brew install --cask ${token}).`,
       url: `https://formulae.brew.sh/cask/${encodeURIComponent(token)}`,
       ...(homepage ? { homepage } : {}),
+      ...(download ? { download } : {}),
+      install: `brew install --cask ${token}`,
+      ...(version ? { version } : {}),
       tags: ["homebrew", "macos"],
       platforms: ["macos"],
     });
@@ -774,7 +988,7 @@ async function collectHomebrew() {
     items,
     label: "macOS apps (Homebrew Cask)",
     source: "https://formulae.brew.sh/api/cask.json",
-    note: "Curated popular macOS apps from Homebrew Cask (https://formulae.brew.sh), filtered from the bulk cask API at collection time. Names and descriptions are Homebrew's; links go to each cask's formulae.brew.sh page. Install with: brew install --cask <token>.",
+    note: "Curated popular macOS apps from Homebrew Cask (https://formulae.brew.sh), filtered from the bulk cask API at collection time. Names, descriptions and versions are Homebrew's; links go to each cask's formulae.brew.sh page. download is the cask's direct https installer URL when Homebrew publishes one; install is the brew command for the cask.",
   };
 }
 
@@ -901,6 +1115,7 @@ const EXTERNAL_SOURCES = [
       note: `No deals in this snapshot: CheapShark could not be collected from the collector's network (${reason}). CheapShark bot-blocks some networks with a browser check; the next successful collection run will fill this file. No deals are invented in the meantime.`,
     }),
   },
+  { key: "steam", file: "games-steam.json", collect: collectSteam },
   { key: "winget", file: "apps-winget.json", collect: collectWinget },
   { key: "homebrew", file: "apps-homebrew.json", collect: collectHomebrew },
 ];
