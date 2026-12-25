@@ -314,7 +314,7 @@ export function SubmitPage() {
           <div className="aside-card">
             <h3 className="aside-title">Preview</h3>
             <p className="small muted" style={{ marginBottom: 10 }}>
-              Appended to <code className="small">{targetFile}</code> → <code className="small">items[]</code>.
+              Appended to <code className="small">{targetFile}</code> into <code className="small">items[]</code>.
             </p>
             <pre
               className="mono"
