@@ -101,6 +101,8 @@ export const SOURCE_LABELS: Record<string, string> = {
   cheapshark: "CheapShark deals",
   winget: "winget",
   homebrew: "Homebrew",
+  steam: "Steam",
+  ps4: "PS4 Homebrew",
 };
 
 const SOURCE_META: Record<string, { label: string; icon: LucideIcon; className: string }> = {
@@ -114,6 +116,8 @@ const SOURCE_META: Record<string, { label: string; icon: LucideIcon; className: 
   cheapshark: { label: "Deal", icon: BadgePercent, className: "badge-warn" },
   winget: { label: "winget", icon: Package, className: "badge-curated" },
   homebrew: { label: "Homebrew", icon: Terminal, className: "badge-curated" },
+  steam: { label: "Steam", icon: Gamepad2, className: "badge-curated" },
+  ps4: { label: "PS4", icon: Joystick, className: "badge-curated" },
 };
 
 export const KIND_META: Record<string, { label: string; icon: LucideIcon }> = {
@@ -172,7 +176,7 @@ export function PriceRow({ resource, showRating = false }: { resource: Resource;
   const item = priced(resource);
   const savings = savingsPercent(resource);
   const hasPrice = typeof item.price === "number";
-  if (!hasPrice && !item.storeName && !item.genre) return null;
+  if (!hasPrice && !item.storeName && !item.genre && !(showRating && (resource.ratingText || typeof resource.rating === "number" || typeof resource.metacritic === "number"))) return null;
   return (
     <div className="price-row">
       {hasPrice && <span className="price-now">{formatPrice(item.price as number)}</span>}
@@ -183,12 +187,41 @@ export function PriceRow({ resource, showRating = false }: { resource: Resource;
         )}
       {savings !== null && savings > 0 && <span className="badge badge-good">-{savings}%</span>}
       {item.storeName && <span className="price-store">at {item.storeName}</span>}
+      {showRating && (typeof resource.rating === "number" || resource.ratingText) && (
+        <span className="price-store" title="Rating as reported by the source">
+          <Star size={12} /> {resource.ratingText ?? resource.rating}
+          {typeof resource.ratingCount === "number" && resource.ratingCount > 0
+            ? ` (${compact(resource.ratingCount)})`
+            : ""}
+        </span>
+      )}
+      {showRating && typeof resource.metacritic === "number" && (
+        <span className="price-store" title="Metascore as reported by the source">
+          Metacritic {resource.metacritic}
+        </span>
+      )}
       {showRating && typeof item.dealRating === "number" && (
         <span className="price-store" title="CheapShark deal rating">
           Deal rating {item.dealRating.toFixed(1)}/10
         </span>
       )}
       {item.genre && <span className="tag">{item.genre}</span>}
+    </div>
+  );
+}
+
+/** Direct download + install command, when the source publishes them. */
+export function DownloadRow({ resource }: { resource: Resource }) {
+  if (!resource.download && !resource.install) return null;
+  return (
+    <div className="price-row">
+      {resource.download && (
+        <a className="btn btn-sm" href={resource.download} target="_blank" rel="noreferrer">
+          <Download size={13} /> Direct download
+        </a>
+      )}
+      {resource.install && <code className="tag" title="Install command">{resource.install}</code>}
+      {resource.version && <span className="price-store">v{resource.version}</span>}
     </div>
   );
 }
@@ -212,7 +245,8 @@ export function ResourceCard({ resource }: { resource: Resource }) {
 
       <p className="card-desc">{resource.description}</p>
 
-      <PriceRow resource={resource} />
+      <PriceRow resource={resource} showRating />
+      <DownloadRow resource={resource} />
 
       {resource.tags.length > 0 && (
         <div className="card-tags">
