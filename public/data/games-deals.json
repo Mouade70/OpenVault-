@@ -1,7 +1,1 @@
-{
-  "__label": "game deals",
-  "generatedAt": "2026-12-25T21:30:10.251Z",
-  "source": "https://www.cheapshark.com/api/1.0/deals",
-  "note": "No deals in this snapshot: CheapShark could not be collected from the collector's network (retried 2026-12-25: https://www.cheapshark.com/api/1.0/deals -> HTTP 403, Cloudflare browser check). CheapShark bot-blocks some networks; the next successful collection run will fill this file, including rating/ratingText/metacritic. No deals are invented in the meantime.",
-  "items": []
-}
+{"__label":"game deals","generatedAt":"2026-12-25T21:30:10.251Z","source":"https://www.cheapshark.com/api/1.0/deals","note":"No deals in this snapshot: CheapShark could not be collected from the collector's network (retried 2026-12-25: https://www.cheapshark.com/api/1.0/deals -> HTTP 403, Cloudflare browser check). CheapShark bot-blocks some networks; the next successful collection run will fill this file, including rating/ratingText/metacritic. No deals are invented in the meantime.","items":[]}
