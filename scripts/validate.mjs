@@ -66,6 +66,7 @@ const CONSOLE_CATEGORIES = new Set(["exploits-hosts", "payloads", "homebrew-apps
 const problems = [];
 let total = 0;
 let files = 0;
+let statsTotal = null;
 
 function checkResource(item, where, seen) {
   for (const key of REQUIRED) {
@@ -146,6 +147,21 @@ for (const file of entries) {
   }
   files++;
 
+  if (file === "stats.json") {
+    // Shields.io endpoint badge written by collect.mjs; checked against the
+    // counted total after the loop so the README badge can never drift.
+    if (data.schemaVersion !== 1 || data.label !== "records" || typeof data.message !== "string") {
+      problems.push("stats.json: not a shields.io endpoint payload");
+    }
+    if (!Number.isInteger(data.totalRecords) || data.totalRecords < 0) {
+      problems.push("stats.json: totalRecords must be a non-negative integer");
+    } else {
+      statsTotal = data.totalRecords;
+    }
+    console.log(`${file.padEnd(28)} badge`);
+    continue;
+  }
+
   if (Array.isArray(data.groups)) {
     data.groups.forEach((group, index) => {
       const where = `${file}.groups[${index}]`;
@@ -207,6 +223,9 @@ for (const file of entries) {
 }
 
 if (total === 0) problems.push("no records collected at all");
+if (statsTotal !== null && statsTotal !== total) {
+  problems.push(`stats.json: badge says ${statsTotal} records but snapshots hold ${total} (rerun collect)`);
+}
 
 if (problems.length) {
   console.error(`\n✗ ${problems.length} problem(s):`);
