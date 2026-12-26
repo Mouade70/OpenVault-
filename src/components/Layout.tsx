@@ -45,6 +45,7 @@ import { AppIcon } from "./AppIcon";
 import { sourceLabel } from "./ResourceCard";
 import { toast } from "./Toaster";
 import { CommandPalette } from "./CommandPalette";
+import { GlassSurface } from "./Glass";
 import {
   ChristmasDecor,
   FestiveMenu,
@@ -403,7 +404,7 @@ export function Layout({ children }: { children: ReactNode }) {
       </a>
 
       <header className="site-header">
-        <div className="header-inner">
+        <GlassSurface variant="clear" className="header-inner glass-chrome" contentClassName="header-inner-content">
           <a className="brand" href={href("/")} aria-label="OpenVault home">
             <span className="brand-mark">
               <BrandMark />
@@ -516,10 +517,10 @@ export function Layout({ children }: { children: ReactNode }) {
               <Menu size={18} />
             </button>
           </div>
-        </div>
+        </GlassSurface>
       </header>
 
-      <aside className="sidebar" aria-label="Sections">
+      <GlassSurface as="aside" className="sidebar glass-chrome" contentClassName="sidebar-content" aria-label="Sections">
         {SIDEBAR.map((group) => (
           <div key={group.title}>
             <div className="sidebar-section">{group.title}</div>
@@ -543,7 +544,7 @@ export function Layout({ children }: { children: ReactNode }) {
                 : t("shell.noSnapshot")}
           </p>
         </div>
-      </aside>
+      </GlassSurface>
 
       <main id="main" className="app-main">
         <ChristmasDecor
@@ -610,7 +611,7 @@ export function Layout({ children }: { children: ReactNode }) {
         </div>
       </footer>
 
-      <nav className="bottom-tabs" aria-label="Mobile navigation">
+      <GlassSurface as="nav" variant="clear" className="bottom-tabs glass-chrome" contentClassName="bottom-tabs-content" aria-label="Mobile navigation">
         {BOTTOM.map((item) => {
           const Icon = item.icon;
           return (
@@ -629,14 +630,14 @@ export function Layout({ children }: { children: ReactNode }) {
           <Menu size={18} />
           {t("nav.more")}
         </button>
-      </nav>
+      </GlassSurface>
 
       {sheetOpen && (
         <div
           className="sheet-backdrop"
           onMouseDown={(event) => event.target === event.currentTarget && setSheetOpen(false)}
         >
-          <div className="sheet" role="dialog" aria-modal="true" aria-label={t("action.menu")}>
+          <GlassSurface className="sheet glass-chrome" contentClassName="sheet-content" role="dialog" aria-modal="true" aria-label={t("action.menu")}>
             <span className="sheet-grabber" aria-hidden="true" />
             <div className="row" style={{ justifyContent: "space-between", marginBottom: 12 }}>
               <span className="strong">OpenVault</span>
@@ -707,7 +708,7 @@ export function Layout({ children }: { children: ReactNode }) {
                 </a>
               ))}
             </div>
-          </div>
+          </GlassSurface>
         </div>
       )}
 
