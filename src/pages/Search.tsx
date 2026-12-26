@@ -1,4 +1,5 @@
 import { ArrowRight, Layers, Search as SearchIcon, Sparkles, X } from "lucide-react";
+import { FilterBar } from "../components/FilterBar";
 import { useEffect, useMemo, useState } from "react";
 import { categories } from "../data/categories";
 import { useData } from "../data/DataContext";
@@ -168,12 +169,13 @@ export function SearchPage({ route }: { route: Route }) {
         </div>
       </form>
 
-      <div className="toolbar">
+      <FilterBar>
         <div className="row">
           {SOURCE_OPTIONS.map((option) => (
             <button
               key={option.value}
-              className="chip"
+              className="chip notranslate"
+              translate="no"
               aria-pressed={source === option.value}
               onClick={() => setSource(option.value)}
             >
@@ -190,7 +192,7 @@ export function SearchPage({ route }: { route: Route }) {
             </option>
           ))}
         </select>
-        <select className="select" value={platform} onChange={(event) => setPlatform(event.target.value)} aria-label="Platform">
+        <select className="select notranslate" translate="no" value={platform} onChange={(event) => setPlatform(event.target.value)} aria-label="Platform">
           {PLATFORM_OPTIONS.map((option) => (
             <option key={option.value} value={option.value}>
               {option.label}
@@ -217,7 +219,7 @@ export function SearchPage({ route }: { route: Route }) {
         >
           <Sparkles size={13} /> Live results
         </button>
-      </div>
+      </FilterBar>
 
       {tag && (
         <div className="active-filters">
