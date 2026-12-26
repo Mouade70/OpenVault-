@@ -76,18 +76,35 @@ interface RawReadme {
   content?: string;
   encoding?: string;
   html_url?: string;
+  path?: string;
   size?: number;
 }
 
-/** README as plain text. Decoded from base64; never rendered as HTML. */
-export async function getReadme(repo: string, signal?: AbortSignal): Promise<{ text: string; url: string } | null> {
+export interface Readme {
+  text: string;
+  url: string;
+  /** Directory containing the README in the repo ("" for root). */
+  basePath: string;
+  truncated: boolean;
+}
+
+const README_LIMIT = 120_000;
+
+/** README markdown source. Decoded from base64; rendered (sanitized) by the Markdown component. */
+export async function getReadme(repo: string, signal?: AbortSignal): Promise<Readme | null> {
   try {
     const raw = await getJSON<RawReadme>(`${API}/repos/${repo}/readme`, { signal, ttl: 60 * 60 * 1000 });
     if (!raw.content) return null;
     const binary = atob(raw.content.replace(/\s/g, ""));
     const bytes = Uint8Array.from(binary, (char) => char.charCodeAt(0));
     const text = new TextDecoder("utf-8").decode(bytes);
-    return { text: text.slice(0, 24_000), url: raw.html_url ?? `https://github.com/${repo}` };
+    const path = raw.path ?? "README.md";
+    return {
+      text: text.slice(0, README_LIMIT),
+      url: raw.html_url ?? `https://github.com/${repo}`,
+      basePath: path.includes("/") ? path.slice(0, path.lastIndexOf("/")) : "",
+      truncated: text.length > README_LIMIT,
+    };
   } catch {
     return null;
   }
