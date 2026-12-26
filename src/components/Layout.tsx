@@ -405,7 +405,7 @@ export function Layout({ children }: { children: ReactNode }) {
 
       <header className="site-header">
         <GlassSurface variant="clear" className="header-inner glass-chrome" contentClassName="header-inner-content">
-          <a className="brand" href={href("/")} aria-label="OpenVault home">
+          <a className="brand notranslate" translate="no" href={href("/")} aria-label="OpenVault home">
             <span className="brand-mark">
               <BrandMark />
             </span>
@@ -568,7 +568,7 @@ export function Layout({ children }: { children: ReactNode }) {
         <div className="container">
           <div className="footer-grid">
             <div>
-              <a className="brand" href={href("/")}>
+              <a className="brand notranslate" translate="no" href={href("/")}>
                 <span className="brand-mark">
                   <BrandMark />
                 </span>
