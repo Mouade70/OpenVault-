@@ -25,6 +25,7 @@ import { detailPath, navigate } from "../lib/router";
 import { searchLocal } from "../lib/search";
 import { addHistory, clearHistory, useVault } from "../lib/store";
 import { sourceLabel, KIND_META } from "./ResourceCard";
+import { GlassSurface } from "./Glass";
 
 interface Command {
   label: string;
@@ -145,7 +146,7 @@ export function CommandPalette({ open, onClose }: { open: boolean; onClose: () =
 
   return (
     <div className="overlay" onMouseDown={(event) => event.target === event.currentTarget && onClose()}>
-      <div className="palette" role="dialog" aria-modal="true" aria-label="Search OpenVault" onKeyDown={onKeyDown}>
+      <GlassSurface className="palette glass-chrome" contentClassName="palette-content" role="dialog" aria-modal="true" aria-label="Search OpenVault" onKeyDown={onKeyDown}>
         <div className="palette-input">
           <Search size={17} />
           <input
@@ -295,7 +296,7 @@ export function CommandPalette({ open, onClose }: { open: boolean; onClose: () =
           <span>Arrow keys navigate</span>
           <span>Esc close</span>
         </div>
-      </div>
+      </GlassSurface>
     </div>
   );
 }
