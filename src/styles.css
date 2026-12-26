@@ -3664,3 +3664,112 @@ input[type="range"]::-webkit-slider-thumb{appearance:none;width:30px;height:30px
 @media(max-width:760px){.hero-search{padding:5px 5px 5px 16px}.hero-search .btn{padding:0 16px;height:44px}
 .bottom-tabs{bottom:calc(10px + env(safe-area-inset-bottom))!important;padding-block:6px!important}
 .bottom-tab{gap:2px;font-size:10.5px}}
+
+/* ==========================================================================
+   Overlap fixes + typography (2026-12-26)
+   Root cause of clustered tab bar / clipped hero search / clustered header:
+   the Liquid Glass library content wrapper shrink-wraps its children, so
+   flex layouts inside it never spanned the surface. Force full width.
+   Z scale: content 0 < toolbar 30 < garland 35 < sidebar 50 < header/tabbar
+   70 < sheet 90 < overlay/palette 120 < drawer 160 < toaster/progress 200.
+   ========================================================================== */
+:root{
+  --font-sans:"Inter Variable","IBM Plex Sans Arabic","SF Pro Text",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --font-display:"Inter Variable","IBM Plex Sans Arabic","SF Pro Display",ui-sans-serif,system-ui,-apple-system,sans-serif;
+  --tabbar-h:66px;
+  --header-offset:calc(12px + var(--header-h) + 14px);
+}
+body{font-family:var(--font-sans);font-optical-sizing:auto;
+  font-feature-settings:"cv11","ss01","liga","calt";}
+.display,.h1,.h2,.detail-title,.section-head h2,.shelf-title{font-family:var(--font-display)}
+[lang="ar"] body,[dir="rtl"] body{line-height:1.75}
+.price-pill,.get-btn,.badge,.stat-value,.detail-stat,.card-meta,.store-rating,
+.ps4-price-badge,.card-cover-sale{font-variant-numeric:tabular-nums}
+
+/* Library content wrappers must span their surface */
+.header-inner-content,.bottom-tabs-content,.hero-search-content,
+.sidebar-content,.sheet-content,.palette-content{width:100%;min-width:0;box-sizing:border-box}
+.header-inner-content{justify-content:flex-start}
+.header-inner-content .spacer{flex:1 1 auto;min-width:8px}
+.hero-search-content{padding:0}
+.hero-search.glass-chrome{padding:6px 6px 6px 20px}
+[dir="rtl"] .hero-search.glass-chrome{padding:6px 20px 6px 6px}
+.hero-search input{min-width:0;flex:1 1 auto}
+.hero-search .btn{flex:none;white-space:nowrap}
+
+/* Bottom tab bar: even tabs, single inset, safe-area */
+.bottom-tabs{margin-inline:0!important;inset-inline:12px;
+  bottom:calc(10px + env(safe-area-inset-bottom,0px))!important;
+  padding:6px!important;z-index:70}
+.bottom-tabs-content{display:flex;gap:2px;padding:0}
+.bottom-tab{flex:1 1 0;min-width:0;min-height:54px;padding:6px 2px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bottom-tab[aria-current="page"]{transform:none}
+
+/* Content never hides under header or tab bar */
+.page{padding-top:var(--header-offset)}
+@media (max-width:1040px){
+  .page{padding-bottom:calc(var(--tabbar-h) + 34px + env(safe-area-inset-bottom,0px))}
+  .site-footer{padding-bottom:calc(var(--tabbar-h) + 40px + env(safe-area-inset-bottom,0px))}
+}
+html{scroll-padding-top:calc(var(--header-offset) + 8px);
+  scroll-padding-bottom:calc(var(--tabbar-h) + 24px)}
+
+/* Sticky toolbar clears the floating header */
+.toolbar{top:calc(var(--header-offset) + 2px);z-index:30}
+
+/* Back-to-top + toaster clear the tab bar */
+@media (max-width:1040px){
+  .back-to-top{bottom:calc(var(--tabbar-h) + 24px + env(safe-area-inset-bottom,0px));
+    inset-inline-end:16px;z-index:65}
+  .toaster{bottom:calc(var(--tabbar-h) + 24px + env(safe-area-inset-bottom,0px))}
+}
+
+/* Sheets / palette sit above tab bar, with safe bottom padding */
+.sheet-backdrop{z-index:90;padding:10px 10px calc(10px + env(safe-area-inset-bottom,0px))}
+.sheet{max-height:min(86dvh,760px)}
+.sheet-content{max-height:inherit;padding-bottom:calc(16px + env(safe-area-inset-bottom,0px))}
+.overlay{z-index:120}
+@media (max-width:600px){
+  .overlay{padding:0}
+  .palette{max-height:88dvh}
+  .palette-content{padding-bottom:env(safe-area-inset-bottom,0px)}
+}
+
+/* Christmas garland scrolls away with the page instead of overlaying
+   scrolling content/toolbar; reserved space keeps it off the hero. */
+.xmas-garland-wrap{position:absolute;top:calc(var(--header-offset) - 6px);height:54px;z-index:35}
+.xmas-corner{position:absolute;top:calc(var(--header-offset) - 6px);z-index:36}
+.app-main:has(.xmas-garland-wrap){padding-top:52px}
+.xmas-banner{margin-top:calc(var(--header-offset) + 6px)}
+@media (max-width:720px){
+  .xmas-banner{margin-top:calc(var(--header-offset) + 2px)}
+  .xmas-corner{width:56px;height:44px}
+}
+
+/* Sidebar clears header + garland zone */
+.sidebar{top:calc(var(--header-offset) + 4px);z-index:50}
+
+/* Header controls never overlap/clip on narrow screens */
+.header-inner{overflow:hidden}
+.header-inner-content{gap:6px}
+.header-inner .icon-btn{flex:none}
+@media (max-width:600px){
+  :root{--header-offset:calc(10px + 54px + 12px)}
+  .site-header{padding-inline:10px}
+  .brand{font-size:15px}
+  .hero-search.glass-chrome{padding:5px 5px 5px 16px}
+  [dir="rtl"] .hero-search.glass-chrome{padding:5px 16px 5px 5px}
+  .page{padding-top:var(--header-offset)}
+}
+
+/* App rows: actions beside text, never stacked over the card edge */
+.app-row-actions{flex-direction:row;align-items:center;gap:6px}
+.app-row{min-width:0}
+.app-row-text{min-width:0;overflow-wrap:anywhere}
+
+/* Chips/segmented wrap without colliding */
+.toolbar .row,.chip-row{flex-wrap:wrap;row-gap:8px}
+.seg{max-width:100%;overflow-x:auto;scrollbar-width:none}
+.seg::-webkit-scrollbar{display:none}
+.seg button{flex:none;white-space:nowrap}
