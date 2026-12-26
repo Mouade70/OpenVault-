@@ -1,4 +1,5 @@
 import { Gamepad2, Search } from "lucide-react";
+import { FilterBar } from "../components/FilterBar";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { isFreeResource, isOnSale, priced, savingsPercent } from "../components/ResourceCard";
 import { CoverCard, FeaturedHero, Shelf, ShowMore, StoreSkeleton } from "../components/StoreUI";
@@ -177,7 +178,7 @@ export function GamesPage() {
         </p>
       </div>
 
-      <div className="toolbar">
+      <FilterBar>
         <div className="field">
           <Search size={15} aria-hidden="true" />
           <input
@@ -234,7 +235,7 @@ export function GamesPage() {
             <option value="title">Title A–Z</option>
           </select>
         </div>
-      </div>
+      </FilterBar>
 
       {showShelves && shelves.hero && (
         <>
