@@ -92,7 +92,7 @@ export function SourceBadge({ resource }: { resource: Resource }) {
   const meta = SOURCE_META[resource.source as string] ?? SOURCE_META.curated;
   const Icon = meta.icon;
   return (
-    <span className={`badge ${meta.className}`}>
+    <span className={`badge notranslate ${meta.className}`} translate="no">
       <Icon /> {meta.label}
     </span>
   );
