@@ -1,4 +1,5 @@
-import { writeFileSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { existsSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { defineConfig, type Plugin } from "vite";
 import react from "@vitejs/plugin-react";
@@ -51,12 +52,40 @@ function notFoundRedirect(base: string, outDir: string): Plugin {
   };
 }
 
+/**
+ * Stamp the service worker with a build id derived from the built shell and
+ * asset filenames. public/sw.js ships a `__BUILD_ID__` placeholder; replacing
+ * it here means every deploy that changes the app also changes sw.js bytes,
+ * so browsers detect the new worker, purge old caches on activate, and never
+ * keep serving a previous build from cache-first assets.
+ */
+function serviceWorkerVersion(outDir: string): Plugin {
+  return {
+    name: "openvault-sw-version",
+    apply: "build",
+    closeBundle() {
+      const swPath = resolve(outDir, "sw.js");
+      if (!existsSync(swPath)) return;
+      const hash = createHash("sha256");
+      const indexPath = resolve(outDir, "index.html");
+      if (existsSync(indexPath)) hash.update(readFileSync(indexPath));
+      const assetsDir = resolve(outDir, "assets");
+      if (existsSync(assetsDir)) {
+        for (const name of readdirSync(assetsDir).sort()) hash.update(name);
+      }
+      const buildId = hash.digest("hex").slice(0, 12);
+      const source = readFileSync(swPath, "utf8");
+      writeFileSync(swPath, source.replaceAll("__BUILD_ID__", buildId), "utf8");
+    },
+  };
+}
+
 export default defineConfig(({ command }) => {
   const base = process.env.BASE_PATH || "/";
   const outDir = "dist";
   return {
     base,
-    plugins: [react(), ...(command === "build" ? [notFoundRedirect(base, outDir)] : [])],
+    plugins: [react(), ...(command === "build" ? [notFoundRedirect(base, outDir), serviceWorkerVersion(outDir)] : [])],
     build: {
       target: "es2020",
       cssCodeSplit: false,
