@@ -1,4 +1,5 @@
 import { Search, ShieldCheck } from "lucide-react";
+import { FilterBar } from "../components/FilterBar";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { AppRow, chunk, CoverCard, FeaturedHero, Shelf, ShowMore, StoreSkeleton } from "../components/StoreUI";
 import { EmptyState, ErrorState } from "../components/States";
@@ -314,7 +315,7 @@ export function PlayStationPage({ consoleId }: { consoleId: ConsoleId }) {
         ))}
       </div>
 
-      <div className="toolbar">
+      <FilterBar>
         <div className="field">
           <Search size={15} aria-hidden="true" />
           <input
@@ -353,7 +354,7 @@ export function PlayStationPage({ consoleId }: { consoleId: ConsoleId }) {
             </select>
           )}
         </div>
-      </div>
+      </FilterBar>
 
       {tab === "homebrew" && (
         <div className="toolbar-row" style={{ marginBottom: 14 }} role="group" aria-label="Homebrew category">
