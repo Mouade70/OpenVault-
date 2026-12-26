@@ -3496,3 +3496,171 @@ body {
 
 /* Library root sets inline position:relative — restore fixed chrome */
 .sidebar.glass-chrome, .bottom-tabs.glass-chrome { position: fixed !important; }
+
+/* ==========================================================================
+   iOS 26 Liquid Glass — full material pass (2026-12-26)
+   Wallpaper-like colour field beneath; glass functional layer above;
+   translucent content surfaces with specular edges + concentric corners.
+   Library glass (@creativoma) on header/sidebar/tab bar/palette/sheet/
+   hero search; CSS glass elsewhere, backdrop areas bounded for Android.
+   ========================================================================== */
+:root{
+  --wall-a:#7dd3fc;--wall-b:#38bdf8;--wall-c:#34d399;--wall-d:#fbbf24;--wall-e:#fb7185;
+  --glass-card:rgba(255,255,255,.58);--glass-card-strong:rgba(255,255,255,.74);
+  --glass-edge:rgba(255,255,255,.85);--glass-edge-2:rgba(255,255,255,.35);
+  --specular:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -1px 0 rgba(255,255,255,.25),inset 1px 0 0 rgba(255,255,255,.35),inset -1px 0 0 rgba(255,255,255,.2);
+  --glass-shadow:0 20px 45px -22px rgba(15,40,80,.35),0 2px 10px rgba(15,40,80,.08);
+  --lens:rgba(255,255,255,.55);
+}
+[data-theme="dark"]{
+  --glass-card:rgba(28,30,38,.58);--glass-card-strong:rgba(30,32,40,.78);
+  --glass-edge:rgba(255,255,255,.22);--glass-edge-2:rgba(255,255,255,.08);
+  --specular:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -1px 0 rgba(255,255,255,.05),inset 1px 0 0 rgba(255,255,255,.1);
+  --glass-shadow:0 24px 50px -22px rgba(0,0,0,.85),0 2px 10px rgba(0,0,0,.5);
+  --lens:rgba(255,255,255,.16);
+}
+/* Wallpaper colour field */
+body{background:linear-gradient(160deg,#dbeafe 0%,#ecfeff 38%,#fef9c3 72%,#ffe4e6 100%) fixed}
+[data-theme="dark"] body{background:linear-gradient(160deg,#0b1226 0%,#06202b 40%,#1a1408 75%,#220a12 100%) fixed}
+body::before{content:"";position:fixed;inset:-20vmax;z-index:-1;pointer-events:none;
+  background:
+   radial-gradient(42vmax 42vmax at 12% 8%,rgba(56,189,248,.55),transparent 62%),
+   radial-gradient(38vmax 38vmax at 88% 12%,rgba(251,191,36,.45),transparent 62%),
+   radial-gradient(44vmax 44vmax at 78% 88%,rgba(52,211,153,.48),transparent 62%),
+   radial-gradient(36vmax 36vmax at 8% 92%,rgba(251,113,133,.4),transparent 62%),
+   radial-gradient(30vmax 30vmax at 52% 48%,rgba(45,212,191,.3),transparent 65%);
+  filter:saturate(1.25)}
+[data-theme="dark"] body::before{opacity:.75}
+/* Large titles iOS style */
+.h1,.detail-title{font-size:clamp(2rem,5.4vw,2.9rem);font-weight:750;letter-spacing:-.035em;line-height:1.05}
+.display{font-weight:800;letter-spacing:-.045em}
+.section-head h2,.shelf-title{font-size:1.45rem;font-weight:750;letter-spacing:-.028em}
+.eyebrow{color:var(--link);font-weight:700}
+/* Glass content surfaces everywhere */
+.card,.store-card-cover,.store-card-app,.resource-card,.category-tile,.source-panel,
+.aside-card,.glass-panel,.state,.dl-item,.stat-row,.detail-stats,.notice,
+.collection-tile,.compare-table,.table-wrap,.tool-nav,.prompt-card,.radar-card{
+  background:linear-gradient(155deg,var(--glass-card-strong),var(--glass-card))!important;
+  -webkit-backdrop-filter:blur(18px) saturate(1.7);backdrop-filter:blur(18px) saturate(1.7);
+  border:1px solid var(--glass-edge-2)!important;border-radius:28px!important;
+  box-shadow:var(--specular),var(--glass-shadow)!important;
+  content-visibility:auto;contain-intrinsic-size:auto 220px}
+.card:hover,.store-card-cover:hover,.store-card-app:hover,.resource-card:hover,
+.category-tile:hover,.source-panel:hover{transform:translateY(-3px) scale(1.005);
+  background:linear-gradient(155deg,var(--glass-card-strong),var(--glass-card-strong))!important}
+.stat,.detail-stat{background:transparent!important}
+.stat-row,.detail-stats{overflow:hidden}
+.stat+.stat,.detail-stat+.detail-stat{border-inline-start:1px solid var(--line)}
+/* Grouped inset lists (app rows, dl, kv, palette, menus) */
+.app-row-article,.recent-item,.palette-item,.menu-item,.sidebar-link,.sheet .sidebar-link{
+  border-radius:16px}
+.shelf-scroller .app-row-article,.dl-list .dl-item{padding-inline:14px}
+/* Buttons: glass / prominent / tinted */
+.btn,.get-btn,.chip,.hero-hints button,.section-link,.shelf-see-all,.shelf-arrow,.icon-btn,.card-save,.store-save{
+  border-radius:999px!important;
+  background:linear-gradient(180deg,rgba(255,255,255,.65),rgba(255,255,255,.32))!important;
+  -webkit-backdrop-filter:blur(14px) saturate(1.8);backdrop-filter:blur(14px) saturate(1.8);
+  border:1px solid var(--glass-edge-2)!important;box-shadow:var(--specular),0 8px 22px -12px rgba(15,40,80,.4)!important;
+  font-weight:600;transition:transform .18s var(--ease),background .18s}
+[data-theme="dark"] .btn,[data-theme="dark"] .get-btn,[data-theme="dark"] .chip,
+[data-theme="dark"] .icon-btn,[data-theme="dark"] .hero-hints button{
+  background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.06))!important}
+.btn:active,.get-btn:active,.chip:active,.icon-btn:active{transform:scale(.93)}
+.btn-primary,.get-btn-solid,.hero-search .btn{
+  background:linear-gradient(180deg,#2f9bff,#0071ec)!important;color:#fff!important;border-color:rgba(255,255,255,.4)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 14px 30px -12px rgba(0,113,236,.75)!important}
+.chip[aria-pressed="true"],.collection-tile[aria-pressed="true"]{
+  background:linear-gradient(180deg,#2f9bff,#0071ec)!important;color:#fff!important}
+.get-btn{color:var(--link)!important;padding:7px 18px;min-height:34px}
+.get-btn-solid{color:#fff!important}
+/* Search fields + inputs + selects */
+.field,.hero-search,.select,.tool-area,.tool-output,input[type="text"],input[type="search"],textarea,select{
+  background:linear-gradient(180deg,rgba(255,255,255,.6),rgba(255,255,255,.38))!important;
+  -webkit-backdrop-filter:blur(16px) saturate(1.7);backdrop-filter:blur(16px) saturate(1.7);
+  border:1px solid var(--glass-edge-2)!important;border-radius:999px!important;
+  box-shadow:var(--specular),0 10px 26px -16px rgba(15,40,80,.45)!important}
+textarea,.tool-area,.tool-output{border-radius:22px!important}
+[data-theme="dark"] .field,[data-theme="dark"] .hero-search,[data-theme="dark"] .select{
+  background:linear-gradient(180deg,rgba(255,255,255,.13),rgba(255,255,255,.05))!important}
+.hero-search{border-radius:999px!important;padding:6px 6px 6px 20px;min-height:60px}
+[dir="rtl"] .hero-search{padding:6px 20px 6px 6px}
+.field:focus-within,.hero-search:focus-within{box-shadow:var(--specular),0 0 0 4px var(--focus),0 16px 34px -16px rgba(0,113,236,.55)!important}
+/* Toolbar sticky glass */
+.toolbar{position:sticky;top:calc(var(--header-h) + 22px);z-index:30;border-radius:28px!important;
+  background:linear-gradient(155deg,var(--glass-card-strong),var(--glass-card))!important;
+  -webkit-backdrop-filter:blur(22px) saturate(1.8);backdrop-filter:blur(22px) saturate(1.8);
+  box-shadow:var(--specular),var(--glass-shadow)!important}
+/* Segmented control with lens */
+.seg{background:rgba(120,130,150,.18)!important;-webkit-backdrop-filter:blur(14px) saturate(1.6);
+  backdrop-filter:blur(14px) saturate(1.6);border:1px solid var(--glass-edge-2)!important;
+  border-radius:999px!important;padding:4px!important;box-shadow:var(--specular)}
+.seg button{border-radius:999px!important;min-height:36px}
+.seg button[aria-pressed="true"]{background:linear-gradient(180deg,rgba(255,255,255,.95),rgba(255,255,255,.65))!important;
+  color:#0c0d10!important;box-shadow:inset 0 1px 0 #fff,0 6px 16px -6px rgba(15,40,80,.5)!important;transform:scale(1.03)}
+[data-theme="dark"] .seg button[aria-pressed="true"]{background:linear-gradient(180deg,rgba(255,255,255,.34),rgba(255,255,255,.16))!important;color:#fff!important}
+/* Tab bar lens + header/nav */
+.bottom-tabs{border-radius:999px!important;margin-inline:14px;box-shadow:var(--specular),var(--glass-shadow)!important}
+.bottom-tab{border-radius:999px!important;min-height:52px;transition:transform .2s var(--ease),background .2s}
+.bottom-tab[aria-current="page"]{background:var(--lens)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.8),inset 0 -1px 0 rgba(255,255,255,.25),0 8px 20px -10px rgba(15,40,80,.55)!important;
+  transform:scale(1.06);font-weight:700}
+.bottom-tab[aria-current="page"] svg{color:var(--link)}
+.nav-link,.sidebar-link{border-radius:999px!important}
+.nav-link[aria-current="page"],.sidebar-link[aria-current="page"]{background:var(--lens)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 8px 20px -12px rgba(15,40,80,.5)!important;font-weight:700}
+.header-inner,.sidebar{box-shadow:var(--specular),var(--glass-shadow)!important}
+/* Sheets, palette, modal, menu, toast, drawer, popover */
+.sheet,.palette,.modal,.menu-panel,.toast,.recent-drawer,.festive-popover{
+  border-radius:32px!important;border:1px solid var(--glass-edge-2)!important;
+  box-shadow:var(--specular),0 34px 80px -28px rgba(10,25,60,.55)!important}
+.palette-item[data-active="true"]{background:var(--lens)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.8)!important}
+.sheet-grabber{width:44px;height:5px;border-radius:999px;background:rgba(120,130,150,.45)}
+.overlay,.sheet-backdrop,.drawer-backdrop{-webkit-backdrop-filter:blur(10px) saturate(1.4);backdrop-filter:blur(10px) saturate(1.4)}
+/* Badges/pills/tags glass */
+.badge,.tag,.platform-chip,.price-pill,.store-cover-source,.ps4-price-badge,.ps4-rating-badge{
+  -webkit-backdrop-filter:blur(10px) saturate(1.7);backdrop-filter:blur(10px) saturate(1.7);
+  border:1px solid var(--glass-edge-2)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.55)}
+/* Covers concentric + specular */
+.store-cover,.card-cover-wrap,.game-cover,.detail-cover,.store-hero{border-radius:22px!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 16px 34px -18px rgba(10,25,60,.55)}
+.app-icon,.app-icon-fallback,.card-app-icon{border-radius:24%!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 10px 22px -12px rgba(10,25,60,.5)}
+/* Toggle switch (checkbox) + range iOS style */
+input[type="checkbox"]{appearance:none;width:52px;height:32px;border-radius:999px;flex:none;cursor:pointer;position:relative;
+  background:rgba(120,130,150,.32);transition:background .25s;box-shadow:inset 0 1px 3px rgba(0,0,0,.18)}
+input[type="checkbox"]::after{content:"";position:absolute;top:2px;inset-inline-start:2px;width:28px;height:28px;border-radius:50%;
+  background:linear-gradient(180deg,#fff,#eef2f7);box-shadow:0 3px 10px rgba(0,0,0,.28),inset 0 1px 0 #fff;transition:transform .25s var(--ease)}
+input[type="checkbox"]:checked{background:#34c759}
+input[type="checkbox"]:checked::after{transform:translateX(20px)}
+[dir="rtl"] input[type="checkbox"]:checked::after{transform:translateX(-20px)}
+.markdown-body input[type="checkbox"]{appearance:auto;width:auto;height:auto}
+input[type="range"]{appearance:none;height:6px;border-radius:999px;background:rgba(120,130,150,.3)}
+input[type="range"]::-webkit-slider-thumb{appearance:none;width:30px;height:30px;border-radius:50%;
+  background:linear-gradient(180deg,#fff,#e8eef6);box-shadow:0 4px 14px rgba(0,0,0,.3),inset 0 1px 0 #fff;border:1px solid rgba(255,255,255,.7)}
+/* Tables grouped */
+.table{background:transparent}
+.table th{background:rgba(255,255,255,.35)}
+[data-theme="dark"] .table th{background:rgba(255,255,255,.07)}
+/* Footer glass */
+.site-footer{background:linear-gradient(180deg,transparent,var(--glass-card));border-top:1px solid var(--glass-edge-2);
+  -webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6)}
+/* Accessibility fallbacks */
+@media (prefers-reduced-transparency:reduce){
+  body::before{display:none}
+  .card,.store-card-cover,.store-card-app,.resource-card,.category-tile,.source-panel,.aside-card,
+  .glass-panel,.state,.dl-item,.toolbar,.btn,.chip,.field,.hero-search,.seg{
+    background:var(--surface)!important;-webkit-backdrop-filter:none;backdrop-filter:none}}
+@media (prefers-reduced-motion:reduce){
+  .card:hover,.bottom-tab[aria-current="page"],.seg button[aria-pressed="true"]{transform:none}}
+@media (max-width:760px){
+  .page{padding-block:22px 110px}
+  .toolbar{top:calc(var(--header-h) + 14px);border-radius:24px!important}
+  .h1,.detail-title{font-size:2.15rem}
+  .container{padding-inline:16px}}
+/* iOS26 iteration fixes from real-browser screenshots */
+.hero-search{display:flex;align-items:center;gap:8px;overflow:hidden}
+.hero-search input{flex:1 1 auto;min-width:0}
+.hero-search .btn{flex:none}
+@media(max-width:760px){.hero-search{padding:5px 5px 5px 16px}.hero-search .btn{padding:0 16px;height:44px}
+.bottom-tabs{bottom:calc(10px + env(safe-area-inset-bottom))!important;padding-block:6px!important}
+.bottom-tab{gap:2px;font-size:10.5px}}
