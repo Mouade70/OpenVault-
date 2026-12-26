@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import { useState } from "react";
 import { ChristmasTree, useChristmasPrefs } from "../components/Christmas";
+import { GlassSurface } from "../components/Glass";
 import { ResourceCard } from "../components/ResourceCard";
 import { AppRow, chunk, CoverCard, FeaturedHero, Shelf } from "../components/StoreUI";
 import { useData } from "../data/DataContext";
@@ -139,7 +140,7 @@ export function HomePage() {
         <p className="lede">{t("home.subtitle")}</p>
 
         <form className="hero-search-wrap" onSubmit={submit} role="search">
-          <div className="hero-search">
+          <GlassSurface variant="clear" className="hero-search glass-chrome" contentClassName="hero-search-content">
             <Search size={19} aria-hidden="true" style={{ color: "var(--text-faint)", flex: "none" }} />
             <input
               value={query}
@@ -151,7 +152,7 @@ export function HomePage() {
             <button className="btn btn-primary" type="submit">
               {t("action.search")}
             </button>
-          </div>
+          </GlassSurface>
         </form>
 
         <div className="hero-hints">
