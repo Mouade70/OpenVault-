@@ -26,6 +26,7 @@ import {
 } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { ErrorState, LoadingGrid } from "../components/States";
+import { Markdown } from "../components/Markdown";
 import { formatPrice, KIND_META, DownloadRow, PriceRow, priced, ResourceCard, savingsPercent, sourceLabel, SourceBadge } from "../components/ResourceCard";
 import { AppIcon } from "../components/AppIcon";
 import { categoryById } from "../data/categories";
@@ -61,6 +62,8 @@ export function DetailPage({ source, id }: { source: string; id: string }) {
   const [showCollections, setShowCollections] = useState(false);
   const [noteDraft, setNoteDraft] = useState<string | null>(null);
   const [tagDraft, setTagDraft] = useState<string | null>(null);
+  const [readmeRaw, setReadmeRaw] = useState(false);
+  const [promptRaw, setPromptRaw] = useState(false);
 
   const local = items.find((item) => item.source === source && item.id === id);
   const remote = useAsync(
@@ -363,13 +366,18 @@ export function DetailPage({ source, id }: { source: string; id: string }) {
             <section style={{ marginTop: 28 }}>
               <div className="section-head" style={{ marginBottom: 10 }}>
                 <h2 className="h2">Prompt text</h2>
-                <button className="btn btn-sm" onClick={() => copy(resource.text ?? "")}>
-                  <Copy size={13} /> {t("labels.copyPrompt")}
-                </button>
+                <div className="row gap-2">
+                  <button className="btn btn-sm btn-ghost" onClick={() => setPromptRaw((value) => !value)} aria-pressed={promptRaw}>
+                    {promptRaw ? "Rendered" : "Raw"}
+                  </button>
+                  <button className="btn btn-sm" onClick={() => copy(resource.text ?? "")}>
+                    <Copy size={13} /> {t("labels.copyPrompt")}
+                  </button>
+                </div>
               </div>
-              <pre className="readme">{resource.text}</pre>
+              {promptRaw ? <pre className="readme">{resource.text}</pre> : <Markdown text={resource.text} repo={repo} />}
               <p className="tiny faint" style={{ marginTop: 8 }}>
-                Plain text, rendered as text. Open each prompt in the workspace to edit a private copy.
+                Rendered as GitHub-flavored Markdown. Open each prompt in the workspace to edit a private copy.
               </p>
             </section>
           )}
@@ -451,19 +459,37 @@ export function DetailPage({ source, id }: { source: string; id: string }) {
             <section style={{ marginTop: 32 }}>
               <div className="section-head" style={{ marginBottom: 10 }}>
                 <div>
-                  <h2 className="h2">README preview</h2>
-                  <p>Plain text from the repository's default branch. Markdown is not rendered as HTML.</p>
+                  <h2 className="h2">README</h2>
+                  <p>Rendered from the repository's default branch, like GitHub renders it.</p>
                 </div>
-                {readme.data && (
-                  <a className="section-link" href={readme.data.url} target="_blank" rel="noopener noreferrer">
-                    Open on GitHub <ArrowUpRight size={12} />
-                  </a>
-                )}
+                <div className="row gap-2">
+                  {readme.data && (
+                    <button className="btn btn-sm btn-ghost" onClick={() => setReadmeRaw((value) => !value)} aria-pressed={readmeRaw}>
+                      {readmeRaw ? "Rendered" : "Raw"}
+                    </button>
+                  )}
+                  {readme.data && (
+                    <a className="section-link" href={readme.data.url} target="_blank" rel="noopener noreferrer">
+                      Open on GitHub <ArrowUpRight size={12} />
+                    </a>
+                  )}
+                </div>
               </div>
               {readme.loading ? (
                 <p className="small faint">Loading README…</p>
               ) : readme.data ? (
-                <pre className="readme">{readme.data.text}</pre>
+                <>
+                  {readmeRaw ? (
+                    <pre className="readme">{readme.data.text}</pre>
+                  ) : (
+                    <Markdown text={readme.data.text} repo={repo} basePath={readme.data.basePath} />
+                  )}
+                  {readme.data.truncated && (
+                    <p className="tiny faint" style={{ marginTop: 8 }}>
+                      Preview truncated for size — open it on GitHub for the full README.
+                    </p>
+                  )}
+                </>
               ) : (
                 <p className="small faint">No README could be read from the API.</p>
               )}
