@@ -1,4 +1,5 @@
 import { Search, Store } from "lucide-react";
+import { FilterBar } from "../components/FilterBar";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { AppRow, chunk, FeaturedHero, Shelf, ShowMore, StoreSkeleton } from "../components/StoreUI";
 import { EmptyState } from "../components/States";
@@ -117,7 +118,7 @@ export function StorePage() {
         </p>
       </div>
 
-      <div className="toolbar">
+      <FilterBar>
         <div className="field">
           <Search size={15} aria-hidden="true" />
           <input
@@ -168,7 +169,7 @@ export function StorePage() {
             ))}
           </select>
         </div>
-      </div>
+      </FilterBar>
 
       {showShelves && hero && (
         <>
