@@ -59,11 +59,11 @@ export function GlassSurface({
       : "rgba(255, 255, 255, 0.94)"
     : dark
       ? clear
-        ? "rgba(30, 33, 40, 0.42)"
-        : "rgba(24, 26, 32, 0.66)"
+        ? "rgba(24, 26, 34, 0.89)"
+        : "rgba(22, 24, 32, 0.90)"
       : clear
-        ? "rgba(255, 255, 255, 0.34)"
-        : "rgba(255, 255, 255, 0.58)";
+        ? "rgba(255, 255, 255, 0.83)"
+        : "rgba(255, 255, 255, 0.87)";
   return (
     <LiquidGlass
       as={as}
@@ -71,7 +71,7 @@ export function GlassSurface({
       contentClassName={contentClassName}
       style={style}
       tintColor={tint}
-      backdropBlur={clear ? 6 : 14}
+      backdropBlur={clear ? 20 : 24}
       displacementScale={clear ? 60 : 36}
       turbulenceBaseFrequency="0.01 0.01"
       refraction={clear && !prefersReducedTransparency ? 0.65 : 0}
