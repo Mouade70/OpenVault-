@@ -1,0 +1,62 @@
+/* ==========================================================================
+   Filter panel opacity + compact chips (2026-12-26, user phone screenshot)
+   Sticky toolbar glass was ~58% alpha in dark mode: headings/cards behind
+   bled through chips and selects. Functional surfaces that sit OVER
+   scrolling content now use near-opaque glass; chips are compact iOS size
+   in a single scrollable row on mobile instead of a giant wrapped block.
+   ========================================================================== */
+:root{
+  --glass-panel:rgba(248,250,252,.97);
+  --glass-control:rgba(255,255,255,.9);
+  --glass-control-2:rgba(241,245,249,.94);
+}
+[data-theme="dark"]{
+  --glass-panel:rgba(20,22,30,.985);
+  --glass-control:rgba(46,50,62,.94);
+  --glass-control-2:rgba(34,37,48,.96);
+}
+/* Sticky toolbars + overlay panels: opaque enough that nothing reads through */
+.toolbar,.sheet,.palette,.modal,.menu-panel,.toast,.recent-drawer,.festive-popover{
+  background:linear-gradient(160deg,var(--glass-panel),var(--glass-panel))!important;
+  -webkit-backdrop-filter:blur(26px) saturate(1.5);backdrop-filter:blur(26px) saturate(1.5);
+  isolation:isolate}
+.toolbar{z-index:40;box-shadow:var(--specular),0 18px 40px -18px rgba(10,25,60,.45)!important}
+/* Chips / selects / segmented: solid controls, compact */
+.chip,.select,.seg{
+  background:var(--glass-control)!important;
+  -webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4)}
+.chip{min-height:34px;height:34px;padding:0 13px;font-size:13px;line-height:1.2;flex:none}
+.select{height:38px;font-size:13px;max-width:100%}
+.seg{background:var(--glass-control-2)!important}
+.seg button{min-height:32px;padding:0 13px;font-size:13px}
+.chip[aria-pressed="true"]{background:linear-gradient(180deg,#2f9bff,#0071ec)!important;color:#fff!important}
+/* Badges/tags/pills over covers: solid, never see-through text */
+.badge,.tag,.platform-chip,.price-pill,.store-cover-source,.ps4-price-badge,.ps4-rating-badge{
+  background:var(--glass-control-2)!important}
+.badge-huggingface{background:var(--amber-soft)!important}
+.badge-curated{background:var(--link-soft)!important}
+@media (max-width:760px){
+  .toolbar{padding:10px;gap:8px;border-radius:22px!important}
+  /* Source/filter chips: one horizontally scrollable row, not a tall wrap */
+  .toolbar .row,.toolbar-row{flex-wrap:nowrap;overflow-x:auto;max-width:100%;
+    scrollbar-width:none;padding-bottom:2px}
+  .toolbar .row::-webkit-scrollbar,.toolbar-row::-webkit-scrollbar{display:none}
+  .toolbar .spacer{display:none}
+  .toolbar .select{flex:1 1 44%;min-width:0}
+  .toolbar .field{flex:1 1 100%;min-width:0;max-width:none}
+  .chip{min-height:36px;height:36px}
+}
+@media (prefers-reduced-transparency:reduce){
+  .toolbar,.sheet,.palette,.modal,.menu-panel,.chip,.select,.seg,.badge,.tag{
+    background:var(--surface)!important;-webkit-backdrop-filter:none;backdrop-filter:none}}
+
+/* Mobile filter collapse: one compact sticky row, panel only when opened */
+.filter-toggle{display:none}
+@media (max-width:760px){
+  .filterbar{flex-wrap:wrap}
+  .filter-toggle{display:inline-flex;order:-1}
+  .filterbar:not(.open)>*:not(.filter-toggle){display:none!important}
+  .filterbar.open{max-height:calc(100dvh - var(--header-offset) - 90px);overflow-y:auto;
+    overscroll-behavior:contain}
+  .filterbar.open .row,.filterbar.open .toolbar-row{flex-wrap:wrap;overflow:visible}
+}
