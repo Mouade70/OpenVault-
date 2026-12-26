@@ -1,6 +1,7 @@
 import { Check, Copy, FileText, Plus, Search, Sparkles } from "lucide-react";
 import { useMemo, useState } from "react";
 import { EmptyState } from "../components/States";
+import { Markdown } from "../components/Markdown";
 import { SaveButton } from "../components/ResourceCard";
 import { useData } from "../data/DataContext";
 import { useI18n } from "../i18n";
@@ -28,6 +29,7 @@ export function PromptsPage() {
   const [tag, setTag] = useState("all");
   const [draft, setDraft] = useState("");
   const [active, setActive] = useState<Resource | null>(null);
+  const [preview, setPreview] = useState(false);
 
   const prompts = useMemo(() => items.filter((item) => typeof item.text === "string" && item.text.length > 40), [items]);
 
@@ -137,14 +139,30 @@ export function PromptsPage() {
                 aria-label="Prompt title"
               />
             </div>
-            <textarea
-              className="tool-area"
-              style={{ minHeight: 220 }}
-              value={draft}
-              onChange={(event) => setDraft(event.target.value)}
-              placeholder="Paste or write a prompt…"
-              aria-label="Prompt text"
-            />
+            <div className="row gap-2" role="tablist" aria-label="Prompt editor mode">
+              <button className={`btn btn-sm${preview ? " btn-ghost" : ""}`} onClick={() => setPreview(false)} aria-pressed={!preview}>
+                Write
+              </button>
+              <button className={`btn btn-sm${preview ? "" : " btn-ghost"}`} onClick={() => setPreview(true)} aria-pressed={preview}>
+                Preview
+              </button>
+            </div>
+            {preview ? (
+              draft.trim() ? (
+                <Markdown text={draft} />
+              ) : (
+                <p className="small faint">Nothing to preview yet — write some Markdown first.</p>
+              )
+            ) : (
+              <textarea
+                className="tool-area"
+                style={{ minHeight: 220 }}
+                value={draft}
+                onChange={(event) => setDraft(event.target.value)}
+                placeholder="Paste or write a prompt… Markdown supported."
+                aria-label="Prompt text"
+              />
+            )}
             <p className="tiny faint">
               {draft.length} characters · {words(draft)} words · ≈{Math.ceil(draft.length / 4)} tokens (rough estimate)
             </p>
