@@ -19,6 +19,7 @@ Static site. No database, no server runtime, no accounts, no paid services, no A
 [![Live demo](https://img.shields.io/badge/live%20demo-Vercel-000000.svg?logo=vercel&logoColor=white)](https://openvault-orcin.vercel.app)
 [![GitHub stars](https://img.shields.io/github/stars/Mouade70/OpenVault-?style=flat&color=0d9488)](https://github.com/Mouade70/OpenVault-/stargazers)
 [![Last commit](https://img.shields.io/github/last-commit/Mouade70/OpenVault-?color=0b1220)](https://github.com/Mouade70/OpenVault-/commits/main)
+[![Records](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FMouade70%2FOpenVault-%2Fmain%2Fpublic%2Fdata%2Fstats.json)](public/data/stats.json)
 
 [Live demo](https://openvault-orcin.vercel.app) · [Features](#features) · [Screenshots](#screenshots) · [How it works](#how-it-works) · [Quick start](#quick-start) · [Data pipeline](#data-pipeline) · [Roadmap](#roadmap) · [Contributing](#contributing)
 
@@ -67,7 +68,7 @@ Real screenshots of the published app (Christmas edition, live on Vercel) — no
 
 | | Area | What it does |
 | :---: | --- | --- |
-| <img src="docs/icons/search.svg" width="22" alt="" /> | **Global search** | Fuse.js fuzzy search over 1,674 local records (weighted title / owner / description / tags), instant suggestions, Arabic-aware folding, recent queries, plus explicit live GitHub and Hugging Face search. |
+| <img src="docs/icons/search.svg" width="22" alt="" /> | **Global search** | Fuse.js fuzzy search over the full local catalogue (live record count in the badge above) (weighted title / owner / description / tags), instant suggestions, Arabic-aware folding, recent queries, plus explicit live GitHub and Hugging Face search. |
 | <img src="docs/icons/sparkles.svg" width="22" alt="" /> | **AI Discovery** | 12 capability areas computed from the index, a model explorer with pipeline filters, and agent / MCP listings. |
 | <img src="docs/icons/store.svg" width="22" alt="" /> | **App Store** | 36 curated open-source apps with category and platform filters, licence metadata, and live releases on the detail page. |
 | <img src="docs/icons/gamepad.svg" width="22" alt="" /> | **Games** | 633 games: open-source titles from Flathub and F-Droid, indie games from itch.io, free-to-play picks from FreeToGame (with story and system requirements), Steam and GOG titles with ratings and story, official PS4 and PS5 games with US store prices and free-to-play picks, Android games from F-Droid, iOS chart games from the App Store, and store deals via CheapShark — with source, price and rating filters. Apps add winget (Windows) and Homebrew Cask (macOS) catalogues with direct installer downloads and install commands. A PlayStation section (PS4/PS5 switcher) lists 63 official PS4 games (19 free to play) plus 35 legitimate PS4 homebrew projects, and 78 official PS5 games (22 free to play) plus 25 legitimate PS5 homebrew projects — etaHEN, payloads, apps and tools — all with cover art, US store prices and firmware filters (no pirated games). |
