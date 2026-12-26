@@ -19,13 +19,49 @@ createRoot(document.getElementById("root")!).render(
 
 /**
  * Offline shell. The service worker only registers in production builds, so the
- * dev server never serves stale assets. `updatefound` is surfaced by the shell.
+ * dev server never serves stale assets.
+ *
+ * Update flow: sw.js is build-stamped (see vite.config.ts), so every deploy
+ * that changes the app produces a new worker. `updateViaCache: "none"` makes
+ * the update check bypass the HTTP cache, checks run on load, on refocus and
+ * hourly, and when the new worker takes control the page reloads once so the
+ * user is never stuck on a previous build. The reload only happens when a
+ * previous worker already controlled the page (not on first install), and a
+ * session flag prevents reload loops.
  */
 if (import.meta.env.PROD && "serviceWorker" in navigator) {
+  const hadController = Boolean(navigator.serviceWorker.controller);
+  let reloading = false;
+  navigator.serviceWorker.addEventListener("controllerchange", () => {
+    if (!hadController || reloading) return;
+    try {
+      const last = Number(sessionStorage.getItem("openvault:sw-reloaded") || 0);
+      if (Date.now() - last < 30_000) return;
+      sessionStorage.setItem("openvault:sw-reloaded", String(Date.now()));
+    } catch {
+      /* storage unavailable; the in-memory flag still guards this page */
+    }
+    reloading = true;
+    window.location.reload();
+  });
+
   window.addEventListener("load", () => {
     navigator.serviceWorker
-      .register(`${import.meta.env.BASE_URL}sw.js`, { scope: import.meta.env.BASE_URL })
+      .register(`${import.meta.env.BASE_URL}sw.js`, {
+        scope: import.meta.env.BASE_URL,
+        updateViaCache: "none",
+      })
       .then((registration) => {
+        const checkForUpdate = () => {
+          registration.update().catch(() => {
+            /* offline or transient failure; the next check retries */
+          });
+        };
+        checkForUpdate();
+        window.setInterval(checkForUpdate, 60 * 60 * 1000);
+        document.addEventListener("visibilitychange", () => {
+          if (document.visibilityState === "visible") checkForUpdate();
+        });
         registration.addEventListener("updatefound", () => {
           const worker = registration.installing;
           worker?.addEventListener("statechange", () => {
