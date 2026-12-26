@@ -285,7 +285,7 @@ const ar: Record<TranslationKey, string> = {
   "nav.playstation": "PlayStation",
   "ps.official": "الألعاب الرسمية",
   "ps.freeToPlay": "مجانية",
-  "ps.homebrew": "هومبرو",
+  "ps.homebrew": "Homebrew",
   "nav.library": "المكتبة",
   "nav.collections": "المجموعات",
   "nav.sources": "المصادر",
