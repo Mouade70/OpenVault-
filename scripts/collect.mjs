@@ -23,7 +23,7 @@
  * Tokens are read from the environment only. They are never written to disk.
  * Optional: HF_TOKEN raises Hugging Face rate limits, GH_TOKEN is an alias.
  */
-import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { mkdir, readdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { deriveIcon, githubAvatarIcon, resolveHubAvatars } from "./fill-icons.mjs";
@@ -1900,6 +1900,39 @@ async function collectExternalSource({ key, file, collect, emptySnapshot }) {
   return writeSnapshot(file, snapshot);
 }
 
+/**
+ * Shields.io endpoint badge data (public/data/stats.json), rewritten on every
+ * collect run so the README record count can never go stale by hand. The
+ * count matches scripts/validate.mjs: every items[] record plus every
+ * alternatives[] record in groups[] files.
+ */
+async function writeStats() {
+  let total = 0;
+  for (const file of (await readdir(DATA_DIR)).filter((name) => name.endsWith(".json") && name !== "stats.json")) {
+    const data = JSON.parse(await readFile(join(DATA_DIR, file), "utf8"));
+    if (Array.isArray(data.items)) total += data.items.length;
+    if (Array.isArray(data.groups)) {
+      for (const group of data.groups) total += group.alternatives?.length ?? 0;
+    }
+  }
+  const payload = {
+    schemaVersion: 1,
+    label: "records",
+    message: total.toLocaleString("en-US"),
+    color: "0d9488",
+    totalRecords: total,
+    generatedAt: NOW,
+  };
+  const previous = await readExisting("stats.json");
+  if (previous?.totalRecords === total) {
+    console.log("  = stats.json unchanged");
+    return false;
+  }
+  await writeFile(join(DATA_DIR, "stats.json"), JSON.stringify(payload, null, 2) + "\n", "utf8");
+  console.log(`  ✓ stats.json: ${payload.message} records`);
+  return true;
+}
+
 async function main() {
   await mkdir(DATA_DIR, { recursive: true });
   const onlyArg = process.argv.find((arg) => arg.startsWith("--only="))?.slice("--only=".length);
@@ -1936,6 +1969,8 @@ async function main() {
   for (const source of EXTERNAL_SOURCES) {
     if (wanted(source.key) && (await collectExternalSource(source))) changed++;
   }
+
+  if (await writeStats()) changed++;
 
   console.log(`\nDone. ${changed} file(s) updated.`);
 }
