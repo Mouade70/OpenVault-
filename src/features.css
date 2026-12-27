@@ -23,3 +23,21 @@ html[data-theme="dark"] .feat-license{color:#5eead4}
 @media (max-width:640px){.feat-grid{grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:10px}.feat-apps{grid-template-columns:1fr}.feat-stat{padding:11px 12px}.feat-stat strong{font-size:1.1rem}}
 @media (prefers-reduced-transparency:reduce){.feat-stat,.feat-tab,.feat-app-cell{backdrop-filter:none}}
 @media (prefers-reduced-motion:reduce){.feat-tab{transition:none}}
+
+/* New Year layer (27 Dec – 6 Jan): fireworks, banner, hero numerals */
+.ny-fireworks{position:absolute;top:calc(var(--header-offset,72px) - 6px);left:0;right:0;height:54px;pointer-events:none;z-index:35;overflow:hidden}
+.ny-fireworks svg{width:100%;height:74px;display:block}
+.app-main:has(.ny-fireworks){padding-top:52px}
+.ny-banner{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:nowrap;text-align:start;padding:11px 18px;margin:14px auto 0;max-width:min(860px,calc(100% - 32px));border-radius:16px;background:linear-gradient(90deg,#0f2e2b,#134e4a,#713f12);border:1px solid rgba(245,158,11,.55);color:#fffbeb;font-size:.875rem;line-height:1.5;box-shadow:0 6px 20px -10px rgba(0,0,0,.35);position:relative;z-index:1}
+.ny-banner .row{flex-wrap:nowrap;text-align:start}
+.ny-banner svg{flex:none;color:#fbbf24}
+.ny-banner-close{background:transparent;border:none;color:#fde68a;font-size:1.25rem;line-height:1;cursor:pointer;min-width:36px;min-height:36px;display:grid;place-items:center;border-radius:999px}
+.hero-ny{width:300px;max-width:100%;justify-self:center;filter:drop-shadow(0 18px 28px rgba(113,63,18,.22))}
+@media(max-width:720px){.hero-ny{width:220px;margin-top:6px}}
+@media(prefers-reduced-motion:no-preference){
+.ny-burst{animation:ny-pulse 2.8s ease-in-out infinite}
+@keyframes ny-pulse{0%,100%{opacity:.55;transform:scale(.92)}50%{opacity:1;transform:scale(1.05)}}
+.ny-spark{animation:ny-twinkle 1.9s ease-in-out infinite alternate}
+@keyframes ny-twinkle{from{opacity:.25}to{opacity:1}}
+}
+@media print{.ny-fireworks,.ny-banner{display:none}}
