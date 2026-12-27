@@ -1,38 +1,46 @@
-import { useEffect, type ReactNode } from "react";
+import { useEffect, type ComponentType, type ReactNode } from "react";
 import { Layout } from "./components/Layout";
 import { categoryById, categoryByPath } from "./data/categories";
 import { useRoute } from "./lib/router";
-import { AIHubPage } from "./pages/AIHub";
-import { AlternativesPage } from "./pages/Alternatives";
-import { CategoryPage } from "./pages/Category";
-import { CollectionsPage } from "./pages/Collections";
-import { ComparePage } from "./pages/Compare";
-import { DetailPage } from "./pages/Detail";
-import { DownloadsPage } from "./pages/Downloads";
-import { ExplorePage } from "./pages/Explore";
-import { GamesPage } from "./pages/Games";
-import { GitHubPage } from "./pages/GitHubPage";
-import { HealthPage } from "./pages/Health";
 import { HomePage } from "./pages/Home";
-import { HuggingFacePage } from "./pages/HuggingFacePage";
-import { PS4Page, PS5Page } from "./pages/PlayStation";
-import { PromptsPage } from "./pages/Prompts";
-import { SearchPage } from "./pages/Search";
-import { SourcesPage } from "./pages/Sources";
-import { AboutPage, NotFoundPage, PrivacyPage, SubmitPage, TermsPage } from "./pages/Static";
-import { StorePage } from "./pages/Store";
-import { ToolkitPage } from "./pages/Toolkit";
-import { TrendingPage } from "./pages/Trending";
-import { VaultPage } from "./pages/Vault";
+import { AIHubPage as AIHubPage } from "./pages/AIHub";
+import { DealsPage as DealsPage } from "./pages/Deals";
+import { OpenSourceAppsPage as OpenSourceAppsPage } from "./pages/OpenSourceApps";
+import { AlternativesPage as AlternativesPage } from "./pages/Alternatives";
+import { CategoryPage as CategoryPage } from "./pages/Category";
+import { CollectionsPage as CollectionsPage } from "./pages/Collections";
+import { ComparePage as ComparePage } from "./pages/Compare";
+import { DetailPage as DetailPage } from "./pages/Detail";
+import { DownloadsPage as DownloadsPage } from "./pages/Downloads";
+import { ExplorePage as ExplorePage } from "./pages/Explore";
+import { GamesPage as GamesPage } from "./pages/Games";
+import { GitHubPage as GitHubPage } from "./pages/GitHubPage";
+import { HealthPage as HealthPage } from "./pages/Health";
+import { HuggingFacePage as HuggingFacePage } from "./pages/HuggingFacePage";
+import { PromptsPage as PromptsPage } from "./pages/Prompts";
+import { SearchPage as SearchPage } from "./pages/Search";
+import { SourcesPage as SourcesPage } from "./pages/Sources";
+import { StorePage as StorePage } from "./pages/Store";
+import { ToolkitPage as ToolkitPage } from "./pages/Toolkit";
+import { TrendingPage as TrendingPage } from "./pages/Trending";
+import { VaultPage as VaultPage } from "./pages/Vault";
+import { PS4Page as PS4Page } from "./pages/PlayStation";
+import { PS5Page as PS5Page } from "./pages/PlayStation";
+import { AboutPage as AboutPage } from "./pages/Static";
+import { SubmitPage as SubmitPage } from "./pages/Static";
+import { PrivacyPage as PrivacyPage } from "./pages/Static";
+import { TermsPage as TermsPage } from "./pages/Static";
+import { NotFoundPage as NotFoundPage } from "./pages/Static";
 
-const STATIC_PAGES: Record<string, () => ReactNode> = {
+
+const STATIC_PAGES: Record<string, ComponentType> = {
   "/about": AboutPage,
   "/submit": SubmitPage,
   "/privacy": PrivacyPage,
   "/terms": TermsPage,
 };
 
-const PAGES: Record<string, () => ReactNode> = {
+const PAGES: Record<string, ComponentType> = {
   "/": HomePage,
   "/explore": ExplorePage,
   "/trending": TrendingPage,
@@ -49,6 +57,8 @@ const PAGES: Record<string, () => ReactNode> = {
   "/downloads": DownloadsPage,
   "/compare": ComparePage,
   "/alternatives": AlternativesPage,
+  "/deals": DealsPage,
+  "/opensource-apps": OpenSourceAppsPage,
   "/health": HealthPage,
   "/vault": VaultPage,
   "/saved": VaultPage,
@@ -82,5 +92,9 @@ export function App() {
       category && category.id !== "huggingface" ? <CategoryPage category={category} /> : <NotFoundPage />;
   }
 
-  return <Layout>{page}</Layout>;
+  return (
+    <Layout>
+      {page}
+    </Layout>
+  );
 }
