@@ -1,0 +1,2772 @@
+{
+ "__label": "open-source Linux apps (Flathub popular, free licence)",
+ "generatedAt": "2026-12-27T10:22:52.427563Z",
+ "source": "https://flathub.org/api/v2/collection/popular",
+ "note": "Popular Flathub applications filtered to is_free_license=true and non-game categories, deduplicated against the existing catalogue. Licence, icon, installs_last_month and updated_at are as reported by Flathub.",
+ "items": [
+  {
+   "id": "com.usebottles.bottles",
+   "source": "flathub",
+   "kind": "app",
+   "category": "apps",
+   "title": "Bottles",
+   "owner": "The Bottles Contributors",
+   "description": "Run Windows software",
+   "url": "https://flathub.org/apps/com.usebottles.bottles",
+   "tags": [
+    "wine",
+    "windows",
+    "gaming",
+    "utility"
+   ],
+   "license": "GPL-3.0-only",
+   "platforms": [
+    "linux"
+   ],
+   "store": [
+    "utility"
+   ],
+   "icon": "https://dl.flathub.org/media/com/usebottles/bottles/41fa20caa6e85bf5b7c32e744d5372a5/icons/128x128/com.usebottles.bottles.png",
+   "price": 0,
+   "installs": 120942,
+   "install": "flatpak install flathub com.usebottles.bottles",
+   "updated": "2026-12-25T15:32:10Z"
+  },
+  {
+   "id": "io.github.kolunmi.Bazaar",
+   "source": "flathub",
+   "kind": "app",
+   "category": "apps",
+   "title": "Bazaar",
+   "owner": "The Bazaar Contributors",
+   "description": "Discover and install apps",
+   "url": "https://flathub.org/apps/io.github.kolunmi.Bazaar",
+   "tags": [
+    "system",
+    "package",
+    "manager",
+    "system"
+   ],
+   "license": "GPL-3.0-or-later",
+   "platforms": [
+    "linux"
+   ],
+   "store": [
+    "utility"
+   ],
+   "icon": "https://dl.flathub.org/media/io/github/kolunmi.Bazaar/7a19943344ac75283ff76c5f2f3d4670/icons/128x128/io.github.kolunmi.Bazaar.png",
+   "price": 0,
+   "installs": 117748,
+   "install": "flatpak install flathub io.github.kolunmi.Bazaar",
+   "updated": "2026-12-23T01:10:06Z"
+  },
+  {
+   "id": "org.kicad.KiCad",
+   "source": "flathub",
+   "kind": "app",
+   "category": "apps",
+   "title": "KiCad",
+   "owner": "The KiCad Developers",
+   "description": "An EDA suite for schematic and circuit board design",
+   "url": "https://flathub.org/apps/org.kicad.KiCad",
+   "tags": [
+    "eda",
+    "pcb",
+    "schematic"
+   ],
+   "license": "GPL-3.0-or-later",
+   "platforms": [
+    "linux"
+   ],
+   "store": [
+    "utility"
+   ],
+   "icon": "https://dl.flathub.org/media/org/kicad/KiCad/879af36258821a0c141703a89a4b1cc5/icons/128x128/org.kicad.KiCad.png",
+   "price": 0,
+   "installs": 98573,
+   "install": "flatpak install flathub org.kicad.KiCad",
+   "updated": "2026-12-21T07:16:35Z"
+  },
+  {
+   "id": "org.telegram.desktop",
+   "source": "flathub",
+   "kind": "app",
+   "category": "apps",
+   "title": "Telegram",
+   "owner": "Telegram FZ-LLC",
+   "description": "New era of messaging",
+   "url": "https://flathub.org/apps/org.telegram.desktop",
+   "tags": [
+    "tg",
+    "telegram",
+    "tdesktop",
+    "network"
+   ],
+   "license": "GPL-3.0",
+   "platforms": [
+    "linux"
+   ],
+   "store": [
+    "utility"
+   ],
+   "icon": "https://dl.flathub.org/media/org/telegram/desktop/529f3ca8c1e94e6e77c6c6970a64eb36/icons/128x128/org.telegram.desktop.png",
+   "price": 0,
+   "installs": 88032,
+   "install": "flatpak install flathub org.telegram.desktop",
+   "updated": "2026-12-23T03:07:41Z"
+  },
+  {
+   "id": "com.github.tchx84.Flatseal",
+   "source": "flathub",
+   "kind": "app",
+   "category": "apps",
+   "title": "Flatseal",
+   "owner": "Martin Abente Lahaye",
+   "description": "Manage Flatpak permissions",
+   "url": "https://flathub.org/apps/com.github.tchx84.Flatseal",
+   "tags": [
+    "seal",
+    "sandbox",
+    "override",
+    "utility"
+   ],
+   "license": "GPL-3.0-or-later",
+   "platforms": [
+    "linux"
+   ],
+   "store": [
+    "utility"
+   ],
+   "icon": "https://dl.flathub.org/media/com/github/tchx84.Flatseal/6f69b1a33483cea6ee7602351537d540/icons/128x128/com.github.tchx84.Flatseal.png",
+   "price": 0,
+   "installs": 84596,
+   "install": "flatpak install flathub com.github.tchx84.Flatseal",
+   "updated": "2026-12-12T16:08:38Z"
+  },
+  {
+   "id": "it.mijorus.gearlever",
+   "source": "flathub",
+   "kind": "app",
+   "category": "apps",
+   "title": "Gear Lever",
+   "owner": "Lorenzo Paderi",
+   "description": "Manage AppImages",
+   "url": "https://flathub.org/apps/it.mijorus.gearlever",
+   "tags": [
+    "appimage",
+    "utility"
+   ],
+   "license": "GPL-3.0-or-later",
+   "platforms": [
+    "linux"
+   ],
+   "store": [
+    "utility"
+   ],
+   "icon": "https://dl.flathub.org/media/it/mijorus/gearlever/b62a60074be3bc956df4f9ab3e5bdadd/icons/128x128/it.mijorus.gearlever.png",
+   "price": 0,
+   "installs": 75066,
+   "install": "flatpak install flathub it.mijorus.gearlever",
+   "updated": "2026-10-27T20:53:29Z"
+  },
+  {
+   "id": "org.onlyoffice.desktopeditors",
+   "source": "flathub",
+   "kind": "app",
+   "category": "apps",
+   "title": "ONLYOFFICE Desktop Editors",
+   "owner": "ONLYOFFICE",
+   "description": "Office productivity suite",
+   "url": "https://flathub.org/apps/org.onlyoffice.desktopeditors",
+   "tags": [
+    "text",
+    "document",
+    "odt",
+    "office"
+   ],
+   "license": "AGPL-3.0-only",
+   "platforms": [
+    "linux"
+   ],
+   "store": [
+    "productivity"
+   ],
+   "icon": "https://dl.flathub.org/media/org/onlyoffice/desktopeditors/68f205d57e6648e88c5da62c5200b58a/icons/128x128/org.onlyoffice.desktopeditors.png",
+   "price": 0,
+   "installs": 72588,
+   "install": "flatpak install flathub org.onlyoffice.desktopeditors",
+   "updated": "2026-12-25T14:41:27Z"
+  },
+  {
+   "id": "com.mattjakeman.ExtensionManager",
+   "source": "flathub",
+   "kind": "app",
+   "category": "apps",
+   "title": "Extension Manager",
+   "owner": "Matthew Jakeman",
+   "description": "Install GNOME Extensions",
+   "url": "https://flathub.org/apps/com.mattjakeman.ExtensionManager",
+   "tags": [
+    "extension",
+    "manager",
+    "shell",
+    "utility"
+   ],
+   "license": "GPL-3.0-or-later",
+   "platforms": [
+    "linux"
+   ],
+   "store": [
+    "utility"
+   ],
+   "icon": "https://dl.flathub.org/media/com/mattjakeman/ExtensionManager/dd909c1fe4558ffa8d2eaaca9d6400f7/icons/128x128/com.mattjakeman.ExtensionManager.png",
+   "price": 0,
+   "installs": 68198,
+   "install": "flatpak install flathub com.mattjakeman.ExtensionManager",
+   "updated": "2026-11-06T12:16:53Z"
+  },
+  {
+   "id": "io.gitlab.librewolf-community",
+   "source": "flathub",
+   "kind": "app",
+   "category": "apps",
+   "title": "LibreWolf",
+   "owner": "LibreWolf Community",
+   "description": "LibreWolf Web Browser",
+   "url": "https://flathub.org/apps/io.gitlab.librewolf-community",
+   "tags": [
+    "librewolf",
+    "internet",
+    "web",
+    "network"
+   ],
+   "license": "MPL-2.0",
+   "platforms": [
+    "linux"
+   ],
+   "store": [
+    "utility"
+   ],
+   "icon": "https://dl.flathub.org/media/io/gitlab/librewolf-community/2731614d30d8e7a7dcc3e671b1b11444/icons/128x128/io.gitlab.librewolf-community.png",
+   "price": 0,
+   "installs": 47459,
+   "install": "flatpak install flathub io.gitlab.librewolf-community",
+   "updated": "2026-12-16T09:39:35Z"
+  },
+  {
+   "id": "io.github.phase1geo.minder",
+   "source": "flathub",
+   "kind": "app",
+   "category": "apps",
+   "title": "Minder",
+   "owner": "Trevor Williams",
+   "description": "Create, develop and visualize your ideas",
+   "url": "https://flathub.org/apps/io.github.phase1geo.minder",
+   "tags": [
+    "mind",
+    "mapping",
+    "utility"
+   ],
+   "license": "GPL-3.0+",
+   "platforms": [
+    "linux"
+   ],
+   "store": [
+    "utility"
+   ],
+   "icon": "https://dl.flathub.org/media/io/github/phase1geo.minder/685cf69975f08c5ce642a9b6a6ed4d1a/icons/128x128/io.github.phase1geo.minder.png",
+   "price": 0,
+   "installs": 46627,
+   "install": "flatpak install flathub io.github.phase1geo.minder",
+   "updated": "2026-12-15T15:53:01Z"
+  },
+  {
+   "id": "io.missioncenter.MissionCenter",
+   "source": "flathub",
+   "kind": "app",
+   "category": "apps",
+   "title": "Mission Center",
+   "owner": "Mission Center Developers",
+   "description": "Monitor system resource usage",
+   "url": "https://flathub.org/apps/io.missioncenter.MissionCenter",
+   "tags": [
+    "processor",
+    "processes",
+    "cpu",
+    "system"
+   ],
+   "license": "GPL-3.0-or-later",
+   "platforms": [
+    "linux"
+   ],
+   "store": [
+    "utility"
+   ],
+   "icon": "https://dl.flathub.org/media/io/missioncenter/MissionCenter/7794bb57afc07c0aeeaf1a88f93f0f62/icons/128x128/io.missioncenter.MissionCenter.png",
+   "price": 0,
+   "installs": 46038,
+   "install": "flatpak install flathub io.missioncenter.MissionCenter",
+   "updated": "2026-07-26T05:48:31Z"
+  },
+  {
+   "id": "app.zen_browser.zen",
+   "source": "flathub",
+   "kind": "app",
+   "category": "apps",
+   "title": "Zen",
+   "owner": "Zen Team",
+   "description": "Stay focused, browse faster",
+   "url": "https://flathub.org/apps/app.zen_browser.zen",
+   "tags": [
+    "internet",
+    "www",
+    "browser",
+    "network"
+   ],
+   "license": "MPL-2.0",
+   "platforms": [
+    "linux"
+   ],
+   "store": [
+    "utility"
+   ],
+   "icon": "https://dl.flathub.org/media/app/zen_browser/zen/bcbc123a8fc1e5c3ad3f63550cb6734f/icons/128x128/app.zen_browser.zen.png",
+   "price": 0,
+   "installs": 43726,
+   "install": "flatpak install flathub app.zen_browser.zen",
+   "updated": "2026-12-24T00:11:37Z"
+  },
+  {
+   "id": "org.chromium.Chromium",
+   "source": "flathub",
+   "kind": "app",
+   "category": "apps",
+   "title": "Chromium Web Browser",
+   "owner": "The Chromium Authors",
+   "description": "The web browser from Chromium project",
+   "url": "https://flathub.org/apps/org.chromium.Chromium",
+   "tags": [
+    "chrome",
+    "internet",
+    "google",
+    "network"
+   ],
+   "license": "BSD-3-Clause and LGPL-2.1+ and Apache-2.0 and IJG and MIT and GPL-2.0+ and ISC and OpenSSL and (MPL-1.1 or GPL-2.0 or LGPL-2.0)",
+   "platforms": [
+    "linux"
+   ],
+   "store": [
+    "utility"
+   ],
+   "icon": "https://dl.flathub.org/media/org/chromium/Chromium/589940edca0b6e2e62877e13faf3e775/icons/128x128/org.chromium.Chromium.png",
+   "price": 0,
+   "installs": 42334,
+   "install": "flatpak install flathub org.chromium.Chromium",
+   "updated": "2026-12-18T23:37:53Z"
+  },
+  {
+   "id": "com.stremio.Stremio",
+   "source": "flathub",
+   "kind": "app",
+   "category": "apps",
+   "title": "Stremio",
+   "owner": "Stremio",
+   "description": "Freedom to Stream",
+   "url": "https://flathub.org/apps/com.stremio.Stremio",
+   "tags": [
+    "stremio",
+    "media",
+    "play",
+    "utility"
+   ],
+   "license": "GPL-3.0-only",
+   "platforms": [
+    "linux"
+   ],
+   "store": [
+    "utility"
+   ],
+   "icon": "https://dl.flathub.org/media/com/stremio/Stremio/1358014ef172ee92933afb8bb2d666ff/icons/128x128/com.stremio.Stremio.png",
+   "price": 0,
+   "installs": 40505,
+   "install": "flatpak install flathub com.stremio.Stremio",
+   "updated": "2026-12-07T16:31:57Z"
+  },
+  {
+   "id": "com.github.Matoking.protontricks",
+   "source": "flathub",
+   "kind": "app",
+   "category": "apps",
+   "title": "Protontricks",
+   "owner": "Janne Pulkkinen",
+   "description": "Apps and fixes for Proton games",
+   "url": "https://flathub.org/apps/com.github.Matoking.protontricks",
+   "tags": [
+    "steam",
+    "proton",
+    "wine",
+    "utility"
+   ],
+   "license": "GPL-3.0",
+   "platforms": [
+    "linux"
+   ],
+   "store": [
+    "utility"
+   ],
+   "icon": "https://dl.flathub.org/media/com/github/Matoking.protontricks/e5996179a6e9b36d68abf900073e284f/icons/128x128/com.github.Matoking.protontricks.png",
+   "price": 0,
+   "installs": 39684,
+   "install": "flatpak install flathub com.github.Matoking.protontricks",
+   "updated": "2026-11-28T10:16:04Z"
+  },
+  {
+   "id": "com.bambulab.BambuStudio",
+   "source": "flathub",
+   "kind": "app",
+   "category": "apps",
+   "title": "Bambu Studio",
+   "owner": "Bambu Lab",
+   "description": "Get perfect 3D prints!",
+   "url": "https://flathub.org/apps/com.bambulab.BambuStudio",
+   "tags": [
+    "3d",
+    "printing",
+    "slicer",
+    "graphics"
+   ],
+   "license": "AGPL-3.0-only",
+   "platforms": [
+    "linux"
+   ],
+   "store": [
+    "design"
+   ],
+   "icon": "https://dl.flathub.org/media/com/bambulab/BambuStudio/cee0255786e89b700ac1f62a58541a48/icons/128x128/com.bambulab.BambuStudio.png",
+   "price": 0,
+   "installs": 39529,
+   "install": "flatpak install flathub com.bambulab.BambuStudio",
+   "updated": "2026-12-08T11:10:29Z"
+  },
+  {
+   "id": "io.freetubeapp.FreeTube",
+   "source": "flathub",
+   "kind": "app",
+   "category": "apps",
+   "title": "FreeTube",
+   "owner": "FreeTube Team",
+   "description": "Watch YouTube privately",
+   "url": "https://flathub.org/apps/io.freetubeapp.FreeTube",
+   "tags": [
+    "youtube",
+    "video",
+    "yt",
+    "audiovideo"
+   ],
+   "license": "AGPL-3.0+",
+   "platforms": [
+    "linux"
+   ],
+   "store": [
+    "video"
+   ],
+   "icon": "https://dl.flathub.org/media/io/freetubeapp/FreeTube/8f20617db795f3cb8b4bb925259566ca/icons/128x128/io.freetubeapp.FreeTube.png",
+   "price": 0,
+   "installs": 37486,
+   "install": "flatpak install flathub io.freetubeapp.FreeTube",
+   "updated": "2026-12-11T10:27:33Z"
+  },
+  {
+   "id": "com.ktechpit.whatsie",
+   "source": "flathub",
+   "kind": "app",
+   "category": "apps",
+   "title": "Whatsie",
+   "owner": "Keshav Bhatt",
+   "description": "Feature-rich WhatsApp Web client for the Linux desktop",
+   "url": "https://flathub.org/apps/com.ktechpit.whatsie",
+   "tags": [
+    "whatsapp",
+    "messaging",
+    "messenger",
+    "network"
+   ],
+   "license": "MIT",
+   "platforms": [
+    "linux"
+   ],
+   "store": [
+    "utility"
+   ],
+   "icon": "https://dl.flathub.org/media/com/ktechpit/whatsie/c1b6cf1198ccea12a8e52dbe4119c371/icons/128x128/com.ktechpit.whatsie.png",
+   "price": 0,
+   "installs": 34680,
+   "install": "flatpak install flathub com.ktechpit.whatsie",
+   "updated": "2026-12-02T12:56:42Z"
+  },
+  {
+   "id": "org.fedoraproject.MediaWriter",
+   "source": "flathub",
+   "kind": "app",
+   "category": "apps",
+   "title": "Fedora Media Writer",
+   "owner": "Jan Grulich",
+   "description": "Create a Fedora live USB drive",
+   "url": "https://flathub.org/apps/org.fedoraproject.MediaWriter",
+   "tags": [
+    "iso",
+    "fedora",
+    "usb",
+    "system"
+   ],
+   "license": "GPL-2.0+",
+   "platforms": [
+    "linux"
+   ],
+   "store": [
+    "utility"
+   ],
+   "icon": "https://dl.flathub.org/media/org/fedoraproject/MediaWriter.desktop/c3cef017f3027dbf4d6b42ce15dfc311/icons/128x128/org.fedoraproject.MediaWriter.desktop.png",
+   "price": 0,
+   "installs": 33019,
+   "install": "flatpak install flathub org.fedoraproject.MediaWriter",
+   "updated": "2026-07-14T10:49:14Z"
+  },
+  {
+   "id": "com.rustdesk.RustDesk",
+   "source": "flathub",
+   "kind": "app",
+   "category": "apps",
+   "title": "RustDesk",
+   "owner": "RustDesk",
+   "description": "Secure remote desktop access",
+   "url": "https://flathub.org/apps/com.rustdesk.RustDesk",
+   "tags": [
+    "internet",
+    "linux",
+    "dart",
+    "utility"
+   ],
+   "license": "AGPL-3.0-only",
+   "platforms": [
+    "linux"
+   ],
+   "store": [
+    "utility"
+   ],
+   "icon": "https://dl.flathub.org/media/com/rustdesk/RustDesk/a7278ce08030113a1ca135044d0848e7/icons/128x128/com.rustdesk.RustDesk.png",
+   "price": 0,
+   "installs": 32343,
+   "install": "flatpak install flathub com.rustdesk.RustDesk",
+   "updated": "2026-12-13T11:11:53Z"
+  },
+  {
+   "id": "dev.vencord.Vesktop",
+   "source": "flathub",
+   "kind": "app",
+   "category": "apps",
+   "title": "Vesktop",
+   "owner": "Vencord Contributors",
+   "description": "Customizable Discord client",
+   "url": "https://flathub.org/apps/dev.vencord.Vesktop",
+   "tags": [
+    "discord",
+    "vencord",
+    "vesktop",
+    "network"
+   ],
+   "license": "GPL-3.0-or-later",
+   "platforms": [
+    "linux"
+   ],
+   "store": [
+    "utility"
+   ],
+   "icon": "https://dl.flathub.org/media/dev/vencord/Vesktop/5e898a9c588b9252a432f40e6461f89f/icons/128x128/dev.vencord.Vesktop.png",
+   "price": 0,
+   "installs": 31329,
+   "install": "flatpak install flathub dev.vencord.Vesktop",
+   "updated": "2026-12-23T11:20:27Z"
+  },
+  {
+   "id": "org.freecad.FreeCAD",
+   "source": "flathub",
+   "kind": "app",
+   "category": "apps",
+   "title": "FreeCAD",
+   "owner": "The FreeCAD Team",
+   "description": "An open source parametric 3D CAD modeler",
+   "url": "https://flathub.org/apps/org.freecad.FreeCAD",
+   "tags": [
+    "cad",
+    "bim",
+    "fea",
+    "graphics"
+   ],
+   "license": "LGPL-2.1",
+   "platforms": [
+    "linux"
+   ],
+   "store": [
+    "design"
+   ],
+   "icon": "https://dl.flathub.org/media/org/freecad/FreeCAD/e16359a6a848d0bc5634370d5bbfa19a/icons/128x128/org.freecad.FreeCAD.png",
+   "price": 0,
+   "installs": 30691,
+   "install": "flatpak install flathub org.freecad.FreeCAD",
+   "updated": "2026-12-16T07:39:23Z"
+  },
+  {
+   "id": "org.torproject.torbrowser-launcher",
+   "source": "flathub",
+   "kind": "app",
+   "category": "apps",
+   "title": "Tor Browser Launcher",
+   "owner": "Tor Project",
+   "description": "A program to help you download, keep updated, and run Tor Browser",
+   "url": "https://flathub.org/apps/org.torproject.torbrowser-launcher",
+   "tags": [
+    "network"
+   ],
+   "license": "MIT",
+   "platforms": [
+    "linux"
+   ],
+   "store": [
+    "utility"
+   ],
+   "icon": "https://dl.flathub.org/media/org/torproject/torbrowser-launcher/159e561fb04136a254cb33a31f7bed08/icons/128x128/org.torproject.torbrowser-launcher.png",
+   "price": 0,
+   "installs": 29677,
+   "install": "flatpak install flathub org.torproject.torbrowser-launcher",
+   "updated": "2026-12-25T03:55:26Z"
+  },
+  {
+   "id": "io.github.peazip.PeaZip",
+   "source": "flathub",
+   "kind": "app",
+   "category": "apps",
+   "title": "PeaZip",
+   "owner": "Giorgio Tani",
+   "description": "Free file archiver utility",
+   "url": "https://flathub.org/apps/io.github.peazip.PeaZip",
+   "tags": [
+    "zip",
+    "rar",
+    "tar",
+    "utility"
+   ],
+   "license": "LGPL-3.0-only",
+   "platforms": [
+    "linux"
+   ],
+   "store": [
+    "utility"
+   ],
+   "icon": "https://dl.flathub.org/media/io/github/peazip.PeaZip/068dd569f8ee73f3be947ad97d8cfa63/icons/128x128/io.github.peazip.PeaZip.png",
+   "price": 0,
+   "installs": 28894,
+   "install": "flatpak install flathub io.github.peazip.PeaZip",
+   "updated": "2026-12-05T09:06:17Z"
+  },
+  {
+   "id": "com.github.wwmm.easyeffects",
+   "source": "flathub",
+   "kind": "app",
+   "category": "apps",
+   "title": "Easy Effects",
+   "owner": "Wellington Wallace",
+   "description": "Simple audio effects",
+   "url": "https://flathub.org/apps/com.github.wwmm.easyeffects",
+   "tags": [
+    "limiter",
+    "compressor",
+    "equalizer",
+    "audiovideo"
+   ],
+   "license": "GPL-3.0-or-later",
+   "platforms": [
+    "linux"
+   ],
+   "store": [
+    "video"
+   ],
+   "icon": "https://dl.flathub.org/media/com/github/wwmm.easyeffects.desktop/8e83ee755b4fcfb7fad5ec3fb106bb58/icons/128x128/com.github.wwmm.easyeffects.desktop.png",
+   "price": 0,
+   "installs": 27676,
+   "install": "flatpak install flathub com.github.wwmm.easyeffects",
+   "updated": "2026-12-14T15:52:15Z"
+  },
+  {
+   "id": "org.gnome.baobab",
+   "source": "flathub",
+   "kind": "app",
+   "category": "apps",
+   "title": "Disk Usage Analyzer",
+   "owner": "The GNOME Project",
+   "description": "Check folder sizes and available disk space",
+   "url": "https://flathub.org/apps/org.gnome.baobab",
+   "tags": [
+    "storage",
+    "space",
+    "cleanup",
+    "system"
+   ],
+   "license": "GPL-2.0+",
+   "platforms": [
+    "linux"
+   ],
+   "store": [
+    "utility"
+   ],
+   "icon": "https://dl.flathub.org/media/org/gnome/baobab/dd1f4020a8309f35facb5ffb316648bc/icons/128x128/org.gnome.baobab.png",
+   "price": 0,
+   "installs": 27614,
+   "install": "flatpak install flathub org.gnome.baobab",
+   "updated": "2026-10-20T16:08:21Z"
+  },
+  {
+   "id": "org.fcitx.Fcitx5",
+   "source": "flathub",
+   "kind": "app",
+   "category": "apps",
+   "title": "Fcitx 5",
+   "owner": "The Fcitx Team",
+   "description": "Input Method",
+   "url": "https://flathub.org/apps/org.fcitx.Fcitx5",
+   "tags": [
+    "system"
+   ],
+   "license": "LGPL-2.1+",
+   "platforms": [
+    "linux"
+   ],
+   "store": [
+    "utility"
+   ],
+   "icon": "https://dl.flathub.org/media/org/fcitx/Fcitx5/f95460befba1864ac54b67782fcfbfb7/icons/128x128/org.fcitx.Fcitx5.png",
+   "price": 0,
+   "installs": 27608,
+   "install": "flatpak install flathub org.fcitx.Fcitx5",
+   "updated": "2026-12-13T00:57:20Z"
+  },
+  {
+   "id": "com.orcaslicer.OrcaSlicer",
+   "source": "flathub",
+   "kind": "app",
+   "category": "apps",
+   "title": "OrcaSlicer",
+   "owner": "SoftFever",
+   "description": "Get even more perfect prints!",
+   "url": "https://flathub.org/apps/com.orcaslicer.OrcaSlicer",
+   "tags": [
+    "3d",
+    "printing",
+    "slicer",
+    "graphics"
+   ],
+   "license": "AGPL-3.0-only",
+   "platforms": [
+    "linux"
+   ],
+   "store": [
+    "design"
+   ],
+   "icon": "https://dl.flathub.org/media/com/orcaslicer/OrcaSlicer/97939e29f32ad6c55527ef6d5c8fb65e/icons/128x128/com.orcaslicer.OrcaSlicer.png",
+   "price": 0,
+   "installs": 26592,
+   "install": "flatpak install flathub com.orcaslicer.OrcaSlicer",
+   "updated": "2026-12-15T00:39:20Z"
+  },
+  {
+   "id": "com.github.unrud.VideoDownloader",
+   "source": "flathub",
+   "kind": "app",
+   "category": "apps",
+   "title": "Video Downloader",
+   "owner": "Unrud",
+   "description": "Download web videos",
+   "url": "https://flathub.org/apps/com.github.unrud.VideoDownloader",
+   "tags": [
+    "youtube",
+    "download",
+    "network"
+   ],
+   "license": "GPL-3.0-or-later",
+   "platforms": [
+    "linux"
+   ],
+   "store": [
+    "utility"
+   ],
+   "icon": "https://dl.flathub.org/media/com/github/unrud.VideoDownloader/1d8668cadd32f4e768b9ccb4e1eb538a/icons/128x128/com.github.unrud.VideoDownloader.png",
+   "price": 0,
+   "installs": 25999,
+   "install": "flatpak install flathub com.github.unrud.VideoDownloader",
+   "updated": "2026-12-13T12:45:09Z"
+  },
+  {
+   "id": "org.gnome.Loupe",
+   "source": "flathub",
+   "kind": "app",
+   "category": "apps",
+   "title": "Image Viewer",
+   "owner": "The GNOME Project",
+   "description": "View and edit images",
+   "url": "https://flathub.org/apps/org.gnome.Loupe",
+   "tags": [
+    "picture",
+    "graphics",
+    "loupe",
+    "graphics"
+   ],
+   "license": "GPL-3.0-or-later",
+   "platforms": [
+    "linux"
+   ],
+   "store": [
+    "design"
+   ],
+   "icon": "https://dl.flathub.org/media/org/gnome/Loupe/7183b05b57ba80578de2f33f174f51b7/icons/128x128/org.gnome.Loupe.png",
+   "price": 0,
+   "installs": 25260,
+   "install": "flatpak install flathub org.gnome.Loupe",
+   "updated": "2026-11-09T18:06:49Z"
+  },
+  {
+   "id": "com.rtosta.zapzap",
+   "source": "flathub",
+   "kind": "app",
+   "category": "apps",
+   "title": "ZapZap",
+   "owner": "Rafael Tosta",
+   "description": "Desktop client for web messaging",
+   "url": "https://flathub.org/apps/com.rtosta.zapzap",
+   "tags": [
+    "whatsapp",
+    "chat",
+    "zapzap",
+    "network"
+   ],
+   "license": "GPL-3.0-or-later",
+   "platforms": [
+    "linux"
+   ],
+   "store": [
+    "utility"
+   ],
+   "icon": "https://dl.flathub.org/media/com/rtosta/zapzap/9806e19954d2cdf497aebd6c9ae970f5/icons/128x128/com.rtosta.zapzap.png",
+   "price": 0,
+   "installs": 24879,
+   "install": "flatpak install flathub com.rtosta.zapzap",
+   "updated": "2026-12-21T17:02:35Z"
+  },
+  {
+   "id": "org.winehq.Wine",
+   "source": "flathub",
+   "kind": "app",
+   "category": "apps",
+   "title": "Wine",
+   "owner": "Wine Project",
+   "description": "Run Windows applications on Linux",
+   "url": "https://flathub.org/apps/org.winehq.Wine",
+   "tags": [],
+   "license": "LGPL-2.1+",
+   "platforms": [
+    "linux"
+   ],
+   "store": [
+    "utility"
+   ],
+   "icon": "https://dl.flathub.org/media/org/winehq/Wine/c7ab06894e69de0c0ab4f436c42f846a/icons/128x128/org.winehq.Wine.png",
+   "price": 0,
+   "installs": 24629,
+   "install": "flatpak install flathub org.winehq.Wine",
+   "updated": "2026-12-24T13:09:18Z"
+  },
+  {
+   "id": "org.gnome.Calculator",
+   "source": "flathub",
+   "kind": "app",
+   "category": "apps",
+   "title": "Calculator",
+   "owner": "The GNOME Project",
+   "description": "Perform arithmetic, scientific or financial calculations",
+   "url": "https://flathub.org/apps/org.gnome.Calculator",
+   "tags": [
+    "arithmetic",
+    "scientific",
+    "financial",
+    "utility"
+   ],
+   "license": "GPL-3.0-or-later",
+   "platforms": [
+    "linux"
+   ],
+   "store": [
+    "utility"
+   ],
+   "icon": "https://dl.flathub.org/media/org/gnome/Calculator/e38157e4387ef6a0aef6faed3debf861/icons/128x128/org.gnome.Calculator.png",
+   "price": 0,
+   "installs": 23477,
+   "install": "flatpak install flathub org.gnome.Calculator",
+   "updated": "2026-10-12T11:33:26Z"
+  },
+  {
+   "id": "org.jellyfin.JellyfinDesktop",
+   "source": "flathub",
+   "kind": "app",
+   "category": "apps",
+   "title": "Jellyfin Desktop",
+   "owner": "Jellyfin",
+   "description": "Jellyfin desktop client",
+   "url": "https://flathub.org/apps/org.jellyfin.JellyfinDesktop",
+   "tags": [
+    "audiovideo"
+   ],
+   "license": "GPL-2.0",
+   "platforms": [
+    "linux"
+   ],
+   "store": [
+    "video"
+   ],
+   "icon": "https://dl.flathub.org/media/org/jellyfin/JellyfinDesktop/327f0750235154557b9d79138cc59a3f/icons/128x128/org.jellyfin.JellyfinDesktop.png",
+   "price": 0,
+   "installs": 23122,
+   "install": "flatpak install flathub org.jellyfin.JellyfinDesktop",
+   "updated": "2026-12-24T12:45:34Z"
+  },
+  {
+   "id": "org.gnome.Snapshot",
+   "source": "flathub",
+   "kind": "app",
+   "category": "apps",
+   "title": "Camera",
+   "owner": "The GNOME Project",
+   "description": "Take pictures and videos",
+   "url": "https://flathub.org/apps/org.gnome.Snapshot",
+   "tags": [
+    "picture",
+    "photos",
+    "camera",
+    "audiovideo"
+   ],
+   "license": "GPL-3.0-or-later",
+   "platforms": [
+    "linux"
+   ],
+   "store": [
+    "video"
+   ],
+   "icon": "https://dl.flathub.org/media/org/gnome/Snapshot/8ea640f901efdd4e9178f96ab1e41c9c/icons/128x128/org.gnome.Snapshot.png",
+   "price": 0,
+   "installs": 22926,
+   "install": "flatpak install flathub org.gnome.Snapshot",
+   "updated": "2026-09-17T15:35:10Z"
+  },
+  {
+   "id": "com.github.PintaProject.Pinta",
+   "source": "flathub",
+   "kind": "app",
+   "category": "apps",
+   "title": "Pinta",
+   "owner": "Jonathan Pobst",
+   "description": "Edit images and paint digitally",
+   "url": "https://flathub.org/apps/com.github.PintaProject.Pinta",
+   "tags": [
+    "draw",
+    "drawing",
+    "paint",
+    "graphics"
+   ],
+   "license": "MIT",
+   "platforms": [
+    "linux"
+   ],
+   "store": [
+    "design"
+   ],
+   "icon": "https://dl.flathub.org/media/com/github/PintaProject.Pinta/3d838c1bc7087f7f33cad13a670c93ae/icons/128x128/com.github.PintaProject.Pinta.png",
+   "price": 0,
+   "installs": 22080,
+   "install": "flatpak install flathub com.github.PintaProject.Pinta",
+   "updated": "2026-12-12T05:16:39Z"
+  },
+  {
+   "id": "org.gnome.Showtime",
+   "source": "flathub",
+   "kind": "app",
+   "category": "apps",
+   "title": "Video Player",
+   "owner": "The GNOME Project",
+   "description": "Watch without distraction",
+   "url": "https://flathub.org/apps/org.gnome.Showtime",
+   "tags": [
+    "video",
+    "movie",
+    "film",
+    "audiovideo"
+   ],
+   "license": "GPL-3.0-or-later",
+   "platforms": [
+    "linux"
+   ],
+   "store": [
+    "video"
+   ],
+   "icon": "https://dl.flathub.org/media/org/gnome/Showtime/132475895d8f5ddd9b4725da0d1774b7/icons/128x128/org.gnome.Showtime.png",
+   "price": 0,
+   "installs": 21876,
+   "install": "flatpak install flathub org.gnome.Showtime",
+   "updated": "2026-11-22T11:37:54Z"
+  },
+  {
+   "id": "org.gnome.Papers",
+   "source": "flathub",
+   "kind": "app",
+   "category": "apps",
+   "title": "Document Viewer",
+   "owner": "The GNOME Project",
+   "description": "Read documents",
+   "url": "https://flathub.org/apps/org.gnome.Papers",
+   "tags": [
+    "pdf",
+    "comics",
+    "djvu",
+    "office"
+   ],
+   "license": "GPL-2.0-or-later",
+   "platforms": [
+    "linux"
+   ],
+   "store": [
+    "productivity"
+   ],
+   "icon": "https://dl.flathub.org/media/org/gnome/Papers/e156ae3d2fddc264ca1ce78c2b06ca7d/icons/128x128/org.gnome.Papers.png",
+   "price": 0,
+   "installs": 21731,
+   "install": "flatpak install flathub org.gnome.Papers",
+   "updated": "2026-10-15T23:11:52Z"
+  },
+  {
+   "id": "io.gitlab.adhami3310.Impression",
+   "source": "flathub",
+   "kind": "app",
+   "category": "apps",
+   "title": "Impression",
+   "owner": "Khaleel Al-Adhami",
+   "description": "Create bootable drives",
+   "url": "https://flathub.org/apps/io.gitlab.adhami3310.Impression",
+   "tags": [
+    "usb",
+    "flash",
+    "writer",
+    "utility"
+   ],
+   "license": "GPL-3.0",
+   "platforms": [
+    "linux"
+   ],
+   "store": [
+    "utility"
+   ],
+   "icon": "https://dl.flathub.org/media/io/gitlab/adhami3310.Impression/05aa7f73a71b0cec60d9ba432376066d/icons/128x128/io.gitlab.adhami3310.Impression.png",
+   "price": 0,
+   "installs": 21013,
+   "install": "flatpak install flathub io.gitlab.adhami3310.Impression",
+   "updated": "2026-09-21T03:26:33Z"
+  },
+  {
+   "id": "io.github.linx_systems.ClamUI",
+   "source": "flathub",
+   "kind": "app",
+   "category": "apps",
+   "title": "ClamUI",
+   "owner": "ClamUI Contributors",
+   "description": "GUI for ClamAV",
+   "url": "https://flathub.org/apps/io.github.linx_systems.ClamUI",
+   "tags": [
+    "virus",
+    "antivirus",
+    "scanner",
+    "system"
+   ],
+   "license": "MIT",
+   "platforms": [
+    "linux"
+   ],
+   "store": [
+    "utility"
+   ],
+   "icon": "https://dl.flathub.org/media/io/github/linx_systems.ClamUI/86c5f2e31f7136f861c8bfa20b7f9a15/icons/128x128/io.github.linx_systems.ClamUI.png",
+   "price": 0,
+   "installs": 20970,
+   "install": "flatpak install flathub io.github.linx_systems.ClamUI",
+   "updated": "2026-12-05T20:29:15Z"
+  },
+  {
+   "id": "net.nokyan.Resources",
+   "source": "flathub",
+   "kind": "app",
+   "category": "apps",
+   "title": "Resources",
+   "owner": "nokyan",
+   "description": "Keep an eye on system resources",
+   "url": "https://flathub.org/apps/net.nokyan.Resources",
+   "tags": [
+    "system",
+    "resources",
+    "monitor",
+    "system"
+   ],
+   "license": "GPL-3.0-or-later",
+   "platforms": [
+    "linux"
+   ],
+   "store": [
+    "utility"
+   ],
+   "icon": "https://dl.flathub.org/media/net/nokyan/Resources/26207441617772360b43556d7ac89840/icons/128x128/net.nokyan.Resources.png",
+   "price": 0,
+   "installs": 20660,
+   "install": "flatpak install flathub net.nokyan.Resources",
+   "updated": "2026-04-26T11:28:19Z"
+  },
+  {
+   "id": "dev.lizardbyte.app.Sunshine",
+   "source": "flathub",
+   "kind": "app",
+   "category": "apps",
+   "title": "Sunshine",
+   "owner": "LizardByte",
+   "description": "GameStream host for Moonlight",
+   "url": "https://flathub.org/apps/dev.lizardbyte.app.Sunshine",
+   "tags": [
+    "gamestream",
+    "stream",
+    "moonlight",
+    "network"
+   ],
+   "license": "GPL-3.0-only",
+   "platforms": [
+    "linux"
+   ],
+   "store": [
+    "utility"
+   ],
+   "icon": "https://dl.flathub.org/media/dev/lizardbyte/app.Sunshine/219a73dcd1eebd61e3acc9b07d9ab3b8/icons/128x128/dev.lizardbyte.app.Sunshine.png",
+   "price": 0,
+   "installs": 20586,
+   "install": "flatpak install flathub dev.lizardbyte.app.Sunshine",
+   "updated": "2026-09-15T03:38:33Z"
+  },
+  {
+   "id": "de.haeckerfelix.Shortwave",
+   "source": "flathub",
+   "kind": "app",
+   "category": "apps",
+   "title": "Shortwave",
+   "owner": "Felix Häcker",
+   "description": "Listen to internet radio",
+   "url": "https://flathub.org/apps/de.haeckerfelix.Shortwave",
+   "tags": [
+    "gradio",
+    "radio",
+    "stream",
+    "audiovideo"
+   ],
+   "license": "GPL-3.0-or-later",
+   "platforms": [
+    "linux"
+   ],
+   "store": [
+    "video"
+   ],
+   "icon": "https://dl.flathub.org/media/de/haeckerfelix/Shortwave/e985fe5cd7ba623ee1f2957251a74905/icons/128x128/de.haeckerfelix.Shortwave.png",
+   "price": 0,
+   "installs": 20440,
+   "install": "flatpak install flathub de.haeckerfelix.Shortwave",
+   "updated": "2026-11-09T20:22:39Z"
+  },
+  {
+   "id": "com.vscodium.codium",
+   "source": "flathub",
+   "kind": "app",
+   "category": "apps",
+   "title": "VSCodium",
+   "owner": "The VSCodium team",
+   "description": "Telemetry-less code editing",
+   "url": "https://flathub.org/apps/com.vscodium.codium",
+   "tags": [
+    "vscodium",
+    "codium",
+    "vscode",
+    "development"
+   ],
+   "license": "MIT",
+   "platforms": [
+    "linux"
+   ],
+   "store": [
+    "dev"
+   ],
+   "icon": "https://dl.flathub.org/media/com/vscodium/codium/e0a5c354f394516c7d99300ed5e4fd4a/icons/128x128/com.vscodium.codium.png",
+   "price": 0,
+   "installs": 19569,
+   "install": "flatpak install flathub com.vscodium.codium",
+   "updated": "2026-11-10T22:28:32Z"
+  },
+  {
+   "id": "io.github.flattool.Warehouse",
+   "source": "flathub",
+   "kind": "app",
+   "category": "apps",
+   "title": "Warehouse",
+   "owner": "Heliguy",
+   "description": "Manage all things Flatpak",
+   "url": "https://flathub.org/apps/io.github.flattool.Warehouse",
+   "tags": [
+    "flatpak",
+    "packages",
+    "apps",
+    "system"
+   ],
+   "license": "GPL-3.0-only",
+   "platforms": [
+    "linux"
+   ],
+   "store": [
+    "utility"
+   ],
+   "icon": "https://dl.flathub.org/media/io/github/flattool.Warehouse.desktop/77cef7de9590712ed0a5bd2daf32610d/icons/128x128/io.github.flattool.Warehouse.desktop.png",
+   "price": 0,
+   "installs": 19476,
+   "install": "flatpak install flathub io.github.flattool.Warehouse",
+   "updated": "2026-12-15T09:57:37Z"
+  },
+  {
+   "id": "com.github.jeromerobert.pdfarranger",
+   "source": "flathub",
+   "kind": "app",
+   "category": "apps",
+   "title": "PDF Arranger",
+   "owner": "The PDF Arranger team",
+   "description": "Merge, shuffle, and crop PDFs",
+   "url": "https://flathub.org/apps/com.github.jeromerobert.pdfarranger",
+   "tags": [
+    "office"
+   ],
+   "license": "GPL-3.0-or-later",
+   "platforms": [
+    "linux"
+   ],
+   "store": [
+    "productivity"
+   ],
+   "icon": "https://dl.flathub.org/media/com/github/jeromerobert.pdfarranger/d7312426faef2caf08022456335549f4/icons/128x128/com.github.jeromerobert.pdfarranger.png",
+   "price": 0,
+   "installs": 19378,
+   "install": "flatpak install flathub com.github.jeromerobert.pdfarranger",
+   "updated": "2026-12-12T16:19:24Z"
+  },
+  {
+   "id": "io.github.ilya_zlobintsev.LACT",
+   "source": "flathub",
+   "kind": "app",
+   "category": "apps",
+   "title": "LACT",
+   "owner": "Ilya Zlobintsev",
+   "description": "Control your graphics cards",
+   "url": "https://flathub.org/apps/io.github.ilya_zlobintsev.LACT",
+   "tags": [
+    "amd",
+    "gpu",
+    "radeon",
+    "system"
+   ],
+   "license": "MIT",
+   "platforms": [
+    "linux"
+   ],
+   "store": [
+    "utility"
+   ],
+   "icon": "https://dl.flathub.org/media/io/github/ilya_zlobintsev.LACT/6804d1a17291d03d86e019320a3443cf/icons/128x128/io.github.ilya_zlobintsev.LACT.png",
+   "price": 0,
+   "installs": 19054,
+   "install": "flatpak install flathub io.github.ilya_zlobintsev.LACT",
+   "updated": "2026-12-22T11:10:55Z"
+  },
+  {
+   "id": "io.github.jeffshee.Hidamari",
+   "source": "flathub",
+   "kind": "app",
+   "category": "apps",
+   "title": "Hidamari",
+   "owner": "Jeff Shee",
+   "description": "Video wallpaper for Linux",
+   "url": "https://flathub.org/apps/io.github.jeffshee.Hidamari",
+   "tags": [
+    "wallpaper",
+    "utility"
+   ],
+   "license": "GPL-3.0-or-later",
+   "platforms": [
+    "linux"
+   ],
+   "store": [
+    "utility"
+   ],
+   "icon": "https://dl.flathub.org/media/io/github/jeffshee.Hidamari/76183b5527e6b4ef51fe10bf18c28303/icons/128x128/io.github.jeffshee.Hidamari.png",
+   "price": 0,
+   "installs": 18122,
+   "install": "flatpak install flathub io.github.jeffshee.Hidamari",
+   "updated": "2026-10-27T20:16:16Z"
+  },
+  {
+   "id": "io.github.ungoogled_software.ungoogled_chromium",
+   "source": "flathub",
+   "kind": "app",
+   "category": "apps",
+   "title": "Ungoogled Chromium",
+   "owner": "Ungoogled Software",
+   "description": "Chromium without Google",
+   "url": "https://flathub.org/apps/io.github.ungoogled_software.ungoogled_chromium",
+   "tags": [
+    "chromium",
+    "ungoogled",
+    "privacy",
+    "network"
+   ],
+   "license": "BSD-3-Clause and LGPL-2.1+ and Apache-2.0 and IJG and MIT and GPL-2.0+ and ISC and OpenSSL and (MPL-1.1 or GPL-2.0 or LGPL-2.0)",
+   "platforms": [
+    "linux"
+   ],
+   "store": [
+    "utility"
+   ],
+   "icon": "https://dl.flathub.org/media/io/github/ungoogled_software.ungoogled_chromium/dc4e0c3b7c997007bf370fc10d15d76d/icons/128x128/io.github.ungoogled_software.ungoogled_chromium.png",
+   "price": 0,
+   "installs": 17904,
+   "install": "flatpak install flathub io.github.ungoogled_software.ungoogled_chromium",
+   "updated": "2026-12-20T07:16:09Z"
+  },
+  {
+   "id": "tv.kodi.Kodi",
+   "source": "flathub",
+   "kind": "app",
+   "category": "apps",
+   "title": "Kodi",
+   "owner": "Team Kodi",
+   "description": "Ultimate entertainment center",
+   "url": "https://flathub.org/apps/tv.kodi.Kodi",
+   "tags": [
+    "kodi",
+    "xbmc",
+    "audio",
+    "audiovideo"
+   ],
+   "license": "GPL-2.0-only GPL-2.0-or-later LGPL-2.1-or-later MIT BSD-3-Clause BSD-4-Clause",
+   "platforms": [
+    "linux"
+   ],
+   "store": [
+    "video"
+   ],
+   "icon": "https://dl.flathub.org/media/tv/kodi/Kodi/2d9ff3beadcfdbced5b335e92b194717/icons/128x128/tv.kodi.Kodi.png",
+   "price": 0,
+   "installs": 17567,
+   "install": "flatpak install flathub tv.kodi.Kodi",
+   "updated": "2026-12-21T03:09:47Z"
+  },
+  {
+   "id": "com.dec05eba.gpu_screen_recorder",
+   "source": "flathub",
+   "kind": "app",
+   "category": "apps",
+   "title": "GPU Screen Recorder",
+   "owner": "dec05eba",
+   "description": "A shadowplay-like screen recorder for Linux. The fastest screen recorder for Linux",
+   "url": "https://flathub.org/apps/com.dec05eba.gpu_screen_recorder",
+   "tags": [
+    "streaming",
+    "twitch",
+    "replay",
+    "audiovideo"
+   ],
+   "license": "GPL-3.0-only",
+   "platforms": [
+    "linux"
+   ],
+   "store": [
+    "video"
+   ],
+   "icon": "https://dl.flathub.org/media/com/dec05eba/gpu_screen_recorder/fbace34bc70b559b74344388faae7aee/icons/128x128/com.dec05eba.gpu_screen_recorder.png",
+   "price": 0,
+   "installs": 17548,
+   "install": "flatpak install flathub com.dec05eba.gpu_screen_recorder",
+   "updated": "2026-12-25T08:09:26Z"
+  },
+  {
+   "id": "org.nickvision.tubeconverter",
+   "source": "flathub",
+   "kind": "app",
+   "category": "apps",
+   "title": "Parabolic",
+   "owner": "Nickvision",
+   "description": "Download web video and audio",
+   "url": "https://flathub.org/apps/org.nickvision.tubeconverter",
+   "tags": [
+    "youtube",
+    "downloader",
+    "ytdlp",
+    "audiovideo"
+   ],
+   "license": "MIT",
+   "platforms": [
+    "linux"
+   ],
+   "store": [
+    "video"
+   ],
+   "icon": "https://dl.flathub.org/media/org/nickvision/tubeconverter/f526236e97441b42028566e48c76d56b/icons/128x128/org.nickvision.tubeconverter.png",
+   "price": 0,
+   "installs": 17286,
+   "install": "flatpak install flathub org.nickvision.tubeconverter",
+   "updated": "2026-10-28T06:58:29Z"
+  },
+  {
+   "id": "org.gnome.TextEditor",
+   "source": "flathub",
+   "kind": "app",
+   "category": "apps",
+   "title": "Text Editor",
+   "owner": "The GNOME Project",
+   "description": "Edit text files",
+   "url": "https://flathub.org/apps/org.gnome.TextEditor",
+   "tags": [
+    "write",
+    "notepad",
+    "utility"
+   ],
+   "license": "GPL-3.0-or-later",
+   "platforms": [
+    "linux"
+   ],
+   "store": [
+    "utility"
+   ],
+   "icon": "https://dl.flathub.org/media/org/gnome/TextEditor/a86cb12a5a29d4696ccfbeaada78d4a0/icons/128x128/org.gnome.TextEditor.png",
+   "price": 0,
+   "installs": 16544,
+   "install": "flatpak install flathub org.gnome.TextEditor",
+   "updated": "2026-11-08T08:12:45Z"
+  },
+  {
+   "id": "org.remmina.Remmina",
+   "source": "flathub",
+   "kind": "app",
+   "category": "apps",
+   "title": "Remmina",
+   "owner": "Hiroyuki_Tanaka",
+   "description": "Remote Desktop Client",
+   "url": "https://flathub.org/apps/org.remmina.Remmina",
+   "tags": [
+    "rdp",
+    "vnc",
+    "ssh",
+    "network"
+   ],
+   "license": "GPL-2.0+",
+   "platforms": [
+    "linux"
+   ],
+   "store": [
+    "utility"
+   ],
+   "icon": "https://dl.flathub.org/media/org/remmina/Remmina/ea48d340612ded1f18609a00af2c18e4/icons/128x128/org.remmina.Remmina.png",
+   "price": 0,
+   "installs": 16543,
+   "install": "flatpak install flathub org.remmina.Remmina",
+   "updated": "2026-12-23T11:58:35Z"
+  },
+  {
+   "id": "rocks.shy.VacuumTube",
+   "source": "flathub",
+   "kind": "app",
+   "category": "apps",
+   "title": "VacuumTube",
+   "owner": "shy",
+   "description": "YouTube for TV, on your PC",
+   "url": "https://flathub.org/apps/rocks.shy.VacuumTube",
+   "tags": [
+    "youtube",
+    "yt",
+    "leanback",
+    "audiovideo"
+   ],
+   "license": "MIT",
+   "platforms": [
+    "linux"
+   ],
+   "store": [
+    "video"
+   ],
+   "icon": "https://dl.flathub.org/media/r/ro/rocks.shy.vacuumtube/7b48a35f5be35dc414ef417f686ea52c/icons/128x128/rocks.shy.VacuumTube.png",
+   "price": 0,
+   "installs": 15584,
+   "install": "flatpak install flathub rocks.shy.VacuumTube",
+   "updated": "2026-11-17T23:14:39Z"
+  },
+  {
+   "id": "org.gnome.Boxes",
+   "source": "flathub",
+   "kind": "app",
+   "category": "apps",
+   "title": "Boxes",
+   "owner": "The GNOME Project",
+   "description": "Virtualization made simple",
+   "url": "https://flathub.org/apps/org.gnome.Boxes",
+   "tags": [
+    "vm",
+    "system"
+   ],
+   "license": "LGPL-2.1+",
+   "platforms": [
+    "linux"
+   ],
+   "store": [
+    "utility"
+   ],
+   "icon": "https://dl.flathub.org/media/org/gnome/Boxes.desktop/659e74625ddd37abb2512b4eb2f1e48f/icons/128x128/org.gnome.Boxes.desktop.png",
+   "price": 0,
+   "installs": 15566,
+   "install": "flatpak install flathub org.gnome.Boxes",
+   "updated": "2026-12-10T08:59:55Z"
+  },
+  {
+   "id": "org.kde.okular",
+   "source": "flathub",
+   "kind": "app",
+   "category": "apps",
+   "title": "Okular",
+   "owner": "KDE",
+   "description": "View and annotate documents",
+   "url": "https://flathub.org/apps/org.kde.okular",
+   "tags": [
+    "graphics"
+   ],
+   "license": "GPL-2.0+ and GFDL-1.3",
+   "platforms": [
+    "linux"
+   ],
+   "store": [
+    "design"
+   ],
+   "icon": "https://dl.flathub.org/media/org/kde/okular.desktop/24548807a5002398665bd8095874c17e/icons/128x128/org.kde.okular.desktop.png",
+   "price": 0,
+   "installs": 15492,
+   "install": "flatpak install flathub org.kde.okular",
+   "updated": "2026-12-14T15:56:27Z"
+  },
+  {
+   "id": "org.gnome.Firmware",
+   "source": "flathub",
+   "kind": "app",
+   "category": "apps",
+   "title": "Firmware",
+   "owner": "Richard Hughes",
+   "description": "Install firmware on devices",
+   "url": "https://flathub.org/apps/org.gnome.Firmware",
+   "tags": [
+    "firmware",
+    "system"
+   ],
+   "license": "GPL-2.0+",
+   "platforms": [
+    "linux"
+   ],
+   "store": [
+    "utility"
+   ],
+   "icon": "https://dl.flathub.org/media/org/gnome/Firmware/8923b9e37d52a23fd9963d58089c70fb/icons/128x128/org.gnome.Firmware.png",
+   "price": 0,
+   "installs": 15392,
+   "install": "flatpak install flathub org.gnome.Firmware",
+   "updated": "2026-11-17T18:22:56Z"
+  },
+  {
+   "id": "org.gnome.Weather",
+   "source": "flathub",
+   "kind": "app",
+   "category": "apps",
+   "title": "Weather",
+   "owner": "The GNOME Project",
+   "description": "Show weather conditions and forecast",
+   "url": "https://flathub.org/apps/org.gnome.Weather",
+   "tags": [
+    "weather",
+    "forecast",
+    "utility"
+   ],
+   "license": "GPL-2.0-or-later",
+   "platforms": [
+    "linux"
+   ],
+   "store": [
+    "utility"
+   ],
+   "icon": "https://dl.flathub.org/media/org/gnome/Weather/e718a6da7f664cb622c882e538821ae6/icons/128x128/org.gnome.Weather.png",
+   "price": 0,
+   "installs": 15110,
+   "install": "flatpak install flathub org.gnome.Weather",
+   "updated": "2026-10-20T16:09:06Z"
+  },
+  {
+   "id": "org.gnome.clocks",
+   "source": "flathub",
+   "kind": "app",
+   "category": "apps",
+   "title": "Clocks",
+   "owner": "The GNOME Project",
+   "description": "Keep track of time",
+   "url": "https://flathub.org/apps/org.gnome.clocks",
+   "tags": [
+    "time",
+    "timer",
+    "alarm",
+    "utility"
+   ],
+   "license": "GPL-2.0-or-later",
+   "platforms": [
+    "linux"
+   ],
+   "store": [
+    "utility"
+   ],
+   "icon": "https://dl.flathub.org/media/org/gnome/clocks/cf1afae44c663bad86644cdb9a4cf331/icons/128x128/org.gnome.clocks.png",
+   "price": 0,
+   "installs": 15087,
+   "install": "flatpak install flathub org.gnome.clocks",
+   "updated": "2026-09-17T15:13:58Z"
+  },
+  {
+   "id": "com.github.IsmaelMartinez.teams_for_linux",
+   "source": "flathub",
+   "kind": "app",
+   "category": "apps",
+   "title": "Portal for Teams",
+   "owner": "Ismael Martinez",
+   "description": "Unofficial Microsoft Teams client for Linux",
+   "url": "https://flathub.org/apps/com.github.IsmaelMartinez.teams_for_linux",
+   "tags": [
+    "network"
+   ],
+   "license": "GPL-3.0",
+   "platforms": [
+    "linux"
+   ],
+   "store": [
+    "utility"
+   ],
+   "icon": "https://dl.flathub.org/media/com/github/IsmaelMartinez.teams_for_linux/d44e651be22cff2e190730288dfbdbb1/icons/128x128/com.github.IsmaelMartinez.teams_for_linux.png",
+   "price": 0,
+   "installs": 14743,
+   "install": "flatpak install flathub com.github.IsmaelMartinez.teams_for_linux",
+   "updated": "2026-12-24T23:15:56Z"
+  },
+  {
+   "id": "com.ranfdev.DistroShelf",
+   "source": "flathub",
+   "kind": "app",
+   "category": "apps",
+   "title": "DistroShelf",
+   "owner": "Lorenzo Miglietta",
+   "description": "Graphical interface for managing Distrobox containers",
+   "url": "https://flathub.org/apps/com.ranfdev.DistroShelf",
+   "tags": [
+    "gtk",
+    "utility"
+   ],
+   "license": "GPL-3.0-or-later",
+   "platforms": [
+    "linux"
+   ],
+   "store": [
+    "utility"
+   ],
+   "icon": "https://dl.flathub.org/media/com/ranfdev/DistroShelf/a795d9521e32f6b32b6e226d368a25c1/icons/128x128/com.ranfdev.DistroShelf.png",
+   "price": 0,
+   "installs": 14501,
+   "install": "flatpak install flathub com.ranfdev.DistroShelf",
+   "updated": "2026-08-04T20:46:13Z"
+  },
+  {
+   "id": "com.github.johnfactotum.Foliate",
+   "source": "flathub",
+   "kind": "app",
+   "category": "apps",
+   "title": "Foliate",
+   "owner": "John Factotum",
+   "description": "Read e-books in style",
+   "url": "https://flathub.org/apps/com.github.johnfactotum.Foliate",
+   "tags": [
+    "ebook",
+    "book",
+    "epub",
+    "office"
+   ],
+   "license": "GPL-3.0-or-later",
+   "platforms": [
+    "linux"
+   ],
+   "store": [
+    "productivity"
+   ],
+   "icon": "https://dl.flathub.org/media/com/github/johnfactotum.Foliate/3a9b89536de09111f82499ca9f06ebac/icons/128x128/com.github.johnfactotum.Foliate.png",
+   "price": 0,
+   "installs": 14431,
+   "install": "flatpak install flathub com.github.johnfactotum.Foliate",
+   "updated": "2026-12-12T14:15:27Z"
+  },
+  {
+   "id": "org.openrgb.OpenRGB",
+   "source": "flathub",
+   "kind": "app",
+   "category": "apps",
+   "title": "OpenRGB",
+   "owner": "Adam Honse, OpenRGB Team",
+   "description": "Open source RGB lighting control that doesn't depend on manufacturer software",
+   "url": "https://flathub.org/apps/org.openrgb.OpenRGB",
+   "tags": [
+    "rgb",
+    "utility",
+    "utility"
+   ],
+   "license": "GPL-2.0-or-later",
+   "platforms": [
+    "linux"
+   ],
+   "store": [
+    "utility"
+   ],
+   "icon": "https://dl.flathub.org/media/org/openrgb/OpenRGB/099c0bd091f22f32cea7b4fa2e790aa5/icons/128x128/org.openrgb.OpenRGB.png",
+   "price": 0,
+   "installs": 14254,
+   "install": "flatpak install flathub org.openrgb.OpenRGB",
+   "updated": "2026-12-22T05:18:27Z"
+  },
+  {
+   "id": "com.prusa3d.PrusaSlicer",
+   "source": "flathub",
+   "kind": "app",
+   "category": "apps",
+   "title": "PrusaSlicer",
+   "owner": "Prusa Research a.s",
+   "description": "The Slicer for Every Maker",
+   "url": "https://flathub.org/apps/com.prusa3d.PrusaSlicer",
+   "tags": [
+    "3d",
+    "printing",
+    "slicer",
+    "graphics"
+   ],
+   "license": "AGPL-3.0-only",
+   "platforms": [
+    "linux"
+   ],
+   "store": [
+    "design"
+   ],
+   "icon": "https://dl.flathub.org/media/com/prusa3d/PrusaSlicer/9d9941fcb43557d7caf675f77a834002/icons/128x128/com.prusa3d.PrusaSlicer.png",
+   "price": 0,
+   "installs": 13873,
+   "install": "flatpak install flathub com.prusa3d.PrusaSlicer",
+   "updated": "2026-12-11T02:43:59Z"
+  },
+  {
+   "id": "org.kde.konsole",
+   "source": "flathub",
+   "kind": "app",
+   "category": "apps",
+   "title": "Konsole",
+   "owner": "KDE",
+   "description": "Use the command line interface",
+   "url": "https://flathub.org/apps/org.kde.konsole",
+   "tags": [
+    "terminal",
+    "console",
+    "shell",
+    "system"
+   ],
+   "license": "GPL-2.0+",
+   "platforms": [
+    "linux"
+   ],
+   "store": [
+    "utility"
+   ],
+   "icon": "https://dl.flathub.org/media/org/kde/konsole.desktop/4418d015118c5b02c47969689b979607/icons/128x128/org.kde.konsole.desktop.png",
+   "price": 0,
+   "installs": 13854,
+   "install": "flatpak install flathub org.kde.konsole",
+   "updated": "2026-12-14T15:16:03Z"
+  },
+  {
+   "id": "io.github.alainm23.planify",
+   "source": "flathub",
+   "kind": "app",
+   "category": "apps",
+   "title": "Planify",
+   "owner": "Alain",
+   "description": "Forget about forgetting things",
+   "url": "https://flathub.org/apps/io.github.alainm23.planify",
+   "tags": [
+    "task",
+    "tasks",
+    "project",
+    "utility"
+   ],
+   "license": "GPL-3.0+",
+   "platforms": [
+    "linux"
+   ],
+   "store": [
+    "utility"
+   ],
+   "icon": "https://dl.flathub.org/media/io/github/alainm23.planify/5f41ecf0a529847b7e81c475a491f31c/icons/128x128/io.github.alainm23.planify.png",
+   "price": 0,
+   "installs": 13772,
+   "install": "flatpak install flathub io.github.alainm23.planify",
+   "updated": "2026-12-25T16:57:51Z"
+  },
+  {
+   "id": "org.gnome.Maps",
+   "source": "flathub",
+   "kind": "app",
+   "category": "apps",
+   "title": "Maps",
+   "owner": "The GNOME Project",
+   "description": "Find places around the world",
+   "url": "https://flathub.org/apps/org.gnome.Maps",
+   "tags": [
+    "maps",
+    "utility"
+   ],
+   "license": "GPL-2.0-or-later",
+   "platforms": [
+    "linux"
+   ],
+   "store": [
+    "utility"
+   ],
+   "icon": "https://dl.flathub.org/media/org/gnome/Maps/b232876aa03df88d938a736897d76ca8/icons/128x128/org.gnome.Maps.png",
+   "price": 0,
+   "installs": 13626,
+   "install": "flatpak install flathub org.gnome.Maps",
+   "updated": "2026-11-21T16:39:12Z"
+  },
+  {
+   "id": "org.gnome.Calendar",
+   "source": "flathub",
+   "kind": "app",
+   "category": "apps",
+   "title": "Calendar",
+   "owner": "The GNOME Project",
+   "description": "Manage your schedule",
+   "url": "https://flathub.org/apps/org.gnome.Calendar",
+   "tags": [
+    "calendars",
+    "events",
+    "meetings",
+    "office"
+   ],
+   "license": "GPL-3.0-or-later",
+   "platforms": [
+    "linux"
+   ],
+   "store": [
+    "productivity"
+   ],
+   "icon": "https://dl.flathub.org/media/org/gnome/Calendar/901c035c47f4a4d84f353fb1408250d4/icons/128x128/org.gnome.Calendar.png",
+   "price": 0,
+   "installs": 13023,
+   "install": "flatpak install flathub org.gnome.Calendar",
+   "updated": "2026-09-26T16:19:47Z"
+  },
+  {
+   "id": "org.kde.isoimagewriter",
+   "source": "flathub",
+   "kind": "app",
+   "category": "apps",
+   "title": "ISO Image Writer",
+   "owner": "KDE",
+   "description": "Write an ISO Image to a USB Disk",
+   "url": "https://flathub.org/apps/org.kde.isoimagewriter",
+   "tags": [
+    "system"
+   ],
+   "license": "GPL-3.0",
+   "platforms": [
+    "linux"
+   ],
+   "store": [
+    "utility"
+   ],
+   "icon": "https://dl.flathub.org/media/org/kde/isoimagewriter.desktop/98b12bae1f187612b4178c123d91d790/icons/128x128/org.kde.isoimagewriter.desktop.png",
+   "price": 0,
+   "installs": 13021,
+   "install": "flatpak install flathub org.kde.isoimagewriter",
+   "updated": "2026-12-14T14:28:35Z"
+  },
+  {
+   "id": "org.kde.dolphin",
+   "source": "flathub",
+   "kind": "app",
+   "category": "apps",
+   "title": "Dolphin",
+   "owner": "KDE",
+   "description": "Manage your files",
+   "url": "https://flathub.org/apps/org.kde.dolphin",
+   "tags": [
+    "files",
+    "samba",
+    "explorer",
+    "system"
+   ],
+   "license": "GPL-2.0-or-later",
+   "platforms": [
+    "linux"
+   ],
+   "store": [
+    "utility"
+   ],
+   "icon": "https://dl.flathub.org/media/org/kde/dolphin.desktop/a5ae5061105c9afb5f00757d39f07d3c/icons/128x128/org.kde.dolphin.desktop.png",
+   "price": 0,
+   "installs": 12874,
+   "install": "flatpak install flathub org.kde.dolphin",
+   "updated": "2026-12-14T14:35:01Z"
+  },
+  {
+   "id": "app.rufin.rufin",
+   "source": "flathub",
+   "kind": "app",
+   "category": "apps",
+   "title": "Rufin",
+   "owner": "screwy",
+   "description": "All-in-one music player",
+   "url": "https://flathub.org/apps/app.rufin.rufin",
+   "tags": [
+    "jellyfin",
+    "navidrome",
+    "music",
+    "audiovideo"
+   ],
+   "license": "GPL-3.0-or-later",
+   "platforms": [
+    "linux"
+   ],
+   "store": [
+    "video"
+   ],
+   "icon": "https://dl.flathub.org/media/app/rufin/rufin/3170ee841577f38637cbfc06b5177619/icons/128x128/app.rufin.rufin.png",
+   "price": 0,
+   "installs": 12770,
+   "install": "flatpak install flathub app.rufin.rufin",
+   "updated": "2026-12-20T21:05:05Z"
+  },
+  {
+   "id": "org.gnome.NetworkDisplays",
+   "source": "flathub",
+   "kind": "app",
+   "category": "apps",
+   "title": "GNOME Network Displays",
+   "owner": "Benjamin Berg, Christian Glombek",
+   "description": "Screencasting for GNOME",
+   "url": "https://flathub.org/apps/org.gnome.NetworkDisplays",
+   "tags": [
+    "audiovideo"
+   ],
+   "license": "GPL-3.0-or-later",
+   "platforms": [
+    "linux"
+   ],
+   "store": [
+    "video"
+   ],
+   "icon": "https://dl.flathub.org/media/org/gnome/NetworkDisplays.desktop/71de55afc39ba6d75aea1682277ef7ee/icons/128x128/org.gnome.NetworkDisplays.desktop.png",
+   "price": 0,
+   "installs": 12354,
+   "install": "flatpak install flathub org.gnome.NetworkDisplays",
+   "updated": "2026-11-15T15:51:55Z"
+  },
+  {
+   "id": "be.alexandervanhee.gradia",
+   "source": "flathub",
+   "kind": "app",
+   "category": "apps",
+   "title": "Gradia",
+   "owner": "Alexander Vanhee",
+   "description": "Annotate your screenshots",
+   "url": "https://flathub.org/apps/be.alexandervanhee.gradia",
+   "tags": [
+    "image",
+    "gradient",
+    "background",
+    "graphics"
+   ],
+   "license": "GPL-3.0-or-later",
+   "platforms": [
+    "linux"
+   ],
+   "store": [
+    "design"
+   ],
+   "icon": "https://dl.flathub.org/media/be/alexandervanhee/gradia/bab74d2ac1fb3c19e3fa4903c6a2075c/icons/128x128/be.alexandervanhee.gradia.png",
+   "price": 0,
+   "installs": 12228,
+   "install": "flatpak install flathub be.alexandervanhee.gradia",
+   "updated": "2026-09-30T12:28:55Z"
+  },
+  {
+   "id": "org.deskflow.deskflow",
+   "source": "flathub",
+   "kind": "app",
+   "category": "apps",
+   "title": "Deskflow",
+   "owner": "Deskflow Developers",
+   "description": "Software Keyboard and mouse sharing",
+   "url": "https://flathub.org/apps/org.deskflow.deskflow",
+   "tags": [
+    "input",
+    "sharing",
+    "kvm",
+    "utility"
+   ],
+   "license": "GPL-2.0-only",
+   "platforms": [
+    "linux"
+   ],
+   "store": [
+    "utility"
+   ],
+   "icon": "https://dl.flathub.org/media/org/deskflow/deskflow/7da9219a4fc27d0cb99d2efa090d9404/icons/128x128/org.deskflow.deskflow.png",
+   "price": 0,
+   "installs": 12091,
+   "install": "flatpak install flathub org.deskflow.deskflow",
+   "updated": "2026-11-03T16:00:09Z"
+  },
+  {
+   "id": "io.mpv.Mpv",
+   "source": "flathub",
+   "kind": "app",
+   "category": "apps",
+   "title": "mpv",
+   "owner": "The mpv player contributors",
+   "description": "A free, open source, and cross-platform media player",
+   "url": "https://flathub.org/apps/io.mpv.Mpv",
+   "tags": [
+    "mpv",
+    "media",
+    "player",
+    "audiovideo"
+   ],
+   "license": "GPL-2.0+ AND LGPL-2.0-or-later",
+   "platforms": [
+    "linux"
+   ],
+   "store": [
+    "video"
+   ],
+   "icon": "https://dl.flathub.org/media/io/mpv/Mpv/86274097cc75b626eca9fe6de46c1258/icons/128x128/io.mpv.Mpv.png",
+   "price": 0,
+   "installs": 11882,
+   "install": "flatpak install flathub io.mpv.Mpv",
+   "updated": "2026-12-22T23:51:56Z"
+  },
+  {
+   "id": "org.gnome.font-viewer",
+   "source": "flathub",
+   "kind": "app",
+   "category": "apps",
+   "title": "Fonts",
+   "owner": "The GNOME Project",
+   "description": "View fonts on your system",
+   "url": "https://flathub.org/apps/org.gnome.font-viewer",
+   "tags": [
+    "fonts",
+    "fontface",
+    "utility"
+   ],
+   "license": "GPL-2.0+",
+   "platforms": [
+    "linux"
+   ],
+   "store": [
+    "utility"
+   ],
+   "icon": "https://dl.flathub.org/media/org/gnome/font-viewer/388b0b0297e7199e8bf79d73cb5a575e/icons/128x128/org.gnome.font-viewer.png",
+   "price": 0,
+   "installs": 11819,
+   "install": "flatpak install flathub org.gnome.font-viewer",
+   "updated": "2026-10-20T16:08:54Z"
+  },
+  {
+   "id": "net.waterfox.waterfox",
+   "source": "flathub",
+   "kind": "app",
+   "category": "apps",
+   "title": "Waterfox",
+   "owner": "BrowserWorks",
+   "description": "Private web browser",
+   "url": "https://flathub.org/apps/net.waterfox.waterfox",
+   "tags": [
+    "internet",
+    "waterfox",
+    "browser",
+    "network"
+   ],
+   "license": "MPL-2.0",
+   "platforms": [
+    "linux"
+   ],
+   "store": [
+    "utility"
+   ],
+   "icon": "https://dl.flathub.org/media/net/waterfox/waterfox/a6a093075e3f9ba646fd9b765ac19640/icons/128x128/net.waterfox.waterfox.png",
+   "price": 0,
+   "installs": 11581,
+   "install": "flatpak install flathub net.waterfox.waterfox",
+   "updated": "2026-12-09T22:02:43Z"
+  },
+  {
+   "id": "org.gnome.SimpleScan",
+   "source": "flathub",
+   "kind": "app",
+   "category": "apps",
+   "title": "Document Scanner",
+   "owner": "The GNOME Project",
+   "description": "Make a digital copy of your photos and documents",
+   "url": "https://flathub.org/apps/org.gnome.SimpleScan",
+   "tags": [
+    "scan",
+    "scanner",
+    "flatbed",
+    "graphics"
+   ],
+   "license": "GPL-3.0+",
+   "platforms": [
+    "linux"
+   ],
+   "store": [
+    "design"
+   ],
+   "icon": "https://dl.flathub.org/media/org/gnome/SimpleScan/247bcd8adbcba10aac970eeb3faf2b4b/icons/128x128/org.gnome.SimpleScan.png",
+   "price": 0,
+   "installs": 11438,
+   "install": "flatpak install flathub org.gnome.SimpleScan",
+   "updated": "2026-05-02T19:10:08Z"
+  },
+  {
+   "id": "io.github.aandrew_me.ytdn",
+   "source": "flathub",
+   "kind": "app",
+   "category": "apps",
+   "title": "ytDownloader",
+   "owner": "Andrew",
+   "description": "Save videos and audio",
+   "url": "https://flathub.org/apps/io.github.aandrew_me.ytdn",
+   "tags": [
+    "audiovideo"
+   ],
+   "license": "GPL-3.0",
+   "platforms": [
+    "linux"
+   ],
+   "store": [
+    "video"
+   ],
+   "icon": "https://dl.flathub.org/media/io/github/aandrew_me.ytdn/afee4b3a8eacc87631bd2e4bdd982bad/icons/128x128/io.github.aandrew_me.ytdn.png",
+   "price": 0,
+   "installs": 11174,
+   "install": "flatpak install flathub io.github.aandrew_me.ytdn",
+   "updated": "2026-12-17T10:23:49Z"
+  },
+  {
+   "id": "me.proton.Mail",
+   "source": "flathub",
+   "kind": "app",
+   "category": "apps",
+   "title": "Proton Mail",
+   "owner": "Proton AG",
+   "description": "Secure email that protects your privacy",
+   "url": "https://flathub.org/apps/me.proton.Mail",
+   "tags": [
+    "email",
+    "mail",
+    "calendar",
+    "network"
+   ],
+   "license": "GPL-3.0",
+   "platforms": [
+    "linux"
+   ],
+   "store": [
+    "utility"
+   ],
+   "icon": "https://dl.flathub.org/media/me/proton/Mail/ba0e724d99e193c61a6c0fb95c9b5316/icons/128x128/me.proton.Mail.png",
+   "price": 0,
+   "installs": 11054,
+   "install": "flatpak install flathub me.proton.Mail",
+   "updated": "2026-12-22T04:16:55Z"
+  },
+  {
+   "id": "org.gnome.Decibels",
+   "source": "flathub",
+   "kind": "app",
+   "category": "apps",
+   "title": "Audio Player",
+   "owner": "The GNOME Project",
+   "description": "Play audio files",
+   "url": "https://flathub.org/apps/org.gnome.Decibels",
+   "tags": [
+    "music",
+    "player",
+    "media",
+    "audiovideo"
+   ],
+   "license": "GPL-3.0",
+   "platforms": [
+    "linux"
+   ],
+   "store": [
+    "video"
+   ],
+   "icon": "https://dl.flathub.org/media/org/gnome/Decibels/1e24e969e42deb3aec9014e069134d1c/icons/128x128/org.gnome.Decibels.png",
+   "price": 0,
+   "installs": 11033,
+   "install": "flatpak install flathub org.gnome.Decibels",
+   "updated": "2026-09-21T08:46:48Z"
+  },
+  {
+   "id": "com.github.xournalpp.xournalpp",
+   "source": "flathub",
+   "kind": "app",
+   "category": "apps",
+   "title": "Xournal++",
+   "owner": "Xournalpp Developers",
+   "description": "Take handwritten notes",
+   "url": "https://flathub.org/apps/com.github.xournalpp.xournalpp",
+   "tags": [
+    "tablet",
+    "wacom",
+    "markup",
+    "office"
+   ],
+   "license": "GPL-2.0",
+   "platforms": [
+    "linux"
+   ],
+   "store": [
+    "productivity"
+   ],
+   "icon": "https://dl.flathub.org/media/com/github/xournalpp.xournalpp/f0516ea8c409064337376e947813ec7b/icons/128x128/com.github.xournalpp.xournalpp.png",
+   "price": 0,
+   "installs": 10989,
+   "install": "flatpak install flathub com.github.xournalpp.xournalpp",
+   "updated": "2026-12-26T06:28:02Z"
+  },
+  {
+   "id": "org.gnome.Logs",
+   "source": "flathub",
+   "kind": "app",
+   "category": "apps",
+   "title": "Logs",
+   "owner": "The GNOME Project",
+   "description": "View detailed event logs for the system",
+   "url": "https://flathub.org/apps/org.gnome.Logs",
+   "tags": [
+    "log",
+    "journal",
+    "debug",
+    "system"
+   ],
+   "license": "GPL-3.0+",
+   "platforms": [
+    "linux"
+   ],
+   "store": [
+    "utility"
+   ],
+   "icon": "https://dl.flathub.org/media/org/gnome/Logs/6557b54dd8fa5a4ec2abf9dae2ae781f/icons/128x128/org.gnome.Logs.png",
+   "price": 0,
+   "installs": 10887,
+   "install": "flatpak install flathub org.gnome.Logs",
+   "updated": "2026-03-18T19:21:36Z"
+  },
+  {
+   "id": "org.gnome.Characters",
+   "source": "flathub",
+   "kind": "app",
+   "category": "apps",
+   "title": "Characters",
+   "owner": "The GNOME Project",
+   "description": "Character map application",
+   "url": "https://flathub.org/apps/org.gnome.Characters",
+   "tags": [
+    "characters",
+    "unicode",
+    "math",
+    "utility"
+   ],
+   "license": "BSD-3-Clause AND GPL-2.0-or-later",
+   "platforms": [
+    "linux"
+   ],
+   "store": [
+    "utility"
+   ],
+   "icon": "https://dl.flathub.org/media/org/gnome/Characters/d10d1f5aa2b82452e00ba5702ba05d52/icons/128x128/org.gnome.Characters.png",
+   "price": 0,
+   "installs": 10858,
+   "install": "flatpak install flathub org.gnome.Characters",
+   "updated": "2026-09-17T15:31:33Z"
+  },
+  {
+   "id": "org.kde.haruna",
+   "source": "flathub",
+   "kind": "app",
+   "category": "apps",
+   "title": "Haruna",
+   "owner": "George Florea Bănuș",
+   "description": "Media player",
+   "url": "https://flathub.org/apps/org.kde.haruna",
+   "tags": [
+    "audiovideo"
+   ],
+   "license": "GPL-3.0-or-later",
+   "platforms": [
+    "linux"
+   ],
+   "store": [
+    "video"
+   ],
+   "icon": "https://dl.flathub.org/media/org/kde/haruna/e7e8a33323906246d5e9558891fc2bdd/icons/128x128/org.kde.haruna.png",
+   "price": 0,
+   "installs": 10626,
+   "install": "flatpak install flathub org.kde.haruna",
+   "updated": "2026-12-22T20:48:07Z"
+  },
+  {
+   "id": "ai.opencode.opencode",
+   "source": "flathub",
+   "kind": "app",
+   "category": "apps",
+   "title": "OpenCode",
+   "owner": "Anomaly Innovations Inc.",
+   "description": "Open source AI coding agent",
+   "url": "https://flathub.org/apps/ai.opencode.opencode",
+   "tags": [
+    "development"
+   ],
+   "license": "MIT",
+   "platforms": [
+    "linux"
+   ],
+   "store": [
+    "dev"
+   ],
+   "icon": "https://dl.flathub.org/media/ai/opencode/opencode/f73ed34c5fa64f15b32356fd5aa986cd/icons/128x128/ai.opencode.opencode.png",
+   "price": 0,
+   "installs": 10601,
+   "install": "flatpak install flathub ai.opencode.opencode",
+   "updated": "2026-12-24T23:06:09Z"
+  },
+  {
+   "id": "io.github.thetumultuousunicornofdarkness.cpu-x",
+   "source": "flathub",
+   "kind": "app",
+   "category": "apps",
+   "title": "CPU-X",
+   "owner": "The Tumultuous Unicorn Of Darkness",
+   "description": "Gathers information on CPU, motherboard and more",
+   "url": "https://flathub.org/apps/io.github.thetumultuousunicornofdarkness.cpu-x",
+   "tags": [
+    "cpu",
+    "system",
+    "core",
+    "system"
+   ],
+   "license": "GPL-3.0+",
+   "platforms": [
+    "linux"
+   ],
+   "store": [
+    "utility"
+   ],
+   "icon": "https://dl.flathub.org/media/io/github/thetumultuousunicornofdarkness.cpu-x/f6a679131300dfe4dd995ea7f4b201bc/icons/128x128/io.github.thetumultuousunicornofdarkness.cpu-x.png",
+   "price": 0,
+   "installs": 10400,
+   "install": "flatpak install flathub io.github.thetumultuousunicornofdarkness.cpu-x",
+   "updated": "2026-09-27T16:01:18Z"
+  },
+  {
+   "id": "eu.betterbird.Betterbird",
+   "source": "flathub",
+   "kind": "app",
+   "category": "apps",
+   "title": "Betterbird",
+   "owner": "Betterbird Project",
+   "description": "A better version of Thunderbird",
+   "url": "https://flathub.org/apps/eu.betterbird.Betterbird",
+   "tags": [
+    "email",
+    "e-mail",
+    "newsgroup",
+    "network"
+   ],
+   "license": "MPL-2.0",
+   "platforms": [
+    "linux"
+   ],
+   "store": [
+    "utility"
+   ],
+   "icon": "https://dl.flathub.org/media/eu/betterbird/Betterbird/e2a937dbf3268925c7f987f75f5380ec/icons/128x128/eu.betterbird.Betterbird.png",
+   "price": 0,
+   "installs": 10189,
+   "install": "flatpak install flathub eu.betterbird.Betterbird",
+   "updated": "2026-12-09T20:57:33Z"
+  },
+  {
+   "id": "org.filezillaproject.Filezilla",
+   "source": "flathub",
+   "kind": "app",
+   "category": "apps",
+   "title": "FileZilla",
+   "owner": "Tim Kosse",
+   "description": "Fast and reliable FTP client",
+   "url": "https://flathub.org/apps/org.filezillaproject.Filezilla",
+   "tags": [
+    "network"
+   ],
+   "license": "GPL-2.0-or-later",
+   "platforms": [
+    "linux"
+   ],
+   "store": [
+    "utility"
+   ],
+   "icon": "https://dl.flathub.org/media/org/filezillaproject/Filezilla/52028f3ab918be9b66a3d94a0fbf552a/icons/128x128/org.filezillaproject.Filezilla.png",
+   "price": 0,
+   "installs": 10181,
+   "install": "flatpak install flathub org.filezillaproject.Filezilla",
+   "updated": "2026-12-21T00:36:30Z"
+  },
+  {
+   "id": "io.dbeaver.DBeaverCommunity",
+   "source": "flathub",
+   "kind": "app",
+   "category": "apps",
+   "title": "DBeaver Community",
+   "owner": "DBeaver Corporation",
+   "description": "Free Universal Database Tool",
+   "url": "https://flathub.org/apps/io.dbeaver.DBeaverCommunity",
+   "tags": [
+    "database",
+    "sql",
+    "ide",
+    "development"
+   ],
+   "license": "Apache-2.0",
+   "platforms": [
+    "linux"
+   ],
+   "store": [
+    "dev"
+   ],
+   "icon": "https://dl.flathub.org/media/io/dbeaver/DBeaverCommunity/ce38e92152a7fe136a1649baf40d6675/icons/128x128/io.dbeaver.DBeaverCommunity.png",
+   "price": 0,
+   "installs": 10138,
+   "install": "flatpak install flathub io.dbeaver.DBeaverCommunity",
+   "updated": "2026-12-11T16:39:49Z"
+  },
+  {
+   "id": "cc.arduino.IDE2",
+   "source": "flathub",
+   "kind": "app",
+   "category": "apps",
+   "title": "Arduino IDE v2",
+   "owner": "Arduino SA",
+   "description": "Open-source electronics prototyping platform",
+   "url": "https://flathub.org/apps/cc.arduino.IDE2",
+   "tags": [
+    "avr",
+    "development"
+   ],
+   "license": "AGPL-3.0",
+   "platforms": [
+    "linux"
+   ],
+   "store": [
+    "dev"
+   ],
+   "icon": "https://dl.flathub.org/media/cc/arduino/IDE2/df1a683eb169923719d432ed89c58ff4/icons/128x128/cc.arduino.IDE2.png",
+   "price": 0,
+   "installs": 10099,
+   "install": "flatpak install flathub cc.arduino.IDE2",
+   "updated": "2026-12-24T22:41:44Z"
+  },
+  {
+   "id": "org.gnome.DejaDup",
+   "source": "flathub",
+   "kind": "app",
+   "category": "apps",
+   "title": "Déjà Dup Backups",
+   "owner": "Michael Terry",
+   "description": "Protect yourself from data loss",
+   "url": "https://flathub.org/apps/org.gnome.DejaDup",
+   "tags": [
+    "déjà",
+    "deja",
+    "dup",
+    "utility"
+   ],
+   "license": "GPL-3.0-or-later",
+   "platforms": [
+    "linux"
+   ],
+   "store": [
+    "utility"
+   ],
+   "icon": "https://dl.flathub.org/media/org/gnome/DejaDup/8d125890b26c06580480418456d8b0c4/icons/128x128/org.gnome.DejaDup.png",
+   "price": 0,
+   "installs": 10042,
+   "install": "flatpak install flathub org.gnome.DejaDup",
+   "updated": "2026-12-26T14:16:08Z"
+  },
+  {
+   "id": "org.gnome.Contacts",
+   "source": "flathub",
+   "kind": "app",
+   "category": "apps",
+   "title": "Contacts",
+   "owner": "The GNOME Project",
+   "description": "Manage your contacts",
+   "url": "https://flathub.org/apps/org.gnome.Contacts",
+   "tags": [
+    "friends",
+    "office"
+   ],
+   "license": "GPL-2.0-or-later",
+   "platforms": [
+    "linux"
+   ],
+   "store": [
+    "productivity"
+   ],
+   "icon": "https://dl.flathub.org/media/org/gnome/Contacts/ced71632921b06639d398faf06b191ce/icons/128x128/org.gnome.Contacts.png",
+   "price": 0,
+   "installs": 9743,
+   "install": "flatpak install flathub org.gnome.Contacts",
+   "updated": "2026-10-31T12:06:48Z"
+  },
+  {
+   "id": "io.github.giantpinkrobots.bootqt",
+   "source": "flathub",
+   "kind": "app",
+   "category": "apps",
+   "title": "Bootqt",
+   "owner": "Giant Pink Robots!",
+   "description": "Create bootable drives",
+   "url": "https://flathub.org/apps/io.github.giantpinkrobots.bootqt",
+   "tags": [
+    "boot",
+    "usb",
+    "image",
+    "utility"
+   ],
+   "license": "GPL-3.0-only",
+   "platforms": [
+    "linux"
+   ],
+   "store": [
+    "utility"
+   ],
+   "icon": "https://dl.flathub.org/media/io/github/giantpinkrobots.bootqt/05d5acbe1e387bdc83b7552a835f5b60/icons/128x128/io.github.giantpinkrobots.bootqt.png",
+   "price": 0,
+   "installs": 9673,
+   "install": "flatpak install flathub io.github.giantpinkrobots.bootqt",
+   "updated": "2026-07-08T15:43:24Z"
+  },
+  {
+   "id": "com.ktechpit.ultimate-media-downloader",
+   "source": "flathub",
+   "kind": "app",
+   "category": "apps",
+   "title": "Ultimate Media Downloader",
+   "owner": "Keshav Bhatt",
+   "description": "Media Downloader for YouTube and 1500+ other websites",
+   "url": "https://flathub.org/apps/com.ktechpit.ultimate-media-downloader",
+   "tags": [
+    "umd",
+    "youtube",
+    "mp3",
+    "utility"
+   ],
+   "license": "GPL-2.0-or-later",
+   "platforms": [
+    "linux"
+   ],
+   "store": [
+    "utility"
+   ],
+   "icon": "https://dl.flathub.org/media/com/ktechpit/ultimate-media-downloader/431e7dc5076764963e7c3bdca586b6bc/icons/128x128/com.ktechpit.ultimate-media-downloader.png",
+   "price": 0,
+   "installs": 9552,
+   "install": "flatpak install flathub com.ktechpit.ultimate-media-downloader",
+   "updated": "2026-12-12T19:41:29Z"
+  },
+  {
+   "id": "io.podman_desktop.PodmanDesktop",
+   "source": "flathub",
+   "kind": "app",
+   "category": "apps",
+   "title": "Podman Desktop",
+   "owner": "Red Hat, Inc.",
+   "description": "Manage Podman and other container engines from a single UI",
+   "url": "https://flathub.org/apps/io.podman_desktop.PodmanDesktop",
+   "tags": [
+    "container",
+    "pod",
+    "image",
+    "development"
+   ],
+   "license": "Apache-2.0",
+   "platforms": [
+    "linux"
+   ],
+   "store": [
+    "dev"
+   ],
+   "icon": "https://dl.flathub.org/media/io/podman_desktop/PodmanDesktop/4f9e57cb887db42e408e9508f2ab7383/icons/128x128/io.podman_desktop.PodmanDesktop.png",
+   "price": 0,
+   "installs": 9462,
+   "install": "flatpak install flathub io.podman_desktop.PodmanDesktop",
+   "updated": "2026-11-24T00:51:14Z"
+  },
+  {
+   "id": "org.strawberrymusicplayer.strawberry",
+   "source": "flathub",
+   "kind": "app",
+   "category": "apps",
+   "title": "Strawberry Music Player",
+   "owner": "Jonas Kvinge",
+   "description": "A music player and collection organizer",
+   "url": "https://flathub.org/apps/org.strawberrymusicplayer.strawberry",
+   "tags": [
+    "audio",
+    "player",
+    "clementine",
+    "audiovideo"
+   ],
+   "license": "GPL-3.0+",
+   "platforms": [
+    "linux"
+   ],
+   "store": [
+    "video"
+   ],
+   "icon": "https://dl.flathub.org/media/org/strawberrymusicplayer/strawberry/89842dfbeda78c0ef4513ed8c232bac3/icons/128x128/org.strawberrymusicplayer.strawberry.png",
+   "price": 0,
+   "installs": 9386,
+   "install": "flatpak install flathub org.strawberrymusicplayer.strawberry",
+   "updated": "2026-10-08T20:30:47Z"
+  },
+  {
+   "id": "xyz.xclicker.xclicker",
+   "source": "flathub",
+   "kind": "app",
+   "category": "apps",
+   "title": "XClicker",
+   "owner": "Elliot (Robiot)",
+   "description": "Fast gui autoclicker for x11 linux desktops",
+   "url": "https://flathub.org/apps/xyz.xclicker.xclicker",
+   "tags": [
+    "gaming",
+    "game",
+    "autoclick",
+    "utility"
+   ],
+   "license": "GPL-3.0",
+   "platforms": [
+    "linux"
+   ],
+   "store": [
+    "utility"
+   ],
+   "icon": "https://dl.flathub.org/media/xyz/xclicker/xclicker/4047e2526b7194db2d28e2ab08a6cfaa/icons/128x128/xyz.xclicker.xclicker.png",
+   "price": 0,
+   "installs": 9241,
+   "install": "flatpak install flathub xyz.xclicker.xclicker",
+   "updated": "2026-06-11T16:51:01Z"
+  },
+  {
+   "id": "org.virt_manager.virt-manager",
+   "source": "flathub",
+   "kind": "app",
+   "category": "apps",
+   "title": "Virtual Machine Manager",
+   "owner": "The Virtual Machine Manager contributors",
+   "description": "Graphically manage KVM, Xen, or LXC via libvirt",
+   "url": "https://flathub.org/apps/org.virt_manager.virt-manager",
+   "tags": [
+    "libvirt",
+    "qemu",
+    "kvm",
+    "system"
+   ],
+   "license": "GPL-2.0+",
+   "platforms": [
+    "linux"
+   ],
+   "store": [
+    "utility"
+   ],
+   "icon": "https://dl.flathub.org/media/org/virt_manager/virt-manager/fe6c166e40a6082774ef04fdee83593a/icons/128x128/org.virt_manager.virt-manager.png",
+   "price": 0,
+   "installs": 9207,
+   "install": "flatpak install flathub org.virt_manager.virt-manager",
+   "updated": "2026-12-01T20:52:13Z"
+  },
+  {
+   "id": "org.gnome.FileRoller",
+   "source": "flathub",
+   "kind": "app",
+   "category": "apps",
+   "title": "File Roller",
+   "owner": "Paolo Bacchilega",
+   "description": "Open, modify and create compressed archive files",
+   "url": "https://flathub.org/apps/org.gnome.FileRoller",
+   "tags": [
+    "zip",
+    "tar",
+    "extract",
+    "utility"
+   ],
+   "license": "GPL-2.0+",
+   "platforms": [
+    "linux"
+   ],
+   "store": [
+    "utility"
+   ],
+   "icon": "https://dl.flathub.org/media/org/gnome/FileRoller/3c9a990d400843908c467d969545aa51/icons/128x128/org.gnome.FileRoller.png",
+   "price": 0,
+   "installs": 9070,
+   "install": "flatpak install flathub org.gnome.FileRoller",
+   "updated": "2026-06-26T16:09:44Z"
+  }
+ ]
+}
