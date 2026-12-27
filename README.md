@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/banner.svg" alt="OpenVault — Discover. Explore. Build. Merry Christmas and Happy Holidays." width="100%" />
+<img src="docs/banner.svg" alt="OpenVault — Discover. Explore. Build. Happy New Year 2027." width="100%" />
 
 # OpenVault
 
@@ -30,17 +30,17 @@ no paid services, no API secrets in the browser.
 
 <div align="center">
 
-<img src="docs/icons/wreath.svg" width="30" alt="" />&nbsp;&nbsp;<img src="docs/icons/tree.svg" width="30" alt="" />&nbsp;&nbsp;<img src="docs/icons/bell.svg" width="30" alt="" />
+<img src="docs/icons/fireworks.svg" width="44" alt="" />
 
-### Merry Christmas and Happy Holidays
+### Happy New Year 2027
 
-*Season's greetings from OpenVault. May your builds be green, your searches be instant,
-and your holidays be calm and bright. Thank you for exploring open source with us this year —
-here is to discovering even more together in the new one.*
+*Happy New Year from OpenVault. May your builds be green, your searches be instant,
+and your 2027 be full of tools worth discovering. Thank you for exploring open source
+with us this year — here is to even more together in the new one.*
 
-The app itself wears a quiet Christmas layer in season (1 December – 6 January): a garland with
-ornaments, string lights, a greeting banner and a tree on the homepage. It can be toggled anytime
-from the holiday decorations button in the header.
+The app itself wears a quiet New Year layer in season (27 December – 6 January): gold and teal
+fireworks, a greeting banner with a live countdown to 1 January, and glass 2027 numerals on the
+homepage. It can be toggled anytime from the decorations button in the header.
 
 </div>
 
@@ -66,13 +66,13 @@ with where it came from.
 
 ## Screenshots
 
-Fresh screenshots of the current published app (Christmas edition, iOS 26 Liquid Glass) — real
+Fresh screenshots of the current published app (New Year edition, iOS 26 Liquid Glass) — real
 captures, not mockups. Cover art loads from each source's CDN in your browser; in the capture
 environment some covers fall back to their gradient placeholders.
 
 | Home | Games |
 | :---: | :---: |
-| <img src="docs/screenshots/home.svg" alt="OpenVault home with Christmas garland, tree and Liquid Glass search" width="100%" /> | <img src="docs/screenshots/games.svg" alt="OpenVault Games catalogue, 633 titles" width="100%" /> |
+| <img src="docs/screenshots/home.svg" alt="OpenVault home with New Year fireworks, 2027 hero and Liquid Glass search" width="100%" /> | <img src="docs/screenshots/games.svg" alt="OpenVault Games catalogue, 633 titles" width="100%" /> |
 | **App Store** | **PlayStation** |
 | <img src="docs/screenshots/store.svg" alt="OpenVault App Store storefront" width="100%" /> | <img src="docs/screenshots/playstation.svg" alt="OpenVault PlayStation hub, PS4 and PS5" width="100%" /> |
 | **Detail — GitHub-flavoured Markdown** | **Mobile** |
@@ -127,7 +127,7 @@ OpenVault follows Apple's iOS 26 design language, adapted for the web:
   large iOS-style titles, tabular numbers for prices, ratings and stats.
 - **Storefront rules:** uniform covers, full untruncated names, an image on every app and game
   card, rating stars and price pills.
-- **Calm Christmas layer** in season (garland, ornaments, lights, banner, homepage tree),
+- **Calm New Year layer** in season (fireworks, countdown banner, 2027 homepage hero),
   toggleable, with safe-area-aware spacing so nothing overlaps the floating bars.
 - **Real SVG icons everywhere** — no emoji in the interface.
 
@@ -328,7 +328,7 @@ openvault/
 │   ├── validate.mjs       # snapshot contract validation
 │   └── linkcheck.mjs      # link reachability → health.json
 ├── src/
-│   ├── components/        # cards, palette, layout, Glass, FilterBar, Markdown, Christmas
+│   ├── components/        # cards, palette, layout, Glass, FilterBar, Markdown, NewYear
 │   ├── data/              # categories, site config, data context
 │   ├── i18n/              # EN / FR / AR + RTL
 │   ├── lib/               # search, providers, store, router, markdown, health
@@ -414,7 +414,7 @@ resource index; they load through `loadAux()`.
 
 **Live demo:** [openvault-orcin.vercel.app](https://openvault-orcin.vercel.app) (Vercel project `openvault`).
 
-> Deploying `main` keeps the published design: the Christmas layer, Games catalogue, Liquid Glass
+> Deploying `main` keeps the published design: the New Year layer, Games catalogue, Liquid Glass
 > redesign and filter fixes all live in `src/`. Connect once in the Vercel dashboard: project
 > `openvault` → Settings → Git → Connect Git Repository → `Mouade70/OpenVault-`. Vercel needs
 > `BASE_PATH=/` (the default); GitHub Pages resolves `/OpenVault-/` in `deploy.yml`.
@@ -445,7 +445,7 @@ catalogue (633 records), itch.io / FreeToGame / Steam / GOG / PlayStation Store 
 CheapShark / winget / Homebrew sources, PS4 + PS5 official games and homebrew sections, direct
 installer downloads, Collections and Sources pages, GitHub-flavoured Markdown rendering, a full
 iOS 26 Liquid Glass redesign, Inter + IBM Plex Sans Arabic typography, collapsed mobile filters,
-a live record-count badge, and a calm seasonal Christmas layer (1 December – 6 January, toggleable).
+a live record-count badge, and a calm seasonal New Year layer (27 December – 6 January, toggleable).
 
 **Next:**
 
@@ -492,9 +492,9 @@ open-source products.
 
 <div align="center">
 
-<img src="docs/icons/tree.svg" width="26" alt="" />
+<img src="docs/icons/fireworks.svg" width="40" alt="" />
 
-*Merry Christmas, Happy Holidays, and happy building.*
+*Happy New Year 2027, and happy building.*
 
 </div>
 
