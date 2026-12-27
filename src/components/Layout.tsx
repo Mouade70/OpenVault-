@@ -49,12 +49,12 @@ import { toast } from "./Toaster";
 import { CommandPalette } from "./CommandPalette";
 import { GlassSurface } from "./Glass";
 import {
-  ChristmasDecor,
   FestiveMenu,
-  loadChristmasPrefs,
-  saveChristmasPrefs,
-  type ChristmasPrefs,
-} from "./Christmas";
+  NewYearDecor,
+  loadNewYearPrefs,
+  saveNewYearPrefs,
+  type NewYearPrefs,
+} from "./NewYear";
 
 type Theme = "light" | "dark";
 
@@ -197,7 +197,7 @@ export function Layout({ children }: { children: ReactNode }) {
     }
   });
   const [install, setInstall] = useState<InstallPromptEvent | null>(null);
-  const [christmas, setChristmas] = useState<ChristmasPrefs>(() => loadChristmasPrefs());
+  const [newYear, setNewYear] = useState<NewYearPrefs>(() => loadNewYearPrefs());
   const [online, setOnline] = useState(() => navigator.onLine);
   const vault = useVault();
   const [recentOpen, setRecentOpen] = useState(false);
@@ -232,8 +232,8 @@ export function Layout({ children }: { children: ReactNode }) {
   }, [theme]);
 
   useEffect(() => {
-    saveChristmasPrefs(christmas);
-  }, [christmas]);
+    saveNewYearPrefs(newYear);
+  }, [newYear]);
 
   useEffect(() => {
     let frame = 0;
@@ -484,7 +484,7 @@ export function Layout({ children }: { children: ReactNode }) {
               {visibleRecent.length > 0 && <span className="recent-dot" aria-hidden="true" />}
             </button>
 
-            <FestiveMenu prefs={christmas} onChange={setChristmas} />
+            <FestiveMenu prefs={newYear} onChange={setNewYear} />
 
             <button
               className="icon-btn"
@@ -553,9 +553,9 @@ export function Layout({ children }: { children: ReactNode }) {
       </GlassSurface>
 
       <main id="main" className="app-main">
-        <ChristmasDecor
-          prefs={christmas}
-          onDismissBanner={() => setChristmas((prefs) => ({ ...prefs, banner: false }))}
+        <NewYearDecor
+          prefs={newYear}
+          onDismissBanner={() => setNewYear((prefs) => ({ ...prefs, banner: false }))}
         />
         <AnimatePresence mode="wait" initial={false}>
           <motion.div
