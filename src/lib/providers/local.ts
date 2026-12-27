@@ -33,6 +33,7 @@ export const LOCAL_FILES = [
   "games-android.json",
   "games-ios.json",
   "games-gog.json",
+  "apps-flathub.json",
 ] as const;
 
 const NON_GITHUB_FILES = new Set<string>([
@@ -49,6 +50,7 @@ const NON_GITHUB_FILES = new Set<string>([
   "games-android.json",
   "games-ios.json",
   "games-gog.json",
+  "apps-flathub.json",
 ]);
 
 export const GITHUB_FILES = LOCAL_FILES.filter(
