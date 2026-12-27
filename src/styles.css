@@ -1888,7 +1888,7 @@ kbd {
   .app-main { padding-inline-start: 0; }
 }
 
-/* ---- Christmas decoration layer (ported from the live Vercel edition) ---- */
+
 .festive-menu { position: relative; }
 .festive-trigger.is-active { color: #0284c7; }
 [data-theme="dark"] .festive-trigger.is-active { color: #7dd3fc; }
@@ -1915,53 +1915,6 @@ kbd {
   border-radius: 999px; border: 1px solid var(--line-strong); color: var(--text-faint, #8a8f98);
 }
 .pill-state.on { background: #166534; border-color: #166534; color: #f0fdf4; }
-
-.xmas-garland-wrap {
-  position: fixed; top: var(--header-h); left: 0; right: 0; height: 70px;
-  pointer-events: none; z-index: 35; overflow: hidden;
-  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.16));
-}
-[data-theme="dark"] .xmas-garland-wrap { filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.55)); }
-.xmas-garland-svg { width: 100%; height: 74px; display: block; }
-.xmas-corner {
-  position: fixed; top: var(--header-h); width: 96px; height: 78px;
-  pointer-events: none; z-index: 36; filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.18));
-}
-.xmas-corner-left { left: 0; }
-.xmas-corner-right { right: 0; transform: scaleX(-1); }
-@media (max-width: 720px) {
-  .xmas-corner { width: 68px; height: 56px; }
-}
-@media (prefers-reduced-motion: no-preference) {
-  .xmas-ornament { animation: xmas-sway 4.2s ease-in-out infinite; }
-  @keyframes xmas-sway {
-    0%, 100% { transform: rotate(-2.4deg); }
-    50% { transform: rotate(2.4deg); }
-  }
-  .xmas-bulb-svg { animation: xmas-glow 2.1s ease-in-out infinite alternate; }
-  @keyframes xmas-glow {
-    0% { opacity: 0.62; }
-    100% { opacity: 1; }
-  }
-}
-.xmas-banner {
-  display: flex; align-items: center; justify-content: center; gap: 12px;
-  padding: 9px 16px; margin: 44px auto 0; max-width: min(860px, calc(100% - 32px));
-  border-radius: 12px; background: linear-gradient(90deg, #991b1b, #166534, #991b1b);
-  border: 1px solid rgba(250, 204, 21, 0.55); color: #fffbeb; font-size: 0.84rem;
-  text-align: center; box-shadow: 0 6px 20px -10px rgba(0, 0, 0, 0.35);
-  position: relative; z-index: 1;
-}
-.xmas-banner-close {
-  background: transparent; border: none; color: #fde68a; font-size: 1.25rem;
-  line-height: 1; cursor: pointer; padding: 0 4px;
-}
-@media (prefers-reduced-motion: reduce) {
-  .xmas-ornament, .xmas-bulb-svg { animation: none; }
-}
-@media print {
-  .xmas-garland-wrap, .xmas-corner, .xmas-banner, .festive-menu { display: none; }
-}
 
 /* ---- scroll progress + back to top (live edition extras) ---- */
 .scroll-progress {
@@ -2059,7 +2012,7 @@ kbd {
 }
 .source-facts dd { margin: 2px 0 0; font-size: 13px; color: var(--text-muted); line-height: 1.55; }
 
-/* ---- Christmas tree in the homepage hero ---- */
+
 .hero-with-tree {
   display: grid; grid-template-columns: minmax(0, 1fr) 300px;
   gap: 28px; align-items: center; text-align: start;
@@ -2068,8 +2021,6 @@ kbd {
 .hero-with-tree .lede { text-align: start; margin-inline: 0; }
 .hero-with-tree .hero-search-wrap { margin-inline: 0; }
 .hero-with-tree .hero-hints { justify-content: flex-start; }
-.xmas-tree { line-height: 0; }
-.xmas-tree svg { width: 100%; height: auto; display: block; }
 .hero-tree { width: 300px; max-width: 100%; justify-self: center; filter: drop-shadow(0 18px 28px rgba(10, 46, 25, 0.22)); }
 @media (max-width: 860px) {
   .hero-with-tree { grid-template-columns: minmax(0, 1fr); text-align: center; }
@@ -2077,27 +2028,6 @@ kbd {
   .hero-with-tree .lede { text-align: center; }
   .hero-with-tree .hero-hints { justify-content: center; }
   .hero-tree { width: 220px; margin-top: 6px; }
-}
-@media (prefers-reduced-motion: no-preference) {
-  .xmas-tree-light {
-    animation: xmas-twinkle 1.9s ease-in-out infinite alternate;
-    transform-box: fill-box; transform-origin: center;
-  }
-  @keyframes xmas-twinkle {
-    0% { opacity: 0.45; transform: scale(0.86); }
-    100% { opacity: 1; transform: scale(1.12); }
-  }
-  .xmas-tree-halo { animation: xmas-halo 3.2s ease-in-out infinite alternate; }
-  @keyframes xmas-halo {
-    0% { opacity: 0.55; }
-    100% { opacity: 1; }
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .xmas-tree-light, .xmas-tree-halo, .recent-drawer { animation: none; }
-}
-@media print {
-  .xmas-tree { display: none; }
 }
 
 /* Game cover cards (Games + PS4) */
@@ -2628,26 +2558,6 @@ body {
 .skeleton-line-short { width: 34%; height: 20px; border-radius: 999px; }
 .skeleton-line-title { width: 62%; height: 16px; margin-top: 4px; }
 .skeleton-line-mid { width: 78%; }
-
-/* ------------------------------------------------------- Christmas (kept) */
-
-/* Garland sits below the floating header; banner clears both. */
-.xmas-garland-wrap { top: 66px; height: 60px; }
-.xmas-corner { top: 66px; }
-.xmas-banner {
-  margin-top: 138px;
-  border-radius: 16px;
-  padding: 11px 18px;
-  font-size: 0.875rem;
-  line-height: 1.5;
-}
-.xmas-banner-close {
-  min-width: 36px;
-  min-height: 36px;
-  display: grid;
-  place-items: center;
-  border-radius: 999px;
-}
 .scroll-progress span { background: #166534; }
 .back-to-top { width: 44px; height: 44px; }
 .recent-drawer { background: var(--surface); }
@@ -2662,8 +2572,6 @@ body {
 
 @media (max-width: 720px) {
   .hide-compact { display: none !important; }
-  .xmas-banner { margin-top: 128px; }
-  .xmas-corner { width: 60px; height: 50px; }
 }
 
 @media (max-width: 600px) {
@@ -2779,11 +2687,6 @@ body {
   .detail-cover { aspect-ratio: 16 / 9; border-radius: var(--radius-lg); }
   .detail-thumbs { grid-template-columns: repeat(2, 1fr); }
 }
-
-/* Banner: icon + text on one line, close button clear */
-.xmas-banner { flex-wrap: nowrap; text-align: start; justify-content: space-between; }
-.xmas-banner .row { flex-wrap: nowrap; text-align: start; }
-.xmas-banner svg { flex: none; }
 
 /* Broken source imagery disappears instead of showing a glyph */
 img.img-broken { display: none !important; }
@@ -3670,7 +3573,7 @@ input[type="range"]::-webkit-slider-thumb{appearance:none;width:30px;height:30px
    Root cause of clustered tab bar / clipped hero search / clustered header:
    the Liquid Glass library content wrapper shrink-wraps its children, so
    flex layouts inside it never spanned the surface. Force full width.
-   Z scale: content 0 < toolbar 30 < garland 35 < sidebar 50 < header/tabbar
+   Z scale: content 0 < toolbar 30 < fireworks 35 < sidebar 50 < header/tabbar
    70 < sheet 90 < overlay/palette 120 < drawer 160 < toaster/progress 200.
    ========================================================================== */
 :root{
@@ -3736,18 +3639,7 @@ html{scroll-padding-top:calc(var(--header-offset) + 8px);
   .palette-content{padding-bottom:env(safe-area-inset-bottom,0px)}
 }
 
-/* Christmas garland scrolls away with the page instead of overlaying
-   scrolling content/toolbar; reserved space keeps it off the hero. */
-.xmas-garland-wrap{position:absolute;top:calc(var(--header-offset) - 6px);height:54px;z-index:35}
-.xmas-corner{position:absolute;top:calc(var(--header-offset) - 6px);z-index:36}
-.app-main:has(.xmas-garland-wrap){padding-top:52px}
-.xmas-banner{margin-top:calc(var(--header-offset) + 6px)}
-@media (max-width:720px){
-  .xmas-banner{margin-top:calc(var(--header-offset) + 2px)}
-  .xmas-corner{width:56px;height:44px}
-}
-
-/* Sidebar clears header + garland zone */
+/* Sidebar clears header zone */
 .sidebar{top:calc(var(--header-offset) + 4px);z-index:50}
 
 /* Header controls never overlap/clip on narrow screens */
