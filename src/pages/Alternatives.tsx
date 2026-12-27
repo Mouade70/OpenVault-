@@ -53,13 +53,18 @@ export function AlternativesPage() {
         </p>
       </div>
 
+      <div className="alt-quick" aria-label="Popular platforms">
+        {["YouTube", "WhatsApp", "Spotify", "X / Twitter", "Discord", "Instagram", "Photoshop", "Chrome"].map((name) => (
+          <button key={name} className="feat-tab" translate="no" onClick={() => setQuery(name.replace("Photoshop", "Adobe Photoshop").replace("Chrome", "Google Chrome"))}>{name}</button>
+        ))}
+      </div>
       <div className="toolbar">
         <div className="field">
           <Search size={15} aria-hidden="true" />
           <input
             value={query}
             onChange={(event) => setQuery(event.target.value)}
-            placeholder="Search a product or an alternative…"
+            placeholder="Type a platform — YouTube, WhatsApp, Spotify…"
             aria-label="Search alternatives"
           />
         </div>
