@@ -15,7 +15,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { useState } from "react";
-import { ChristmasTree, useChristmasPrefs } from "../components/Christmas";
+import { NewYearHero, useNewYearPrefs } from "../components/NewYear";
 import { GlassSurface } from "../components/Glass";
 import { ResourceCard } from "../components/ResourceCard";
 import { AppRow, chunk, CoverCard, FeaturedHero, Shelf } from "../components/StoreUI";
@@ -77,8 +77,8 @@ export function HomePage() {
   useSeo("OpenVault — discover open-source tools, AI models and prompts", site.description);
   const { items, loading, generatedAt } = useData();
   const { t } = useI18n();
-  const christmas = useChristmasPrefs();
-  const showTree = christmas.enabled && christmas.tree;
+  const newYear = useNewYearPrefs();
+  const showHero = newYear.enabled && newYear.hero;
   const [query, setQuery] = useState("");
 
   const submit = (event: React.FormEvent) => {
@@ -129,7 +129,7 @@ export function HomePage() {
 
   return (
     <div className="container page">
-      <section className={`hero${showTree ? " hero-with-tree" : ""}`}>
+      <section className={`hero${showHero ? " hero-with-tree" : ""}`}>
         <div className="hero-copy">
         <p className="hero-eyebrow">
           <Sparkles size={12} aria-hidden="true" /> {t("home.eyebrow")}
@@ -166,7 +166,7 @@ export function HomePage() {
           ))}
         </div>
         </div>
-        {showTree && <ChristmasTree className="hero-tree" />}
+        {showHero && <NewYearHero className="hero-ny" />}
       </section>
 
       <dl className="stat-row">
