@@ -1,0 +1,25 @@
+/* Deals / open-source apps / smart picks — iOS 26 glass, opaque enough to read. */
+.feat-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 16px}
+.feat-stat{border-radius:20px;padding:14px 16px;background:color-mix(in srgb,var(--glass-card-strong,rgba(255,255,255,.9)) 88%,transparent);backdrop-filter:blur(18px) saturate(1.5);border:1px solid var(--line);box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
+.feat-stat strong{display:block;font-size:1.35rem;font-variant-numeric:tabular-nums}
+.feat-stat span{font-size:.8rem;color:var(--label-secondary,#666)}
+.feat-tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 12px;scrollbar-width:none}
+.feat-tabs::-webkit-scrollbar{display:none}
+.feat-tab{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;border-radius:999px;padding:9px 15px;min-height:40px;border:1px solid var(--line);background:color-mix(in srgb,var(--glass-card-strong,rgba(255,255,255,.9)) 90%,transparent);backdrop-filter:blur(16px);color:inherit;font:inherit;font-size:.9rem;cursor:pointer;transition:transform .15s ease}
+.feat-tab:active{transform:scale(.96)}
+.feat-tab.is-active{background:#0a84ff;color:#fff;border-color:transparent;box-shadow:0 6px 18px rgba(10,132,255,.35)}
+.feat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.feat-cell{min-width:0}
+.feat-reason{font-size:.78rem;color:var(--label-secondary,#666);margin:6px 4px 0;line-height:1.45}
+.feat-note{display:flex;gap:8px;align-items:flex-start;font-size:.88rem;color:var(--label-secondary,#555);margin:0 0 14px;line-height:1.55}
+.feat-more{display:block;margin:20px auto;padding:11px 22px;border-radius:999px;border:1px solid var(--line);background:color-mix(in srgb,var(--glass-card-strong,rgba(255,255,255,.9)) 92%,transparent);color:inherit;font:inherit;cursor:pointer;min-height:44px}
+.feat-coupons{margin-top:26px;padding:18px;border-radius:24px}
+.feat-coupons h2{display:flex;align-items:center;gap:8px;margin:0 0 8px}
+.feat-apps{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
+.feat-app-cell{position:relative;border-radius:20px;padding:6px;background:color-mix(in srgb,var(--glass-card-strong,rgba(255,255,255,.9)) 88%,transparent);backdrop-filter:blur(16px) saturate(1.4);border:1px solid var(--line)}
+.feat-license{display:inline-block;margin:2px 10px 8px;font-size:.72rem;font-weight:600;padding:3px 9px;border-radius:999px;background:rgba(20,184,166,.16);color:#0f766e}
+html[data-theme="dark"] .feat-license{color:#5eead4}
+.alt-quick{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}
+@media (max-width:640px){.feat-grid{grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:10px}.feat-apps{grid-template-columns:1fr}.feat-stat{padding:11px 12px}.feat-stat strong{font-size:1.1rem}}
+@media (prefers-reduced-transparency:reduce){.feat-stat,.feat-tab,.feat-app-cell{backdrop-filter:none}}
+@media (prefers-reduced-motion:reduce){.feat-tab{transition:none}}
